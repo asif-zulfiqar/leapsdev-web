@@ -14,7 +14,10 @@ export type Site = {
   name: string;
   legalName: string;
   url: string;
+  /** Dark-text logo for light sections. */
   logo: { src: string; alt: string; width: number; height: number };
+  /** Light-text logo (same size) for dark sections and the footer. */
+  logoLight: string;
   email: string;
   phones: { label: string; display: string; e164: string }[]; // tel: links
   whatsapp: { label: string; display: string; digits: string }; // wa.me link
@@ -37,7 +40,8 @@ export type CallLine = {
 export type CallScript = {
   id: string;
   direction: "inbound" | "outbound";
-  contact: { name: string; context: string };
+  /** phone: use the fictional 555-01xx range. */
+  contact: { name: string; phone: string; context: string };
   checklistTitle: string;
   checklist: { id: string; label: string }[];
   lines: CallLine[];
@@ -63,12 +67,29 @@ export type ProductMockup =
 /* ---------------------------------------------------------------------------
    Sections (BRIEF §4 order)
    ------------------------------------------------------------------------ */
+/** Labels inside the call mockup UI (shared by hero, product tab and voice demo). */
+export type CallUi = {
+  connecting: string;
+  live: string;
+  ended: string;
+  agent: string; // speaker label for the AI side
+  calling: string; // agent status on outbound calls
+  answering: string; // agent status on inbound calls
+  recording: string;
+  transcribing: string;
+};
+
 export type Nav = {
+  skip: string; // "Skip to content" link for keyboard users
+  label: string; // aria-label of the <nav>
   productsLabel: string; // mega menu reads products.items
+  productsAll: Link; // footer link inside the mega menu
   links: Link[];
   whatsappLabel: string; // aria-label for the icon button
+  whatsappCta: string; // full-width button in the mobile menu
   cta: Cta;
   menuLabel: string; // mobile menu button
+  menuTitle: string; // sheet title (screen readers)
 };
 
 export type Hero = {
@@ -78,6 +99,8 @@ export type Hero = {
   ctas: [Cta, Cta];
   proof: { label: string; tools: string[] };
   call: CallScript;
+  /** Screen-reader description of the animated call mockup. */
+  callCaption: string;
 };
 
 export type Integrations = {
@@ -179,6 +202,7 @@ export type Seo = { title: string; description: string; ogImage: string };
 export type HomeContent = {
   site: Site;
   seo: Seo;
+  ui: { call: CallUi };
   nav: Nav;
   hero: Hero;
   integrations: Integrations;

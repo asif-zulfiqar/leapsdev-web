@@ -17,6 +17,7 @@ const site: Site = {
     width: 500,
     height: 152,
   },
+  logoLight: "/brand/leapsdev-logo-light.png",
   email: "Contact@leapsdev.com",
   phones: [
     { label: "US", display: "+1 786 952 0251", e164: "+17869520251" },
@@ -41,7 +42,7 @@ const bookDemo = { label: "Book a free demo", href: "#contact", variant: "primar
 const leadQualificationCall: CallScript = {
   id: "lead-qualification",
   direction: "outbound",
-  contact: { name: "Daniel R.", context: "Outbound · Website lead" },
+  contact: { name: "Daniel R.", phone: "+1 (305) 555-0142", context: "Outbound · Website lead" },
   checklistTitle: "Qualification",
   checklist: [
     { id: "interest", label: "Confirmed interest" },
@@ -76,7 +77,7 @@ const leadQualificationCall: CallScript = {
 const supportCall: CallScript = {
   id: "inbound-support",
   direction: "inbound",
-  contact: { name: "Maria L.", context: "Inbound · Support line" },
+  contact: { name: "Maria L.", phone: "+1 (212) 555-0187", context: "Inbound · Support line" },
   checklistTitle: "Resolution",
   checklist: [
     { id: "verified", label: "Caller verified" },
@@ -108,7 +109,7 @@ const supportCall: CallScript = {
 const bookingCall: CallScript = {
   id: "appointment-booking",
   direction: "inbound",
-  contact: { name: "James K.", context: "Inbound · Clinic front desk" },
+  contact: { name: "James K.", phone: "+1 (617) 555-0119", context: "Inbound · Clinic front desk" },
   checklistTitle: "Booking",
   checklist: [
     { id: "patient", label: "Returning patient" },
@@ -134,7 +135,7 @@ const bookingCall: CallScript = {
 const propertyCall: CallScript = {
   id: "outbound-qualification",
   direction: "outbound",
-  contact: { name: "Omar S.", context: "Outbound · Property inquiry" },
+  contact: { name: "Omar S.", phone: "+1 (786) 555-0163", context: "Outbound · Property inquiry" },
   checklistTitle: "Qualification",
   checklist: [
     { id: "budget", label: "Budget" },
@@ -163,7 +164,7 @@ const propertyCall: CallScript = {
 const paymentCall: CallScript = {
   id: "payment-reminder",
   direction: "outbound",
-  contact: { name: "Lena W.", context: "Outbound · Invoice reminder" },
+  contact: { name: "Lena W.", phone: "+1 (415) 555-0176", context: "Outbound · Invoice reminder" },
   checklistTitle: "Collection",
   checklist: [
     { id: "identity", label: "Contact confirmed" },
@@ -204,8 +205,24 @@ export const home: HomeContent = {
     ogImage: "/og.png",
   },
 
+  ui: {
+    call: {
+      connecting: "Connecting…",
+      live: "Live call",
+      ended: "Call ended",
+      agent: "AI agent",
+      calling: "Calling",
+      answering: "Answering",
+      recording: "Recording",
+      transcribing: "Transcribing live",
+    },
+  },
+
   nav: {
+    skip: "Skip to content",
+    label: "Main",
     productsLabel: "AI Products",
+    productsAll: { label: "Compare all four products", href: "#products" },
     links: [
       { label: "Services", href: "#services" },
       { label: "How we work", href: "#how" },
@@ -213,8 +230,10 @@ export const home: HomeContent = {
       { label: "Contact", href: "#contact" },
     ],
     whatsappLabel: "Chat with us on WhatsApp",
+    whatsappCta: "Chat on WhatsApp",
     cta: bookDemo,
     menuLabel: "Open menu",
+    menuTitle: "Menu",
   },
 
   hero: {
@@ -224,6 +243,8 @@ export const home: HomeContent = {
     ctas: [bookDemo, { label: "See what we build", href: "#products", variant: "secondary" }],
     proof: { label: "Works with", tools: ["HubSpot", "Zoho", "Salesforce", "Pabbly"] },
     call: leadQualificationCall,
+    callCaption:
+      "Example call: an AI voice agent calls a website lead, confirms interest, call volume, timeline and decision maker, books a meeting for Thursday at 2 PM and syncs it to HubSpot.",
   },
 
   integrations: {
@@ -519,26 +540,8 @@ export const home: HomeContent = {
     id: "testimonials",
     eyebrow: "Client stories",
     title: "What our clients say",
-    items: [
-      {
-        quote:
-          "Working with LeapsDev was like having a team of senior experts available whenever we needed and dedicated to our success. Their attention to detail and technical expertise is unmatched.",
-        name: "Priya Singh",
-        role: "Founder, Wellness Collective",
-      },
-      {
-        quote:
-          "From design to development to marketing – LeapsDev delivered everything under one roof. The quality exceeded our expectations and the results speak for themselves.",
-        name: "Lara Chen",
-        role: "CEO, EduGrowth Hub",
-      },
-      {
-        quote:
-          "LeapsDev transformed our entire business operation. Their AI automation saved us 40 hours per week and increased our revenue by 200%. Absolutely phenomenal work!",
-        name: "William Lawson",
-        role: "Head of Operations, e-Commerce Co.",
-      },
-    ],
+    // Hidden until verified client quotes are available (owner decision).
+    items: [],
   },
 
   faq: {
@@ -682,9 +685,6 @@ export const home: HomeContent = {
       },
     ],
     copyright: "© 2026 LeapsDev.com (Pvt) Ltd.",
-    legal: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Terms", href: "/terms" },
-    ],
+    legal: [], // Privacy / Terms come back when those pages exist
   },
 };

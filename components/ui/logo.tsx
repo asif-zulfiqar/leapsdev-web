@@ -2,21 +2,26 @@ import Image from "next/image";
 import { home } from "@/content/home";
 import { cn } from "@/lib/utils";
 
-/**
- * Brand logo from site.logo (PNG or SVG; change the path in content/home.ts).
- * Height drives the size; width follows the file's aspect ratio.
- */
-export function Logo({ className, priority = false }: { className?: string; priority?: boolean }) {
-  const { logo, name } = home.site;
+type LogoProps = {
+  /** "dark" text for light sections, "light" text for dark sections / footer. */
+  variant?: "dark" | "light";
+  priority?: boolean;
+  className?: string;
+  imgClassName?: string;
+};
+
+/** Brand logo (PNG or SVG; paths live in content/home.ts → site.logo / site.logoLight). */
+export function Logo({ variant = "dark", priority = false, className, imgClassName }: LogoProps) {
+  const { logo, logoLight, name } = home.site;
   return (
     <a href="#top" className={cn("inline-flex shrink-0 items-center rounded-sm", className)}>
       <Image
-        src={logo.src}
-        alt={`${name}, back to top`}
+        src={variant === "light" ? logoLight : logo.src}
+        alt={`${name} home`}
         width={logo.width}
         height={logo.height}
         priority={priority}
-        className="h-10 w-auto"
+        className={cn("h-10 w-auto", imgClassName)}
       />
     </a>
   );
