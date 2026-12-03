@@ -1,0 +1,30 @@
+import { cn } from "@/lib/utils";
+import { Eyebrow } from "./eyebrow";
+
+type SectionHeadingProps = {
+  /** id for the H2, so the <section> can reference it with aria-labelledby. */
+  id: string;
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  align?: "left" | "center";
+  className?: string;
+};
+
+export function SectionHeading({ id, eyebrow, title, lede, align = "left", className }: SectionHeadingProps) {
+  return (
+    <header
+      className={cn(
+        "flex max-w-3xl flex-col gap-4",
+        align === "center" && "mx-auto items-center text-center",
+        className,
+      )}
+    >
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 id={id} className="text-h2 text-foreground">
+        {title}
+      </h2>
+      {lede ? <p className="max-w-prose text-lede text-muted-foreground">{lede}</p> : null}
+    </header>
+  );
+}

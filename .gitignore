@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.mcp.json
+.claude/
+BRIEF.md
+PROMPTS.md
+.agents
+skills-lock.json
+reference/
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+*.pem
+/coverage

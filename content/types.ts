@@ -1,0 +1,196 @@
+import type { IconKey } from "@/lib/icons";
+
+/* ---------------------------------------------------------------------------
+   Shared
+   ------------------------------------------------------------------------ */
+export type Link = { label: string; href: string; external?: boolean };
+export type Cta = Link & { variant?: "primary" | "secondary" };
+
+/** Every content section that renders an eyebrow + H2. */
+export type SectionMeta = { id: string; eyebrow: string; title: string; lede?: string };
+
+/** Site-wide facts reused by nav, contact and footer (single source). */
+export type Site = {
+  name: string;
+  legalName: string;
+  url: string;
+  logo: { src: string; alt: string; width: number; height: number };
+  email: string;
+  phones: { label: string; display: string; e164: string }[]; // tel: links
+  whatsapp: { label: string; display: string; digits: string }; // wa.me link
+  hours: { days: string; time: string }[];
+  offices: { city: string; region: string }[];
+};
+
+/* ---------------------------------------------------------------------------
+   Mockup data. Sample data only, clearly fictional, never presented as clients.
+   ------------------------------------------------------------------------ */
+export type CallLine = {
+  speaker: "agent" | "caller";
+  text: string;
+  /** Extra pause before this line, on top of the default typing rhythm. */
+  pauseMs?: number;
+  /** Checklist item ids completed once this line has played. */
+  ticks?: string[];
+};
+
+export type CallScript = {
+  id: string;
+  direction: "inbound" | "outbound";
+  contact: { name: string; context: string };
+  checklistTitle: string;
+  checklist: { id: string; label: string }[];
+  lines: CallLine[];
+  outcome: { label: string; detail: string };
+};
+
+export type ChatMessage = { from: "customer" | "agent"; text: string; time: string };
+export type FlowNode = { id: string; label: string; tool: string; icon: IconKey };
+export type DocSource = { title: string; locator: string };
+
+export type ProductMockup =
+  | { kind: "call"; script: CallScript }
+  | {
+      kind: "chat";
+      channel: string;
+      header: { title: string; subtitle: string };
+      messages: ChatMessage[];
+      capture: { label: string; fields: { label: string; value: string }[] };
+    }
+  | { kind: "flow"; trigger: string; nodes: FlowNode[]; status: string }
+  | { kind: "docs"; question: string; answer: string; sources: DocSource[] };
+
+/* ---------------------------------------------------------------------------
+   Sections (BRIEF §4 order)
+   ------------------------------------------------------------------------ */
+export type Nav = {
+  productsLabel: string; // mega menu reads products.items
+  links: Link[];
+  whatsappLabel: string; // aria-label for the icon button
+  cta: Cta;
+  menuLabel: string; // mobile menu button
+};
+
+export type Hero = {
+  eyebrow: string;
+  title: string; // the page's only H1
+  lede: string;
+  ctas: [Cta, Cta];
+  proof: { label: string; tools: string[] };
+  call: CallScript;
+};
+
+export type Integrations = {
+  label: string; // visually hidden heading
+  items: { name: string; kind: "crm" | "automation" | "channel" }[];
+};
+
+export type ProductId = "voice" | "chat" | "automation" | "custom-ai";
+
+export type Product = {
+  id: ProductId;
+  icon: IconKey;
+  name: string;
+  value: string;
+  bullets: [string, string, string];
+  cta: Cta;
+  mockup: ProductMockup;
+};
+export type Products = SectionMeta & { items: Product[] };
+
+export type VoiceDemo = SectionMeta & {
+  scenariosLabel: string;
+  replayLabel: string;
+  scenarios: { id: string; label: string; script: CallScript }[];
+};
+
+export type HowWeWork = SectionMeta & {
+  steps: { title: string; body: string }[]; // rendered as 01..04
+  note: string;
+};
+
+export type WhyLeapsDev = SectionMeta & { items: { title: string; body: string }[] };
+
+export type Service = {
+  icon: IconKey;
+  name: string;
+  line: string;
+  items: [string, string, string];
+};
+export type EngagementModel = { name: string; body: string; points: string[]; cta: Cta };
+export type BuildTeam = SectionMeta & {
+  services: Service[];
+  engagement: { title: string; lede?: string; models: EngagementModel[] };
+};
+
+export type Industries = SectionMeta & {
+  items: { icon: IconKey; name: string; useCase: string }[];
+};
+
+/** Initials are derived from the name; no photos. */
+export type Testimonials = SectionMeta & {
+  items: { quote: string; name: string; role?: string }[];
+};
+
+export type Faq = SectionMeta & { items: { question: string; answer: string }[] };
+
+export type FinalCta = { title: string; lede?: string; primary: Cta; whatsapp: Cta };
+
+export type FormFieldName = "name" | "email" | "phone" | "company" | "projectType" | "details";
+export type FormField = {
+  name: FormFieldName;
+  label: string;
+  type: "text" | "email" | "tel" | "select" | "textarea";
+  required: boolean;
+  placeholder?: string;
+  autoComplete?: string;
+};
+
+export type Contact = SectionMeta & {
+  channelsTitle: string;
+  hoursTitle: string;
+  officesTitle: string;
+  form: {
+    fields: FormField[];
+    projectTypes: string[];
+    selectPlaceholder: string;
+    requiredHint: string;
+    /** Form endpoint (Web3Forms / Formspree). Unset → submit opens WhatsApp prefilled. */
+    endpoint?: string;
+    submitLabel: string;
+    whatsappSubmitLabel: string;
+    whatsappNote: string;
+    whatsappIntro: string; // first line of the prefilled WhatsApp message
+    successMessage: string;
+    errorMessage: string;
+    errors: { required: string; email: string; phone: string };
+  };
+};
+
+export type Footer = {
+  blurb: string;
+  columns: { title: string; links: Link[] }[];
+  copyright: string;
+  legal: Link[];
+};
+
+export type Seo = { title: string; description: string; ogImage: string };
+
+export type HomeContent = {
+  site: Site;
+  seo: Seo;
+  nav: Nav;
+  hero: Hero;
+  integrations: Integrations;
+  products: Products;
+  voiceDemo: VoiceDemo;
+  howWeWork: HowWeWork;
+  why: WhyLeapsDev;
+  buildTeam: BuildTeam;
+  industries: Industries;
+  testimonials: Testimonials;
+  faq: Faq;
+  finalCta: FinalCta;
+  contact: Contact;
+  footer: Footer;
+};
