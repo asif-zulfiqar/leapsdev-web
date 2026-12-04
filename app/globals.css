@@ -334,7 +334,7 @@
   letter-spacing: var(--text-h1--letter-spacing);
   font-weight: var(--text-h1--font-weight);
   @media (width >= 64rem) {
-    font-size: clamp(2.75rem, 5.2vw, 4.75rem);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
   }
 }
 

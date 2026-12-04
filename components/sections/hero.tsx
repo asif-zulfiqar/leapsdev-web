@@ -43,7 +43,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
       </div>
 
-      <Container className="flex flex-1 flex-col items-center pt-28 pb-8 text-center sm:pt-[7.5rem] lg:pt-[6.75rem]">
+      <Container className="flex flex-1 flex-col items-center pt-28 pb-8 text-center sm:pt-[7.5rem] lg:pt-24">
         <a
           href={hero.announcement.href}
           className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 py-1.5 pr-3.5 pl-3 text-small backdrop-blur-sm transition-colors hover:border-white/20 hover:bg-white/10"
@@ -61,7 +61,7 @@ export function Hero() {
 
         {/* Line 1 is fixed; line 2 is a one-line window that cycles complete phrases. Neither line,
             nor anything below, moves when the phrase changes. Screen readers get the sentence once. */}
-        <h1 id="hero-title" className="mt-5 w-full text-hero text-foreground">
+        <h1 id="hero-title" className="mt-5 w-full text-hero text-foreground lg:mt-4">
           <span className="sr-only">{hero.title.sr}</span>
           <span aria-hidden className="block">
             <span className="block">{hero.title.lead}</span>
@@ -69,9 +69,9 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mt-5 max-w-[44rem] text-body text-balance text-muted-foreground sm:text-lede">{hero.lede}</p>
+        <p className="mt-5 max-w-[44rem] text-body text-balance text-muted-foreground sm:text-lede lg:mt-3">{hero.lede}</p>
 
-        <div className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:mt-8 sm:w-auto sm:flex-row">
+        <div className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:mt-8 sm:w-auto sm:flex-row lg:mt-7">
           <ShimmerLink href={primary.href} className="h-12 w-full px-7 text-body sm:w-auto">
             {primary.label}
           </ShimmerLink>
@@ -88,7 +88,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <VoiceOrb script={hero.call} chips={hero.chips} className="mt-2 sm:mt-4" />
+        <VoiceOrb script={hero.call} chips={hero.chips} className="mt-2 sm:mt-4 lg:mt-2" />
       </Container>
     </section>
   );
