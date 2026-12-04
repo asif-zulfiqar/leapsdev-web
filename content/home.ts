@@ -661,10 +661,16 @@ export const home: HomeContent = {
           "You do. The code we write, the agent setup and the data your agents collect belong to your business.",
       },
     ],
+    help: {
+      title: "Still have questions?",
+      body: "Message us on WhatsApp and talk to our team directly.",
+      cta: { label: "WhatsApp us", href: waHref(site.whatsapp.digits), external: true, variant: "secondary" },
+    },
   },
 
   finalCta: {
     title: "Tell us what you want automated. We'll show you how in 30 minutes.",
+    lede: "Book a free 30-minute consultation. Most projects start within 48 hours of the discovery call.",
     primary: bookDemo,
     whatsapp: { label: "Chat on WhatsApp", href: waHref(site.whatsapp.digits), external: true, variant: "secondary" },
   },
@@ -672,11 +678,12 @@ export const home: HomeContent = {
   contact: {
     id: "contact",
     eyebrow: "Contact",
-    title: "Book your free 30-minute consultation",
+    title: "Book your free 30-\u2060minute consultation", // word joiner: never break after the hyphen
     lede: "Tell us about your project and we'll set up a call with the right people from our team.",
     channelsTitle: "Talk to us",
     hoursTitle: "Hours",
     officesTitle: "Offices",
+    emailLabel: "Email",
     form: {
       fields: [
         { name: "name", label: "Full name", type: "text", required: true, autoComplete: "name" },
@@ -709,18 +716,25 @@ export const home: HomeContent = {
       whatsappSubmitLabel: "Send on WhatsApp",
       whatsappNote: "Opens WhatsApp with your details filled in. Nothing is sent until you press send there.",
       whatsappIntro: "Hi LeapsDev, I'd like to book a free consultation.",
+      whatsappOpened: "WhatsApp opened in a new tab with your details. Press send there to reach our team.",
       successMessage: "Thanks. Your details are with our team, and we'll contact you to set up the call.",
       errorMessage: "Your details couldn't be sent. Check your connection and try again, or message us on WhatsApp.",
       errors: {
         required: "Fill in this field.",
         email: "Enter an email address like name@company.com.",
         phone: "Enter a phone number with digits only, spaces or +.",
+        summary: "Check the highlighted fields.",
       },
     },
   },
 
   footer: {
     blurb: "AI agents that talk, sell and work for your business. Built and run by our own engineers.",
+    socialsLabel: "Reach LeapsDev",
+    socials: [
+      { label: "WhatsApp", href: waHref(site.whatsapp.digits), external: true, icon: "whatsapp" },
+      { label: "Email", href: mailHref(site.email), icon: "email" },
+    ],
     columns: [
       {
         title: "AI Products",

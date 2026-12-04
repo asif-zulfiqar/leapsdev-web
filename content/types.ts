@@ -190,7 +190,11 @@ export type Testimonials = SectionMeta & {
   items: { quote: string; name: string; role?: string }[];
 };
 
-export type Faq = SectionMeta & { items: { question: string; answer: string }[] };
+export type Faq = SectionMeta & {
+  items: { question: string; answer: string }[];
+  /** Side panel next to the accordion. */
+  help: { title: string; body: string; cta: Cta };
+};
 
 export type FinalCta = { title: string; lede?: string; primary: Cta; whatsapp: Cta };
 
@@ -208,6 +212,8 @@ export type Contact = SectionMeta & {
   channelsTitle: string;
   hoursTitle: string;
   officesTitle: string;
+  /** Labels for the channel rows (numbers and email come from site). */
+  emailLabel: string;
   form: {
     fields: FormField[];
     projectTypes: string[];
@@ -219,14 +225,21 @@ export type Contact = SectionMeta & {
     whatsappSubmitLabel: string;
     whatsappNote: string;
     whatsappIntro: string; // first line of the prefilled WhatsApp message
+    /** Shown after the WhatsApp tab opens (we can't know whether it was sent). */
+    whatsappOpened: string;
     successMessage: string;
     errorMessage: string;
-    errors: { required: string; email: string; phone: string };
+    errors: { required: string; email: string; phone: string; summary: string };
   };
 };
 
+export type SocialIcon = "whatsapp" | "email" | "linkedin" | "instagram" | "facebook" | "x";
+
 export type Footer = {
   blurb: string;
+  socialsLabel: string;
+  /** Only real profiles. Add LinkedIn / Instagram / Facebook / X URLs here when available. */
+  socials: (Link & { icon: SocialIcon })[];
   columns: { title: string; links: Link[] }[];
   copyright: string;
   legal: Link[];
