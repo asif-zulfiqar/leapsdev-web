@@ -59,8 +59,8 @@ export function HowWeWork() {
   const done = reduced ? last : reached;
 
   return (
-    <section id={how.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:85%_20%]" />
+    <section id={how.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:85%_35%]" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={how.eyebrow} title={how.title} lede={how.lede} />
 

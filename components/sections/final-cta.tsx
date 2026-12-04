@@ -11,13 +11,11 @@ const { finalCta } = home;
 /** Closing band: the voice orb's glow behind a big centred headline, waveform horizon underneath. */
 export function FinalCta() {
   return (
-    <section data-tone="dark" aria-labelledby="final-cta-title" className="relative isolate overflow-hidden bg-surface-band">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
-      {/* Big soft glow the headline sits on */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-600)_38%,transparent),transparent)] blur-3xl"
-      />
+    <section data-tone="dark" aria-labelledby="final-cta-title" className="relative isolate overflow-x-clip">
+      {/* Big soft glow the headline sits on; the wrapper fades it out before the section edges. */}
+      <div aria-hidden className="glow-fade pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-600)_38%,transparent),transparent)] blur-3xl" />
+      </div>
       <Container className="flex flex-col items-center py-section text-center">
         <div aria-hidden className="grid h-40 place-items-center [--orb:4.75rem] sm:h-48 sm:[--orb:6rem]">
           <Orb speaking="agent" />

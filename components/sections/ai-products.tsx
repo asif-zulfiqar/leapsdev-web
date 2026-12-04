@@ -19,8 +19,8 @@ export function AiProducts() {
   const titleId = `${products.id}-title`;
 
   return (
-    <section id={products.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:15%_10%]" />
+    <section id={products.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:15%_30%]" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={products.eyebrow} title={products.title} lede={products.lede} />
 

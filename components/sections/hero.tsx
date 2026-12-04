@@ -4,9 +4,9 @@ import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { FlickeringGrid } from "@/components/ui/flickering-grid";
+import { FlipWords } from "@/components/ui/flip-words";
 import { ShimmerLink } from "@/components/ui/shimmer-button";
 import { Spotlight } from "@/components/ui/spotlight-new";
-import { WordRotate } from "@/components/ui/word-rotate";
 import { home } from "@/content/home";
 
 /* Spotlight beams in brand teal (the component defaults are blue). */
@@ -34,7 +34,7 @@ export function Hero() {
           flickerChance={0.18}
           maxOpacity={0.22}
         />
-        <div className="absolute inset-0 bg-glow [--glow-at:50%_-5%]" />
+        <div className="absolute inset-0 bg-glow [--glow-at:50%_-5%] [mask-image:none]" />
         <Spotlight
           gradientFirst={`radial-gradient(68.54% 68.72% at 55.02% 31.46%, ${tealBeam(16, 6)} 50%, transparent 80%)`}
           gradientSecond={`radial-gradient(50% 50% at 50% 50%, ${tealBeam(10, 4)} 80%, transparent 100%)`}
@@ -59,12 +59,19 @@ export function Hero() {
           />
         </a>
 
-        {/* Desktop: two lines ("AI agents that [word]" / "for you."). Below lg the word gets its own line. */}
+        {/* Desktop: two lines ("AI agents that [word]" / "for you."). Below lg the word gets its own line.
+            The word slot is as wide as the longest phrase, so the line never shifts; on desktop the word
+            sits at the slot's start (no gap after "that"), on its own line it is centred. */}
         <h1 id="hero-title" className="mt-5 text-h1 text-foreground lg:text-[clamp(2.75rem,5.2vw,4.75rem)]">
           <span className="sr-only">{hero.title.sr}</span>
           <span aria-hidden className="block">
             <span className="block lg:inline">{hero.title.lead} </span>
-            <WordRotate words={hero.title.rotate} className="text-gradient-brand pb-[0.12em]" />
+            <FlipWords
+              words={hero.title.rotate}
+              duration={2500}
+              className="align-baseline"
+              wordClassName="justify-self-center text-brand-300 lg:justify-self-start"
+            />
             <span className="block">{hero.title.tail}</span>
           </span>
         </h1>

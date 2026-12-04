@@ -23,8 +23,8 @@ const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export function SiteFooter() {
   return (
-    <footer data-tone="dark" className="relative isolate overflow-hidden border-t border-white/10">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_120%]" />
+    <footer data-tone="dark" className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_75%]" />
       <Container className="pt-16 pb-10 sm:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <div className="flex flex-col items-start gap-5">

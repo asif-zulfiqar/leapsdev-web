@@ -18,8 +18,8 @@ export function BuildTeam() {
   const { engagement } = buildTeam;
 
   return (
-    <section id={buildTeam.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:80%_0%]" />
+    <section id={buildTeam.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:80%_25%]" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={buildTeam.eyebrow} title={buildTeam.title} lede={buildTeam.lede} />
 

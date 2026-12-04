@@ -34,8 +34,8 @@ export function WorksWith() {
   const toolRefs = useMemo(() => w.tools.map(() => createRef<HTMLSpanElement>()), []);
 
   return (
-    <section id={w.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_100%]" />
+    <section id={w.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_70%]" />
       <Container className="pb-section">
         <SectionHeading id={titleId} eyebrow={w.eyebrow} title={w.title} lede={w.lede} align="center" />
 

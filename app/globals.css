@@ -251,19 +251,27 @@
   * {
     @apply border-border outline-ring;
   }
+  /* One continuous page background (BRIEF §3: the whole page is dark). Sections stay transparent. */
   html {
+    background-color: var(--color-ink-950);
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     /* Smooth scrolling comes from Lenis (components/ui/smooth-scroll.tsx); native smooth would fight it. */
     scroll-padding-top: 5.5rem; /* floating navbar */
   }
   body {
-    @apply bg-background text-body text-foreground antialiased;
+    @apply bg-ink-950 text-body text-foreground antialiased;
     text-rendering: optimizeLegibility;
   }
   [data-tone] {
     background-color: var(--background);
     color: var(--foreground);
+  }
+  /* Page sections never paint their own background: a colour step at a section edge is a seam.
+     (Mockups, menus and cards with data-tone keep theirs.) */
+  main > section[data-tone],
+  body > footer[data-tone] {
+    background-color: transparent;
   }
   h1,
   h2,
@@ -288,8 +296,11 @@
   }
 }
 
-/* Teal glow for dark sections (BRIEF §3: never flat). Position with --glow-at. */
+/* Teal glow for dark sections (BRIEF §3: never flat). Position with --glow-at.
+   The layer fades to fully transparent at its top and bottom edges, so a glow can never end in a
+   hard line at a section boundary (both sides of every boundary are plain ink-950). */
 @utility bg-glow {
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
   background-image:
     radial-gradient(
       60% 55% at var(--glow-at, 50% 0%),
@@ -309,9 +320,9 @@
   --background: color-mix(in oklab, var(--color-ink-800) 48%, transparent);
 }
 
-/* Raised band on dark (depth without switching to a light section). */
-@utility bg-surface-band {
-  background-color: color-mix(in oklab, var(--color-ink-800) 38%, var(--color-ink-950));
+/* Vertical fade for any decorative layer that must not show an edge (same mask as bg-glow). */
+@utility glow-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
 /* The only gradient text allowed: brand-300 → brand-600. */

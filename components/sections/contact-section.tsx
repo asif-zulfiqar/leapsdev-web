@@ -19,8 +19,8 @@ export function ContactSection() {
   ];
 
   return (
-    <section id={contact.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:30%_20%]" />
+    <section id={contact.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:30%_35%]" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={contact.eyebrow} title={contact.title} lede={contact.lede} />
 

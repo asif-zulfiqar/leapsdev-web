@@ -16,10 +16,9 @@ export function Industries() {
       id={industries.id}
       data-tone="dark"
       aria-labelledby={titleId}
-      className="relative isolate overflow-hidden bg-surface-band"
+      className="relative isolate overflow-x-clip"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_100%]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_70%]" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={industries.eyebrow} title={industries.title} lede={industries.lede} />
 

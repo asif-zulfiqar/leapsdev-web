@@ -28,9 +28,8 @@ export function VoiceDemo() {
   const speaking = state.phase === "live" ? state.speaking : null;
 
   return (
-    <section id={demo.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden bg-surface-band">
+    <section id={demo.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:30%_55%]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={demo.eyebrow} title={demo.title} lede={demo.lede} align="center" />
 

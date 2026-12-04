@@ -11,9 +11,8 @@ export function WhyLeapsDev() {
   const titleId = `${why.id}-title`;
 
   return (
-    <section id={why.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden bg-surface-band">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:20%_100%]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
+    <section id={why.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:20%_70%]" />
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={why.eyebrow} title={why.title} lede={why.lede} />
 
