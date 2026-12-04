@@ -325,6 +325,19 @@
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
+/* Hero H1 size. Every ticker phrase must fit on one line (the longest, "book your meetings.",
+   is ~9.1em wide), so on phones the size follows the viewport instead of the 44px floor.
+   Desktop keeps the two-line hero compact enough for the orb to fit at 1440x900. */
+@utility text-hero {
+  font-size: min(var(--text-h1), calc((100vw - 2.5rem) / 9.5));
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+  font-weight: var(--text-h1--font-weight);
+  @media (width >= 64rem) {
+    font-size: clamp(2.75rem, 5.2vw, 4.75rem);
+  }
+}
+
 /* The only gradient text allowed: brand-300 → brand-600. */
 @utility text-gradient-brand {
   background-image: linear-gradient(100deg, var(--color-brand-300), var(--color-brand-600));

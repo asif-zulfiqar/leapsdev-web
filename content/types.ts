@@ -110,8 +110,9 @@ export type Nav = {
 export type Hero = {
   /** Shiny pill above the H1. */
   announcement: Link;
-  /** The page's only H1: lead + one rotating phrase + tail. "sr" is the full sentence for screen readers. */
-  title: { lead: string; rotate: string[]; tail: string; sr: string };
+  /** The page's only H1: a fixed first line + a second line that cycles through complete phrases.
+   *  "sr" is the full sentence for screen readers (the animated lines are aria-hidden). */
+  title: { lead: string; rotate: string[]; sr: string };
   lede: string;
   ctas: [Cta, Cta];
   proof: { label: string; tools: string[] }; // mega-menu strip
@@ -219,16 +220,22 @@ export type Contact = SectionMeta & {
     projectTypes: string[];
     selectPlaceholder: string;
     requiredHint: string;
-    /** Form endpoint (Web3Forms / Formspree). Unset → submit opens WhatsApp prefilled. */
-    endpoint?: string;
+    /** Web3Forms endpoint; the access key comes from NEXT_PUBLIC_WEB3FORMS_KEY (never in content). */
+    endpoint: string;
+    /** Email subject; {name} is replaced with the sender's name. */
+    subject: string;
     submitLabel: string;
-    whatsappSubmitLabel: string;
-    whatsappNote: string;
-    whatsappIntro: string; // first line of the prefilled WhatsApp message
-    /** Shown after the WhatsApp tab opens (we can't know whether it was sent). */
-    whatsappOpened: string;
+    sendingLabel: string;
+    /** Replaces the form after a successful send; {name} is replaced. */
     successMessage: string;
+    /** Send failed (network or Web3Forms error). */
     errorMessage: string;
+    /** NEXT_PUBLIC_WEB3FORMS_KEY is not set in this build. */
+    notConfiguredMessage: string;
+    /** WhatsApp link shown with an error. */
+    whatsappFallback: Link;
+    /** Small secondary link under the button: "{prompt} {label}". */
+    whatsappAlt: Link & { prompt: string };
     errors: { required: string; email: string; phone: string; summary: string };
   };
 };

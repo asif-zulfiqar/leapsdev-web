@@ -1,25 +1,27 @@
 "use client";
 
-import { ChevronDown, CircleAlert, CircleCheck, SendHorizontal } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle, SendHorizontal } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { home } from "@/content/home";
-import type { FormField, FormFieldName } from "@/content/types";
-import { waHref } from "@/lib/links";
+import type { FormField, FormFieldName, Link } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 const { form } = home.contact;
-const { site } = home;
+
+/** Web3Forms access key. Inlined at build time; set it in .env.local and in Vercel (see .env.example). */
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
 type Values = Record<FormFieldName, string>;
 type Errors = Partial<Record<FormFieldName, string>>;
-type Status = "idle" | "sending" | "sent" | "error" | "whatsapp";
+type Status = "idle" | "sending" | "sent" | "error" | "not-configured";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?[\d\s()-]{7,20}$/;
 
 const empty = Object.fromEntries(form.fields.map((f) => [f.name, ""])) as Values;
+const withName = (template: string, name: string) => template.replace("{name}", name);
 
 function validate(values: Values): Errors {
   const errors: Errors = {};
@@ -32,38 +34,37 @@ function validate(values: Values): Errors {
   return errors;
 }
 
-/** The details as a WhatsApp message (used when no form endpoint is configured). */
-function whatsappMessage(values: Values) {
-  const lines = [form.whatsappIntro, ""];
-  for (const f of form.fields) {
-    const v = values[f.name].trim();
-    if (v) lines.push(f.type === "textarea" ? `${f.label}:\n${v}` : `${f.label}: ${v}`);
-  }
-  return lines.join("\n");
-}
-
 /**
- * Contact form with client-side validation. Without `form.endpoint` it opens WhatsApp with the
- * details prefilled (nothing is sent until the visitor presses send there); with one, it POSTs JSON.
+ * Contact form: client-side validation, then a JSON POST to Web3Forms (email to the team).
+ * Success replaces the form; a failure, or a build without NEXT_PUBLIC_WEB3FORMS_KEY, shows an
+ * error with a WhatsApp fallback instead of failing silently. "botcheck" is the Web3Forms honeypot.
  */
 export function ContactForm({ className }: { className?: string }) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  const [sentName, setSentName] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const botRef = useRef<HTMLInputElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const uid = useId();
-  const viaWhatsApp = !form.endpoint;
+
+  // After a successful send the form is replaced: move focus to the confirmation.
+  useEffect(() => {
+    if (status === "sent") successRef.current?.focus();
+  }, [status]);
 
   const update = (name: FormFieldName, value: string) => {
     const next = { ...values, [name]: value };
     setValues(next);
     if (submitted) setErrors(validate(next)); // live feedback only after the first attempt
-    if (status !== "idle" && status !== "sending") setStatus("idle");
+    if (status === "error" || status === "not-configured") setStatus("idle");
   };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     setSubmitted(true);
     const found = validate(values);
     setErrors(found);
@@ -72,47 +73,73 @@ export function ContactForm({ className }: { className?: string }) {
       formRef.current?.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
       return;
     }
-
-    if (viaWhatsApp) {
-      window.open(waHref(site.whatsapp.digits, whatsappMessage(values)), "_blank", "noopener,noreferrer");
-      setStatus("whatsapp");
+    if (!ACCESS_KEY) {
+      setStatus("not-configured");
       return;
     }
 
+    const name = values.name.trim();
     setStatus("sending");
     try {
-      const res = await fetch(form.endpoint!, {
+      const res = await fetch(form.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: withName(form.subject, name),
+          from_name: name,
+          name,
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          company: values.company.trim(),
+          project_type: values.projectType,
+          details: values.details.trim(),
+          botcheck: botRef.current?.checked ?? false,
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!res.ok || !data?.success) throw new Error(String(res.status));
+      setSentName(name);
       setStatus("sent");
-      setValues(empty);
-      setSubmitted(false);
     } catch {
       setStatus("error");
     }
   };
 
-  const errorCount = Object.keys(errors).length;
-  const message =
-    status === "whatsapp"
-      ? form.whatsappOpened
-      : status === "sent"
-        ? form.successMessage
-        : status === "error"
-          ? form.errorMessage
-          : submitted && errorCount > 0
-            ? form.errors.summary
-            : "";
-  const good = status === "whatsapp" || status === "sent";
+  if (status === "sent") {
+    return (
+      <div
+        ref={successRef}
+        role="status"
+        tabIndex={-1}
+        className={cn("flex min-h-64 flex-col items-center justify-center gap-4 py-10 text-center outline-none", className)}
+      >
+        <span className="grid size-14 place-items-center rounded-full bg-brand-600/20 text-brand-300 shadow-[0_0_40px_-8px_var(--color-brand-600)]">
+          <CircleCheck className="size-7" strokeWidth={1.75} />
+        </span>
+        <p className="max-w-sm font-display text-h3 text-foreground">{withName(form.successMessage, sentName)}</p>
+      </div>
+    );
+  }
+
+  const sending = status === "sending";
+  const failure = status === "error" ? form.errorMessage : status === "not-configured" ? form.notConfiguredMessage : "";
+  const summary = !failure && submitted && Object.keys(errors).length > 0 ? form.errors.summary : "";
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} className={cn("[color-scheme:dark]", className)}>
+    <form
+      ref={formRef}
+      noValidate
+      aria-busy={sending}
+      onSubmit={onSubmit}
+      className={cn("[color-scheme:dark]", className)}
+    >
       <p aria-hidden className="mb-5 text-mock text-muted-foreground">
         <span className="text-brand-300">*</span> {form.requiredHint}
       </p>
+
+      {/* Web3Forms honeypot: invisible to people, bots tick it. */}
+      <input ref={botRef} type="checkbox" name="botcheck" tabIndex={-1} aria-hidden className="hidden" />
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
         {form.fields.map((f) => (
@@ -127,30 +154,52 @@ export function ContactForm({ className }: { className?: string }) {
         ))}
       </div>
 
-      <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <ShimmerButton type="submit" disabled={status === "sending"} className="h-12 w-full px-7 text-body sm:w-auto">
-          {viaWhatsApp ? <WhatsAppIcon className="size-[18px]" /> : <SendHorizontal className="size-4" />}
-          {viaWhatsApp ? form.whatsappSubmitLabel : form.submitLabel}
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <ShimmerButton
+          type="submit"
+          disabled={sending}
+          className="h-12 w-full px-7 text-body disabled:cursor-wait disabled:opacity-85 sm:w-auto"
+        >
+          {sending ? <LoaderCircle className="size-4 motion-safe:animate-spin" /> : <SendHorizontal className="size-4" />}
+          {sending ? form.sendingLabel : form.submitLabel}
         </ShimmerButton>
-        {viaWhatsApp ? <p className="text-mock text-muted-foreground sm:max-w-[18rem]">{form.whatsappNote}</p> : null}
+        <p className="text-center text-small text-muted-foreground sm:text-left">
+          {form.whatsappAlt.prompt}{" "}
+          <ExternalLink link={form.whatsappAlt} className="font-medium text-link underline-offset-4 hover:underline" />
+        </p>
       </div>
 
-      <p
-        role="status"
-        className={cn(
-          "flex items-start gap-2 text-small empty:hidden",
-          message && "mt-5",
-          good ? "text-brand-300" : "text-[color-mix(in_oklab,var(--color-danger)_65%,var(--color-white))]",
-        )}
-      >
-        {message ? (
-          <>
-            {good ? <CircleCheck className="mt-0.5 size-4 shrink-0" /> : <CircleAlert className="mt-0.5 size-4 shrink-0" />}
-            {message}
-          </>
+      <div role="status" className="empty:hidden">
+        {failure ? (
+          <div className="mt-5 flex items-start gap-2.5 rounded-control border border-[color-mix(in_oklab,var(--color-danger)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-danger)_10%,transparent)] p-3.5 text-small text-[color-mix(in_oklab,var(--color-danger)_65%,var(--color-white))]">
+            <CircleAlert className="mt-0.5 size-4 shrink-0" />
+            <span>
+              {failure}{" "}
+              <ExternalLink
+                link={form.whatsappFallback}
+                className="inline-flex items-center gap-1.5 font-semibold text-foreground underline underline-offset-4"
+              >
+                <WhatsAppIcon className="size-4 text-brand-300" />
+              </ExternalLink>
+            </span>
+          </div>
+        ) : summary ? (
+          <p className="mt-5 flex items-start gap-2 text-small text-[color-mix(in_oklab,var(--color-danger)_65%,var(--color-white))]">
+            <CircleAlert className="mt-0.5 size-4 shrink-0" />
+            {summary}
+          </p>
         ) : null}
-      </p>
+      </div>
     </form>
+  );
+}
+
+function ExternalLink({ link, className, children }: { link: Link; className?: string; children?: React.ReactNode }) {
+  return (
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+      {link.label}
+    </a>
   );
 }
 

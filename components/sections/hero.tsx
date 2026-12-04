@@ -4,9 +4,9 @@ import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { FlickeringGrid } from "@/components/ui/flickering-grid";
-import { FlipWords } from "@/components/ui/flip-words";
 import { ShimmerLink } from "@/components/ui/shimmer-button";
 import { Spotlight } from "@/components/ui/spotlight-new";
+import { TextTicker } from "@/components/ui/text-ticker";
 import { home } from "@/content/home";
 
 /* Spotlight beams in brand teal (the component defaults are blue). */
@@ -59,20 +59,13 @@ export function Hero() {
           />
         </a>
 
-        {/* Desktop: two lines ("AI agents that [word]" / "for you."). Below lg the word gets its own line.
-            The word slot is as wide as the longest phrase, so the line never shifts; on desktop the word
-            sits at the slot's start (no gap after "that"), on its own line it is centred. */}
-        <h1 id="hero-title" className="mt-5 text-h1 text-foreground lg:text-[clamp(2.75rem,5.2vw,4.75rem)]">
+        {/* Line 1 is fixed; line 2 is a one-line window that cycles complete phrases. Neither line,
+            nor anything below, moves when the phrase changes. Screen readers get the sentence once. */}
+        <h1 id="hero-title" className="mt-5 w-full text-hero text-foreground">
           <span className="sr-only">{hero.title.sr}</span>
           <span aria-hidden className="block">
-            <span className="block lg:inline">{hero.title.lead} </span>
-            <FlipWords
-              words={hero.title.rotate}
-              duration={2500}
-              className="align-baseline"
-              wordClassName="justify-self-center text-brand-300 lg:justify-self-start"
-            />
-            <span className="block">{hero.title.tail}</span>
+            <span className="block">{hero.title.lead}</span>
+            <TextTicker phrases={hero.title.rotate} interval={2800} className="text-brand-300" />
           </span>
         </h1>
 
