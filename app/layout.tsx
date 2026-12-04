@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { home } from "@/content/home";
 import { MotionProvider } from "@/components/ui/motion-provider";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { fontVariables } from "./fonts";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const { site, seo } = home;
@@ -30,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
       <body>
+        <SmoothScroll />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -1,54 +1,31 @@
+import { MagicCard } from "@/components/ui/magic-card";
 import { cn } from "@/lib/utils";
 
-export const BentoGrid = ({
-  className,
-  children,
-}: {
-  className?: string;
-  children?: React.ReactNode;
-}) => {
-  return (
-    <div
-      className={cn(
-        "mx-auto grid max-w-7xl grid-cols-1 gap-4 md:auto-rows-[18rem] md:grid-cols-3",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
+/**
+ * Aceternity bento-grid, adapted:
+ * - auto-height rows (cells hold live mockups, not fixed 18rem thumbnails)
+ * - each cell is a glass MagicCard (spotlight border + glow on hover) in brand tokens
+ *   instead of neutral greys with a translate-on-hover
+ */
+export const BentoGrid = ({ className, children }: { className?: string; children?: React.ReactNode }) => {
+  return <div className={cn("mx-auto grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5", className)}>{children}</div>;
 };
 
 export const BentoGridItem = ({
   className,
-  title,
-  description,
-  header,
-  icon,
+  innerClassName,
+  children,
+  ...props
 }: {
   className?: string;
-  title?: string | React.ReactNode;
-  description?: string | React.ReactNode;
-  header?: React.ReactNode;
-  icon?: React.ReactNode;
-}) => {
+  innerClassName?: string;
+  children?: React.ReactNode;
+} & Omit<React.ComponentPropsWithoutRef<"article">, "className" | "children">) => {
   return (
-    <div
-      className={cn(
-        "group/bento shadow-input row-span-1 flex flex-col justify-between space-y-4 rounded-xl border border-neutral-200 bg-white p-4 transition duration-200 hover:shadow-xl dark:border-white/[0.2] dark:bg-black dark:shadow-none",
-        className,
-      )}
-    >
-      {header}
-      <div className="transition duration-200 group-hover/bento:translate-x-2">
-        {icon}
-        <div className="mt-2 mb-2 font-sans font-bold text-neutral-600 dark:text-neutral-200">
-          {title}
-        </div>
-        <div className="font-sans text-xs font-normal text-neutral-600 dark:text-neutral-300">
-          {description}
-        </div>
-      </div>
-    </div>
+    <article className={cn("group/bento min-w-0 rounded-frame", className)} {...props}>
+      <MagicCard className="glass-surface h-full rounded-frame" gradientSize={340}>
+        <div className={cn("flex h-full flex-col p-5 sm:p-7", innerClassName)}>{children}</div>
+      </MagicCard>
+    </article>
   );
 };

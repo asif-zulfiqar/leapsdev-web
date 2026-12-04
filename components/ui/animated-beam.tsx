@@ -14,6 +14,8 @@ export interface AnimatedBeamProps {
   toRef: RefObject<HTMLElement | null>
   curvature?: number
   reverse?: boolean
+  /** Sweep the light top → bottom (for vertical paths); the original only sweeps along x. */
+  vertical?: boolean
   pathColor?: string
   pathWidth?: number
   pathOpacity?: number
@@ -36,6 +38,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   toRef,
   curvature = 0,
   reverse = false, // Include the reverse prop
+  vertical = false,
   duration = 5,
   delay = 0,
   pathColor = "var(--color-white)",
@@ -56,7 +59,14 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   const [svgDimensions, setSvgDimensions] = useState({ width: 0, height: 0 })
 
   // Calculate the gradient coordinates based on the reverse prop
-  const gradientCoordinates = reverse
+  const gradientCoordinates = vertical
+    ? {
+        x1: ["0%", "0%"],
+        x2: ["0%", "0%"],
+        y1: reverse ? ["90%", "-10%"] : ["10%", "110%"],
+        y2: reverse ? ["100%", "0%"] : ["0%", "100%"],
+      }
+    : reverse
     ? {
         x1: ["90%", "-10%"],
         x2: ["100%", "0%"],

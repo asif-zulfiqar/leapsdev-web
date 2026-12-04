@@ -1,5 +1,6 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { ArrowRight, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { home } from "@/content/home";
@@ -33,6 +34,7 @@ export function SiteHeader() {
     <header data-tone="dark" className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-transparent px-3 pt-3 sm:px-5 sm:pt-4">
       <a
         href="#main"
+        data-native-anchor
         className="pointer-events-auto sr-only rounded-control bg-primary px-4 py-2 text-small font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60]"
       >
         {nav.skip}
@@ -126,6 +128,7 @@ function DesktopNav() {
 
 function MobileNav() {
   const [open, setOpen] = useState(false);
+  const lenis = useLenis();
 
   // Close first, then jump: the sheet's scroll lock would otherwise swallow the hash jump.
   const onNavigate = (e: React.MouseEvent<HTMLElement>) => {
@@ -135,7 +138,9 @@ function MobileNav() {
     e.preventDefault();
     setOpen(false);
     window.setTimeout(() => {
-      document.querySelector(href)?.scrollIntoView();
+      const target = document.getElementById(href.slice(1));
+      if (lenis) lenis.scrollTo(target ?? 0);
+      else target?.scrollIntoView(); // reduced motion: instant (scroll-padding-top keeps the offset)
       history.pushState(null, "", href);
     }, 320);
   };
@@ -147,10 +152,10 @@ function MobileNav() {
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="gap-0 p-0" onClick={onNavigate}>
+      <SheetContent data-tone="dark" side="right" className="gap-0 border-white/10 p-0" onClick={onNavigate}>
         <SheetHeader className="h-16 justify-center border-b border-border px-5 py-0">
           <SheetTitle className="sr-only">{nav.menuTitle}</SheetTitle>
-          <Logo imgClassName="h-7" />
+          <Logo variant="light" imgClassName="h-7" />
         </SheetHeader>
 
         <nav aria-label={nav.label} className="flex-1 overflow-y-auto px-5 py-6">
@@ -159,7 +164,7 @@ function MobileNav() {
             {products.items.map((p) => (
               <li key={p.id}>
                 <a href={`#product-${p.id}`} className="-mx-2 flex items-center gap-3 rounded-control p-2 hover:bg-muted">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-control bg-brand-50 text-brand-700">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
                     <Icon name={p.icon} className="size-[18px]" />
                   </span>
                   <span className="text-body font-medium">{p.name}</span>

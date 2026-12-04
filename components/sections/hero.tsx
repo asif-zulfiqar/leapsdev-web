@@ -43,7 +43,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
       </div>
 
-      <Container className="flex flex-1 flex-col items-center pt-28 pb-10 text-center sm:pt-32">
+      <Container className="flex flex-1 flex-col items-center pt-28 pb-8 text-center sm:pt-[7.5rem] lg:pt-[6.75rem]">
         <a
           href={hero.announcement.href}
           className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 py-1.5 pr-3.5 pl-3 text-small backdrop-blur-sm transition-colors hover:border-white/20 hover:bg-white/10"
@@ -59,22 +59,19 @@ export function Hero() {
           />
         </a>
 
-        <h1 id="hero-title" className="mt-6 text-h1 text-foreground">
+        {/* Desktop: two lines ("AI agents that [word]" / "for you."). Below lg the word gets its own line. */}
+        <h1 id="hero-title" className="mt-5 text-h1 text-foreground lg:text-[clamp(2.75rem,5.2vw,4.75rem)]">
           <span className="sr-only">{hero.title.sr}</span>
           <span aria-hidden className="block">
-            <span className="block">{hero.title.lead}</span>
-            <WordRotate
-              words={hero.title.rotate}
-              wrapperClassName="block h-[1.16em]"
-              className="text-gradient-brand pb-[0.12em]"
-            />
+            <span className="block lg:inline">{hero.title.lead} </span>
+            <WordRotate words={hero.title.rotate} className="text-gradient-brand pb-[0.12em]" />
             <span className="block">{hero.title.tail}</span>
           </span>
         </h1>
 
-        <p className="mt-5 max-w-[44rem] text-body text-balance text-muted-foreground sm:mt-6 sm:text-lede">{hero.lede}</p>
+        <p className="mt-5 max-w-[44rem] text-body text-balance text-muted-foreground sm:text-lede">{hero.lede}</p>
 
-        <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row">
+        <div className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:mt-8 sm:w-auto sm:flex-row">
           <ShimmerLink href={primary.href} className="h-12 w-full px-7 text-body sm:w-auto">
             {primary.label}
           </ShimmerLink>
@@ -91,7 +88,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <VoiceOrb script={hero.call} chips={hero.chips} className="mt-4 sm:mt-6" />
+        <VoiceOrb script={hero.call} chips={hero.chips} className="mt-2 sm:mt-4" />
       </Container>
     </section>
   );

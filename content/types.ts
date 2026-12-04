@@ -53,7 +53,7 @@ export type FlowNode = { id: string; label: string; tool: string; icon: IconKey 
 export type DocSource = { title: string; locator: string };
 
 export type ProductMockup =
-  | { kind: "call"; script: CallScript }
+  | { kind: "call"; script: CallScript; caption: string }
   | {
       kind: "chat";
       channel: string;
@@ -62,7 +62,13 @@ export type ProductMockup =
       capture: { label: string; fields: { label: string; value: string }[] };
     }
   | { kind: "flow"; trigger: string; nodes: FlowNode[]; status: string }
-  | { kind: "docs"; question: string; answer: string; sources: DocSource[] };
+  | {
+      kind: "docs";
+      header: { title: string; subtitle: string };
+      question: string;
+      answer: string;
+      sources: DocSource[];
+    };
 
 /* ---------------------------------------------------------------------------
    Sections (BRIEF §4 order)
@@ -77,6 +83,15 @@ export type CallUi = {
   answering: string; // agent status on inbound calls
   recording: string;
   transcribing: string;
+};
+
+/** Labels inside the chat, flow and copilot mockups. */
+export type MockupUi = {
+  messagePlaceholder: string; // chat input
+  askPlaceholder: string; // copilot input
+  sourcesLabel: string;
+  agentLabel: string; // sender name on copilot answers
+  stepDone: string; // flow node status
 };
 
 export type Nav = {
@@ -143,7 +158,8 @@ export type Products = SectionMeta & { items: Product[] };
 export type VoiceDemo = SectionMeta & {
   scenariosLabel: string;
   replayLabel: string;
-  scenarios: { id: string; label: string; script: CallScript }[];
+  /** caption: screen-reader summary of the scripted call. */
+  scenarios: { id: string; label: string; script: CallScript; caption: string }[];
 };
 
 export type HowWeWork = SectionMeta & {
@@ -221,7 +237,7 @@ export type Seo = { title: string; description: string; ogImage: string };
 export type HomeContent = {
   site: Site;
   seo: Seo;
-  ui: { call: CallUi };
+  ui: { call: CallUi; mockups: MockupUi };
   nav: Nav;
   hero: Hero;
   showcase: Showcase;

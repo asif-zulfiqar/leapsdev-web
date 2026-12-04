@@ -192,6 +192,9 @@ const paymentCall: CallScript = {
   outcome: { label: "Payment link sent", detail: "Invoice status updated in HubSpot" },
 };
 
+const leadCallCaption =
+  "Example call: an AI voice agent calls a website lead, confirms interest, call volume, timeline and decision maker, books a meeting for Thursday at 2 PM and syncs it to HubSpot.";
+
 /* ---------------------------------------------------------------------------
    Page
    ------------------------------------------------------------------------ */
@@ -216,6 +219,13 @@ export const home: HomeContent = {
       recording: "Recording",
       transcribing: "Transcribing live",
     },
+    mockups: {
+      messagePlaceholder: "Message",
+      askPlaceholder: "Ask about a policy, a client or a process",
+      sourcesLabel: "Sources",
+      agentLabel: "Copilot",
+      stepDone: "Done",
+    },
   },
 
   nav: {
@@ -237,7 +247,7 @@ export const home: HomeContent = {
   },
 
   hero: {
-    announcement: { label: "AI voice agents for sales & support", href: "#live-call" },
+    announcement: { label: "AI voice agents for sales & support", href: "#demo" },
     title: {
       lead: "AI agents that",
       rotate: ["answer calls", "qualify leads", "book meetings", "follow up"],
@@ -245,11 +255,10 @@ export const home: HomeContent = {
       sr: "AI agents that answer calls, qualify leads, book meetings and follow up for you.",
     },
     lede: "LeapsDev builds AI voice agents, chat agents and automations that plug into the CRM and tools you already use, and a full engineering team to build anything around them.",
-    ctas: [bookDemo, { label: "Hear it in action", href: "#live-call", variant: "secondary" }],
+    ctas: [bookDemo, { label: "Hear it in action", href: "#demo", variant: "secondary" }],
     proof: { label: "Works with", tools: ["HubSpot", "Zoho", "Salesforce", "Pabbly"] },
     call: leadQualificationCall,
-    callCaption:
-      "Example call: an AI voice agent calls a website lead, confirms interest, call volume, timeline and decision maker, books a meeting for Thursday at 2 PM and syncs it to HubSpot.",
+    callCaption: leadCallCaption,
     chips: [
       { label: "Lead qualified", icon: "check" },
       { label: "Meeting booked", icon: "calendar" },
@@ -318,7 +327,7 @@ export const home: HomeContent = {
           "Logs every call and its outcome in your CRM",
         ],
         cta: bookDemo,
-        mockup: { kind: "call", script: leadQualificationCall },
+        mockup: { kind: "call", script: leadQualificationCall, caption: leadCallCaption },
       },
       {
         id: "chat",
@@ -398,6 +407,7 @@ export const home: HomeContent = {
         cta: bookDemo,
         mockup: {
           kind: "docs",
+          header: { title: "Company copilot", subtitle: "Answers from your documents" },
           question: "What's our refund window for annual plans?",
           answer:
             "Annual plans can be refunded in full within 30 days of purchase. After 30 days, refunds are prorated for the unused months.",
@@ -418,10 +428,34 @@ export const home: HomeContent = {
     scenariosLabel: "Choose a call",
     replayLabel: "Replay call",
     scenarios: [
-      { id: "support", label: "Inbound support", script: supportCall },
-      { id: "booking", label: "Appointment booking", script: bookingCall },
-      { id: "qualification", label: "Outbound lead qualification", script: propertyCall },
-      { id: "payment", label: "Payment reminder", script: paymentCall },
+      {
+        id: "support",
+        label: "Inbound support",
+        script: supportCall,
+        caption:
+          "Example call: a customer asks about a late order. The agent verifies her email, finds the order, says it is out for delivery today, emails the tracking link and logs a ticket in Zoho.",
+      },
+      {
+        id: "booking",
+        label: "Appointment booking",
+        script: bookingCall,
+        caption:
+          "Example call: a returning patient calls a clinic. The agent offers two slots, books Friday at 4 PM, adds it to the calendar and schedules an SMS reminder.",
+      },
+      {
+        id: "qualification",
+        label: "Outbound lead qualification",
+        script: propertyCall,
+        caption:
+          "Example call: the agent calls a property inquiry, confirms budget, area and move-in timeline, books a viewing for Saturday at 11 AM and syncs the lead to Salesforce.",
+      },
+      {
+        id: "payment",
+        label: "Payment reminder",
+        script: paymentCall,
+        caption:
+          "Example call: the agent reminds a customer about an unpaid invoice, texts a secure payment link, schedules a follow-up and updates the invoice status in HubSpot.",
+      },
     ],
   },
 

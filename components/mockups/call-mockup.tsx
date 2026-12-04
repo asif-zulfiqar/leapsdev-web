@@ -18,6 +18,8 @@ import { initials } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { Waveform } from "./waveform";
 
+type Variant = "full" | "compact";
+
 type CallMockupProps = {
   script: CallScript;
   /** Screen-reader description of what the call shows. */
@@ -25,14 +27,37 @@ type CallMockupProps = {
   /** Lines already "spoken" on first paint (hero: looks mid-call, never empty). */
   startAtLine?: number;
   loop?: boolean;
+  /** compact: shorter transcript, no control bar, outcome shown inside the card (bento cells). */
+  variant?: Variant;
   className?: string;
 };
 
 const ui = home.ui.call;
 
-export function CallMockup({ script, caption, startAtLine = 0, loop = true, className }: CallMockupProps) {
+/** Self-playing call card (owns its useScriptPlayer). Works in light and dark tones. */
+export function CallMockup({ script, caption, startAtLine = 0, loop = true, variant, className }: CallMockupProps) {
   const { ref, state } = useScriptPlayer<HTMLElement>(script, { startAtLine, loop });
+  return <CallMockupView ref={ref} script={script} caption={caption} state={state} variant={variant} className={className} />;
+}
+
+/** The card itself, driven by a player owned elsewhere (voice demo: the orb and the card share one call). */
+export function CallMockupView({
+  ref,
+  script,
+  caption,
+  state,
+  variant = "full",
+  className,
+}: {
+  ref?: React.Ref<HTMLElement>;
+  script: CallScript;
+  caption: string;
+  state: PlayerState;
+  variant?: Variant;
+  className?: string;
+}) {
   const done = state.phase === "done";
+  const compact = variant === "compact";
 
   return (
     <figure ref={ref} className={cn("relative min-w-0", className)}>
@@ -40,17 +65,19 @@ export function CallMockup({ script, caption, startAtLine = 0, loop = true, clas
 
       <div
         aria-hidden
-        className="overflow-hidden rounded-frame border border-border bg-card text-mock text-card-foreground shadow-frame"
+        className="relative overflow-hidden rounded-frame border border-border bg-card text-mock text-card-foreground shadow-frame"
       >
         <CallHeader script={script} state={state} />
         <Parties script={script} state={state} />
 
-        <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11.5rem]">
-          <Transcript script={script} state={state} />
-          <Checklist script={script} state={state} />
+        <div className={cn("grid grid-cols-1", compact ? "md:grid-cols-[minmax(0,1fr)_10.5rem]" : "sm:grid-cols-[minmax(0,1fr)_11.5rem]")}>
+          <Transcript script={script} state={state} compact={compact} />
+          <Checklist script={script} state={state} compact={compact} />
         </div>
 
-        <footer className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5">
+        {compact ? <OutcomeToast script={script} show={done} inside /> : null}
+
+        <footer className={cn("items-center justify-between gap-3 border-t border-border px-4 py-2.5", compact ? "hidden" : "flex")}>
           <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
             <span
               className={cn(
@@ -77,7 +104,7 @@ export function CallMockup({ script, caption, startAtLine = 0, loop = true, clas
         </footer>
       </div>
 
-      <OutcomeToast script={script} show={done} />
+      {compact ? null : <OutcomeToast script={script} show={done} />}
     </figure>
   );
 }
@@ -145,7 +172,7 @@ function Avatar({ talking, agent, children }: { talking: boolean; agent?: boolea
     <span
       className={cn(
         "grid size-10 shrink-0 place-items-center rounded-full font-display text-small font-bold ring-offset-2 ring-offset-card transition-shadow duration-300",
-        agent ? "bg-brand-700 text-white" : "bg-brand-50 text-brand-700",
+        agent ? "bg-brand-700 text-white" : "bg-brand-50 text-brand-700 dark:bg-brand-600/20 dark:text-brand-300",
         talking ? "ring-2 ring-brand-300" : "ring-0",
       )}
     >
@@ -154,10 +181,15 @@ function Avatar({ talking, agent, children }: { talking: boolean; agent?: boolea
   );
 }
 
-function Transcript({ script, state }: { script: CallScript; state: PlayerState }) {
+function Transcript({ script, state, compact }: { script: CallScript; state: PlayerState; compact?: boolean }) {
   const lines = script.lines.slice(0, state.lineCount);
   return (
-    <div className="relative h-60 overflow-hidden px-4 pt-4 pb-3 [mask-image:linear-gradient(to_bottom,transparent,black_3.5rem)] sm:h-[19rem]">
+    <div
+      className={cn(
+        "relative overflow-hidden px-4 pt-4 pb-3 [mask-image:linear-gradient(to_bottom,transparent,black_3.5rem)]",
+        compact ? "h-56 sm:h-60" : "h-60 sm:h-[19rem]",
+      )}
+    >
       <ol className="flex h-full flex-col justify-end gap-3.5">
         {lines.map((line, i) => {
           const isLast = i === lines.length - 1;
@@ -186,29 +218,34 @@ function Transcript({ script, state }: { script: CallScript; state: PlayerState 
   );
 }
 
-function Checklist({ script, state }: { script: CallScript; state: PlayerState }) {
+function Checklist({ script, state, compact }: { script: CallScript; state: PlayerState; compact?: boolean }) {
   const total = script.checklist.length;
   const doneCount = script.checklist.filter((c) => state.ticked.has(c.id)).length;
   return (
-    <aside className="border-t border-border bg-paper/70 px-4 py-4 sm:border-t-0 sm:border-l">
+    <aside
+      className={cn(
+        "border-t border-border bg-foreground/[0.03] px-4 py-4",
+        compact ? "hidden md:block md:border-t-0 md:border-l" : "sm:border-t-0 sm:border-l",
+      )}
+    >
       <p className="flex items-center justify-between font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
         <span>{script.checklistTitle}</span>
         <span className="tabular-nums">
           {doneCount}/{total}
         </span>
       </p>
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
+      <div className="mt-2 h-1 overflow-hidden rounded-full bg-border">
         <div
           className="h-full rounded-full bg-brand-600 transition-[width] duration-500 ease-out-quart"
           style={{ width: `${(doneCount / total) * 100}%` }}
         />
       </div>
-      <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-1">
+      <ul className={cn("mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5", compact ? "md:grid-cols-1" : "sm:grid-cols-1")}>
         {script.checklist.map((item) => {
           const on = state.ticked.has(item.id);
           return (
             <li key={item.id} data-done={on} className="group/item flex items-center gap-2">
-              <span className="grid size-4 shrink-0 place-items-center rounded-full border border-ink-500/40 transition-colors duration-300 group-data-[done=true]/item:border-brand-600 group-data-[done=true]/item:bg-brand-600">
+              <span className="grid size-4 shrink-0 place-items-center rounded-full border border-ink-500/40 transition-colors dark:border-white/25 duration-300 group-data-[done=true]/item:border-brand-600 group-data-[done=true]/item:bg-brand-600">
                 <Check
                   className="size-2.5 scale-50 text-white opacity-0 transition duration-300 ease-out-quart group-data-[done=true]/item:scale-100 group-data-[done=true]/item:opacity-100"
                   strokeWidth={3.5}
@@ -225,7 +262,7 @@ function Checklist({ script, state }: { script: CallScript; state: PlayerState }
   );
 }
 
-function OutcomeToast({ script, show }: { script: CallScript; show: boolean }) {
+function OutcomeToast({ script, show, inside }: { script: CallScript; show: boolean; inside?: boolean }) {
   return (
     <AnimatePresence>
       {show ? (
@@ -236,7 +273,10 @@ function OutcomeToast({ script, show }: { script: CallScript; show: boolean }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
-          className="absolute inset-x-4 -bottom-7 flex items-center gap-3 rounded-card border border-border px-4 py-3 shadow-frame sm:inset-x-auto sm:-bottom-8 sm:-left-10"
+          className={cn(
+            "absolute flex items-center gap-3 rounded-card border border-border px-4 py-3 shadow-frame",
+            inside ? "inset-x-3 bottom-3 z-10" : "inset-x-4 -bottom-7 sm:inset-x-auto sm:-bottom-8 sm:-left-10",
+          )}
         >
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 text-ink-950">
             <Check className="size-4" strokeWidth={3} />
@@ -259,7 +299,7 @@ function ControlChip({ danger, children }: { danger?: boolean; children: React.R
     <span
       className={cn(
         "grid size-7 place-items-center rounded-full [&_svg]:size-3.5",
-        danger ? "bg-danger text-white" : "bg-muted text-ink-500",
+        danger ? "bg-danger text-white" : "bg-muted text-ink-500 dark:text-muted-foreground",
       )}
     >
       {children}

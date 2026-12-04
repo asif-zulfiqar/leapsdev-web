@@ -14,7 +14,7 @@ const BARS = 72;
 const ORBIT_MS = 56_000; // one lap
 const START = -0.4; // radians: first chip upper right
 
-type Speaker = "agent" | "caller" | null;
+export type Speaker = "agent" | "caller" | null;
 
 /**
  * Hero voice orb: a glowing sphere ringed by audio bars that react to the scripted
@@ -37,7 +37,7 @@ export function VoiceOrb({
     <div ref={ref} aria-hidden className={cn("w-full", className)}>
       <div
         data-speaking={speaking ?? "none"}
-        className="group/orb relative mx-auto h-[19rem] w-full max-w-3xl [--chip-x:4.5rem] [--chip-y:1.25rem] [--orb:7rem] sm:h-[21rem] sm:[--chip-x:5.75rem] sm:[--orb:9.5rem]"
+        className="group/orb relative mx-auto h-[19rem] w-full max-w-3xl [--chip-x:4.5rem] [--chip-y:1.25rem] [--orb:7rem] sm:h-[21rem] sm:[--chip-x:5.75rem] lg:h-[18.5rem] sm:[--orb:9.5rem]"
       >
         <div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
           <Orb speaking={speaking} />
@@ -51,7 +51,8 @@ export function VoiceOrb({
 
 /* ------------------------------------------------------------------------- */
 
-function Orb({ speaking }: { speaking: Speaker }) {
+/** The sphere + audio ring. Size comes from the --orb CSS variable on a parent. */
+export function Orb({ speaking }: { speaking: Speaker }) {
   const scale = speaking === "agent" ? 1.07 : speaking === "caller" ? 1.035 : 1;
   return (
     <div className="relative grid size-(--orb) place-items-center">
@@ -169,7 +170,7 @@ function OrbitChips({ chips }: { chips: { label: string; icon: IconKey }[] }) {
 /* ------------------------------------------------------------------------- */
 
 /** Live caption under the orb: the line being spoken right now. */
-function Caption({ script, state }: { script: CallScript; state: PlayerState }) {
+export function Caption({ script, state }: { script: CallScript; state: PlayerState }) {
   const line = state.lineCount > 0 ? script.lines[state.lineCount - 1] : undefined;
   let who = ui.connecting;
   let text = "";
