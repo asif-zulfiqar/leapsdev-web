@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f9f8", // --color-paper (metadata can't read CSS variables)
+  themeColor: "#0a1a16", // --color-ink-950: the page opens on the dark hero (metadata can't read CSS variables)
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

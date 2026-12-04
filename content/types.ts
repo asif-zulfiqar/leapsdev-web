@@ -93,14 +93,33 @@ export type Nav = {
 };
 
 export type Hero = {
-  eyebrow: string;
-  title: string; // the page's only H1
+  /** Shiny pill above the H1. */
+  announcement: Link;
+  /** The page's only H1: lead + one rotating phrase + tail. "sr" is the full sentence for screen readers. */
+  title: { lead: string; rotate: string[]; tail: string; sr: string };
   lede: string;
   ctas: [Cta, Cta];
-  proof: { label: string; tools: string[] };
+  proof: { label: string; tools: string[] }; // mega-menu strip
+  /** Script that drives the hero voice orb and the live-call showcase. */
   call: CallScript;
   /** Screen-reader description of the animated call mockup. */
   callCaption: string;
+  /** Status chips orbiting the voice orb. */
+  chips: { label: string; icon: IconKey }[];
+};
+
+/** The live-call mockup in a 3D frame that straightens on scroll. */
+export type Showcase = SectionMeta;
+
+export type ChannelIcon = "phone" | "whatsapp" | "chat" | "instagram";
+
+/** Animated-beam diagram: channels → LeapsDev agent → tools. */
+export type WorksWith = SectionMeta & {
+  center: string;
+  channelsLabel: string;
+  toolsLabel: string;
+  channels: { name: string; icon: ChannelIcon }[];
+  tools: { name: string; kind: string; icon: IconKey }[];
 };
 
 export type Integrations = {
@@ -205,6 +224,8 @@ export type HomeContent = {
   ui: { call: CallUi };
   nav: Nav;
   hero: Hero;
+  showcase: Showcase;
+  worksWith: WorksWith;
   integrations: Integrations;
   products: Products;
   voiceDemo: VoiceDemo;

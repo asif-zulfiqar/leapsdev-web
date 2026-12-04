@@ -1,47 +1,97 @@
-import { home } from "@/content/home";
-import { CallMockup } from "@/components/mockups/call-mockup";
+import { ArrowRight, AudioLines } from "lucide-react";
+import { VoiceOrb } from "@/components/mockups/voice-orb";
+import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { FlickeringGrid } from "@/components/ui/flickering-grid";
+import { ShimmerLink } from "@/components/ui/shimmer-button";
+import { Spotlight } from "@/components/ui/spotlight-new";
+import { WordRotate } from "@/components/ui/word-rotate";
+import { home } from "@/content/home";
+
+/* Spotlight beams in brand teal (the component defaults are blue). */
+const tealBeam = (a: number, b: number) =>
+  `color-mix(in oklab, var(--color-brand-300) ${a}%, transparent) 0, color-mix(in oklab, var(--color-brand-600) ${b}%, transparent)`;
 
 export function Hero() {
   const { hero } = home;
+  const [primary, secondary] = hero.ctas;
 
   return (
-    <section id="top" data-tone="paper" aria-labelledby="hero-title" className="relative overflow-hidden">
-      {/* Dot grid (hero only, BRIEF §3), concentrated behind the product UI */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_55%_65%_at_75%_45%,black_30%,transparent_100%)] max-lg:[mask-image:radial-gradient(ellipse_90%_45%_at_50%_80%,black_20%,transparent_100%)]"
-      />
+    <section
+      id="top"
+      data-tone="dark"
+      aria-labelledby="hero-title"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden"
+    >
+      {/* Background: flickering grid (radial fade) + teal glow + moving spotlight */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <FlickeringGrid
+          className="absolute inset-0 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_40%,black,transparent)]"
+          color="var(--color-brand-300)"
+          squareSize={3}
+          gridGap={8}
+          flickerChance={0.18}
+          maxOpacity={0.22}
+        />
+        <div className="absolute inset-0 bg-glow [--glow-at:50%_-5%]" />
+        <Spotlight
+          gradientFirst={`radial-gradient(68.54% 68.72% at 55.02% 31.46%, ${tealBeam(16, 6)} 50%, transparent 80%)`}
+          gradientSecond={`radial-gradient(50% 50% at 50% 50%, ${tealBeam(10, 4)} 80%, transparent 100%)`}
+          gradientThird={`radial-gradient(50% 50% at 50% 50%, ${tealBeam(7, 3)} 80%, transparent 100%)`}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
+      </div>
 
-      <Container className="relative grid grid-cols-1 items-center gap-10 pt-8 pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pt-20 lg:pb-32">
-        <div className="flex flex-col items-start">
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 id="hero-title" className="mt-4 text-h1 text-foreground sm:mt-5">
-            {hero.title}
-          </h1>
-          <p className="mt-5 max-w-[34rem] text-lede text-muted-foreground sm:mt-6">{hero.lede}</p>
+      <Container className="flex flex-1 flex-col items-center pt-28 pb-10 text-center sm:pt-32">
+        <a
+          href={hero.announcement.href}
+          className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 py-1.5 pr-3.5 pl-3 text-small backdrop-blur-sm transition-colors hover:border-white/20 hover:bg-white/10"
+        >
+          <span aria-hidden className="relative flex size-2">
+            <span className="absolute inline-flex size-full rounded-full bg-brand-300 opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-brand-300" />
+          </span>
+          <AnimatedShinyText>{hero.announcement.label}</AnimatedShinyText>
+          <ArrowRight
+            aria-hidden
+            className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+          />
+        </a>
 
-          <div className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row">
-            {hero.ctas.map((cta) => (
-              <CtaLink key={cta.label} cta={cta} size="lg" />
-            ))}
-          </div>
+        <h1 id="hero-title" className="mt-6 text-h1 text-foreground">
+          <span className="sr-only">{hero.title.sr}</span>
+          <span aria-hidden className="block">
+            <span className="block">{hero.title.lead}</span>
+            <WordRotate
+              words={hero.title.rotate}
+              wrapperClassName="block h-[1.16em]"
+              className="text-gradient-brand pb-[0.12em]"
+            />
+            <span className="block">{hero.title.tail}</span>
+          </span>
+        </h1>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5 sm:pt-6 lg:mt-12">
-            <span className="font-mono text-eyebrow text-muted-foreground uppercase">{hero.proof.label}</span>
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {hero.proof.tools.map((tool) => (
-                <li key={tool} className="font-display text-[1.0625rem] font-bold tracking-tight text-ink-500">
-                  {tool}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <p className="mt-5 max-w-[44rem] text-body text-balance text-muted-foreground sm:mt-6 sm:text-lede">{hero.lede}</p>
+
+        <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row">
+          <ShimmerLink href={primary.href} className="h-12 w-full px-7 text-body sm:w-auto">
+            {primary.label}
+          </ShimmerLink>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="w-full rounded-full border-white/15 bg-white/5 backdrop-blur-sm sm:w-auto"
+          >
+            <a href={secondary.href}>
+              <AudioLines className="size-[18px] text-brand-300" />
+              {secondary.label}
+            </a>
+          </Button>
         </div>
 
-        <CallMockup script={hero.call} caption={hero.callCaption} startAtLine={4} className="mb-8 lg:mb-0" />
+        <VoiceOrb script={hero.call} chips={hero.chips} className="mt-4 sm:mt-6" />
       </Container>
     </section>
   );

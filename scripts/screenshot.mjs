@@ -1,6 +1,6 @@
 ﻿// Usage: node scripts/screenshot.mjs [outDir] [url]
-// Captures 375px and 1440px: above the fold, full page, call outcome, open menu,
-// and a prefers-reduced-motion frame. Prints browser console errors.
+// One pass at 375px and 1440px: hero fold, showcase frame (tilted → straight), works-with beams,
+// open menu, and prefers-reduced-motion frames. Prints layout audit + browser console errors.
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -12,6 +12,18 @@ mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 const errors = [];
 
+/** Scroll so the element's top sits at `ratio` of the viewport height (0 = top edge). */
+async function scrollToRatio(page, selector, ratio) {
+  await page.evaluate(
+    ([sel, r]) => {
+      const el = document.querySelector(sel);
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top - window.innerHeight * r, behavior: "instant" });
+    },
+    [selector, ratio],
+  );
+}
+
 for (const width of [375, 1440]) {
   const mobile = width < 1024;
   const viewport = { width, height: mobile ? 812 : 900 };
@@ -21,11 +33,9 @@ for (const width of [375, 1440]) {
   page.on("pageerror", (e) => errors.push(`[${width}] ${e.message}`));
 
   await page.goto(url, { waitUntil: "load" });
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: join(outDir, `${width}-fold.png`) });
-  await page.screenshot({ path: join(outDir, `${width}-full.png`), fullPage: true });
+  await page.waitForTimeout(3500); // hydrate, spotlight fade-in, a word rotation
+  await page.screenshot({ path: join(outDir, `${width}-1-hero.png`) });
 
-  // Layout sanity: horizontal overflow + the fonts actually used.
   const audit = await page.evaluate(() => {
     const font = (sel) => {
       const el = document.querySelector(sel);
@@ -33,44 +43,47 @@ for (const width of [375, 1440]) {
     };
     return {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      h1: font("h1"),
-      body: font("main p"),
+      h1s: document.querySelectorAll("h1").length,
+      h1Name: document.querySelector("h1")?.textContent?.trim().slice(0, 90),
+      h1Font: font("h1"),
       mono: font(".font-mono"),
-      fontsLoaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family),
+      pageHeight: document.documentElement.scrollHeight,
     };
   });
   console.log(`[${width}]`, JSON.stringify(audit));
 
-  // The player pauses off-screen (by design), so bring the call into view first.
-  await page.locator("figure").first().scrollIntoViewIfNeeded();
-  // Mid-call frame of the mockup alone (someone should be talking).
-  await page.waitForTimeout(2500);
-  await page.locator("figure").first().screenshot({ path: join(outDir, `${width}-speaking.png`) });
-  // Wait for the call to finish and the outcome toast to show.
-  const t0 = Date.now();
-  await page.waitForFunction(
-    () => document.querySelector("figure header")?.textContent?.includes("Call ended"),
-    null,
-    { timeout: 90_000, polling: 200 },
-  );
-  await page.waitForTimeout(800); // toast entrance
-  await page.screenshot({ path: join(outDir, `${width}-outcome.png`) });
-  console.log(`[${width}] outcome after ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  // Showcase: entering (tilted), then centred (straight) after the call has played a while.
+  await scrollToRatio(page, "#live-call figure", 0.75);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: join(outDir, `${width}-2-showcase-tilted.png`) });
+  await scrollToRatio(page, "#live-call figure", mobile ? 0.12 : 0.08);
+  await page.waitForTimeout(7000);
+  await page.screenshot({ path: join(outDir, `${width}-3-showcase-straight.png`) });
 
+  await scrollToRatio(page, "#integrations", 0);
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: join(outDir, `${width}-4-works-with.png`) });
+  await page.screenshot({ path: join(outDir, `${width}-5-full.png`), fullPage: true });
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(400);
   if (mobile) {
     await page.getByRole("button", { name: "Open menu" }).click();
   } else {
     await page.getByRole("button", { name: "AI Products" }).hover();
   }
-  await page.waitForTimeout(600);
-  await page.screenshot({ path: join(outDir, `${width}-menu.png`) });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: join(outDir, `${width}-6-menu.png`) });
   await ctx.close();
 
   const rctx = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const rpage = await rctx.newPage();
   await rpage.goto(url, { waitUntil: "load" });
-  await rpage.waitForTimeout(3000); // let the dev build hydrate
-  await rpage.screenshot({ path: join(outDir, `${width}-reduced.png`) });
+  await rpage.waitForTimeout(3000);
+  await rpage.screenshot({ path: join(outDir, `${width}-7-reduced-hero.png`) });
+  await scrollToRatio(rpage, "#live-call figure", 0.6);
+  await rpage.waitForTimeout(800);
+  await rpage.screenshot({ path: join(outDir, `${width}-8-reduced-showcase.png`) });
   await rctx.close();
 }
 

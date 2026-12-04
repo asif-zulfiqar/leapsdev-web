@@ -1,4 +1,8 @@
 import {
+  CalendarCheck,
+  CircleCheck,
+  Clock,
+  RefreshCw,
   ClipboardList,
   Database,
   FileSearch,
@@ -47,6 +51,10 @@ export const icons = {
   email: Mail,
   slack: Hash,
   web: Globe,
+  check: CircleCheck,
+  calendar: CalendarCheck,
+  sync: RefreshCw,
+  clock: Clock,
 } satisfies Record<string, LucideIcon>;
 
 export type IconKey = keyof typeof icons;

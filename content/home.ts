@@ -12,12 +12,12 @@ const site: Site = {
   legalName: "LeapsDev.com (Pvt) Ltd.",
   url: "https://leapsdev.com",
   logo: {
-    src: "/brand/leapsdev-logo.png", // swap for an .svg here when available
+    src: "/brand/leapsdev-wordmark.png", // wordmark without the tagline; swap for an .svg when available
     alt: "LeapsDev",
-    width: 500,
-    height: 152,
+    width: 390,
+    height: 101,
   },
-  logoLight: "/brand/leapsdev-logo-light.png",
+  logoLight: "/brand/leapsdev-wordmark-light.png",
   email: "Contact@leapsdev.com",
   phones: [
     { label: "US", display: "+1 786 952 0251", e164: "+17869520251" },
@@ -237,14 +237,54 @@ export const home: HomeContent = {
   },
 
   hero: {
-    eyebrow: "AI agents & automation",
-    title: "AI agents that answer, sell and follow up for you.",
+    announcement: { label: "AI voice agents for sales & support", href: "#live-call" },
+    title: {
+      lead: "AI agents that",
+      rotate: ["answer calls", "qualify leads", "book meetings", "follow up"],
+      tail: "for you.",
+      sr: "AI agents that answer calls, qualify leads, book meetings and follow up for you.",
+    },
     lede: "LeapsDev builds AI voice agents, chat agents and automations that plug into the CRM and tools you already use, and a full engineering team to build anything around them.",
-    ctas: [bookDemo, { label: "See what we build", href: "#products", variant: "secondary" }],
+    ctas: [bookDemo, { label: "Hear it in action", href: "#live-call", variant: "secondary" }],
     proof: { label: "Works with", tools: ["HubSpot", "Zoho", "Salesforce", "Pabbly"] },
     call: leadQualificationCall,
     callCaption:
       "Example call: an AI voice agent calls a website lead, confirms interest, call volume, timeline and decision maker, books a meeting for Thursday at 2 PM and syncs it to HubSpot.",
+    chips: [
+      { label: "Lead qualified", icon: "check" },
+      { label: "Meeting booked", icon: "calendar" },
+      { label: "Synced to HubSpot", icon: "sync" },
+      { label: "Answers 24/7", icon: "clock" },
+    ],
+  },
+
+  showcase: {
+    id: "live-call",
+    eyebrow: "See it work",
+    title: "One call: qualified, booked and logged in your CRM.",
+    lede: "A LeapsDev voice agent calls a new website lead, asks your qualifying questions, books the meeting and writes it all to HubSpot before the next call starts.",
+  },
+
+  worksWith: {
+    id: "integrations",
+    eyebrow: "Works with",
+    title: "Answers on your channels. Updates the tools you already run.",
+    lede: "Your agent picks up calls and messages where customers already reach you, then writes every result straight into your CRM and calendar.",
+    center: "LeapsDev agent",
+    channelsLabel: "Channels",
+    toolsLabel: "Your tools",
+    channels: [
+      { name: "Phone calls", icon: "phone" },
+      { name: "WhatsApp", icon: "whatsapp" },
+      { name: "Website chat", icon: "chat" },
+      { name: "Instagram", icon: "instagram" },
+    ],
+    tools: [
+      { name: "HubSpot", kind: "CRM", icon: "crm" },
+      { name: "Salesforce", kind: "CRM", icon: "crm" },
+      { name: "Zoho", kind: "CRM", icon: "crm" },
+      { name: "Google Calendar", kind: "Calendar", icon: "calendar" },
+    ],
   },
 
   integrations: {

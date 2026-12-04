@@ -4,7 +4,6 @@ import { ArrowRight, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { home } from "@/content/home";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
@@ -29,31 +28,33 @@ export function SiteHeader() {
   const scrolled = useScrolled(8);
 
   return (
-    <header
-      data-scrolled={scrolled}
-      className="sticky top-0 z-50 border-b border-transparent bg-background/80 backdrop-blur-md transition-[border-color,background-color] duration-300 data-[scrolled=true]:border-border data-[scrolled=true]:bg-background"
-    >
+    // Floating glass pill (BRIEF §3). data-tone="dark" flips every token inside; bg-transparent
+    // stops the tone from painting a full-width bar, the pill paints itself.
+    <header data-tone="dark" className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-transparent px-3 pt-3 sm:px-5 sm:pt-4">
       <a
         href="#main"
-        className="sr-only rounded-control bg-primary px-4 py-2 text-small font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60]"
+        className="pointer-events-auto sr-only rounded-control bg-primary px-4 py-2 text-small font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60]"
       >
         {nav.skip}
       </a>
 
-      <Container className="flex h-16 items-center gap-8 lg:h-[4.5rem]">
-        <Logo priority imgClassName="h-9 lg:h-10" />
+      <div
+        data-scrolled={scrolled}
+        className="pointer-events-auto mx-auto flex h-14 max-w-5xl items-center gap-6 rounded-full border border-white/10 bg-ink-950/45 pr-2 pl-5 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--color-ink-950)_70%,transparent)] backdrop-blur-xl transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-white/15 data-[scrolled=true]:bg-ink-950/75 lg:h-16 lg:pl-6"
+      >
+        <Logo variant="light" priority imgClassName="h-6 lg:h-7" />
         <DesktopNav />
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-          <Button asChild variant="ghost" size="icon" className="text-foreground">
+        <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
+          <Button asChild variant="ghost" size="icon" className="rounded-full text-foreground">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={nav.whatsappLabel}>
               <WhatsAppIcon className="size-5" />
             </a>
           </Button>
-          <CtaLink cta={nav.cta} className="hidden sm:inline-flex" />
+          <CtaLink cta={nav.cta} className="hidden rounded-full sm:inline-flex" />
           <MobileNav />
         </div>
-      </Container>
+      </div>
     </header>
   );
 }
@@ -62,7 +63,7 @@ export function SiteHeader() {
 
 const navLinkClass = cn(
   navigationMenuTriggerStyle(),
-  "h-10 bg-transparent px-3 text-small font-medium text-foreground/80 hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground",
+  "h-10 rounded-full bg-transparent px-3.5 text-small font-medium text-foreground/80 hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground",
 );
 
 function DesktopNav() {
@@ -71,7 +72,7 @@ function DesktopNav() {
       <NavigationMenuList className="gap-0.5">
         <NavigationMenuItem>
           <NavigationMenuTrigger className={navLinkClass}>{nav.productsLabel}</NavigationMenuTrigger>
-          <NavigationMenuContent className="w-[40rem] rounded-card! border border-border p-2 shadow-frame! ring-0! md:w-[40rem]">
+          <NavigationMenuContent className="w-[40rem] rounded-card! border border-border bg-popover! p-2 shadow-frame! ring-0! backdrop-blur-xl md:w-[40rem]">
             <ul className="grid grid-cols-2 gap-1">
               {products.items.map((p) => (
                 <li key={p.id}>
@@ -80,7 +81,7 @@ function DesktopNav() {
                       href={`#product-${p.id}`}
                       className="flex h-full items-start gap-3.5 rounded-control p-3.5 hover:bg-muted"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand-50 text-brand-700">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
                         <Icon name={p.icon} className="size-5" />
                       </span>
                       <span className="flex flex-col gap-1">
@@ -92,7 +93,7 @@ function DesktopNav() {
                 </li>
               ))}
             </ul>
-            <div className="mt-1 flex items-center justify-between gap-4 rounded-control bg-paper px-3.5 py-3">
+            <div className="mt-1 flex items-center justify-between gap-4 rounded-control bg-foreground/5 px-3.5 py-3">
               <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
                 {hero.proof.label} {hero.proof.tools.join(" · ")}
               </p>
@@ -142,14 +143,14 @@ function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label={nav.menuLabel}>
+        <Button variant="ghost" size="icon" className="rounded-full lg:hidden" aria-label={nav.menuLabel}>
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="gap-0 p-0" onClick={onNavigate}>
         <SheetHeader className="h-16 justify-center border-b border-border px-5 py-0">
           <SheetTitle className="sr-only">{nav.menuTitle}</SheetTitle>
-          <Logo imgClassName="h-9" />
+          <Logo imgClassName="h-7" />
         </SheetHeader>
 
         <nav aria-label={nav.label} className="flex-1 overflow-y-auto px-5 py-6">
