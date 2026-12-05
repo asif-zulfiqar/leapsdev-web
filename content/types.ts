@@ -163,12 +163,29 @@ export type VoiceDemo = SectionMeta & {
   scenarios: { id: string; label: string; script: CallScript; caption: string }[];
 };
 
+/** Small animated visual inside each "How we work" step panel. Sample data only. */
+export type HowVisual =
+  | { kind: "booking"; title: string; slot: string; confirm: string }
+  | { kind: "flow"; nodes: string[] }
+  | { kind: "connect"; center: string; tools: { name: string; icon: "crm" | "whatsapp" | "calendar" }[] }
+  | { kind: "monitor"; title: string; rows: { name: string; status: string }[]; trendLabel: string };
+
 export type HowWeWork = SectionMeta & {
-  steps: { title: string; body: string }[]; // rendered as 01..04
+  steps: { title: string; body: string; visual: HowVisual }[]; // rendered as 01..04
   note: string;
 };
 
-export type WhyLeapsDev = SectionMeta & { items: { title: string; body: string }[] };
+/** Mini visual in each "Why LeapsDev" bento cell. No numbers anywhere. */
+export type WhyVisual =
+  | { kind: "team"; center: string; roles: { label: string; icon: IconKey }[] }
+  | { kind: "tools"; tools: string[] }
+  | { kind: "roi"; bars: string[] }
+  | { kind: "support"; rows: { label: string; status: string }[] }
+  | { kind: "ownership"; tree: { name: string; depth: number }[]; badge: string };
+
+export type WhyLeapsDev = SectionMeta & {
+  items: { icon: IconKey; title: string; body: string; visual: WhyVisual }[];
+};
 
 export type Service = {
   icon: IconKey;

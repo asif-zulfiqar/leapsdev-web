@@ -465,20 +465,41 @@ export const home: HomeContent = {
     lede: "Four steps, and you see it working before anything goes live.",
     steps: [
       {
-        title: "Free 30-min consultation",
+        title: "Free 30-\u2060min consultation", // word joiner: never break after the hyphen
         body: "Tell us what you want automated. We find the calls, chats and workflows worth handing to AI.",
+        visual: { kind: "booking", title: "Discovery call", slot: "Today · 30 min", confirm: "Confirmed" },
       },
       {
         title: "Plan and prototype",
         body: "We write the scripts and flows, choose the integrations and show you a working prototype.",
+        visual: { kind: "flow", nodes: ["Greeting", "Qualify", "Book"] },
       },
       {
         title: "Build and connect to your tools",
         body: "We build the agent or app and connect it to your CRM, forms, calendar and messaging channels.",
+        visual: {
+          kind: "connect",
+          center: "LeapsDev agent",
+          tools: [
+            { name: "HubSpot", icon: "crm" },
+            { name: "WhatsApp", icon: "whatsapp" },
+            { name: "Calendar", icon: "calendar" },
+          ],
+        },
       },
       {
         title: "Launch, monitor and improve",
         body: "We go live, review real conversations and tune scripts and flows based on what happens.",
+        visual: {
+          kind: "monitor",
+          title: "Conversations",
+          rows: [
+            { name: "Inbound call · Booking", status: "Live" },
+            { name: "WhatsApp · Pricing question", status: "Reviewed" },
+            { name: "Follow-up call · Script", status: "Improved" },
+          ],
+          trendLabel: "Calls answered this week",
+        },
       },
     ],
     note: "Most projects start within 48 hours of the discovery call.",
@@ -490,28 +511,59 @@ export const home: HomeContent = {
     title: "An AI company with an engineering team behind it",
     items: [
       {
+        icon: "users",
         title: "One team for AI, software and marketing",
         body: "The agents, the apps around them and the campaigns that feed them come from one team, so nothing gets lost between vendors.",
+        visual: {
+          kind: "team",
+          center: "LeapsDev",
+          roles: [
+            { label: "AI engineers", icon: "sparkles" },
+            { label: "Developers", icon: "code" },
+            { label: "Designers", icon: "design" },
+            { label: "Marketers", icon: "marketing" },
+          ],
+        },
       },
       {
+        icon: "plug",
         title: "Works on your existing CRM and tools",
         body: "We connect to HubSpot, Zoho, Salesforce, Pabbly and the tools you already run. No platform switch.",
+        visual: { kind: "tools", tools: ["HubSpot", "Zoho", "Salesforce", "Pabbly", "WhatsApp"] },
       },
       {
+        icon: "trending",
         title: "Built around ROI, not demos",
         body: "Every project starts from a business result, such as calls answered, leads qualified or hours saved, and we build toward it.",
+        visual: { kind: "roi", bars: ["Calls answered", "Leads qualified", "Hours saved"] },
       },
       {
-        title: "Fast start",
-        body: "Most projects start within 48 hours of the discovery call.",
-      },
-      {
+        icon: "support",
         title: "Post-launch support",
         body: "We stay on after launch, with optional ongoing support and maintenance packages.",
+        visual: {
+          kind: "support",
+          rows: [
+            { label: "Monitoring", status: "Active" },
+            { label: "Tuning", status: "Active" },
+            { label: "Support", status: "Active" },
+          ],
+        },
       },
       {
+        icon: "lock",
         title: "Clear ownership of code and data",
         body: "The code, the agent setup and the data your agents collect belong to your business.",
+        visual: {
+          kind: "ownership",
+          tree: [
+            { name: "your-repo/", depth: 0 },
+            { name: "agent-config/", depth: 1 },
+            { name: "integrations/", depth: 1 },
+            { name: "your-data/", depth: 1 },
+          ],
+          badge: "Your code · Your data",
+        },
       },
     ],
   },

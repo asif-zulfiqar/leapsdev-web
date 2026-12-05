@@ -1,5 +1,12 @@
 import {
   CalendarCheck,
+  CodeXml,
+  KeyRound,
+  LifeBuoy,
+  Plug,
+  Sparkles,
+  TrendingUp,
+  Users,
   CircleCheck,
   Clock,
   RefreshCw,
@@ -55,6 +62,13 @@ export const icons = {
   calendar: CalendarCheck,
   sync: RefreshCw,
   clock: Clock,
+  code: CodeXml,
+  sparkles: Sparkles,
+  users: Users,
+  plug: Plug,
+  trending: TrendingUp,
+  support: LifeBuoy,
+  lock: KeyRound,
 } satisfies Record<string, LucideIcon>;
 
 export type IconKey = keyof typeof icons;
