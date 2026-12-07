@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { HowVisual } from "@/components/mockups/how-visuals";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { Container } from "@/components/ui/container";
+import { KeepHyphenated } from "@/components/ui/keep-hyphenated";
 import { MagicCard } from "@/components/ui/magic-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { home } from "@/content/home";
@@ -57,7 +58,7 @@ export function HowWeWork() {
                       i === active ? "text-foreground" : "text-muted-foreground",
                     )}
                   >
-                    {s.title}
+                    <KeepHyphenated text={s.title} />
                   </span>
                 </li>
               ))}
@@ -85,7 +86,9 @@ export function HowWeWork() {
                 marker={<RailDot index={i} active={active} />}
               >
                 <span className="font-mono text-small font-medium text-brand-300">{num(i)}</span>
-                <h3 className="mt-2 text-h3 text-foreground">{s.title}</h3>
+                <h3 className="mt-2 text-h3 text-foreground">
+                  <KeepHyphenated text={s.title} />
+                </h3>
                 <p className="mt-2 max-w-[46ch] text-small text-muted-foreground">{s.body}</p>
                 <div className="mt-6 rounded-control border border-white/[0.07] bg-ink-950/45 p-4 sm:p-5">
                   <HowVisual visual={s.visual} />

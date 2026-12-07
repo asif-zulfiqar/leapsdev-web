@@ -465,7 +465,7 @@ export const home: HomeContent = {
     lede: "Four steps, and you see it working before anything goes live.",
     steps: [
       {
-        title: "Free 30-\u2060min consultation", // word joiner: never break after the hyphen
+        title: "Free 30-min consultation",
         body: "Tell us what you want automated. We find the calls, chats and workflows worth handing to AI.",
         visual: { kind: "booking", title: "Discovery call", slot: "Today · 30 min", confirm: "Confirmed" },
       },
@@ -729,7 +729,7 @@ export const home: HomeContent = {
   contact: {
     id: "contact",
     eyebrow: "Contact",
-    title: "Book your free 30-\u2060minute consultation", // word joiner: never break after the hyphen
+    title: "Book your free 30-minute consultation",
     lede: "Tell us about your project and we'll set up a call with the right people from our team.",
     channelsTitle: "Talk to us",
     hoursTitle: "Hours",

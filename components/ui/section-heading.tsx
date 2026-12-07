@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "./eyebrow";
+import { KeepHyphenated } from "./keep-hyphenated";
 
 type SectionHeadingProps = {
   /** id for the H2, so the <section> can reference it with aria-labelledby. */
@@ -22,7 +23,7 @@ export function SectionHeading({ id, eyebrow, title, lede, align = "left", class
     >
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 id={id} className="text-h2 text-foreground">
-        {title}
+        <KeepHyphenated text={title} />
       </h2>
       {lede ? <p className="max-w-prose text-lede text-muted-foreground">{lede}</p> : null}
     </header>
