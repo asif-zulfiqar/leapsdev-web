@@ -1,4 +1,4 @@
-import { ArrowRight, AudioLines } from "lucide-react";
+import { ArrowRight, Boxes } from "lucide-react";
 import { VoiceOrb } from "@/components/mockups/voice-orb";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { Button } from "@/components/ui/button";
@@ -45,14 +45,14 @@ export function Hero() {
 
       <Container className="flex flex-1 flex-col items-center pt-28 pb-8 text-center sm:pt-[7.5rem] lg:pt-24">
         <a
-          href={hero.announcement.href}
+          href={hero.eyebrow.href}
           className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 py-1.5 pr-3.5 pl-3 text-small backdrop-blur-sm transition-colors hover:border-white/20 hover:bg-white/10"
         >
           <span aria-hidden className="relative flex size-2">
             <span className="absolute inline-flex size-full rounded-full bg-brand-300 opacity-60 motion-safe:animate-ping" />
             <span className="relative inline-flex size-2 rounded-full bg-brand-300" />
           </span>
-          <AnimatedShinyText>{hero.announcement.label}</AnimatedShinyText>
+          <AnimatedShinyText className="font-mono text-eyebrow tracking-[0.14em] uppercase">{hero.eyebrow.label}</AnimatedShinyText>
           <ArrowRight
             aria-hidden
             className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
@@ -65,7 +65,12 @@ export function Hero() {
           <span className="sr-only">{hero.title.sr}</span>
           <span aria-hidden className="block">
             <span className="block">{hero.title.lead}</span>
-            <TextTicker phrases={hero.title.rotate} interval={2800} className="text-brand-300" />
+            {/* Phones: a two-line window (the longest phrase can't fit one line at a readable size). */}
+            <TextTicker
+              phrases={hero.title.rotate}
+              interval={2800}
+              className="text-brand-300 [--ticker-lines:2] [--ticker-ws:normal] sm:[--ticker-lines:1] sm:[--ticker-ws:nowrap]"
+            />
           </span>
         </h1>
 
@@ -82,7 +87,7 @@ export function Hero() {
             className="w-full rounded-full border-white/15 bg-white/5 backdrop-blur-sm sm:w-auto"
           >
             <a href={secondary.href}>
-              <AudioLines className="size-[18px] text-brand-300" />
+              <Boxes className="size-[18px] text-brand-300" />
               {secondary.label}
             </a>
           </Button>

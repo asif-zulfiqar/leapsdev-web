@@ -16,6 +16,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  *   the slide fades in and out at the edges while a phrase at rest is never faded.
  * - The window never changes size and each phrase is centred, so nothing around it moves.
  *   popLayout takes the outgoing phrase out of flow while both animate.
+ * - The window is one line by default; set --ticker-lines (and --ticker-ws: normal) on a parent for a
+ *   taller window in which long phrases wrap (balanced), e.g. two lines on phones.
  * Pauses while the tab is hidden; reduced motion shows the first phrase, static.
  * Decorative: pair it with an sr-only sentence and keep it inside an aria-hidden wrapper.
  */
@@ -55,7 +57,7 @@ export function TextTicker({
       className={cn(
         // Line 1.1em, no top padding (sits as close to line 1 as a normal H1 line), 0.16em below for
         // descenders. ±110% travel takes the outgoing phrase, descenders included, fully out of view.
-        "relative block h-[calc(1.1em+0.16em)] overflow-clip pb-[0.16em] leading-[1.1]",
+        "relative block h-[calc(var(--ticker-lines,1)*1.1em+0.16em)] overflow-clip pb-[0.16em] leading-[1.1]",
         "[mask-image:linear-gradient(to_bottom,transparent,black_0.06em,black_calc(100%-0.12em),transparent)]",
         className,
       )}
@@ -63,7 +65,7 @@ export function TextTicker({
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={phrase}
-          className="block text-center whitespace-nowrap"
+          className="block text-center text-balance [white-space:var(--ticker-ws,nowrap)]"
           initial={{ y: "110%", opacity: 0.4 }}
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-110%", opacity: 0.4 }}

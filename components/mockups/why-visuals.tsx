@@ -1,13 +1,13 @@
 "use client";
 
-import { Folder, FolderGit2, KeyRound } from "lucide-react";
+import { ArrowRight, Folder, FolderGit2, KeyRound } from "lucide-react";
 import { motion } from "motion/react";
 import { createRef, useMemo, useRef } from "react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { Icon } from "@/components/ui/icon";
 import { LogoMark } from "@/components/ui/logo-mark";
 import { Marquee } from "@/components/ui/marquee";
-import type { WhyVisual as WhyVisualData } from "@/content/types";
+import type { OwnershipVisual, StatusRowsVisual, WhyVisual as WhyVisualData } from "@/content/types";
 import { useReveal } from "@/hooks/use-reveal";
 import { cn } from "@/lib/utils";
 
@@ -20,10 +20,10 @@ export function WhyVisual({ visual }: { visual: WhyVisualData }) {
       return <Team v={visual} />;
     case "tools":
       return <Tools v={visual} />;
-    case "roi":
-      return <Roi v={visual} />;
-    case "support":
-      return <Support v={visual} />;
+    case "migration":
+      return <Migration v={visual} />;
+    case "status":
+      return <StatusRows v={visual} />;
     case "ownership":
       return <Ownership v={visual} />;
   }
@@ -99,7 +99,7 @@ function Tools({ v }: { v: Extract<WhyVisualData, { kind: "tools" }> }) {
   const chips = v.tools.map((t) => (
     <span
       key={t}
-      className="flex w-full items-center justify-center rounded-control border border-white/10 bg-white/[0.04] px-3 py-2.5 text-mock font-medium text-foreground"
+      className="flex w-full items-center justify-center rounded-control border border-white/10 bg-white/[0.04] px-2 py-2.5 text-[12px] font-medium whitespace-nowrap text-foreground sm:text-mock"
     >
       {t}
     </span>
@@ -125,52 +125,62 @@ function Tools({ v }: { v: Extract<WhyVisualData, { kind: "tools" }> }) {
   );
 }
 
-/* ROI: three labelled bars rising (no numbers) --------------------------------- */
-const BAR_HEIGHTS = ["62%", "78%", "92%"];
-
-function Roi({ v }: { v: Extract<WhyVisualData, { kind: "roi" }> }) {
-  const { ref, play, reduced } = useReveal<HTMLDivElement>(0.5);
+/* Migration: traffic shifts from the current platform to the new stack, calls never stop */
+function Migration({ v }: { v: Extract<WhyVisualData, { kind: "migration" }> }) {
+  const { ref, play, live, reduced } = useReveal<HTMLDivElement>(0.5);
+  // Plays when it scrolls into view and resets off-screen, so it replays. Reduced motion: the finished cutover.
+  const shifted = reduced || (play && live);
+  const lanes = [
+    { label: v.from, share: shifted ? 0.06 : 1, muted: true },
+    { label: v.to, share: shifted ? 1 : 0.06, muted: false },
+  ];
   return (
-    <div ref={ref} aria-hidden className="flex min-h-[11rem] flex-1 flex-col">
-      <div className="relative flex flex-1 items-end justify-between gap-3 border-b border-white/10 pb-0">
-        {v.bars.map((label, i) => (
-          <div key={label} className="flex h-full flex-1 items-end justify-center">
-            <motion.span
-              className="block w-full max-w-12 origin-bottom rounded-t-md bg-linear-to-t from-brand-600/60 to-brand-300 shadow-[0_0_24px_-8px_var(--color-brand-600)]"
-              style={{ height: BAR_HEIGHTS[i % BAR_HEIGHTS.length] }}
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: play ? 1 : 0 }}
-              transition={{ duration: reduced ? 0 : 0.9, ease: EASE, delay: reduced ? 0 : 0.15 + i * 0.18 }}
-            />
+    <div ref={ref} aria-hidden className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
+        {lanes.map((lane) => (
+          <div key={lane.label} className="flex flex-col gap-1.5">
+            <span className={cn("text-mock font-medium", lane.muted ? "text-muted-foreground" : "text-foreground")}>{lane.label}</span>
+            <div className="h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
+              <motion.span
+                className={cn(
+                  "block h-full origin-left rounded-full",
+                  lane.muted ? "bg-white/25" : "bg-linear-to-r from-brand-600 to-brand-300 shadow-[0_0_16px_-2px_var(--color-brand-600)]",
+                )}
+                initial={false}
+                animate={{ scaleX: lane.share }}
+                transition={{ duration: reduced ? 0 : 2.4, ease: EASE, delay: reduced ? 0 : 0.5 }}
+              />
+            </div>
           </div>
         ))}
       </div>
-      <div className="mt-2.5 flex justify-between gap-3">
-        {v.bars.map((label) => (
-          <span key={label} className="flex-1 text-center text-[11px] leading-tight font-medium text-muted-foreground">
-            {label}
-          </span>
-        ))}
-      </div>
+      <span className="inline-flex items-center gap-2 self-start rounded-full border border-brand-300/40 bg-brand-600/15 py-1 pr-3 pl-2 text-[11px] font-semibold text-brand-300">
+        <span className="relative flex size-1.5">
+          <span className="absolute inline-flex size-full rounded-full bg-brand-300 opacity-70 motion-safe:animate-ping" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-brand-300" />
+        </span>
+        {v.status}
+        <ArrowRight className="size-3" />
+      </span>
     </div>
   );
 }
 
-/* Support: status rows with live dots ------------------------------------------ */
-function Support({ v }: { v: Extract<WhyVisualData, { kind: "support" }> }) {
+/* Status rows with live dots (products, operations) ----------------------------- */
+export function StatusRows({ v }: { v: StatusRowsVisual }) {
   return (
     <ul aria-hidden className="flex flex-col gap-2">
       {v.rows.map((r, i) => (
         <li key={r.label} className="flex items-center gap-3 rounded-control border border-white/10 bg-white/[0.03] px-3 py-2.5">
-          <span className="relative flex size-2">
+          <span className="relative flex size-2 shrink-0">
             <span
               className="absolute inline-flex size-full rounded-full bg-brand-300 opacity-70 motion-safe:animate-ping"
               style={{ animationDelay: `${i * 450}ms`, animationDuration: "2s" }}
             />
             <span className="relative inline-flex size-2 rounded-full bg-brand-300" />
           </span>
-          <span className="text-mock font-medium text-foreground">{r.label}</span>
-          <span className="ml-auto rounded-full border border-brand-300/40 bg-brand-600/15 px-2 py-0.5 text-[11px] font-semibold text-brand-300">
+          <span className="min-w-0 text-mock leading-snug font-medium text-foreground">{r.label}</span>
+          <span className="ml-auto shrink-0 rounded-full border border-brand-300/40 bg-brand-600/15 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-brand-300">
             {r.status}
           </span>
         </li>
@@ -179,12 +189,12 @@ function Support({ v }: { v: Extract<WhyVisualData, { kind: "support" }> }) {
   );
 }
 
-/* Ownership: a mini repo card with an ownership badge ------------------------------ */
-function Ownership({ v }: { v: Extract<WhyVisualData, { kind: "ownership" }> }) {
+/* Ownership: a mini folder tree with an ownership badge ----------------------------- */
+export function Ownership({ v }: { v: OwnershipVisual }) {
   const { ref, play, reduced } = useReveal<HTMLDivElement>(0.5);
   return (
-    <div ref={ref} aria-hidden className="flex flex-col gap-4 sm:flex-row sm:items-start">
-      <ul className="min-w-0 flex-1 rounded-control border border-white/10 bg-ink-950/50 p-3.5 font-mono text-[12px] leading-7">
+    <div ref={ref} aria-hidden className="flex flex-col gap-4">
+      <ul className="min-w-0 rounded-control border border-white/10 bg-ink-950/50 p-3.5 font-mono text-[12px] leading-7">
         {v.tree.map((n, i) => {
           const Glyph = n.depth === 0 ? FolderGit2 : Folder;
           return (
@@ -197,7 +207,7 @@ function Ownership({ v }: { v: Extract<WhyVisualData, { kind: "ownership" }> }) 
               transition={{ duration: reduced ? 0 : 0.35, delay: reduced ? 0 : i * 0.12 }}
             >
               <Glyph className="size-3.5 text-brand-300" strokeWidth={1.75} />
-              <span className={n.depth === 0 ? "text-foreground" : "text-muted-foreground"}>{n.name}</span>
+              <span className={cn("whitespace-nowrap", n.depth === 0 ? "text-foreground" : "text-muted-foreground")}>{n.name}</span>
             </motion.li>
           );
         })}

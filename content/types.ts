@@ -26,7 +26,7 @@ export type Site = {
 };
 
 /* ---------------------------------------------------------------------------
-   Mockup data. Sample data only, clearly fictional, never presented as clients.
+   Call scripts. Sample data only, clearly fictional, never presented as clients.
    ------------------------------------------------------------------------ */
 export type CallLine = {
   speaker: "agent" | "caller";
@@ -48,32 +48,7 @@ export type CallScript = {
   outcome: { label: string; detail: string };
 };
 
-export type ChatMessage = { from: "customer" | "agent"; text: string; time: string };
-export type FlowNode = { id: string; label: string; tool: string; icon: IconKey };
-export type DocSource = { title: string; locator: string };
-
-export type ProductMockup =
-  | { kind: "call"; script: CallScript; caption: string }
-  | {
-      kind: "chat";
-      channel: string;
-      header: { title: string; subtitle: string };
-      messages: ChatMessage[];
-      capture: { label: string; fields: { label: string; value: string }[] };
-    }
-  | { kind: "flow"; trigger: string; nodes: FlowNode[]; status: string }
-  | {
-      kind: "docs";
-      header: { title: string; subtitle: string };
-      question: string;
-      answer: string;
-      sources: DocSource[];
-    };
-
-/* ---------------------------------------------------------------------------
-   Sections (BRIEF §4 order)
-   ------------------------------------------------------------------------ */
-/** Labels inside the call mockup UI (shared by hero, product tab and voice demo). */
+/** Labels inside the call mockup UI (shared by the hero orb and the voice demo). */
 export type CallUi = {
   connecting: string;
   live: string;
@@ -85,76 +60,114 @@ export type CallUi = {
   transcribing: string;
 };
 
-/** Labels inside the chat, flow and copilot mockups. */
-export type MockupUi = {
-  messagePlaceholder: string; // chat input
-  askPlaceholder: string; // copilot input
-  sourcesLabel: string;
-  agentLabel: string; // sender name on copilot answers
-  stepDone: string; // flow node status
-};
-
+/* ---------------------------------------------------------------------------
+   Navigation
+   ------------------------------------------------------------------------ */
 export type Nav = {
   skip: string; // "Skip to content" link for keyboard users
   label: string; // aria-label of the <nav>
-  productsLabel: string; // mega menu reads products.items
-  productsAll: Link; // footer link inside the mega menu
+  servicesLabel: string; // mega menu reads services.items
+  servicesAll: Link;
+  productsLabel: string; // dropdown reads products.items
+  companyLabel: string;
+  company: Link[];
   links: Link[];
-  whatsappLabel: string; // aria-label for the icon button
-  whatsappCta: string; // full-width button in the mobile menu
   cta: Cta;
   menuLabel: string; // mobile menu button
   menuTitle: string; // sheet title (screen readers)
 };
 
+/* ---------------------------------------------------------------------------
+   Sections (BRIEF §4 order)
+   ------------------------------------------------------------------------ */
 export type Hero = {
-  /** Shiny pill above the H1. */
-  announcement: Link;
+  /** Pill above the H1. */
+  eyebrow: Link;
   /** The page's only H1: a fixed first line + a second line that cycles through complete phrases.
    *  "sr" is the full sentence for screen readers (the animated lines are aria-hidden). */
   title: { lead: string; rotate: string[]; sr: string };
   lede: string;
   ctas: [Cta, Cta];
-  proof: { label: string; tools: string[] }; // mega-menu strip
-  /** Script that drives the hero voice orb and the live-call showcase. */
+  /** Script that drives the hero voice orb (and its live caption). */
   call: CallScript;
-  /** Screen-reader description of the animated call mockup. */
-  callCaption: string;
-  /** Status chips orbiting the voice orb. */
+  /** Chips orbiting the voice orb: the layers of the stack. */
   chips: { label: string; icon: IconKey }[];
 };
 
-/** The live-call mockup in a 3D frame that straightens on scroll. */
-export type Showcase = SectionMeta;
-
-export type ChannelIcon = "phone" | "whatsapp" | "chat" | "instagram";
-
-/** Animated-beam diagram: channels → LeapsDev agent → tools. */
-export type WorksWith = SectionMeta & {
-  center: string;
-  channelsLabel: string;
-  toolsLabel: string;
-  channels: { name: string; icon: ChannelIcon }[];
-  tools: { name: string; kind: string; icon: IconKey }[];
+/** Layered diagram: audio in at the top, actions in enterprise systems at the bottom. */
+export type VoiceStack = SectionMeta & {
+  inLabel: string;
+  outLabel: string;
+  /** Label on the bracket that spans every layer. */
+  bracket: string;
+  layers: { id: string; icon: IconKey; name: string; tags: string[]; body: string }[];
 };
 
-export type Integrations = {
-  label: string; // visually hidden heading
-  items: { name: string; kind: "crm" | "automation" | "channel" }[];
-};
+/** Mini visual inside a bento cell or step panel. Sample data only, no numbers. */
+export type FlowVisual = { kind: "flow"; nodes: { label: string; icon: IconKey }[] };
+export type ConnectVisual = { kind: "connect"; center: string; tools: { name: string; icon: IconKey }[] };
+export type OwnershipVisual = { kind: "ownership"; tree: { name: string; depth: number }[]; badge: string };
+export type StatusRowsVisual = { kind: "status"; rows: { label: string; status: string }[] };
 
-export type ProductId = "voice" | "chat" | "automation" | "custom-ai";
+/** A dashed boundary (a network, a cloud) with the stack's parts inside it. */
+export type BoundaryVisual = { kind: "boundary"; label: string; parts: string[]; badge?: string };
 
-export type Product = {
-  id: ProductId;
+export type ServiceVisual =
+  | FlowVisual
+  | ConnectVisual
+  | BoundaryVisual
+  | { kind: "calls"; rows: { label: string; direction: "in" | "out" | "test"; status: string }[] }
+  | { kind: "models"; rows: { name: string; tag: string }[] }
+  | { kind: "stream"; from: string; via: string; to: string; tags: string[] };
+
+export type Service = {
+  id: string;
   icon: IconKey;
   name: string;
+  line: string;
+  items: string[];
+  visual: ServiceVisual;
+};
+export type Services = SectionMeta & { items: Service[] };
+
+export type ProductMockup =
+  | {
+      kind: "opsode";
+      title: string;
+      /** "Bring your own" provider slots. */
+      providers: { layer: string; value: string }[];
+      modes: string[]; // e.g. no-code builder / REST API
+      deploy: string[]; // e.g. cloud / on-prem
+    }
+  | { kind: "inference"; endpoint: string; models: { name: string; icon: IconKey }[] }
+  | { kind: "models"; models: { name: string; tag: string }[] };
+
+export type Product = {
+  id: "opsode" | "inference" | "models";
+  icon: IconKey;
+  name: string;
+  status: string;
   value: string;
-  bullets: [string, string, string];
-  cta: Cta;
+  ctas: Cta[];
   mockup: ProductMockup;
 };
 export type Products = SectionMeta & { items: Product[] };
+
+export type Enterprise = SectionMeta & {
+  options: {
+    id: string;
+    icon: IconKey;
+    name: string;
+    body: string;
+    /** Label on the boundary drawn around the stack in the card's diagram. */
+    boundary: string;
+    /** The boundary is the client's own (private cloud, on-prem). */
+    yours: boolean;
+  }[];
+  /** Components drawn inside every boundary. */
+  parts: string[];
+  points: { icon: IconKey; title: string; body: string }[];
+};
 
 export type VoiceDemo = SectionMeta & {
   scenariosLabel: string;
@@ -163,11 +176,15 @@ export type VoiceDemo = SectionMeta & {
   scenarios: { id: string; label: string; script: CallScript; caption: string }[];
 };
 
+export type Industries = SectionMeta & {
+  items: { icon: IconKey; name: string; useCase: string }[];
+};
+
 /** Small animated visual inside each "How we work" step panel. Sample data only. */
 export type HowVisual =
-  | { kind: "booking"; title: string; slot: string; confirm: string }
-  | { kind: "flow"; nodes: string[] }
-  | { kind: "connect"; center: string; tools: { name: string; icon: "crm" | "whatsapp" | "calendar" }[] }
+  | { kind: "brief"; title: string; slot: string; confirm: string }
+  | FlowVisual
+  | ConnectVisual
   | { kind: "monitor"; title: string; rows: { name: string; status: string }[]; trendLabel: string };
 
 export type HowWeWork = SectionMeta & {
@@ -179,31 +196,15 @@ export type HowWeWork = SectionMeta & {
 export type WhyVisual =
   | { kind: "team"; center: string; roles: { label: string; icon: IconKey }[] }
   | { kind: "tools"; tools: string[] }
-  | { kind: "roi"; bars: string[] }
-  | { kind: "support"; rows: { label: string; status: string }[] }
-  | { kind: "ownership"; tree: { name: string; depth: number }[]; badge: string };
+  | { kind: "migration"; from: string; to: string; status: string }
+  | StatusRowsVisual
+  | OwnershipVisual;
 
 export type WhyLeapsDev = SectionMeta & {
   items: { icon: IconKey; title: string; body: string; visual: WhyVisual }[];
 };
 
-export type Service = {
-  icon: IconKey;
-  name: string;
-  line: string;
-  items: [string, string, string];
-};
-export type EngagementModel = { name: string; body: string; points: string[]; cta: Cta };
-export type BuildTeam = SectionMeta & {
-  services: Service[];
-  engagement: { title: string; lede?: string; models: EngagementModel[] };
-};
-
-export type Industries = SectionMeta & {
-  items: { icon: IconKey; name: string; useCase: string }[];
-};
-
-/** Initials are derived from the name; no photos. */
+/** Initials are derived from the name; no photos. Hidden while empty. */
 export type Testimonials = SectionMeta & {
   items: { quote: string; name: string; role?: string }[];
 };
@@ -213,8 +214,6 @@ export type Faq = SectionMeta & {
   /** Side panel next to the accordion. */
   help: { title: string; body: string; cta: Cta };
 };
-
-export type FinalCta = { title: string; lede?: string; primary: Cta; whatsapp: Cta };
 
 export type FormFieldName = "name" | "email" | "phone" | "company" | "projectType" | "details";
 export type FormField = {
@@ -226,6 +225,7 @@ export type FormField = {
   autoComplete?: string;
 };
 
+/** Final CTA + contact: the closing headline sits above the form. */
 export type Contact = SectionMeta & {
   channelsTitle: string;
   hoursTitle: string;
@@ -274,21 +274,19 @@ export type Seo = { title: string; description: string; ogImage: string };
 export type HomeContent = {
   site: Site;
   seo: Seo;
-  ui: { call: CallUi; mockups: MockupUi };
+  ui: { call: CallUi };
   nav: Nav;
   hero: Hero;
-  showcase: Showcase;
-  worksWith: WorksWith;
-  integrations: Integrations;
+  stack: VoiceStack;
+  services: Services;
   products: Products;
+  enterprise: Enterprise;
   voiceDemo: VoiceDemo;
+  industries: Industries;
   howWeWork: HowWeWork;
   why: WhyLeapsDev;
-  buildTeam: BuildTeam;
-  industries: Industries;
   testimonials: Testimonials;
   faq: Faq;
-  finalCta: FinalCta;
   contact: Contact;
   footer: Footer;
 };

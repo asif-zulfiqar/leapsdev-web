@@ -5,26 +5,26 @@ import { Icon } from "@/components/ui/icon";
 import { MagicCard } from "@/components/ui/magic-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { home } from "@/content/home";
-import type { WhyVisual as WhyVisualData } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 const { why } = home;
 
 /**
- * Bento placement by visual kind. lg (4 cols): the team cell and the ownership cell are wide,
- * the tools cell is tall (its marquee runs the full height), ROI and support sit in the middle.
- * md (2 cols): team, ownership and support wide; tools and ROI side by side.
+ * Bento placement by position (content order: stack, models, on-prem, migrations, products, operations).
+ * lg (3 cols × 3 rows): the stack cell is wide, the models cell is tall (its marquee runs the full
+ * height), operations is wide at the bottom. md (2 cols): stack and operations wide, the rest in pairs.
  */
-const PLACE: Record<WhyVisualData["kind"], string> = {
-  team: "md:col-span-2 lg:col-start-1 lg:row-start-1",
-  tools: "lg:col-start-4 lg:row-start-1 lg:row-span-2",
-  roi: "lg:col-start-3 lg:row-start-1",
-  support: "md:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-2",
-  ownership: "md:col-span-2 lg:col-start-1 lg:row-start-2",
-};
-const FEATURED: WhyVisualData["kind"] = "team";
+const PLACE = [
+  "md:col-span-2 lg:col-start-1 lg:row-start-1",
+  "lg:col-start-3 lg:row-start-1 lg:row-span-2",
+  "lg:col-start-1 lg:row-start-2",
+  "lg:col-start-2 lg:row-start-2",
+  "lg:col-start-1 lg:row-start-3",
+  "md:col-span-2 lg:col-start-2 lg:row-start-3",
+];
+const FEATURED = 0;
 
-/** Bento of five cells, each with a small live visual; magic-card hover, a border beam on the team cell. */
+/** Bento of six cells, each with a small live visual; magic-card hover, a border beam on the first. */
 export function WhyLeapsDev() {
   if (why.items.length === 0) return null;
   const titleId = `${why.id}-title`;
@@ -35,9 +35,9 @@ export function WhyLeapsDev() {
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={why.eyebrow} title={why.title} lede={why.lede} />
 
-        <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {why.items.map((item) => (
-            <li key={item.title} className={cn("relative min-w-0 rounded-frame", PLACE[item.visual.kind])}>
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {why.items.map((item, i) => (
+            <li key={item.title} className={cn("relative min-w-0 rounded-frame", PLACE[i])}>
               <MagicCard className="glass-surface h-full rounded-frame" gradientSize={300}>
                 <div className="flex h-full flex-col p-5 sm:p-6">
                   <div className="flex flex-1 flex-col justify-center rounded-control border border-white/[0.07] bg-ink-950/40 p-4 sm:p-5">
@@ -52,7 +52,7 @@ export function WhyLeapsDev() {
                   <p className="mt-2.5 text-small text-muted-foreground">{item.body}</p>
                 </div>
               </MagicCard>
-              {item.visual.kind === FEATURED ? <BorderBeam size={220} duration={10} borderWidth={1.5} /> : null}
+              {i === FEATURED ? <BorderBeam size={220} duration={10} borderWidth={1.5} /> : null}
             </li>
           ))}
         </ul>

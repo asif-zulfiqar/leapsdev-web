@@ -1,13 +1,13 @@
+import { ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { home } from "@/content/home";
 
 const { faq } = home;
 
-/** Heading + WhatsApp help card on the left, accordion on the right (stacked on mobile). */
+/** Heading + "talk to an engineer" card on the left, accordion on the right (stacked on mobile). */
 export function Faq() {
   if (faq.items.length === 0) return null;
   const titleId = `${faq.id}-title`;
@@ -22,7 +22,7 @@ export function Faq() {
             <p className="text-body font-semibold text-foreground">{faq.help.title}</p>
             <p className="mt-1.5 text-small text-muted-foreground">{faq.help.body}</p>
             <CtaLink cta={faq.help.cta} className="mt-5 rounded-full border-white/15 bg-white/5">
-              <WhatsAppIcon className="size-[18px] text-brand-300" />
+              <ArrowRight className="order-last size-4 text-brand-300" />
             </CtaLink>
           </div>
         </div>

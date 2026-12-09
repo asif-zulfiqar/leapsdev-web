@@ -1,15 +1,20 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Orb } from "@/components/mockups/voice-orb";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { ContactForm } from "@/components/ui/contact-form";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { KeepHyphenated } from "@/components/ui/keep-hyphenated";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { home } from "@/content/home";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
 const { contact, site } = home;
 
-/** Glass form card + clearly labeled ways to reach the team, hours and offices. */
+/**
+ * The closing call to action and the contact form in one section: the voice orb's glow behind a
+ * big centred headline, then the glass form card and clearly labeled ways to reach the team.
+ */
 export function ContactSection() {
   const titleId = `${contact.id}-title`;
   const channels = [
@@ -20,11 +25,23 @@ export function ContactSection() {
 
   return (
     <section id={contact.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:30%_35%]" />
+      {/* Big soft glow the headline sits on; the wrapper fades it out before the section edges. */}
+      <div aria-hidden className="glow-fade pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-[16rem] left-1/2 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-600)_34%,transparent),transparent)] blur-3xl" />
+      </div>
       <Container className="py-section">
-        <SectionHeading id={titleId} eyebrow={contact.eyebrow} title={contact.title} lede={contact.lede} />
+        <header className="flex flex-col items-center text-center">
+          <div aria-hidden className="grid h-36 place-items-center [--orb:4.25rem] sm:h-44 sm:[--orb:5.5rem]">
+            <Orb speaking="agent" />
+          </div>
+          <Eyebrow className="mt-4">{contact.eyebrow}</Eyebrow>
+          <h2 id={titleId} className="mt-4 max-w-4xl text-h2 text-balance text-foreground sm:text-[clamp(2.5rem,4.6vw,3.75rem)]">
+            <KeepHyphenated text={contact.title} />
+          </h2>
+          {contact.lede ? <p className="mt-5 max-w-prose text-lede text-muted-foreground">{contact.lede}</p> : null}
+        </header>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-6">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:mt-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-6">
           <div className="relative rounded-frame border border-white/10 bg-ink-800/50 p-5 shadow-[0_40px_120px_-40px_color-mix(in_oklab,var(--color-brand-600)_45%,transparent)] backdrop-blur-md sm:p-8">
             <ContactForm />
             <BorderBeam size={220} duration={12} borderWidth={1.5} />

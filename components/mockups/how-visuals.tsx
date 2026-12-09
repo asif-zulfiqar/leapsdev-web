@@ -1,12 +1,12 @@
 "use client";
 
-import { CalendarCheck, CalendarDays, Check, Clock, Database, ListChecks, MessageSquareText } from "lucide-react";
+import { Check, ClipboardList, Layers } from "lucide-react";
 import { motion } from "motion/react";
 import { createRef, useMemo, useRef } from "react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
+import { Icon } from "@/components/ui/icon";
 import { LogoMark } from "@/components/ui/logo-mark";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import type { HowVisual as HowVisualData } from "@/content/types";
+import type { ConnectVisual, FlowVisual, HowVisual as HowVisualData } from "@/content/types";
 import { useReveal, useSequence } from "@/hooks/use-reveal";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +15,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** One small, self-playing visual per step (plays once in view; final state under reduced motion). */
 export function HowVisual({ visual }: { visual: HowVisualData }) {
   switch (visual.kind) {
-    case "booking":
-      return <Booking v={visual} />;
+    case "brief":
+      return <Brief v={visual} />;
     case "flow":
       return <Flow v={visual} />;
     case "connect":
@@ -26,21 +26,21 @@ export function HowVisual({ visual }: { visual: HowVisualData }) {
   }
 }
 
-/* 01 · booking card with a pulsing confirm chip ------------------------------ */
-function Booking({ v }: { v: Extract<HowVisualData, { kind: "booking" }> }) {
+/* 01 · brief card with a pulsing confirm chip -------------------------------- */
+function Brief({ v }: { v: Extract<HowVisualData, { kind: "brief" }> }) {
   const { ref, play, reduced } = useReveal<HTMLDivElement>(0.6);
   const confirmed = useSequence(play, reduced, 1, 0, 700) > 0;
   return (
     <div ref={ref} aria-hidden className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand-600/20 text-brand-300">
-          <CalendarDays className="size-5" strokeWidth={1.75} />
+          <ClipboardList className="size-5" strokeWidth={1.75} />
         </span>
         <span className="text-small font-semibold text-foreground">{v.title}</span>
       </div>
       <div className="flex flex-wrap items-center gap-2.5">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-mock font-medium text-foreground">
-          <Clock className="size-3.5 text-brand-300" />
+          <Layers className="size-3.5 shrink-0 text-brand-300" />
           {v.slot}
         </span>
         <motion.span
@@ -60,10 +60,8 @@ function Booking({ v }: { v: Extract<HowVisualData, { kind: "booking" }> }) {
   );
 }
 
-/* 02 · three nodes that appear and connect --------------------------------- */
-const FLOW_ICONS = [MessageSquareText, ListChecks, CalendarCheck];
-
-function Flow({ v }: { v: Extract<HowVisualData, { kind: "flow" }> }) {
+/* Nodes that appear one by one and connect with beams (also used by the services bento). */
+export function Flow({ v }: { v: FlowVisual }) {
   const { ref, play, live, reduced } = useReveal<HTMLDivElement>(0.6);
   const shown = useSequence(play, reduced, v.nodes.length, 600);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -72,15 +70,14 @@ function Flow({ v }: { v: Extract<HowVisualData, { kind: "flow" }> }) {
     <div ref={ref} aria-hidden>
       <div ref={boxRef} className="relative flex items-start justify-between gap-3">
         {v.nodes.map((node, i) => {
-          const Icon = FLOW_ICONS[i % FLOW_ICONS.length]!;
           const on = i < shown;
           return (
             <motion.div
-              key={node}
+              key={node.label}
               initial={false}
               animate={{ opacity: on ? 1 : 0.2, y: on ? 0 : 6 }}
               transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
-              className="relative z-10 flex flex-col items-center gap-2"
+              className="relative z-10 flex min-w-0 flex-1 flex-col items-center gap-2 text-center"
             >
               <span
                 ref={nodeRefs[i]}
@@ -89,9 +86,9 @@ function Flow({ v }: { v: Extract<HowVisualData, { kind: "flow" }> }) {
                   on ? "border-brand-300/50 shadow-[0_0_26px_-8px_var(--color-brand-600)]" : "border-white/10",
                 )}
               >
-                <Icon className="size-5" strokeWidth={1.75} />
+                <Icon name={node.icon} className="size-5" />
               </span>
-              <span className="text-mock font-medium text-foreground">{node}</span>
+              <span className="text-[12px] leading-tight font-medium text-foreground sm:text-mock">{node.label}</span>
             </motion.div>
           );
         })}
@@ -99,7 +96,7 @@ function Flow({ v }: { v: Extract<HowVisualData, { kind: "flow" }> }) {
           ? nodeRefs.slice(1).map((to, i) =>
               i + 1 < shown ? (
                 <AnimatedBeam
-                  key={v.nodes[i + 1]}
+                  key={v.nodes[i + 1]!.label}
                   containerRef={boxRef}
                   fromRef={nodeRefs[i]!}
                   toRef={to}
@@ -114,14 +111,8 @@ function Flow({ v }: { v: Extract<HowVisualData, { kind: "flow" }> }) {
   );
 }
 
-/* 03 · the LeapsDev mark wired to the client's tools ------------------------- */
-function ToolGlyph({ icon }: { icon: "crm" | "whatsapp" | "calendar" }) {
-  if (icon === "whatsapp") return <WhatsAppIcon className="size-4" />;
-  if (icon === "calendar") return <CalendarCheck className="size-4" strokeWidth={1.75} />;
-  return <Database className="size-4" strokeWidth={1.75} />;
-}
-
-function Connect({ v }: { v: Extract<HowVisualData, { kind: "connect" }> }) {
+/* The LeapsDev mark wired to the client's systems (also used by the services bento). */
+export function Connect({ v }: { v: ConnectVisual }) {
   const { ref, play, live, reduced } = useReveal<HTMLDivElement>(0.6);
   const connected = useSequence(play, reduced, v.tools.length, 600, 500);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -152,7 +143,7 @@ function Connect({ v }: { v: Extract<HowVisualData, { kind: "connect" }> }) {
                   )}
                 >
                   <span className="text-brand-300">
-                    <ToolGlyph icon={t.icon} />
+                    <Icon name={t.icon} className="size-4" />
                   </span>
                   {t.name}
                   <span

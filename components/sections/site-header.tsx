@@ -18,12 +18,10 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import { waHref } from "@/lib/links";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { cn } from "@/lib/utils";
 
-const { nav, products, site, hero } = home;
-const whatsappUrl = waHref(site.whatsapp.digits);
+const { nav, services, products } = home;
 
 export function SiteHeader() {
   const scrolled = useScrolled(8);
@@ -42,17 +40,12 @@ export function SiteHeader() {
 
       <div
         data-scrolled={scrolled}
-        className="pointer-events-auto mx-auto flex h-14 max-w-5xl items-center gap-6 rounded-full border border-white/10 bg-ink-950/45 pr-2 pl-5 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--color-ink-950)_70%,transparent)] backdrop-blur-xl transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-white/15 data-[scrolled=true]:bg-ink-950/75 lg:h-16 lg:pl-6"
+        className="pointer-events-auto mx-auto flex h-14 max-w-5xl items-center gap-5 rounded-full border border-white/10 bg-ink-950/45 pr-2 pl-5 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--color-ink-950)_70%,transparent)] backdrop-blur-xl transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-white/15 data-[scrolled=true]:bg-ink-950/75 lg:h-16 lg:pl-6"
       >
         <Logo variant="light" priority imgClassName="h-6 lg:h-7" />
         <DesktopNav />
 
         <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
-          <Button asChild variant="ghost" size="icon" className="rounded-full text-foreground">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={nav.whatsappLabel}>
-              <WhatsAppIcon className="size-5" />
-            </a>
-          </Button>
           <CtaLink cta={nav.cta} className="hidden rounded-full sm:inline-flex" />
           <MobileNav />
         </div>
@@ -65,50 +58,81 @@ export function SiteHeader() {
 
 const navLinkClass = cn(
   navigationMenuTriggerStyle(),
-  "h-10 rounded-full bg-transparent px-3.5 text-small font-medium text-foreground/80 hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground",
+  "h-10 rounded-full bg-transparent px-3 text-small font-medium text-foreground/80 hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground",
 );
+
+const panelClass =
+  "rounded-card! border border-border bg-popover! p-2 shadow-frame! ring-0! backdrop-blur-xl";
 
 function DesktopNav() {
   return (
     <NavigationMenu viewport={false} aria-label={nav.label} className="hidden lg:flex">
-      <NavigationMenuList className="gap-0.5">
+      <NavigationMenuList className="gap-0">
+        {/* Services: the six groups with their sub-items (rtcleague-style mega menu) */}
         <NavigationMenuItem>
-          <NavigationMenuTrigger className={navLinkClass}>{nav.productsLabel}</NavigationMenuTrigger>
-          <NavigationMenuContent className="w-[40rem] rounded-card! border border-border bg-popover! p-2 shadow-frame! ring-0! backdrop-blur-xl md:w-[40rem]">
-            <ul className="grid grid-cols-2 gap-1">
-              {products.items.map((p) => (
-                <li key={p.id}>
+          <NavigationMenuTrigger className={navLinkClass}>{nav.servicesLabel}</NavigationMenuTrigger>
+          <NavigationMenuContent className={cn(panelClass, "w-[50rem] md:w-[50rem]")}>
+            <ul className="grid grid-cols-3 gap-1">
+              {services.items.map((s) => (
+                <li key={s.id}>
                   <NavigationMenuLink asChild>
-                    <a
-                      href={`#product-${p.id}`}
-                      className="flex h-full items-start gap-3.5 rounded-control p-3.5 hover:bg-muted"
-                    >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
-                        <Icon name={p.icon} className="size-5" />
+                    <a href={`#service-${s.id}`} className="flex h-full flex-col items-start gap-2.5 rounded-control p-3.5 hover:bg-muted">
+                      <span className="flex items-center gap-2.5">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
+                          <Icon name={s.icon} className="size-4" />
+                        </span>
+                        <span className="text-small leading-snug font-semibold text-foreground">{s.name}</span>
                       </span>
-                      <span className="flex flex-col gap-1">
-                        <span className="text-small font-semibold text-foreground">{p.name}</span>
-                        <span className="text-mock text-muted-foreground">{p.value}</span>
+                      <span className="flex flex-col gap-1 pl-[2.625rem]">
+                        {s.items.map((item) => (
+                          <span key={item} className="text-mock text-muted-foreground">
+                            {item}
+                          </span>
+                        ))}
                       </span>
                     </a>
                   </NavigationMenuLink>
                 </li>
               ))}
             </ul>
-            <div className="mt-1 flex items-center justify-between gap-4 rounded-control bg-foreground/5 px-3.5 py-3">
-              <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
-                {hero.proof.label} {hero.proof.tools.join(" · ")}
-              </p>
+            <div className="mt-1 flex justify-end rounded-control bg-foreground/5 px-3.5 py-3">
               <NavigationMenuLink asChild>
                 <a
-                  href={nav.productsAll.href}
+                  href={nav.servicesAll.href}
                   className="shrink-0 p-0 text-mock font-semibold text-link hover:bg-transparent hover:underline"
                 >
-                  {nav.productsAll.label}
+                  {nav.servicesAll.label}
                   <ArrowRight className="size-3.5" />
                 </a>
               </NavigationMenuLink>
             </div>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+
+        {/* Products: each with its status badge */}
+        <NavigationMenuItem>
+          <NavigationMenuTrigger className={navLinkClass}>{nav.productsLabel}</NavigationMenuTrigger>
+          <NavigationMenuContent className={cn(panelClass, "w-[27rem] md:w-[27rem]")}>
+            <ul className="flex flex-col gap-1">
+              {products.items.map((p) => (
+                <li key={p.id}>
+                  <NavigationMenuLink asChild>
+                    <a href={`#product-${p.id}`} className="flex items-start gap-3.5 rounded-control p-3.5 hover:bg-muted">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
+                        <Icon name={p.icon} className="size-5" />
+                      </span>
+                      <span className="flex min-w-0 flex-col gap-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="text-small font-semibold text-foreground">{p.name}</span>
+                          <StatusBadge status={p.status} />
+                        </span>
+                        <span className="line-clamp-2 text-mock text-muted-foreground">{p.value}</span>
+                      </span>
+                    </a>
+                  </NavigationMenuLink>
+                </li>
+              ))}
+            </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
 
@@ -119,6 +143,23 @@ function DesktopNav() {
             </NavigationMenuLink>
           </NavigationMenuItem>
         ))}
+
+        <NavigationMenuItem>
+          <NavigationMenuTrigger className={navLinkClass}>{nav.companyLabel}</NavigationMenuTrigger>
+          <NavigationMenuContent className={cn(panelClass, "w-52 md:w-52")}>
+            <ul className="flex flex-col gap-0.5">
+              {nav.company.map((link) => (
+                <li key={link.href}>
+                  <NavigationMenuLink asChild>
+                    <a href={link.href} className="rounded-control px-3.5 py-2.5 text-small font-medium text-foreground hover:bg-muted">
+                      {link.label}
+                    </a>
+                  </NavigationMenuLink>
+                </li>
+              ))}
+            </ul>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );
@@ -159,27 +200,39 @@ function MobileNav() {
         </SheetHeader>
 
         <nav aria-label={nav.label} className="flex-1 overflow-y-auto px-5 py-6">
-          <p className="font-mono text-eyebrow text-muted-foreground uppercase">{nav.productsLabel}</p>
-          <ul className="mt-3 flex flex-col gap-1">
+          <p className="font-mono text-eyebrow text-muted-foreground uppercase">{nav.servicesLabel}</p>
+          <ul className="mt-3 flex flex-col gap-0.5">
+            {services.items.map((s) => (
+              <li key={s.id}>
+                <a href={`#service-${s.id}`} className="-mx-2 flex items-center gap-3 rounded-control p-2 hover:bg-muted">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
+                    <Icon name={s.icon} className="size-4" />
+                  </span>
+                  <span className="text-small font-medium">{s.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-7 font-mono text-eyebrow text-muted-foreground uppercase">{nav.productsLabel}</p>
+          <ul className="mt-3 flex flex-col gap-0.5">
             {products.items.map((p) => (
               <li key={p.id}>
                 <a href={`#product-${p.id}`} className="-mx-2 flex items-center gap-3 rounded-control p-2 hover:bg-muted">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
-                    <Icon name={p.icon} className="size-[18px]" />
+                  <span className="grid size-8 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
+                    <Icon name={p.icon} className="size-4" />
                   </span>
-                  <span className="text-body font-medium">{p.name}</span>
+                  <span className="text-small font-medium">{p.name}</span>
+                  <StatusBadge status={p.status} className="ml-auto" />
                 </a>
               </li>
             ))}
           </ul>
 
           <ul className="mt-6 flex flex-col border-t border-border pt-4">
-            {nav.links.map((link) => (
+            {[...nav.links, ...nav.company].map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="-mx-2 flex rounded-control px-2 py-3 font-display text-h3 hover:bg-muted"
-                >
+                <a href={link.href} className="-mx-2 flex rounded-control px-2 py-3 font-display text-h3 hover:bg-muted">
                   {link.label}
                 </a>
               </li>
@@ -189,12 +242,6 @@ function MobileNav() {
 
         <SheetFooter className="border-t border-border px-5 py-5">
           <CtaLink cta={nav.cta} size="lg" className="w-full" />
-          <Button asChild variant="secondary" size="lg" className="w-full">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="size-[18px]" />
-              {nav.whatsappCta}
-            </a>
-          </Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

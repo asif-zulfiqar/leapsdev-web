@@ -98,6 +98,34 @@
       transform: scaleY(1);
     }
   }
+
+  /* A packet travelling along a lane: the wrapper spans the lane, the dot sits at its start. */
+  --animate-packet-x: packet-x 2.6s linear infinite;
+  --animate-packet-y: packet-y 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  @keyframes packet-x {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes packet-y {
+    from {
+      transform: translateY(0%);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
 }
 
 /* =========================================================================
@@ -325,14 +353,19 @@
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
-/* Hero H1 size. Every ticker phrase must fit on one line (the longest, "book your meetings.",
-   is ~9.1em wide), so on phones the size follows the viewport instead of the 44px floor.
+/* Hero H1 size. On phones every line ("Frontier voice AI," and each balanced two-line ticker
+   phrase) must fit ~8em, so the size follows the viewport instead of the 44px floor.
    Desktop keeps the two-line hero compact enough for the orb to fit at 1440x900. */
 @utility text-hero {
   font-size: min(var(--text-h1), calc((100vw - 2.5rem) / 9.5));
   line-height: var(--text-h1--line-height);
   letter-spacing: var(--text-h1--letter-spacing);
   font-weight: var(--text-h1--font-weight);
+  /* sm+: the ticker is one line; the longest phrase, "deployed on your infrastructure.", is ~14.3em.
+     (Phones get a two-line ticker window, so the base size above only has to fit ~8em lines.) */
+  @media (width >= 40rem) {
+    font-size: min(var(--text-h1), calc((100vw - 2.5rem) / 14.8));
+  }
   @media (width >= 64rem) {
     font-size: clamp(2.75rem, 5vw, 4.5rem);
   }
