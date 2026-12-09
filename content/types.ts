@@ -1,22 +1,21 @@
-import type { IconKey } from "@/lib/icons";
+/* ===========================================================================
+   Content shapes for the whole site (BRIEF v6). Copy lives in the sibling
+   files; components only render it. An empty array hides its section.
+   ======================================================================== */
+
+export type Link = { label: string; href: string; external?: boolean };
+export type Cta = Link & { variant?: "primary" | "secondary" | "link" };
 
 /* ---------------------------------------------------------------------------
-   Shared
+   Site-wide (content/site.ts)
    ------------------------------------------------------------------------ */
-export type Link = { label: string; href: string; external?: boolean };
-export type Cta = Link & { variant?: "primary" | "secondary" };
-
-/** Every content section that renders an eyebrow + H2. */
-export type SectionMeta = { id: string; eyebrow: string; title: string; lede?: string };
-
-/** Site-wide facts reused by nav, contact and footer (single source). */
 export type Site = {
   name: string;
   legalName: string;
+  tagline: string; // "The Frontier AI Company"
   url: string;
-  /** Dark-text logo for light sections. */
   logo: { src: string; alt: string; width: number; height: number };
-  /** Light-text logo (same size) for dark sections and the footer. */
+  /** Light-text logo, same size, for the dark site. */
   logoLight: string;
   email: string;
   phones: { label: string; display: string; e164: string }[]; // tel: links
@@ -25,268 +24,209 @@ export type Site = {
   offices: { city: string; region: string }[];
 };
 
-/* ---------------------------------------------------------------------------
-   Call scripts. Sample data only, clearly fictional, never presented as clients.
-   ------------------------------------------------------------------------ */
-export type CallLine = {
-  speaker: "agent" | "caller";
-  text: string;
-  /** Extra pause before this line, on top of the default typing rhythm. */
-  pauseMs?: number;
-  /** Checklist item ids completed once this line has played. */
-  ticks?: string[];
+export type Seo = { title: string; description: string };
+
+/** Small interface strings used by shared components. */
+export type UiCopy = {
+  newTab: string; // screen-reader suffix on external links
+  breadcrumbLabel: string;
 };
 
-export type CallScript = {
-  id: string;
-  direction: "inbound" | "outbound";
-  /** phone: use the fictional 555-01xx range. */
-  contact: { name: string; phone: string; context: string };
-  checklistTitle: string;
-  checklist: { id: string; label: string }[];
-  lines: CallLine[];
-  outcome: { label: string; detail: string };
-};
-
-/** Labels inside the call mockup UI (shared by the hero orb and the voice demo). */
-export type CallUi = {
-  connecting: string;
-  live: string;
-  ended: string;
-  agent: string; // speaker label for the AI side
-  calling: string; // agent status on outbound calls
-  answering: string; // agent status on inbound calls
-  recording: string;
-  transcribing: string;
-};
-
-/* ---------------------------------------------------------------------------
-   Navigation
-   ------------------------------------------------------------------------ */
 export type Nav = {
-  skip: string; // "Skip to content" link for keyboard users
+  skip: string; // "Skip to content"
   label: string; // aria-label of the <nav>
-  servicesLabel: string; // mega menu reads services.items
-  servicesAll: Link;
-  productsLabel: string; // dropdown reads products.items
-  companyLabel: string;
-  company: Link[];
-  links: Link[];
+  products: { label: string; featuredLabel: string; moreLabel: string };
+  services: { label: string; all: Link };
+  industries: { label: string };
+  company: { label: string; links: Link[] };
   cta: Cta;
   menuLabel: string; // mobile menu button
   menuTitle: string; // sheet title (screen readers)
 };
 
+export type Footer = {
+  navLabel: string; // aria-label of the footer <nav>
+  blurb: string;
+  columns: { products: string; services: string; industries: string; company: string; contact: string };
+  companyLinks: Link[];
+  hoursLabel: string;
+  officesLabel: string;
+  copyright: string;
+  legal: Link[];
+};
+
 /* ---------------------------------------------------------------------------
-   Sections (BRIEF §4 order)
+   Products (content/products.ts)
    ------------------------------------------------------------------------ */
-export type Hero = {
-  /** Pill above the H1. */
-  eyebrow: Link;
-  /** The page's only H1: a fixed first line + a second line that cycles through complete phrases.
-   *  "sr" is the full sentence for screen readers (the animated lines are aria-hidden). */
-  title: { lead: string; rotate: string[]; sr: string };
-  lede: string;
-  ctas: [Cta, Cta];
-  /** Script that drives the hero voice orb (and its live caption). */
-  call: CallScript;
-  /** Chips orbiting the voice orb: the layers of the stack. */
-  chips: { label: string; icon: IconKey }[];
-};
-
-/** Layered diagram: audio in at the top, actions in enterprise systems at the bottom. */
-export type VoiceStack = SectionMeta & {
-  inLabel: string;
-  outLabel: string;
-  /** Label on the bracket that spans every layer. */
-  bracket: string;
-  layers: { id: string; icon: IconKey; name: string; tags: string[]; body: string }[];
-};
-
-/** Mini visual inside a bento cell or step panel. Sample data only, no numbers. */
-export type FlowVisual = { kind: "flow"; nodes: { label: string; icon: IconKey }[] };
-export type ConnectVisual = { kind: "connect"; center: string; tools: { name: string; icon: IconKey }[] };
-export type OwnershipVisual = { kind: "ownership"; tree: { name: string; depth: number }[]; badge: string };
-export type StatusRowsVisual = { kind: "status"; rows: { label: string; status: string }[] };
-
-/** A dashed boundary (a network, a cloud) with the stack's parts inside it. */
-export type BoundaryVisual = { kind: "boundary"; label: string; parts: string[]; badge?: string };
-
-export type ServiceVisual =
-  | FlowVisual
-  | ConnectVisual
-  | BoundaryVisual
-  | { kind: "calls"; rows: { label: string; direction: "in" | "out" | "test"; status: string }[] }
-  | { kind: "models"; rows: { name: string; tag: string }[] }
-  | { kind: "stream"; from: string; via: string; to: string; tags: string[] };
-
-export type Service = {
-  id: string;
-  icon: IconKey;
-  name: string;
-  line: string;
-  items: string[];
-  visual: ServiceVisual;
-};
-export type Services = SectionMeta & { items: Service[] };
-
-export type ProductMockup =
-  | {
-      kind: "opsode";
-      title: string;
-      /** "Bring your own" provider slots. */
-      providers: { layer: string; value: string }[];
-      modes: string[]; // e.g. no-code builder / REST API
-      deploy: string[]; // e.g. cloud / on-prem
-    }
-  | { kind: "inference"; endpoint: string; models: { name: string; icon: IconKey }[] }
-  | { kind: "models"; models: { name: string; tag: string }[] };
+export type ProductStatus = "private-beta" | "coming-soon";
 
 export type Product = {
-  id: "opsode" | "inference" | "models";
-  icon: IconKey;
+  slug: string;
   name: string;
-  status: string;
-  value: string;
+  status: ProductStatus;
+  /** One line for menus, the footer and the homepage. */
+  line: string;
+  /** Page hero sentence. */
+  summary: string;
+  /** "What it does" (private beta) / "What it will do" (coming soon). */
+  capabilities: { title: string; body: string }[];
+  audience: string[];
+  /** Live / beta products link out; coming-soon products get the waitlist instead. */
   ctas: Cta[];
-  mockup: ProductMockup;
-};
-export type Products = SectionMeta & { items: Product[] };
-
-export type Enterprise = SectionMeta & {
-  options: {
-    id: string;
-    icon: IconKey;
-    name: string;
-    body: string;
-    /** Label on the boundary drawn around the stack in the card's diagram. */
-    boundary: string;
-    /** The boundary is the client's own (private cloud, on-prem). */
-    yours: boolean;
-  }[];
-  /** Components drawn inside every boundary. */
-  parts: string[];
-  points: { icon: IconKey; title: string; body: string }[];
+  /** Real product screenshot. Leave undefined to show an empty browser frame. */
+  screenshot?: { src: string; alt: string; width: number; height: number };
+  /** Text in the empty frame's address bar. */
+  frameLabel?: string;
+  seo: Seo;
 };
 
-export type VoiceDemo = SectionMeta & {
-  scenariosLabel: string;
-  replayLabel: string;
-  /** caption: screen-reader summary of the scripted call. */
-  scenarios: { id: string; label: string; script: CallScript; caption: string }[];
+export type ProductsCopy = {
+  statusLabel: Record<ProductStatus, string>;
+  capabilitiesTitle: Record<ProductStatus, string>;
+  audienceTitle: string;
+  waitlistTitle: string;
+  viewLabel: string; // link text to a product page
 };
 
-export type Industries = SectionMeta & {
-  items: { icon: IconKey; name: string; useCase: string }[];
+/* ---------------------------------------------------------------------------
+   Services (content/services.ts)
+   ------------------------------------------------------------------------ */
+export type ServiceGroup = { id: string; name: string; line: string };
+
+export type Service = {
+  slug: string;
+  group: string; // ServiceGroup.id
+  name: string;
+  /** One line for menus and lists. */
+  line: string;
+  /** Page hero sentence. */
+  summary: string;
+  points: string[];
+  seo: Seo;
 };
 
-/** Small animated visual inside each "How we work" step panel. Sample data only. */
-export type HowVisual =
-  | { kind: "brief"; title: string; slot: string; confirm: string }
-  | FlowVisual
-  | ConnectVisual
-  | { kind: "monitor"; title: string; rows: { name: string; status: string }[]; trendLabel: string };
-
-export type HowWeWork = SectionMeta & {
-  steps: { title: string; body: string; visual: HowVisual }[]; // rendered as 01..04
-  note: string;
+export type ServicesCopy = {
+  seo: Seo;
+  title: string;
+  lede: string;
+  pointsTitle: string;
+  processTitle: string;
+  relatedTitle: string;
+  productsTitle: string;
 };
 
-/** Mini visual in each "Why LeapsDev" bento cell. No numbers anywhere. */
-export type WhyVisual =
-  | { kind: "team"; center: string; roles: { label: string; icon: IconKey }[] }
-  | { kind: "tools"; tools: string[] }
-  | { kind: "migration"; from: string; to: string; status: string }
-  | StatusRowsVisual
-  | OwnershipVisual;
-
-export type WhyLeapsDev = SectionMeta & {
-  items: { icon: IconKey; title: string; body: string; visual: WhyVisual }[];
+/* ---------------------------------------------------------------------------
+   Industries (content/industries.ts)
+   ------------------------------------------------------------------------ */
+export type Industry = {
+  slug: string;
+  name: string;
+  /** One line for the homepage list and menus. */
+  line: string;
+  summary: string;
+  useCases: { title: string; body: string }[];
+  deployment: string;
+  services: string[]; // Service slugs
+  products: string[]; // Product slugs
+  seo: Seo;
 };
 
-/** Initials are derived from the name; no photos. Hidden while empty. */
-export type Testimonials = SectionMeta & {
-  items: { quote: string; name: string; role?: string }[];
+export type IndustriesCopy = {
+  useCasesTitle: string;
+  deploymentTitle: string;
+  servicesTitle: string;
+  productsTitle: string;
 };
 
-export type Faq = SectionMeta & {
-  items: { question: string; answer: string }[];
-  /** Side panel next to the accordion. */
-  help: { title: string; body: string; cta: Cta };
+/* ---------------------------------------------------------------------------
+   Homepage (content/home.ts)
+   ------------------------------------------------------------------------ */
+export type SectionCopy = { id: string; title: string; lede?: string };
+
+export type StackLayer = {
+  id: string;
+  name: string;
+  /** Short token for the hero strip (mono). */
+  token: string;
+  body: string;
+  tech: string[];
 };
 
-export type FormFieldName = "name" | "email" | "phone" | "company" | "projectType" | "details";
+export type Step = { title: string; body: string };
+
+export type HomeContent = {
+  seo: Seo;
+  hero: {
+    label: string;
+    title: [string, string]; // two lines of the H1
+    lede: string;
+    ctas: [Cta, Cta];
+    stripLabel: string; // aria-label of the stack strip
+  };
+  stack: SectionCopy & {
+    columns: { layer: string; build: string; tech: string };
+    layers: StackLayer[];
+  };
+  products: SectionCopy & { comingSoonTitle: string };
+  services: SectionCopy & { all: Cta };
+  onPrem: SectionCopy & {
+    points: { title: string; body: string }[];
+    table: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] };
+    cta: Cta;
+  };
+  industries: SectionCopy;
+  how: SectionCopy & { steps: Step[]; note: string };
+  faq: SectionCopy & { items: { question: string; answer: string }[] };
+  contact: SectionCopy & {
+    detailsTitle: string;
+    emailLabel: string;
+    hoursLabel: string;
+    officesLabel: string;
+  };
+};
+
+/* ---------------------------------------------------------------------------
+   Pages (content/pages.ts)
+   ------------------------------------------------------------------------ */
+export type SimplePage = {
+  seo: Seo;
+  title: string;
+  lede: string;
+  blocks: { title: string; body: string[] }[];
+};
+
+/* ---------------------------------------------------------------------------
+   Forms (content/forms.ts). Web3Forms; the key comes from NEXT_PUBLIC_WEB3FORMS_KEY.
+   ------------------------------------------------------------------------ */
 export type FormField = {
-  name: FormFieldName;
+  name: string;
   label: string;
   type: "text" | "email" | "tel" | "select" | "textarea";
   required: boolean;
   placeholder?: string;
   autoComplete?: string;
+  options?: string[]; // select only
+  /** Spans both columns on wide screens. */
+  wide?: boolean;
 };
 
-/** Final CTA + contact: the closing headline sits above the form. */
-export type Contact = SectionMeta & {
-  channelsTitle: string;
-  hoursTitle: string;
-  officesTitle: string;
-  /** Labels for the channel rows (numbers and email come from site). */
-  emailLabel: string;
-  form: {
-    fields: FormField[];
-    projectTypes: string[];
-    selectPlaceholder: string;
-    requiredHint: string;
-    /** Web3Forms endpoint; the access key comes from NEXT_PUBLIC_WEB3FORMS_KEY (never in content). */
-    endpoint: string;
-    /** Email subject; {name} is replaced with the sender's name. */
-    subject: string;
-    submitLabel: string;
-    sendingLabel: string;
-    /** Replaces the form after a successful send; {name} is replaced. */
-    successMessage: string;
-    /** Send failed (network or Web3Forms error). */
-    errorMessage: string;
-    /** NEXT_PUBLIC_WEB3FORMS_KEY is not set in this build. */
-    notConfiguredMessage: string;
-    /** WhatsApp link shown with an error. */
-    whatsappFallback: Link;
-    /** Small secondary link under the button: "{prompt} {label}". */
-    whatsappAlt: Link & { prompt: string };
-    errors: { required: string; email: string; phone: string; summary: string };
-  };
+export type FormCopy = {
+  fields: FormField[];
+  selectPlaceholder: string;
+  requiredHint: string;
+  /** Email subject; {name} and {product} are replaced. */
+  subject: string;
+  submitLabel: string;
+  sendingLabel: string;
+  /** Replaces the form after a successful send; {name} and {product} are replaced. */
+  successMessage: string;
+  errorMessage: string;
+  notConfiguredMessage: string;
+  /** Fallback link shown with an error. */
+  fallback: Link;
+  /** Optional secondary link under the button: "{prompt} {label}". */
+  alt?: Link & { prompt: string };
+  errors: { required: string; email: string; phone: string; summary: string };
 };
 
-export type SocialIcon = "whatsapp" | "email" | "linkedin" | "instagram" | "facebook" | "x";
-
-export type Footer = {
-  blurb: string;
-  socialsLabel: string;
-  /** Only real profiles. Add LinkedIn / Instagram / Facebook / X URLs here when available. */
-  socials: (Link & { icon: SocialIcon })[];
-  columns: { title: string; links: Link[] }[];
-  copyright: string;
-  legal: Link[];
-};
-
-export type Seo = { title: string; description: string; ogImage: string };
-
-export type HomeContent = {
-  site: Site;
-  seo: Seo;
-  ui: { call: CallUi };
-  nav: Nav;
-  hero: Hero;
-  stack: VoiceStack;
-  services: Services;
-  products: Products;
-  enterprise: Enterprise;
-  voiceDemo: VoiceDemo;
-  industries: Industries;
-  howWeWork: HowWeWork;
-  why: WhyLeapsDev;
-  testimonials: Testimonials;
-  faq: Faq;
-  contact: Contact;
-  footer: Footer;
-};
+export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy };

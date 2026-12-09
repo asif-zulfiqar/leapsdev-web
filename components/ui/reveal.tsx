@@ -3,13 +3,13 @@
 import { motion, type Variants } from "motion/react";
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 1, 0.5, 1] } },
+  hidden: { opacity: 0, y: 6 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.25, 1, 0.5, 1] } },
 };
 
 /**
- * Fade-up once when scrolled into view (BRIEF §3). With reduced motion the
- * MotionProvider drops the 12px travel and only the opacity fades.
+ * A subtle fade once when scrolled into view (BRIEF §3: 0–8px travel, no loops). With reduced
+ * motion the MotionProvider drops the travel and only the opacity fades.
  * The hidden state is server-rendered (opacity 0), so use this for secondary
  * content only, never for the hero or anything above the fold.
  */

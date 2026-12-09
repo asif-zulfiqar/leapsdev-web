@@ -2,196 +2,93 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* shadcn components use `dark:`; here "dark" means "inside a dark-tone section". */
+/* The whole site is dark: shadcn's `dark:` variant applies everywhere under <body data-tone="dark">. */
 @custom-variant dark (&:where([data-tone="dark"], [data-tone="dark"] *));
 
 /* =========================================================================
-   1. Raw palette: BRIEF §3 only. Tailwind's default colors are removed so
+   1. Raw palette (BRIEF §3). Tailwind's default colors are removed so
       nothing off-brand can be used by accident.
    ========================================================================= */
 @theme {
   --color-*: initial;
 
-  --color-ink-950: #0a1a16; /* near-black teal: dark sections, headings */
-  --color-ink-800: #13302a;
-  --color-ink-500: #5b6b66; /* BRIEF "--muted": secondary text (renamed: shadcn owns "muted") */
-  --color-brand-700: #237a65; /* primary buttons (white text 5.2:1), links on white */
-  --color-brand-600: #2b9077; /* logo teal: accents, waveform, highlights, active tabs */
+  --color-ink-950: #0a1a16; /* the page */
+  --color-ink-900: color-mix(in oklab, var(--color-ink-800) 40%, var(--color-ink-950)); /* hover rows, inputs */
+  --color-ink-800: #13302a; /* raised: menus, frames */
+  --color-brand-700: #237a65;
+  --color-brand-600: #2b9077; /* logo teal: the only accent */
   --color-brand-500: #34a587;
-  --color-brand-300: #7fcdb6; /* waveform + lines on dark */
-  --color-brand-50: #ecf7f3; /* tinted sections, badges */
-  --color-paper: #f7f9f8; /* page background */
-  --color-white: #ffffff; /* cards */
-  --color-line: #e3e9e6; /* borders */
-  --color-danger: #d64545; /* only inside mockups */
+  --color-brand-300: #7fcdb6; /* links and small accents on dark */
+  --color-paper: #f7f9f8; /* primary buttons */
+  --color-white: #ffffff;
+  --color-danger: #d64545; /* form errors only */
 
   /* Fonts: CSS variables are set by next/font in app/fonts.ts */
   --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Type scale: BRIEF §3 */
-  --text-h1: clamp(2.75rem, 6vw, 5.5rem); /* 44 → 88px */
-  --text-h1--line-height: 1.02;
-  --text-h1--letter-spacing: -0.02em;
+  /* Type scale (BRIEF §3). The H1 follows the viewport so each of its two lines fits on a phone. */
+  --text-h1: clamp(2.25rem, 10.5vw, 6.5rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.035em;
   --text-h1--font-weight: 700;
-  --text-h2: clamp(2rem, 4vw, 3rem); /* 32 → 48px */
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.02em;
+  --text-h2: clamp(2rem, 4.2vw, 3.5rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.03em;
   --text-h2--font-weight: 700;
-  --text-h3: 1.375rem; /* 22px card titles */
-  --text-h3--line-height: 1.25;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.01em;
   --text-h3--font-weight: 600;
-  --text-lede: 1.1875rem; /* 19px section intros */
+  --text-lede: 1.1875rem; /* 19px */
   --text-lede--line-height: 1.55;
-  --text-body: 1.0625rem; /* 17px / 1.6 */
+  --text-body: 1.0625rem; /* 17px */
   --text-body--line-height: 1.6;
   --text-small: 0.9375rem; /* 15px */
   --text-small--line-height: 1.5;
-  --text-eyebrow: 0.75rem; /* 12px mono uppercase */
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.12em;
-  --text-mock: 0.8125rem; /* 13px inside mockups */
-  --text-mock--line-height: 1.45;
+  --text-label: 0.8125rem; /* 13px: table heads, small labels */
+  --text-label--line-height: 1.4;
 
   /* Layout */
-  --container-page: 76rem; /* max-w-page (1216px) */
-  --container-prose: 40rem; /* max-w-prose for ledes */
-  --spacing-section: clamp(5rem, 10vw, 8rem); /* py-section */
+  --container-page: 76rem; /* 1216px */
+  --container-prose: 40rem;
+  --spacing-section: clamp(5rem, 10vw, 8.5rem);
 
-  /* Radius hierarchy */
-  --radius-control: 0.75rem; /* buttons, inputs, tabs */
-  --radius-card: 1rem; /* cards (= Tailwind's 2xl, BRIEF) */
-  --radius-frame: 1.5rem; /* mockup device / window frames */
+  /* Radius (BRIEF §3): 8px controls, 12px frames. No pills. */
+  --radius-control: 0.5rem;
+  --radius-frame: 0.75rem;
 
-  /* Shadows tinted with ink, not grey */
-  --shadow-card: 0 1px 2px rgb(10 26 22 / 0.04), 0 8px 24px -12px rgb(10 26 22 / 0.1);
-  --shadow-frame: 0 2px 4px rgb(10 26 22 / 0.04), 0 32px 64px -24px rgb(10 26 22 / 0.28);
-
-  /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --animate-wave: wave 1.1s var(--ease-out-quart) infinite alternate;
-
-  --animate-orb-breathe: orb-breathe 5s ease-in-out infinite;
-  --animate-orb-spin: orb-spin 14s linear infinite;
-
-  @keyframes orb-breathe {
-    0%,
-    100% {
-      transform: scale(0.985);
-    }
-    50% {
-      transform: scale(1.025);
-    }
-  }
-  @keyframes orb-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @keyframes wave {
-    from {
-      transform: scaleY(0.25);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-
-  /* A packet travelling along a lane: the wrapper spans the lane, the dot sits at its start. */
-  --animate-packet-x: packet-x 2.6s linear infinite;
-  --animate-packet-y: packet-y 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  @keyframes packet-x {
-    from {
-      transform: translateX(0%);
-    }
-    to {
-      transform: translateX(100%);
-    }
-  }
-  @keyframes packet-y {
-    from {
-      transform: translateY(0%);
-      opacity: 0;
-    }
-    15% {
-      opacity: 1;
-    }
-    85% {
-      opacity: 1;
-    }
-    to {
-      transform: translateY(100%);
-      opacity: 0;
-    }
-  }
 }
 
 /* =========================================================================
-   2. Semantic layer: shadcn's variables, re-pointed at the brand palette.
-      A section sets data-tone and everything inside it follows.
+   2. Semantic layer: shadcn's variables on the dark palette.
    ========================================================================= */
-/* Light tones re-declare the full set, so a light mockup can sit inside a dark section. */
 :root,
-[data-tone="paper"],
-[data-tone="white"],
-[data-tone="tint"] {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink-950);
-  --card: var(--color-white);
-  --card-foreground: var(--color-ink-950);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-ink-950);
-  --primary: var(--color-brand-700);
-  --primary-foreground: var(--color-white);
-  --primary-hover: var(--color-ink-800);
-  --secondary: var(--color-brand-50);
-  --secondary-foreground: var(--color-ink-950);
-  --muted: var(--color-brand-50);
-  --muted-foreground: var(--color-ink-500);
-  --accent: var(--color-brand-50);
-  --accent-foreground: var(--color-ink-950);
-  --destructive: var(--color-danger);
-  --border: var(--color-line);
-  --input: var(--color-line);
-  --ring: var(--color-brand-600);
-  --link: var(--color-brand-700);
-  --dot: color-mix(in oklab, var(--color-ink-950) 10%, transparent);
-  --radius: 0.75rem;
-}
-
-[data-tone="white"] {
-  --background: var(--color-white);
-}
-
-[data-tone="tint"] {
-  --background: var(--color-brand-50);
-  --muted: var(--color-white);
-  --secondary: var(--color-white);
-  --accent: var(--color-white);
-}
-
 [data-tone="dark"] {
   --background: var(--color-ink-950);
   --foreground: var(--color-white);
   --card: var(--color-ink-800);
   --card-foreground: var(--color-white);
-  --popover: var(--color-ink-950);
+  --popover: var(--color-ink-800);
   --popover-foreground: var(--color-white);
-  /* ink-800 would vanish against ink-950, so hover darkens the teal instead */
-  --primary-hover: color-mix(in oklab, var(--color-brand-700) 80%, var(--color-ink-950));
-  --secondary: var(--color-ink-800);
+  --primary: var(--color-paper);
+  --primary-foreground: var(--color-ink-950);
+  --secondary: var(--color-ink-900);
   --secondary-foreground: var(--color-white);
-  --muted: var(--color-ink-800);
-  --muted-foreground: color-mix(in oklab, var(--color-white) 70%, var(--color-ink-950));
-  --accent: var(--color-ink-800);
+  --muted: var(--color-ink-900);
+  --muted-foreground: color-mix(in oklab, var(--color-white) 64%, var(--color-ink-950));
+  --accent: var(--color-ink-900);
   --accent-foreground: var(--color-white);
-  --border: color-mix(in oklab, var(--color-white) 12%, var(--color-ink-950));
-  --input: color-mix(in oklab, var(--color-white) 18%, var(--color-ink-950));
+  --destructive: var(--color-danger);
+  /* Hairlines: the page's only structure. */
+  --border: color-mix(in oklab, var(--color-white) 9%, var(--color-ink-950));
+  --border-strong: color-mix(in oklab, var(--color-white) 18%, var(--color-ink-950));
+  --input: color-mix(in oklab, var(--color-white) 16%, var(--color-ink-950));
   --ring: var(--color-brand-300);
   --link: var(--color-brand-300);
-  --dot: color-mix(in oklab, var(--color-white) 8%, transparent);
+  --radius: 0.5rem;
 }
 
 @theme inline {
@@ -205,7 +102,6 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -214,6 +110,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
@@ -221,55 +118,7 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
-  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-  --animate-shiny-text: shiny-text 8s infinite;
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  @keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-    }
-  }
-  @keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-    }
-  15%, 35% {
-    transform: translateZ(0) rotate(90deg);
-    }
-  65%, 85% {
-    transform: translateZ(0) rotate(270deg);
-    }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-    }
-  }
-  @keyframes shiny-text {
-  0%, 90%, 100% {
-    background-position: calc(-100% - var(--shiny-width)) 0;
-    }
-  30%, 60% {
-    background-position: calc(100% + var(--shiny-width)) 0;
-    }
-  }
-  @keyframes marquee {
-  from {
-    transform: translateX(0);
-    }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-    }
-  }
-  @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
-    }
-  to {
-    transform: translateY(calc(-100% - var(--gap)));
-    }
-  }
+  --radius-xl: calc(var(--radius) * 1.5);
 }
 
 /* =========================================================================
@@ -279,27 +128,29 @@
   * {
     @apply border-border outline-ring;
   }
-  /* One continuous page background (BRIEF §3: the whole page is dark). Sections stay transparent. */
   html {
     background-color: var(--color-ink-950);
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     /* Smooth scrolling comes from Lenis (components/ui/smooth-scroll.tsx); native smooth would fight it. */
-    scroll-padding-top: 5.5rem; /* floating navbar */
+    scroll-padding-top: 5.5rem; /* fixed navbar */
   }
   body {
     @apply bg-ink-950 text-body text-foreground antialiased;
     text-rendering: optimizeLegibility;
+    /* Own stacking context so the grain below can sit under the content but over the background. */
+    position: relative;
+    isolation: isolate;
   }
-  [data-tone] {
-    background-color: var(--background);
-    color: var(--foreground);
-  }
-  /* Page sections never paint their own background: a colour step at a section edge is a seam.
-     (Mockups, menus and cards with data-tone keep theirs.) */
-  main > section[data-tone],
-  body > footer[data-tone] {
-    background-color: transparent;
+  /* Matte grain: a static noise tile at very low opacity. Never animated, never above text. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   h1,
   h2,
@@ -322,67 +173,6 @@
     background-color: var(--color-brand-300);
     color: var(--color-ink-950);
   }
-}
-
-/* Teal glow for dark sections (BRIEF §3: never flat). Position with --glow-at.
-   The layer fades to fully transparent at its top and bottom edges, so a glow can never end in a
-   hard line at a section boundary (both sides of every boundary are plain ink-950). */
-@utility bg-glow {
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-  background-image:
-    radial-gradient(
-      60% 55% at var(--glow-at, 50% 0%),
-      color-mix(in oklab, var(--color-brand-600) 26%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      35% 30% at var(--glow-at, 50% 0%),
-      color-mix(in oklab, var(--color-brand-300) 10%, transparent),
-      transparent 70%
-    );
-}
-
-/* Glass card on dark: a translucent ink-800 fill that lets the section glows through.
-   Used with MagicCard, which paints var(--background) as its fill. */
-@utility glass-surface {
-  --background: color-mix(in oklab, var(--color-ink-800) 48%, transparent);
-}
-
-/* Vertical fade for any decorative layer that must not show an edge (same mask as bg-glow). */
-@utility glow-fade {
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-}
-
-/* Hero H1 size. On phones every line ("Frontier voice AI," and each balanced two-line ticker
-   phrase) must fit ~8em, so the size follows the viewport instead of the 44px floor.
-   Desktop keeps the two-line hero compact enough for the orb to fit at 1440x900. */
-@utility text-hero {
-  font-size: min(var(--text-h1), calc((100vw - 2.5rem) / 9.5));
-  line-height: var(--text-h1--line-height);
-  letter-spacing: var(--text-h1--letter-spacing);
-  font-weight: var(--text-h1--font-weight);
-  /* sm+: the ticker is one line; the longest phrase, "deployed on your infrastructure.", is ~14.3em.
-     (Phones get a two-line ticker window, so the base size above only has to fit ~8em lines.) */
-  @media (width >= 40rem) {
-    font-size: min(var(--text-h1), calc((100vw - 2.5rem) / 14.8));
-  }
-  @media (width >= 64rem) {
-    font-size: clamp(2.75rem, 5vw, 4.5rem);
-  }
-}
-
-/* The only gradient text allowed: brand-300 → brand-600. */
-@utility text-gradient-brand {
-  background-image: linear-gradient(100deg, var(--color-brand-300), var(--color-brand-600));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-/* Dot grid (light sections) */
-@utility bg-dot-grid {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {

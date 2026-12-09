@@ -1,36 +1,34 @@
+import type { Metadata } from "next";
 import { ContactSection } from "@/components/sections/contact-section";
-import { Enterprise } from "@/components/sections/enterprise";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { Industries } from "@/components/sections/industries";
-import { Products } from "@/components/sections/products";
-import { Services } from "@/components/sections/services";
-import { SiteFooter } from "@/components/sections/site-footer";
-import { SiteHeader } from "@/components/sections/site-header";
-import { VoiceDemo } from "@/components/sections/voice-demo";
-import { VoiceStack } from "@/components/sections/voice-stack";
-import { WhyLeapsDev } from "@/components/sections/why-leapsdev";
+import { OnPrem } from "@/components/sections/on-prem";
+import { OurStack } from "@/components/sections/our-stack";
+import { ProductsOverview } from "@/components/sections/products-overview";
+import { ServicesDirectory } from "@/components/sections/services-directory";
+import { home } from "@/content/home";
 
-/** Section order: BRIEF §4. */
+export const metadata: Metadata = {
+  title: { absolute: home.seo.title },
+  description: home.seo.description,
+  alternates: { canonical: "/" },
+};
+
+/** Homepage order: BRIEF §4. Header and footer come from the root layout. */
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main id="main">
-        <Hero />
-        <VoiceStack />
-        <Services />
-        <Products />
-        <Enterprise />
-        <VoiceDemo />
-        <Industries />
-        <HowWeWork />
-        <WhyLeapsDev />
-        <Faq />
-        <ContactSection />
-      </main>
-      <SiteFooter />
+      <Hero />
+      <OurStack />
+      <ProductsOverview />
+      <ServicesDirectory />
+      <OnPrem />
+      <Industries />
+      <HowWeWork />
+      <Faq />
+      <ContactSection />
     </>
   );
 }

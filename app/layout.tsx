@@ -1,39 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { home } from "@/content/home";
+import { SiteFooter } from "@/components/sections/site-footer";
+import { SiteHeader } from "@/components/sections/site-header";
 import { MotionProvider } from "@/components/ui/motion-provider";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import { defaultSeo, site } from "@/content/site";
 import { fontVariables } from "./fonts";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const { site, seo } = home;
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: seo.title,
-  description: seo.description,
+  title: { default: defaultSeo.title, template: `%s` },
+  description: defaultSeo.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: site.name,
-    title: seo.title,
-    description: seo.description,
-  },
-  twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+  openGraph: { type: "website", siteName: site.name, title: defaultSeo.title, description: defaultSeo.description },
+  twitter: { card: "summary_large_image", title: defaultSeo.title, description: defaultSeo.description },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1a16", // --color-ink-950: the page opens on the dark hero (metadata can't read CSS variables)
+  themeColor: "#0a1a16", // --color-ink-950 (metadata can't read CSS variables)
 };
 
+/** Every page: header, main, footer, on the dark matte page (BRIEF §3). */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>
+      <body data-tone="dark">
         <SmoothScroll />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );
