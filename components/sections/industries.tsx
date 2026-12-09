@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { Section } from "@/components/ui/section";
+import { Container } from "@/components/ui/container";
+import { Icon } from "@/components/ui/icon";
+import { MagicCard } from "@/components/ui/magic-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
 import { home } from "@/content/home";
@@ -8,36 +9,39 @@ import { industries } from "@/content/industries";
 
 const copy = home.industries;
 
-/** A full-width ruled list: industry in large type, one use case, a link to its page. */
+/** Compact cards: icon, industry, one concrete use case, a link to its page. */
 export function Industries() {
   if (industries.length === 0) return null;
   const titleId = `${copy.id}-title`;
 
   return (
-    <Section id={copy.id} labelledBy={titleId}>
-      <SectionHeading id={titleId} title={copy.title} lede={copy.lede} />
+    <section id={copy.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_70%]" />
+      <Container className="py-section">
+        <SectionHeading id={titleId} eyebrow={copy.eyebrow} title={copy.title} lede={copy.lede} />
 
-      <Reveal>
-        <ul className="mt-14 border-b border-border sm:mt-16">
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {industries.map((ind) => (
-            <li key={ind.slug} className="border-t border-border">
-              <SmartLink
-                href={`/industries/${ind.slug}`}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-7 transition-colors hover:bg-white/[0.03] md:grid-cols-12 md:px-2 lg:py-9"
-              >
-                <span className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-foreground md:col-span-5 lg:text-[2.25rem]">
-                  {ind.name}
-                </span>
-                <ArrowRight
-                  aria-hidden
-                  className="size-5 text-muted-foreground transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-link md:order-last md:col-span-1 md:justify-self-end"
-                />
-                <span className="col-span-2 max-w-[48ch] text-small text-muted-foreground md:col-span-6">{ind.line}</span>
-              </SmartLink>
+            <li key={ind.slug} className="rounded-card">
+              <MagicCard className="glass-surface h-full rounded-card" gradientSize={220}>
+                <SmartLink href={`/industries/${ind.slug}`} className="group flex h-full items-start gap-4 p-5">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
+                    <Icon name={ind.icon} className="size-5" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="font-display text-body font-semibold text-foreground">{ind.name}</span>
+                    <span className="mt-1 text-small text-muted-foreground">{ind.line}</span>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-mock font-semibold text-link">
+                      {copy.viewLabel}
+                      <ArrowRight aria-hidden className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+                    </span>
+                  </span>
+                </SmartLink>
+              </MagicCard>
             </li>
           ))}
         </ul>
-      </Reveal>
-    </Section>
+      </Container>
+    </section>
   );
 }

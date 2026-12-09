@@ -1,6 +1,8 @@
+import { Mail } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { SmartLink } from "@/components/ui/smart-link";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
 import { serviceGroups, servicesInGroup } from "@/content/services";
@@ -8,19 +10,42 @@ import { footer, site } from "@/content/site";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
 const linkClass = "text-small text-muted-foreground transition-colors hover:text-foreground";
+const titleClass = "font-mono text-eyebrow font-medium text-link uppercase";
 
 /** Mirrors the navbar: Products · Services (by group) · Industries · Company, plus every contact detail. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
+    <footer data-tone="dark" className="relative isolate overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_75%]" />
       <Container className="pt-16 pb-10 sm:pt-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col items-start gap-5 lg:col-span-3">
-            <Logo imgClassName="h-6" />
-            <p className="max-w-[30ch] text-small text-muted-foreground">{footer.blurb}</p>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16">
+          <div className="flex flex-col items-start gap-5">
+            <Logo imgClassName="h-8" />
+            <p className="max-w-[34ch] text-small text-muted-foreground">{footer.blurb}</p>
+            <ul aria-label={footer.columns.contact} className="flex gap-2">
+              <li>
+                <SmartLink
+                  href={waHref(site.whatsapp.digits)}
+                  external
+                  aria-label={site.whatsapp.label}
+                  className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
+                >
+                  <WhatsAppIcon className="size-[18px]" />
+                </SmartLink>
+              </li>
+              <li>
+                <SmartLink
+                  href={mailHref(site.email)}
+                  aria-label={site.email}
+                  className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
+                >
+                  <Mail className="size-[18px]" strokeWidth={1.75} />
+                </SmartLink>
+              </li>
+            </ul>
           </div>
 
-          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4 lg:col-span-9">
+          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
             <Column title={footer.columns.products}>
               {products.map((p) => (
                 <li key={p.slug}>
@@ -63,56 +88,46 @@ export function SiteFooter() {
                 </li>
               ))}
             </Column>
+
+            {/* Every number, labelled: full width on phones so nothing breaks */}
+            <div className="col-span-2 sm:col-span-1">
+              <h2 className={titleClass}>{footer.columns.contact}</h2>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {site.phones.map((p) => (
+                  <li key={p.e164}>
+                    <SmartLink href={telHref(p.e164)} className={`${linkClass} whitespace-nowrap`}>
+                      {p.label} {p.display}
+                    </SmartLink>
+                  </li>
+                ))}
+                <li>
+                  <SmartLink href={waHref(site.whatsapp.digits)} external className={`${linkClass} whitespace-nowrap`}>
+                    {site.whatsapp.label} {site.whatsapp.display}
+                  </SmartLink>
+                </li>
+                <li>
+                  <SmartLink href={mailHref(site.email)} className={`${linkClass} whitespace-nowrap`}>
+                    {site.email}
+                  </SmartLink>
+                </li>
+              </ul>
+              <ul className="mt-5 flex flex-col gap-1 text-mock text-muted-foreground">
+                {site.hours.map((h) => (
+                  <li key={h.days}>
+                    {h.days} {h.time}
+                  </li>
+                ))}
+                {site.offices.map((o) => (
+                  <li key={o.city}>
+                    {o.city}, {o.region}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
         </div>
 
-        {/* Contact: every number, labelled */}
-        <div className="mt-16 grid grid-cols-1 gap-10 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-3">
-            <h2 className="text-small font-medium text-foreground">{footer.columns.contact}</h2>
-          </div>
-          <ul className="flex flex-col gap-2.5 lg:col-span-3">
-            {site.phones.map((p) => (
-              <li key={p.e164}>
-                <SmartLink href={telHref(p.e164)} className={linkClass}>
-                  <span className="text-foreground">{p.label}</span> {p.display}
-                </SmartLink>
-              </li>
-            ))}
-            <li>
-              <SmartLink href={waHref(site.whatsapp.digits)} external className={linkClass}>
-                <span className="text-foreground">{site.whatsapp.label}</span> {site.whatsapp.display}
-              </SmartLink>
-            </li>
-            <li>
-              <SmartLink href={mailHref(site.email)} className={linkClass}>
-                {site.email}
-              </SmartLink>
-            </li>
-          </ul>
-          <div className="lg:col-span-3">
-            <h3 className="text-small text-foreground">{footer.hoursLabel}</h3>
-            <ul className="mt-2.5 flex flex-col gap-1.5 text-small text-muted-foreground">
-              {site.hours.map((h) => (
-                <li key={h.days}>
-                  {h.days} <span className="tabular-nums">{h.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-3">
-            <h3 className="text-small text-foreground">{footer.officesLabel}</h3>
-            <ul className="mt-2.5 flex flex-col gap-1.5 text-small text-muted-foreground">
-              {site.offices.map((o) => (
-                <li key={o.city}>
-                  {o.city}, {o.region}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-label text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
           {footer.legal.length > 0 ? (
             <ul className="flex gap-5">
@@ -134,7 +149,7 @@ export function SiteFooter() {
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-small font-medium text-foreground">{title}</h2>
+      <h2 className={titleClass}>{title}</h2>
       <ul className="mt-4 flex flex-col gap-2.5">{children}</ul>
     </div>
   );

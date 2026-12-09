@@ -1,8 +1,10 @@
 import {
+  Activity,
   ArrowLeftRight,
   AudioLines,
   AudioWaveform,
   Boxes,
+  Briefcase,
   Building2,
   Cable,
   CalendarCheck,
@@ -32,6 +34,7 @@ import {
   Signal,
   Sparkles,
   Stethoscope,
+  Umbrella,
   UserRound,
   Volume2,
   Waypoints,
@@ -85,6 +88,9 @@ export const icons = {
   clinic: Stethoscope,
   retail: ShoppingBag,
   government: Building2,
+  insurance: Umbrella,
+  agency: Briefcase,
+  observe: Activity,
 } satisfies Record<string, LucideIcon>;
 
 export type IconKey = keyof typeof icons;

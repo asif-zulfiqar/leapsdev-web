@@ -5,9 +5,9 @@ import { Hero } from "@/components/sections/hero";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { Industries } from "@/components/sections/industries";
 import { OnPrem } from "@/components/sections/on-prem";
-import { OurStack } from "@/components/sections/our-stack";
-import { ProductsOverview } from "@/components/sections/products-overview";
-import { ServicesDirectory } from "@/components/sections/services-directory";
+import { Products } from "@/components/sections/products";
+import { Services } from "@/components/sections/services";
+import { VoiceStack } from "@/components/sections/voice-stack";
 import { home } from "@/content/home";
 
 export const metadata: Metadata = {
@@ -21,9 +21,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <OurStack />
-      <ProductsOverview />
-      <ServicesDirectory />
+      <VoiceStack />
+      <Products />
+      <Services />
       <OnPrem />
       <Industries />
       <HowWeWork />

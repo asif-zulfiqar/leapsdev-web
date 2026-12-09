@@ -12,6 +12,7 @@ export const industriesCopy: IndustriesCopy = {
 export const industries: Industry[] = [
   {
     slug: "call-centers",
+    icon: "headset",
     name: "Call centers & BPOs",
     line: "Overflow, after-hours and first-line calls, handed to advisors when it matters.",
     summary:
@@ -32,6 +33,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "banking",
+    icon: "bank",
     name: "Banking",
     line: "Card services, balance enquiries and payment reminders, with verification in the flow.",
     summary:
@@ -51,6 +53,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "insurance",
+    icon: "insurance",
     name: "Insurance",
     line: "Claims intake, policy questions and renewal reminders, handled on the phone.",
     summary: "Voice agents that open claims, answer policy questions and chase renewals, inside your own systems.",
@@ -69,6 +72,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "healthcare",
+    icon: "clinic",
     name: "Healthcare",
     line: "Appointments, reminders and patient enquiries, with patient data kept in-house.",
     summary: "Voice agents for scheduling and patient calls, deployed where patient data is allowed to live.",
@@ -87,6 +91,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "agencies",
+    icon: "agency",
     name: "Agencies",
     line: "Voice AI you sell to your clients under your own brand.",
     summary: "Build and sell voice agents to your clients under your own brand, on a stack you don't have to maintain.",

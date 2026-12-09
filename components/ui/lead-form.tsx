@@ -2,7 +2,7 @@
 
 import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { SmartLink } from "@/components/ui/smart-link";
 import { forms } from "@/content/forms";
 import type { FormCopy, FormField } from "@/content/types";
@@ -109,9 +109,11 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
         ref={successRef}
         role="status"
         tabIndex={-1}
-        className={cn("flex min-h-56 flex-col items-start justify-center gap-4 py-8 outline-none", className)}
+        className={cn("flex min-h-64 flex-col items-center justify-center gap-4 py-10 text-center outline-none", className)}
       >
-        <CircleCheck aria-hidden className="size-6 text-brand-300" strokeWidth={1.75} />
+        <span className="grid size-14 place-items-center rounded-full bg-brand-600/20 text-brand-300 shadow-[0_0_40px_-8px_var(--color-brand-600)]">
+          <CircleCheck aria-hidden className="size-7" strokeWidth={1.75} />
+        </span>
         <p className="max-w-md font-display text-h3 text-foreground">
           {fill(copy.successMessage, { name: sentName, product: product ?? "" })}
         </p>
@@ -125,14 +127,14 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
 
   return (
     <form ref={formRef} noValidate aria-busy={sending} onSubmit={onSubmit} className={cn("[color-scheme:dark]", className)}>
-      <p aria-hidden className="mb-6 text-label text-muted-foreground">
+      <p aria-hidden className="mb-5 text-mock text-muted-foreground">
         <span className="text-brand-300">*</span> {copy.requiredHint}
       </p>
 
       {/* Web3Forms honeypot: invisible to people, bots tick it. */}
       <input ref={botRef} type="checkbox" name="botcheck" tabIndex={-1} aria-hidden className="hidden" />
 
-      <div className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
         {copy.fields.map((f) => (
           <Field
             key={f.name}
@@ -146,15 +148,19 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <Button type="submit" size="lg" disabled={sending} className="w-full disabled:cursor-wait sm:w-auto">
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <ShimmerButton
+          type="submit"
+          disabled={sending}
+          className="h-12 w-full px-7 text-body disabled:cursor-wait disabled:opacity-85 sm:w-auto"
+        >
           {sending ? <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" /> : null}
           {sending ? copy.sendingLabel : copy.submitLabel}
-        </Button>
+        </ShimmerButton>
         {copy.alt ? (
-          <p className="text-small text-muted-foreground">
+          <p className="text-center text-small text-muted-foreground sm:text-left">
             {copy.alt.prompt}{" "}
-            <SmartLink href={copy.alt.href} external={copy.alt.external} className="text-foreground underline underline-offset-4 hover:text-link">
+            <SmartLink href={copy.alt.href} external={copy.alt.external} className="font-medium text-link underline-offset-4 hover:underline">
               {copy.alt.label}
             </SmartLink>
           </p>
@@ -163,7 +169,7 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
 
       <div role="status" className="empty:hidden">
         {failure ? (
-          <p className="mt-6 flex items-start gap-2.5 border-l-2 border-danger pl-3.5 text-small text-foreground">
+          <p className="mt-5 flex items-start gap-2.5 rounded-control border border-[color-mix(in_oklab,var(--color-danger)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-danger)_10%,transparent)] p-3.5 text-small text-foreground">
             <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />
             <span>
               {failure}{" "}
@@ -177,7 +183,7 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
             </span>
           </p>
         ) : summary ? (
-          <p className="mt-6 flex items-start gap-2 text-small text-foreground">
+          <p className="mt-5 flex items-start gap-2 text-small text-foreground">
             <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />
             {summary}
           </p>
@@ -188,7 +194,7 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
 }
 
 const controlClass =
-  "w-full rounded-control border border-input bg-ink-900 px-3.5 text-small text-foreground transition-[border-color] placeholder:text-muted-foreground/70 hover:border-border-strong focus-visible:border-brand-300 aria-invalid:border-danger";
+  "w-full rounded-control border border-input bg-ink-950/60 px-4 text-small text-foreground transition-[border-color,background-color] placeholder:text-muted-foreground/70 hover:border-white/25 focus-visible:border-brand-300 aria-invalid:border-[color-mix(in_oklab,var(--color-danger)_75%,var(--color-white))]";
 
 function Field({
   field,
@@ -233,14 +239,14 @@ function Field({
           rows={4}
           placeholder={field.placeholder}
           onChange={(e) => onChange(e.target.value)}
-          className={cn(controlClass, "min-h-28 resize-y py-3 leading-relaxed")}
+          className={cn(controlClass, "min-h-32 resize-y py-3 leading-relaxed")}
         />
       ) : field.type === "select" ? (
         <div className="relative">
           <select
             {...common}
             onChange={(e) => onChange(e.target.value)}
-            className={cn(controlClass, "h-11 appearance-none pr-10", !value && "text-muted-foreground")}
+            className={cn(controlClass, "h-12 appearance-none pr-10", !value && "text-muted-foreground")}
           >
             <option value="" disabled>
               {placeholder}
@@ -260,12 +266,12 @@ function Field({
           inputMode={field.type === "tel" ? "tel" : undefined}
           placeholder={field.placeholder}
           onChange={(e) => onChange(e.target.value)}
-          className={cn(controlClass, "h-11")}
+          className={cn(controlClass, "h-12")}
         />
       )}
 
       {error ? (
-        <p id={errorId} className="text-label text-[color-mix(in_oklab,var(--color-danger)_60%,var(--color-white))]">
+        <p id={errorId} className="text-mock text-[color-mix(in_oklab,var(--color-danger)_65%,var(--color-white))]">
           {error}
         </p>
       ) : null}

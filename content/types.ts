@@ -3,6 +3,8 @@
    files; components only render it. An empty array hides its section.
    ======================================================================== */
 
+import type { IconKey } from "@/lib/icons";
+
 export type Link = { label: string; href: string; external?: boolean };
 export type Cta = Link & { variant?: "primary" | "secondary" | "link" };
 
@@ -25,6 +27,87 @@ export type Site = {
 };
 
 export type Seo = { title: string; description: string };
+
+/* ---------------------------------------------------------------------------
+   Mockup data (sample UI only, never presented as clients)
+   ------------------------------------------------------------------------ */
+export type CallLine = {
+  speaker: "agent" | "caller";
+  text: string;
+  /** Extra pause before this line, on top of the default typing rhythm. */
+  pauseMs?: number;
+  /** Checklist item ids completed once this line has played. */
+  ticks?: string[];
+};
+
+export type CallScript = {
+  id: string;
+  direction: "inbound" | "outbound";
+  /** phone: use the fictional 555-01xx range. */
+  contact: { name: string; phone: string; context: string };
+  checklistTitle: string;
+  checklist: { id: string; label: string }[];
+  lines: CallLine[];
+  outcome: { label: string; detail: string };
+};
+
+/** Labels inside the call UI (the hero orb's live caption). */
+export type CallUi = {
+  connecting: string;
+  live: string;
+  ended: string;
+  agent: string;
+  calling: string;
+  answering: string;
+  recording: string;
+  transcribing: string;
+};
+
+export type FlowVisual = { kind: "flow"; nodes: { label: string; icon: IconKey }[] };
+export type ConnectVisual = { kind: "connect"; center: string; tools: { name: string; icon: IconKey }[] };
+/** A dashed boundary (a network, a cloud) with the stack's parts inside it. */
+export type BoundaryVisual = { kind: "boundary"; label: string; parts: string[]; badge?: string };
+
+/** Mini visual in a services bento cell. */
+export type ServiceVisual =
+  | FlowVisual
+  | ConnectVisual
+  | BoundaryVisual
+  | { kind: "calls"; rows: { label: string; direction: "in" | "out" | "test"; status: string }[] }
+  | { kind: "models"; rows: { name: string; tag: string }[] }
+  | { kind: "stream"; from: string; via: string; to: string; tags: string[] };
+
+/** Visual inside each "How we work" step panel. */
+export type HowVisual =
+  | { kind: "brief"; title: string; slot: string; confirm: string }
+  | FlowVisual
+  | ConnectVisual
+  | { kind: "monitor"; title: string; rows: { name: string; status: string }[]; trendLabel: string };
+
+/** Mockup in each product bento cell: enterprise voice AI UI, sample data only. */
+export type ProductMockup =
+  | {
+      kind: "builder"; // Opsode: agent builder with bring-your-own providers
+      title: string;
+      providers: { layer: string; value: string }[];
+      modes: string[];
+      deploy: string[];
+    }
+  | {
+      kind: "dashboard"; // On-Prem: agents running inside the client's data center
+      title: string;
+      location: string;
+      rows: { name: string; status: string }[];
+    }
+  | {
+      kind: "qa"; // Observe: call QA scorecard
+      title: string;
+      call: string;
+      checks: { label: string; pass: boolean }[];
+      verdict: string;
+    }
+  | { kind: "brands"; title: string; brands: string[]; poweredBy: string } // White-label
+  | ConnectVisual; // Inference: one API → the models
 
 /** Small interface strings used by shared components. */
 export type UiCopy = {
@@ -75,8 +158,11 @@ export type Product = {
   ctas: Cta[];
   /** Real product screenshot. Leave undefined to show an empty browser frame. */
   screenshot?: { src: string; alt: string; width: number; height: number };
-  /** Text in the empty frame's address bar. */
+  /** Text in the frame's address bar (only shown with a real screenshot). */
   frameLabel?: string;
+  icon: IconKey;
+  /** Shown in the bento cell when there is no real screenshot. */
+  mockup: ProductMockup;
   seo: Seo;
 };
 
@@ -91,7 +177,7 @@ export type ProductsCopy = {
 /* ---------------------------------------------------------------------------
    Services (content/services.ts)
    ------------------------------------------------------------------------ */
-export type ServiceGroup = { id: string; name: string; line: string };
+export type ServiceGroup = { id: string; name: string; line: string; icon: IconKey; visual: ServiceVisual };
 
 export type Service = {
   slug: string;
@@ -121,6 +207,7 @@ export type ServicesCopy = {
 export type Industry = {
   slug: string;
   name: string;
+  icon: IconKey;
   /** One line for the homepage list and menus. */
   line: string;
   summary: string;
@@ -141,10 +228,11 @@ export type IndustriesCopy = {
 /* ---------------------------------------------------------------------------
    Homepage (content/home.ts)
    ------------------------------------------------------------------------ */
-export type SectionCopy = { id: string; title: string; lede?: string };
+export type SectionCopy = { id: string; eyebrow: string; title: string; lede?: string };
 
 export type StackLayer = {
   id: string;
+  icon: IconKey;
   name: string;
   /** Short token for the hero strip (mono). */
   token: string;
@@ -152,31 +240,55 @@ export type StackLayer = {
   tech: string[];
 };
 
-export type Step = { title: string; body: string };
+export type Step = { title: string; body: string; visual: HowVisual };
 
 export type HomeContent = {
   seo: Seo;
+  ui: { call: CallUi };
   hero: {
-    label: string;
+    /** Shiny pill above the H1. */
+    eyebrow: Link;
     title: [string, string]; // two lines of the H1
     lede: string;
     ctas: [Cta, Cta];
     stripLabel: string; // aria-label of the stack strip
+    /** Script that drives the voice orb and its live caption. */
+    call: CallScript;
+    /** Chips orbiting the orb: the layers of the stack. */
+    chips: { label: string; icon: IconKey }[];
   };
   stack: SectionCopy & {
+    inLabel: string;
+    outLabel: string;
+    /** Label on the bracket that spans every layer. */
+    bracket: string;
     columns: { layer: string; build: string; tech: string };
     layers: StackLayer[];
   };
   products: SectionCopy & { comingSoonTitle: string };
   services: SectionCopy & { all: Cta };
   onPrem: SectionCopy & {
-    points: { title: string; body: string }[];
-    table: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] };
+    points: { title: string; body: string; icon: IconKey }[];
+    /** Deployment options: each drawn as the stack inside its boundary, with the comparison facts. */
+    options: {
+      id: string;
+      icon: IconKey;
+      name: string;
+      boundary: string;
+      yours: boolean;
+      facts: { label: string; value: string }[];
+    }[];
+    /** Components drawn inside every boundary. */
+    parts: string[];
     cta: Cta;
   };
-  industries: SectionCopy;
+  industries: SectionCopy & { viewLabel: string };
   how: SectionCopy & { steps: Step[]; note: string };
-  faq: SectionCopy & { items: { question: string; answer: string }[] };
+  faq: SectionCopy & {
+    items: { question: string; answer: string }[];
+    /** Side panel next to the accordion. */
+    help: { title: string; body: string; cta: Cta };
+  };
   contact: SectionCopy & {
     detailsTitle: string;
     emailLabel: string;
