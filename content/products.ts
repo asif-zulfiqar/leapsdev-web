@@ -38,12 +38,11 @@ export const products: Product[] = [
       { label: "Try the demo", href: "https://www.opsode.com/demo", external: true, variant: "secondary" },
     ],
     // Set to { src: "/images/opsode.png", alt: "…", width, height } once the real product screenshot is in
-    // place: it then replaces the mockup in the products bento.
+    // place: it then replaces the agent-builder mockup in the homepage's tilted frame.
     screenshot: undefined,
     frameLabel: "opsode.com",
     icon: "agents",
     mockup: {
-      kind: "builder",
       title: "Agent providers",
       providers: [
         { layer: "Speech-to-text", value: "Your provider" },
@@ -75,16 +74,6 @@ export const products: Product[] = [
     audience: ["Call centers and BPOs", "Banks", "Insurance companies"],
     ctas: [],
     icon: "server",
-    mockup: {
-      kind: "dashboard",
-      title: "Voice agents",
-      location: "Your data center",
-      rows: [
-        { name: "Card services · Inbound", status: "Running" },
-        { name: "Collections · Outbound", status: "Running" },
-        { name: "Claims intake · Inbound", status: "Paused" },
-      ],
-    },
     seo: {
       title: "LeapsDev On-Prem | On-premises voice AI dashboard | LeapsDev",
       description:
@@ -108,18 +97,6 @@ export const products: Product[] = [
     audience: ["Teams running voice agents in production", "QA and operations teams", "Contact centers"],
     ctas: [],
     icon: "observe",
-    mockup: {
-      kind: "qa",
-      title: "Call QA",
-      call: "Inbound · Card services",
-      checks: [
-        { label: "Caller verified before account details", pass: true },
-        { label: "Required disclosure read", pass: true },
-        { label: "Transfer offered when asked", pass: true },
-        { label: "Response time within target", pass: false },
-      ],
-      verdict: "Flagged for review",
-    },
     seo: {
       title: "LeapsDev Observe | Voice agent testing and monitoring | LeapsDev",
       description:
@@ -140,12 +117,6 @@ export const products: Product[] = [
     audience: ["Agencies", "Consultancies", "Resellers"],
     ctas: [],
     icon: "agency",
-    mockup: {
-      kind: "brands",
-      title: "Client workspaces",
-      brands: ["Your agency", "Client workspace", "Client workspace"],
-      poweredBy: "Runs on the LeapsDev stack",
-    },
     seo: {
       title: "LeapsDev White-label | Voice AI platform for agencies | LeapsDev",
       description:
@@ -167,17 +138,6 @@ export const products: Product[] = [
     audience: ["Developers building voice agents", "Platforms adding voice", "Teams replacing several providers"],
     ctas: [],
     icon: "api",
-    mockup: {
-      kind: "connect",
-      center: "One API",
-      tools: [
-        { name: "LLM", icon: "llm" },
-        { name: "Speech-to-text", icon: "stt" },
-        { name: "Text-to-speech", icon: "tts" },
-        { name: "VAD + noise", icon: "noise" },
-        { name: "WebRTC", icon: "transport" },
-      ],
-    },
     seo: {
       title: "LeapsDev Inference | One API for voice AI | LeapsDev",
       description:

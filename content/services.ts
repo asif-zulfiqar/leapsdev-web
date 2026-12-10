@@ -22,77 +22,42 @@ export const serviceGroups: ServiceGroup[] = [
     name: "Voice AI Agents",
     line: "Inbound and outbound agents, tested against your call flows.",
     icon: "agents",
-    visual: {
-      kind: "calls",
-      rows: [
-        { label: "Inbound · Card services", direction: "in", status: "Live" },
-        { label: "Outbound · Payment reminder", direction: "out", status: "Calling" },
-        { label: "Test suite · Verification flow", direction: "test", status: "Passed" },
-      ],
-    },
+    image: { src: "/images/services/agents", alt: "Contact center agent wearing a headset at a desk" },
   },
   {
     id: "on-premises",
     name: "On-Premises",
     line: "The full stack on your servers or in your cloud account.",
     icon: "server",
-    visual: {
-      kind: "boundary",
-      label: "Your network",
-      parts: ["Speech-to-text", "LLM", "Text-to-speech", "Media server"],
-      badge: "Air-gapped option",
-    },
+    image: { src: "/images/services/on-premises", alt: "Close-up of server racks with network cables" },
   },
   {
     id: "speech-ai",
     name: "Speech & AI Engineering",
     line: "Speech and language tuned to your callers and your domain.",
     icon: "models",
-    visual: {
-      kind: "models",
-      rows: [
-        { name: "Speech-to-text", tag: "Custom" },
-        { name: "Text-to-speech", tag: "Fine-tuned" },
-        { name: "Noise cancellation", tag: "Trained" },
-        { name: "LLM", tag: "Fine-tuned" },
-      ],
-    },
+    image: { src: "/images/services/speech", alt: "Studio microphone in a recording room" },
   },
   {
     id: "real-time",
     name: "Real-Time Engineering",
     line: "Low-latency audio for browsers, apps and phone lines.",
     icon: "realtime",
-    visual: { kind: "stream", from: "Caller", via: "Media server", to: "Agent", tags: ["WebRTC", "SIP", "LiveKit"] },
+    image: { src: "/images/services/real-time", alt: "Fiber optic network cables plugged into a switch" },
   },
   {
     id: "telephony",
     name: "Telephony & Integration",
     line: "Agents wired into the phone lines and systems you run.",
     icon: "telephony",
-    visual: {
-      kind: "connect",
-      center: "Voice agent",
-      tools: [
-        { name: "SIP trunk", icon: "sip" },
-        { name: "Dialer", icon: "dialer" },
-        { name: "CRM", icon: "crm" },
-      ],
-    },
+    image: { src: "/images/services/telephony", alt: "Office desk phone and headset" },
   },
   {
     id: "migration",
     name: "Migration",
     line: "Change platforms without dropping calls.",
     icon: "migration",
-    visual: {
-      kind: "flow",
-      nodes: [
-        { label: "Current platform", icon: "server" },
-        { label: "Side by side", icon: "migration" },
-        { label: "New stack", icon: "rocket" },
-      ],
-    },
+    image: { src: "/images/services/migration", alt: "Engineer working in a data center aisle" },
   },
 ];
 

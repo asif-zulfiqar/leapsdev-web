@@ -1,73 +1,71 @@
-import { Boundary } from "@/components/mockups/service-visuals";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
-import { MagicCard } from "@/components/ui/magic-card";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Photo } from "@/components/ui/photo";
 import { home } from "@/content/home";
 
 const copy = home.onPrem;
-const FEATURED = "on-prem";
 
 /**
- * Three deployment options, each drawn as the same stack inside a different boundary (ours vs.
- * the client's own) with the facts that differ, then the three commitments that hold for all of them.
- * No certifications or compliance badges (BRIEF §1).
+ * Full-bleed photo section: a server room under a dark ink gradient, the claim and three points on top,
+ * then the three deployment options as one slim ruled row. No certifications or badges (BRIEF §1).
  */
 export function OnPrem() {
-  if (copy.options.length === 0) return null;
   const titleId = `${copy.id}-title`;
 
   return (
-    <section id={copy.id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-x-clip">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:70%_40%]" />
+    <section id={copy.id} data-tone="dark" aria-labelledby={titleId} className="cv-auto relative isolate overflow-hidden">
+      <Photo image={copy.image} sizes="100vw" className="absolute inset-0 -z-20 size-full" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-ink-950)_0%,color-mix(in_oklab,var(--color-ink-950)_88%,transparent)_45%,color-mix(in_oklab,var(--color-ink-950)_55%,transparent)_100%)]"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-ink-950 via-transparent to-ink-950" />
+
       <Container className="py-section">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading id={titleId} eyebrow={copy.eyebrow} title={copy.title} lede={copy.lede} />
-          <CtaLink cta={copy.cta} className="shrink-0 self-start text-small font-semibold lg:self-end" />
+        <div className="max-w-2xl">
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
+          <h2 id={titleId} className="mt-4 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.03em] text-foreground">
+            {copy.title}
+          </h2>
+          {copy.lede ? <p className="mt-5 max-w-prose text-lede text-foreground/80">{copy.lede}</p> : null}
+
+          <ul className="mt-10 flex flex-col gap-5">
+            {copy.points.map((p) => (
+              <li key={p.title} className="flex items-start gap-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-brand-300/40 bg-ink-950/60 text-brand-300 backdrop-blur-sm">
+                  <Icon name={p.icon} className="size-[18px]" />
+                </span>
+                <span>
+                  <span className="block text-body font-semibold text-foreground">{p.title}</span>
+                  <span className="mt-0.5 block text-small text-foreground/70">{p.body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-3 lg:gap-5">
+        {/* The three deployment options, as one slim row */}
+        <dl className="mt-16 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 bg-ink-950/55 backdrop-blur-md sm:mt-20 md:grid-cols-3 md:divide-x md:divide-y-0">
           {copy.options.map((o) => (
-            <li key={o.id} className="relative min-w-0 rounded-frame">
-              <MagicCard className="glass-surface h-full rounded-frame" gradientSize={300}>
-                <div className="flex h-full flex-col p-5 sm:p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-control border border-brand-600/40 bg-brand-600/15 text-brand-300">
-                      <Icon name={o.icon} className="size-[18px]" />
-                    </span>
-                    <h3 className="text-h3 text-foreground">{o.name}</h3>
-                  </div>
-                  <dl className="mt-5 flex flex-col divide-y divide-white/[0.07] border-y border-white/[0.07] text-small">
-                    {o.facts.map((f) => (
-                      <div key={f.label} className="flex justify-between gap-4 py-2.5">
-                        <dt className="text-muted-foreground">{f.label}</dt>
-                        <dd className="text-right font-medium text-foreground">{f.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <Boundary label={o.boundary} parts={copy.parts} yours={o.yours} className="mt-auto pt-6" />
-                </div>
-              </MagicCard>
-              {o.id === FEATURED ? <BorderBeam size={200} duration={10} borderWidth={1.5} /> : null}
-            </li>
+            <div key={o.id} className="flex flex-col gap-3 p-5 sm:p-6">
+              <dt className="flex items-center gap-2.5 font-display text-h3 text-foreground">
+                <Icon name={o.icon} className="size-5 text-brand-300" />
+                {o.name}
+              </dt>
+              <dd className="flex flex-col gap-1 text-small">
+                {o.facts.map((f) => (
+                  <span key={f.label} className="flex justify-between gap-4">
+                    <span className="text-foreground/60">{f.label}</span>
+                    <span className="text-right font-medium text-foreground">{f.value}</span>
+                  </span>
+                ))}
+              </dd>
+            </div>
           ))}
-        </ul>
-
-        <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-white/10 pt-10 sm:mt-12 md:grid-cols-3">
-          {copy.points.map((p) => (
-            <li key={p.title} className="flex items-start gap-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full border border-brand-300/40 bg-brand-600/15 text-brand-300 shadow-[0_0_28px_-10px_var(--color-brand-600)]">
-                <Icon name={p.icon} className="size-[18px]" />
-              </span>
-              <div>
-                <h3 className="text-body font-semibold text-foreground">{p.title}</h3>
-                <p className="mt-1 text-small text-muted-foreground">{p.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        </dl>
+        <CtaLink cta={copy.cta} className="mt-8 text-small font-semibold" />
       </Container>
     </section>
   );

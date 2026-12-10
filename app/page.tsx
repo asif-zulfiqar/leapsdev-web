@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { ComingSoon } from "@/components/sections/coming-soon";
 import { ContactSection } from "@/components/sections/contact-section";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { Industries } from "@/components/sections/industries";
 import { OnPrem } from "@/components/sections/on-prem";
-import { Products } from "@/components/sections/products";
-import { Services } from "@/components/sections/services";
-import { VoiceStack } from "@/components/sections/voice-stack";
+import { Opsode } from "@/components/sections/opsode";
+import { ServicesIndex } from "@/components/sections/services-index";
+import { Stack3D } from "@/components/sections/stack-3d";
+import { Statement } from "@/components/sections/statement";
+import { TechStrip } from "@/components/sections/tech-strip";
 import { home } from "@/content/home";
 
 export const metadata: Metadata = {
@@ -16,17 +19,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Homepage order: BRIEF §4. Header and footer come from the root layout. */
+/**
+ * Homepage (BRIEF §4), one visual device per section, alternating backgrounds:
+ * dark · band · dark · light · dark · light · photo · dark · light · teal · dark · light.
+ */
 export default function Home() {
   return (
     <>
       <Hero />
-      <VoiceStack />
-      <Products />
-      <Services />
+      <TechStrip />
+      <Stack3D />
+      <Opsode />
+      <ComingSoon />
+      <ServicesIndex />
       <OnPrem />
       <Industries />
       <HowWeWork />
+      <Statement />
       <Faq />
       <ContactSection />
     </>

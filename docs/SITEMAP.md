@@ -30,7 +30,6 @@ Industries		Agencies	/industries/agencies
 Resources		Case Studies	/case-studies	Later
 Resources		Blog	/blog	Later
 Company		About Us	/about	
-Company		Careers	/careers	
 Company		Contact	/contact
 
 ------------------------

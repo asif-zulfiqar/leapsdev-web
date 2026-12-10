@@ -126,9 +126,9 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
   const summary = !failure && submitted && Object.keys(errors).length > 0 ? copy.errors.summary : "";
 
   return (
-    <form ref={formRef} noValidate aria-busy={sending} onSubmit={onSubmit} className={cn("[color-scheme:dark]", className)}>
+    <form ref={formRef} noValidate aria-busy={sending} onSubmit={onSubmit} className={className}>
       <p aria-hidden className="mb-5 text-mock text-muted-foreground">
-        <span className="text-brand-300">*</span> {copy.requiredHint}
+        <span className="text-link">*</span> {copy.requiredHint}
       </p>
 
       {/* Web3Forms honeypot: invisible to people, bots tick it. */}
@@ -194,7 +194,7 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
 }
 
 const controlClass =
-  "w-full rounded-control border border-input bg-ink-950/60 px-4 text-small text-foreground transition-[border-color,background-color] placeholder:text-muted-foreground/70 hover:border-white/25 focus-visible:border-brand-300 aria-invalid:border-[color-mix(in_oklab,var(--color-danger)_75%,var(--color-white))]";
+  "w-full rounded-control border border-input bg-background px-4 text-small text-foreground transition-[border-color,background-color] placeholder:text-muted-foreground/70 hover:border-foreground/30 focus-visible:border-ring aria-invalid:border-destructive";
 
 function Field({
   field,
@@ -227,7 +227,7 @@ function Field({
       <label htmlFor={id} className="text-small font-medium text-foreground">
         {field.label}
         {field.required ? (
-          <span aria-hidden className="ml-0.5 text-brand-300">
+          <span aria-hidden className="ml-0.5 text-link">
             *
           </span>
         ) : null}
@@ -252,7 +252,7 @@ function Field({
               {placeholder}
             </option>
             {(field.options ?? []).map((o) => (
-              <option key={o} value={o} className="bg-ink-950 text-foreground">
+              <option key={o} value={o} className="bg-background text-foreground">
                 {o}
               </option>
             ))}
@@ -271,7 +271,7 @@ function Field({
       )}
 
       {error ? (
-        <p id={errorId} className="text-mock text-[color-mix(in_oklab,var(--color-danger)_65%,var(--color-white))]">
+        <p id={errorId} className="text-mock text-destructive">
           {error}
         </p>
       ) : null}
