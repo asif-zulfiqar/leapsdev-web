@@ -113,7 +113,15 @@ export type ProductsCopy = {
 /* ---------------------------------------------------------------------------
    Services (content/services.ts)
    ------------------------------------------------------------------------ */
-export type ServiceGroup = { id: string; name: string; line: string; icon: IconKey; image: Photo };
+export type ServiceGroup = {
+  id: string;
+  name: string;
+  line: string;
+  icon: IconKey;
+  image: Photo;
+  /** Product slugs shown as "related products" on every service page in the group. */
+  products: string[];
+};
 
 export type Service = {
   slug: string;
@@ -124,17 +132,32 @@ export type Service = {
   /** Page hero sentence. */
   summary: string;
   points: string[];
+  /** 4–6 steps, shown as a numbered strip. */
+  process: { title: string; body: string }[];
+  /** 3–4 audiences. */
+  forWho: { title: string; body: string }[];
+  /** 3–4 questions. */
+  faq: { q: string; a: string }[];
+  /** Related service slugs. */
+  related: string[];
   seo: Seo;
 };
 
 export type ServicesCopy = {
   seo: Seo;
+  eyebrow: string;
   title: string;
   lede: string;
+  breadcrumb: string; // "Services"
   pointsTitle: string;
   processTitle: string;
+  forWhoTitle: string;
   relatedTitle: string;
   productsTitle: string;
+  faqTitle: string;
+  heroCtas: [Cta, Cta];
+  closing: { title: string; body: string; ctas: [Cta, Cta] };
+  viewLabel: string;
 };
 
 /* ---------------------------------------------------------------------------

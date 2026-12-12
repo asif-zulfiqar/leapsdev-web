@@ -5,14 +5,14 @@ import { SmartLink } from "@/components/ui/smart-link";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
-import { serviceGroups, servicesInGroup } from "@/content/services";
+import { serviceGroups } from "@/content/services";
 import { footer, site } from "@/content/site";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
 const linkClass = "text-small text-muted-foreground transition-colors hover:text-foreground";
 const titleClass = "font-mono text-eyebrow font-medium text-link uppercase";
 
-/** Mirrors the navbar: Products · Services (by group) · Industries · Company, plus every contact detail. */
+/** Mirrors the navbar: Products · Services (by group) · Industries · Company, plus one short contact line. */
 export function SiteFooter() {
   return (
     <footer data-tone="dark" className="relative isolate overflow-x-clip">
@@ -45,11 +45,11 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.35fr)] lg:gap-x-7">
+          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:gap-x-8">
             <Column title={footer.columns.products}>
               {products.map((p) => (
                 <li key={p.slug}>
-                  <SmartLink href={`/products/${p.slug}`} className={linkClass}>
+                  <SmartLink href={`/products/${p.slug}`} className={`${linkClass} whitespace-nowrap`}>
                     {p.name}
                   </SmartLink>
                 </li>
@@ -57,16 +57,13 @@ export function SiteFooter() {
             </Column>
 
             <Column title={footer.columns.services}>
-              {serviceGroups.map((g) => {
-                const first = servicesInGroup(g.id)[0];
-                return first ? (
-                  <li key={g.id}>
-                    <SmartLink href={`/services/${first.slug}`} className={linkClass}>
-                      {g.name}
-                    </SmartLink>
-                  </li>
-                ) : null;
-              })}
+              {serviceGroups.map((g) => (
+                <li key={g.id}>
+                  <SmartLink href={`/services#${g.id}`} className={linkClass}>
+                    {g.name}
+                  </SmartLink>
+                </li>
+              ))}
             </Column>
 
             <Column title={footer.columns.industries}>
@@ -89,46 +86,21 @@ export function SiteFooter() {
               ))}
             </Column>
 
-            {/* Every number, labelled: full width on phones so nothing breaks */}
-            <div className="col-span-2 sm:col-span-1">
-              <h2 className={titleClass}>{footer.columns.contact}</h2>
-              <ul className="mt-4 flex flex-col gap-2.5">
-                {site.phones.map((p) => (
-                  <li key={p.e164}>
-                    <SmartLink href={telHref(p.e164)} className={`${linkClass} whitespace-nowrap`}>
-                      {p.label} {p.display}
-                    </SmartLink>
-                  </li>
-                ))}
-                <li>
-                  <SmartLink href={waHref(site.whatsapp.digits)} external className={`${linkClass} whitespace-nowrap`}>
-                    {site.whatsapp.label} {site.whatsapp.display}
-                  </SmartLink>
-                </li>
-                <li>
-                  <SmartLink href={mailHref(site.email)} className={`${linkClass} whitespace-nowrap`}>
-                    {site.email}
-                  </SmartLink>
-                </li>
-              </ul>
-              <ul className="mt-5 flex flex-col gap-1 text-mock text-muted-foreground">
-                {site.hours.map((h) => (
-                  <li key={h.days}>
-                    {h.days} {h.time}
-                  </li>
-                ))}
-                {site.offices.map((o) => (
-                  <li key={o.city}>
-                    {o.city}, {o.region}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </nav>
         </div>
 
         <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
+          {/* One short contact line (every number is on /contact) */}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <SmartLink href={mailHref(site.email)} className="hover:text-foreground">
+              {site.email}
+            </SmartLink>
+            <span aria-hidden>·</span>
+            <SmartLink href={telHref(site.phones[0]!.e164)} className="whitespace-nowrap hover:text-foreground">
+              {site.phones[0]!.label} {site.phones[0]!.display}
+            </SmartLink>
+          </p>
           {footer.legal.length > 0 ? (
             <ul className="flex gap-5">
               {footer.legal.map((l) => (

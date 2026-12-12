@@ -21,3 +21,5 @@ next-env.d.ts
 .vercel
 *.pem
 /coverage
+# Original photos for scripts/prepare-images.mjs (only the WebP renditions in public/ ship)
+images-src/

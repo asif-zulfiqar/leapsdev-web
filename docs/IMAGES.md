@@ -2,42 +2,43 @@
 
 Every photo on the site is from **Unsplash**, used under the [Unsplash License](https://unsplash.com/license)
 (free to use, no attribution required; we credit photographers here anyway). Real people and places only:
-natural, candid shots; no posed stock smiles, no close-up portraits, no AI-looking renders, no famous people.
+natural, candid shots; no posed stock smiles, no close-up portraits, no AI-looking renders, no famous people,
+no visible company logos (they would read as clients).
 
-Files are WebP renditions at 800 and 1600 px wide: `public/images/<section>/<name>-800.webp` and `-1600.webp`.
-Download a picked photo with:
+Each slot is two files in `public/images/`: `<slot>-800.webp` and `<slot>-1600.webp`. If a slot has no files,
+the site shows a plain ink placeholder there (components/ui/photo.tsx), never a fake image.
 
-```
-node scripts/fetch-images.mjs download "<images.unsplash.com/photo-… URL>" public/images/<section>/<name>
-```
+## Current photos
 
-Until a file exists, the site renders a plain ink placeholder in its slot (components/ui/photo.tsx), never a fake image.
-
-## Status
-
-| File (public/images/…) | Used in | Subject | Unsplash URL | Photographer |
+| File (public/images/…) | Used in | Subject | Unsplash page | Photographer |
 |---|---|---|---|---|
-| `on-prem/server-room` | On-premises (full bleed) | Server room / data center racks | _pending_ | |
-| `services/agents` | Services index: Voice AI Agents | Contact center agent with headset | _pending_ | |
-| `services/on-premises` | Services index: On-Premises | Server racks with cabling | _pending_ | |
-| `services/speech` | Services index: Speech & AI Engineering | Studio microphone | _pending_ | |
-| `services/real-time` | Services index: Real-Time Engineering | Fiber optic cables / network switch | _pending_ | |
-| `services/telephony` | Services index: Telephony & Integration | Office desk phone / headset | _pending_ | |
-| `services/migration` | Services index: Migration | Engineer in a data center aisle | _pending_ | |
-| `industries/call-centers` | Industries | Call center team at work | _pending_ | |
-| `industries/banking` | Industries | Bank branch interior | _pending_ | |
-| `industries/insurance` | Industries | Office team reviewing documents | _pending_ | |
-| `industries/healthcare` | Industries | Hospital corridor with staff | _pending_ | |
-| `industries/agencies` | Industries | Agency team around a table | _pending_ | |
+| `on-prem/server-room` | On-premises (full bleed) | Data center corridor | https://unsplash.com/photos/a-long-hallway-with-glass-doors-leading-to-another-room-s0XabTAKvak | [Paul Hanaoka](https://unsplash.com/@plhnk) |
+| `services/agents` | Services index: Voice AI Agents | Contact center floor | https://unsplash.com/photos/people-doing-office-works-QBpZGqEMsKg | [Alex Kotliarskyi](https://unsplash.com/@frantic) |
+| `services/on-premises` | Services index: On-Premises | Server rack, green status lights | https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0 | [Domaintechnik](https://unsplash.com/@fslfsl) |
+| `services/speech` | Services index: Speech & AI Engineering | Studio microphone | https://unsplash.com/photos/black-and-silver-microphone-on-black-table-tNbk1kTlSY8 | [Jacob Hodgson](https://unsplash.com/@hodgsons) |
+| `services/real-time` | Services index: Real-Time Engineering | Fiber optic light streaks | https://unsplash.com/photos/white-and-black-digital-wallpaper-Kj2SaNHG-hg | [Christopher Burns](https://unsplash.com/@christopher__burns) |
+| `services/telephony` | Services index: Telephony & Integration | Old telephone switchboard | https://unsplash.com/photos/old-telephone-switchboard-with-many-wires-RtciG_1RdhU | [Dave Meckler](https://unsplash.com/@phosphorvs) |
+| `services/migration` | Services index: Migration | Server room aisle | https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8 | [İsmail Enes Ayhan](https://unsplash.com/@ismailenesayhan) |
+| `industries/call-centers` | Industries | Agent with headset at a contact center desk | https://unsplash.com/photos/man-in-black-and-white-checkered-dress-shirt-using-computer-_XLJy3h77cw | [CDC](https://unsplash.com/@cdc) |
+| `industries/banking` | Industries | Customer at a street ATM | https://unsplash.com/photos/a-person-standing-in-front-of-a-atm-machine-fDoNi9IrBTM | [Julian](https://unsplash.com/@julian21) |
+| `industries/insurance` | Industries | Colleagues reviewing documents | https://unsplash.com/photos/two-colleagues-reviewing-documents-at-an-office-desk-zQXdDfmkevA | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
+| `industries/healthcare` | Industries | Clinic reception with staff | https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-holding-white-printer-paper-xM_1ZYHOc9E | [Cdn Pages](https://unsplash.com/@cdnpagesca) |
+| `industries/agencies` | Industries | Team working on laptops | https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg | [Annie Spratt](https://unsplash.com/@anniespratt) |
 
 `hero-sphere.webp` is not a photo: it is a render of the site's own 3D sphere (scripts/capture-sphere.mjs).
 
-## Why "pending"
+## Replacing a photo
 
-unsplash.com blocks automated browsers (the search page returns "Access Denied" to headless Chrome), and the
-site must not work around that. Two legitimate ways to fill the table:
+**With the API** (`UNSPLASH_ACCESS_KEY` in `.env.local`, free key from https://unsplash.com/developers):
 
-1. **Official Unsplash API**: add `UNSPLASH_ACCESS_KEY` to `.env.local` (free developer key from
-   https://unsplash.com/developers); the fetch script can then search through the API.
-2. **By hand**: pick photos on unsplash.com and send the photo page URLs; each one is downloaded with the
-   command above and recorded in this table.
+1. `node scripts/fetch-images.mjs api-search "server room"` lists results with their image URL.
+2. `node scripts/fetch-images.mjs download <images.unsplash.com URL> public/images/<slot>` writes both sizes.
+3. Update the row above, then `npm run build`.
+
+**By hand:**
+
+1. Download the photo from its unsplash.com page.
+2. Save it as `images-src/<slot>.jpg` (for example `images-src/industries/banking.jpg`). `images-src/` is git-ignored.
+3. Run `node scripts/prepare-images.mjs --force` (it writes both sizes), update the row above, then `npm run build`.
+
+unsplash.com blocks automated browsers, and the site must not work around that: use the API or download by hand.

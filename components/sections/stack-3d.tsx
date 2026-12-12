@@ -26,13 +26,13 @@ export function Stack3D() {
       <Container className="py-section">
         <SectionHeading id={titleId} eyebrow={stack.eyebrow} title={stack.title} lede={stack.lede} />
 
-        <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           {/* The stack: sticky on lg */}
           <div className="lg:sticky lg:top-24 lg:h-[calc(100svh-8rem)] lg:self-start">
             <IsoStack active={active} />
           </div>
 
-          <ol className="flex flex-col lg:py-[18vh]">
+          <ol className="flex flex-col lg:pt-4 lg:pb-[22vh]">
             {stack.layers.map((layer, i) => (
               <LayerText key={layer.id} index={i} active={i === active} onActive={setActive}>
                 <span className="flex items-center gap-3">
@@ -86,7 +86,7 @@ function LayerText({
       ref={ref}
       className={cn(
         "border-t border-white/10 py-10 transition-opacity duration-500 first:border-t-0 lg:py-14",
-        active ? "opacity-100" : "lg:opacity-40",
+        active ? "opacity-100" : "lg:opacity-70",
       )}
     >
       {children}
@@ -114,7 +114,7 @@ function IsoStack({ active }: { active: number }) {
                 "absolute inset-0 rounded-[1.1rem] border transition-[transform,background-color,border-color,box-shadow] duration-500 ease-out-quart",
                 on
                   ? "border-brand-300/80 bg-brand-600/35 shadow-[0_0_60px_-6px_color-mix(in_oklab,var(--color-brand-600)_80%,transparent)]"
-                  : "border-white/15 bg-ink-800/70",
+                  : "border-white/30 bg-ink-800/85",
               )}
               style={{ transform: `translateZ(${z + (on ? 26 : 0)}px)` }}
             >
@@ -123,7 +123,7 @@ function IsoStack({ active }: { active: number }) {
               <span
                 className={cn(
                   "absolute bottom-4 left-4 font-mono text-[13px] font-medium tracking-wide uppercase transition-colors duration-500",
-                  on ? "text-foreground" : "text-muted-foreground",
+                  on ? "text-foreground" : "text-foreground/75",
                 )}
               >
                 {layer.plate}

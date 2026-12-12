@@ -1,5 +1,6 @@
-// Usage: node scripts/capture.mjs <url> <out.png> [--viewport] [--wait=ms]
-// Captures a page at 1440×900 for reference/ (study only; never copy text, images or layouts).
+// Usage: node scripts/capture.mjs <url> <out.png> [--viewport] [--wait=ms] [--width=1440]
+// Captures a page (default 1440×900; --width=375 / 768 for phone and tablet checks). Also used for
+// reference/ screenshots (study only; never copy text, images or layouts).
 // Scrolls the whole page first so lazy-loaded and scroll-reveal sections render, tries to close
 // cookie banners, then takes a full-page screenshot (or just the first viewport with --viewport).
 import { chromium } from "playwright";
@@ -8,16 +9,23 @@ import { dirname } from "node:path";
 
 const [url, out, ...flags] = process.argv.slice(2);
 if (!url || !out) {
-  console.error("Usage: node scripts/capture.mjs <url> <out.png> [--viewport] [--wait=ms]");
+  console.error("Usage: node scripts/capture.mjs <url> <out.png> [--viewport] [--wait=ms] [--width=1440]");
   process.exit(1);
 }
 const viewportOnly = flags.includes("--viewport");
 // Extra settle time for pages that load their content client-side (default 2.5 s).
 const settle = Number(flags.find((f) => f.startsWith("--wait="))?.slice(7) ?? 2500);
+const width = Number(flags.find((f) => f.startsWith("--width="))?.slice(8) ?? 1440);
+const height = width < 640 ? 812 : width < 1024 ? 1024 : 900;
 mkdirSync(dirname(out), { recursive: true });
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({
+  viewport: { width, height },
+  deviceScaleFactor: width < 640 ? 2 : 1,
+  isMobile: width < 1024,
+  hasTouch: width < 1024,
+});
 
 try {
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -45,6 +53,12 @@ try {
     await page.waitForTimeout(1500);
   }
 
+  // Full-page shots include off-screen areas, which content-visibility: auto deliberately skips
+  // painting: render everything for the capture (capture-only; the site itself is unchanged).
+  if (!viewportOnly) {
+    await page.addStyleTag({ content: "*{content-visibility:visible!important}" });
+    await page.waitForTimeout(400);
+  }
   await page.screenshot({ path: out, fullPage: !viewportOnly });
   const title = await page.title();
   const h = await page.evaluate(() => document.documentElement.scrollHeight);

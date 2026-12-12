@@ -67,7 +67,7 @@ export function Opsode() {
               ))}
               <SmartLink
                 href={`/products/${p.slug}`}
-                className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-small font-semibold text-link hover:underline"
+                className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-small font-semibold whitespace-nowrap text-link hover:underline"
               >
                 {productsCopy.viewLabel}
                 <ArrowRight aria-hidden className="size-4" />
