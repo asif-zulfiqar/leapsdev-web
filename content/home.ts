@@ -1,56 +1,12 @@
-import type { CallScript, HomeContent } from "./types";
+import type { HomeContent } from "./types";
 
-/* Homepage copy (BRIEF §4). Products, services and industries come from their own files.
-   Names, numbers and amounts in the call script are sample data, not clients. */
-
-/** Drives the hero orb's live caption: an enterprise banking call. */
-const bankingCall: CallScript = {
-  id: "banking-helpline",
-  direction: "inbound",
-  contact: { name: "Aisha M.", phone: "+1 (305) 555-0128", context: "Inbound · Card services" },
-  checklistTitle: "Card services",
-  checklist: [
-    { id: "verified", label: "Caller verified" },
-    { id: "blocked", label: "Card blocked" },
-    { id: "replacement", label: "New card ordered" },
-  ],
-  lines: [
-    {
-      speaker: "agent",
-      text: "Thank you for calling card services. For your security, can you confirm your date of birth and the last four digits of your card?",
-    },
-    { speaker: "caller", text: "Sure. It's the 14th of March, 1988, and the card ends in 4471." },
-    { speaker: "agent", text: "Thank you, you're verified. How can I help today?", ticks: ["verified"] },
-    { speaker: "caller", text: "I think I lost my debit card this morning. Can you block it?" },
-    { speaker: "agent", text: "I've blocked the card ending in 4471. No new payments can be made with it.", ticks: ["blocked"] },
-    { speaker: "caller", text: "Thanks. Can you send me a new one?" },
-    {
-      speaker: "agent",
-      text: "Done. Your new card will arrive within five working days, and I've logged a case on your account.",
-      ticks: ["replacement"],
-    },
-  ],
-  outcome: { label: "Card blocked · new card ordered", detail: "Case logged on the account" },
-};
+/* Homepage copy (BRIEF §4). Products, services and industries come from their own files. */
 
 export const home: HomeContent = {
   seo: {
     title: "LeapsDev | Voice AI you own. Every layer of it.",
     description:
       "LeapsDev builds the full voice AI stack, from real-time transport to speech and language, and runs it on your terms: cloud, private cloud or on-premises.",
-  },
-
-  ui: {
-    call: {
-      connecting: "Connecting…",
-      live: "Live call",
-      ended: "Call ended",
-      agent: "AI agent",
-      calling: "Calling",
-      answering: "Answering",
-      recording: "Recording",
-      transcribing: "Transcribing live",
-    },
   },
 
   hero: {
@@ -61,14 +17,22 @@ export const home: HomeContent = {
       { label: "Book a demo", href: "/contact", variant: "primary" },
       { label: "Explore products", href: "#products", variant: "secondary" },
     ],
-    stripLabel: "The layers of the voice AI stack",
-    call: bankingCall,
-    chips: [
-      { label: "WebRTC", icon: "transport" },
-      { label: "Speech-to-text", icon: "stt" },
-      { label: "LLM", icon: "llm" },
-      { label: "Text-to-speech", icon: "tts" },
-      { label: "Noise cancellation", icon: "noise" },
+    sphereFallback: {
+      src: "/images/hero-sphere.webp",
+      alt: "",
+      width: 960,
+      height: 960,
+    },
+  },
+
+  techStrip: {
+    label: "Built on and around",
+    items: [
+      { name: "WebRTC", icon: "siWebrtc" },
+      { name: "LiveKit", icon: "siLivekit" },
+      { name: "SIP" },
+      { name: "Asterisk", icon: "siAsterisk" },
+      { name: "FreeSWITCH" },
     ],
   },
 
@@ -86,6 +50,7 @@ export const home: HomeContent = {
         id: "transport",
         icon: "transport",
         name: "Transport",
+        plate: "Transport",
         token: "WebRTC",
         body: "Real-time audio between callers, browsers, apps and agents.",
         tech: ["WebRTC", "LiveKit", "Media servers"],
@@ -94,6 +59,7 @@ export const home: HomeContent = {
         id: "audio",
         icon: "noise",
         name: "Audio",
+        plate: "Audio",
         token: "VAD",
         body: "Voice activity detection decides who is speaking; noise cancellation removes everything else.",
         tech: ["VAD", "Noise cancellation"],
@@ -102,6 +68,7 @@ export const home: HomeContent = {
         id: "stt",
         icon: "stt",
         name: "Speech-to-text",
+        plate: "STT",
         token: "STT",
         body: "Streaming transcription tuned to your vocabulary and your call audio.",
         tech: ["Streaming STT", "Custom STT"],
@@ -110,6 +77,7 @@ export const home: HomeContent = {
         id: "llm",
         icon: "llm",
         name: "Language",
+        plate: "Language",
         token: "LLM",
         body: "Reasoning over the conversation: your rules, your tools, the next action.",
         tech: ["LLM", "Fine-tuning", "Tool calling"],
@@ -118,6 +86,7 @@ export const home: HomeContent = {
         id: "tts",
         icon: "tts",
         name: "Text-to-speech",
+        plate: "TTS",
         token: "TTS",
         body: "Low-latency speech in a voice fitted to your brand.",
         tech: ["Streaming TTS", "Fine-tuning"],
@@ -126,6 +95,7 @@ export const home: HomeContent = {
         id: "telephony",
         icon: "telephony",
         name: "Telephony",
+        plate: "Telephony",
         token: "SIP",
         body: "Phone lines, dialers, contact center platforms and CRMs, where a call turns into work.",
         tech: ["SIP trunks", "Dialers", "CRM"],
@@ -138,7 +108,14 @@ export const home: HomeContent = {
     eyebrow: "Products",
     title: "Products built on our own stack.",
     lede: "What we build for clients, packaged so you can run it yourself.",
-    comingSoonTitle: "Coming next",
+    capabilitiesLabel: "What Opsode does",
+  },
+
+  comingSoon: {
+    id: "coming-soon",
+    eyebrow: "Coming soon",
+    title: "Four more products on the same stack.",
+    lede: "Each one has a waitlist. Join it and we'll email you when it opens.",
   },
 
   services: {
@@ -152,6 +129,7 @@ export const home: HomeContent = {
   onPrem: {
     id: "on-prem",
     eyebrow: "On-premises",
+    image: { src: "/images/on-prem/server-room", alt: "Rows of server racks in a data center" },
     title: "Your calls stay inside your walls.",
     lede: "Some calls can't leave your network. Every layer of our stack can run where you decide.",
     points: [
@@ -216,50 +194,24 @@ export const home: HomeContent = {
       {
         title: "Discovery & architecture",
         body: "We map your call flows, systems and data rules, then decide where each layer runs.",
-        visual: { kind: "brief", title: "Architecture review", slot: "Call flows · systems · data rules", confirm: "Architecture agreed" },
       },
       {
         title: "Proof of concept",
         body: "A working agent on your own scenarios, tested before anything goes live.",
-        visual: {
-          kind: "flow",
-          nodes: [
-            { label: "Prototype", icon: "brief" },
-            { label: "Test calls", icon: "test" },
-            { label: "Sign-off", icon: "resolve" },
-          ],
-        },
       },
       {
         title: "Production rollout",
         body: "Deployed to the cloud, your private cloud or your servers, and connected to telephony and your CRM.",
-        visual: {
-          kind: "connect",
-          center: "Voice agent",
-          tools: [
-            { name: "SIP trunk", icon: "sip" },
-            { name: "Contact center", icon: "headset" },
-            { name: "CRM", icon: "crm" },
-          ],
-        },
       },
       {
         title: "Managed operations & tuning",
         body: "We monitor live calls and keep tuning prompts, models and flows.",
-        visual: {
-          kind: "monitor",
-          title: "Operations",
-          rows: [
-            { name: "Card services · Inbound", status: "Live" },
-            { name: "STT model · Domain terms", status: "Reviewed" },
-            { name: "Call flow · Verification", status: "Improved" },
-          ],
-          trendLabel: "Call quality over time",
-        },
       },
     ],
     note: "Most projects start within 48 hours of the discovery call.",
   },
+
+  statement: { text: "Own every layer · The Frontier AI Company ·" },
 
   faq: {
     id: "faq",

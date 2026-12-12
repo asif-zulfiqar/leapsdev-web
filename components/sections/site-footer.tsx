@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer data-tone="dark" className="relative isolate overflow-x-clip">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_75%]" />
       <Container className="pt-16 pb-10 sm:pt-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,3.25fr)] lg:gap-12">
           <div className="flex flex-col items-start gap-5">
             <Logo imgClassName="h-8" />
             <p className="max-w-[34ch] text-small text-muted-foreground">{footer.blurb}</p>
@@ -45,7 +45,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.35fr)] lg:gap-x-7">
             <Column title={footer.columns.products}>
               {products.map((p) => (
                 <li key={p.slug}>
@@ -142,6 +142,13 @@ export function SiteFooter() {
           ) : null}
         </div>
       </Container>
+
+      {/* The giant wordmark across the bottom, cropped by the page edge */}
+      <div aria-hidden className="pointer-events-none h-[15vw] overflow-hidden select-none">
+        <p className="text-center font-display text-[21vw] leading-[0.8] font-bold tracking-[-0.055em] text-ink-800">
+          {site.name}
+        </p>
+      </div>
     </footer>
   );
 }

@@ -35,6 +35,8 @@ const buttonVariants = cva(
         "icon-lg": "size-12",
       },
     },
+    // Text links never get button padding or height, whatever the size.
+    compoundVariants: [{ variant: "link", class: "h-auto px-0" }],
     defaultVariants: {
       variant: "default",
       size: "default",

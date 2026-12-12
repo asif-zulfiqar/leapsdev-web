@@ -295,10 +295,10 @@
     background-color: var(--background);
     color: var(--foreground);
   }
-  /* Page sections never paint their own background: a colour step at a section edge is a seam.
-     (Mockups, menus and cards with data-tone keep theirs.) */
-  main > section[data-tone],
-  body > footer[data-tone] {
+  /* Dark sections stay transparent so the page's ink and glows run through them. Light ("paper")
+     and colour sections paint their own background: those edges are deliberate, full-width steps. */
+  main > section[data-tone="dark"],
+  body > footer[data-tone="dark"] {
     background-color: transparent;
   }
   h1,
@@ -378,6 +378,28 @@
 @utility bg-dot-grid {
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* Huge outline numerals (How we work). Stroke colour: --outline-color (defaults to the tone's text). */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--outline-color, var(--foreground));
+}
+
+/* Below-the-fold sections: the browser skips their layout and paint until they near the viewport
+   (cuts the main-thread cost of the first render and of the web-font swap). The intrinsic size is a
+   placeholder that the browser replaces with the real size once the section has rendered. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Oversized statement type (marquee band). */
+@utility text-statement {
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,91 +28,27 @@ export type Site = {
 
 export type Seo = { title: string; description: string };
 
-/* ---------------------------------------------------------------------------
-   Mockup data (sample UI only, never presented as clients)
-   ------------------------------------------------------------------------ */
-export type CallLine = {
-  speaker: "agent" | "caller";
-  text: string;
-  /** Extra pause before this line, on top of the default typing rhythm. */
-  pauseMs?: number;
-  /** Checklist item ids completed once this line has played. */
-  ticks?: string[];
-};
-
-export type CallScript = {
-  id: string;
-  direction: "inbound" | "outbound";
-  /** phone: use the fictional 555-01xx range. */
-  contact: { name: string; phone: string; context: string };
-  checklistTitle: string;
-  checklist: { id: string; label: string }[];
-  lines: CallLine[];
-  outcome: { label: string; detail: string };
-};
-
-/** Labels inside the call UI (the hero orb's live caption). */
-export type CallUi = {
-  connecting: string;
-  live: string;
-  ended: string;
-  agent: string;
-  calling: string;
-  answering: string;
-  recording: string;
-  transcribing: string;
-};
-
-export type FlowVisual = { kind: "flow"; nodes: { label: string; icon: IconKey }[] };
-export type ConnectVisual = { kind: "connect"; center: string; tools: { name: string; icon: IconKey }[] };
-/** A dashed boundary (a network, a cloud) with the stack's parts inside it. */
-export type BoundaryVisual = { kind: "boundary"; label: string; parts: string[]; badge?: string };
-
-/** Mini visual in a services bento cell. */
-export type ServiceVisual =
-  | FlowVisual
-  | ConnectVisual
-  | BoundaryVisual
-  | { kind: "calls"; rows: { label: string; direction: "in" | "out" | "test"; status: string }[] }
-  | { kind: "models"; rows: { name: string; tag: string }[] }
-  | { kind: "stream"; from: string; via: string; to: string; tags: string[] };
-
-/** Visual inside each "How we work" step panel. */
-export type HowVisual =
-  | { kind: "brief"; title: string; slot: string; confirm: string }
-  | FlowVisual
-  | ConnectVisual
-  | { kind: "monitor"; title: string; rows: { name: string; status: string }[]; trendLabel: string };
-
-/** Mockup in each product bento cell: enterprise voice AI UI, sample data only. */
-export type ProductMockup =
-  | {
-      kind: "builder"; // Opsode: agent builder with bring-your-own providers
-      title: string;
-      providers: { layer: string; value: string }[];
-      modes: string[];
-      deploy: string[];
-    }
-  | {
-      kind: "dashboard"; // On-Prem: agents running inside the client's data center
-      title: string;
-      location: string;
-      rows: { name: string; status: string }[];
-    }
-  | {
-      kind: "qa"; // Observe: call QA scorecard
-      title: string;
-      call: string;
-      checks: { label: string; pass: boolean }[];
-      verdict: string;
-    }
-  | { kind: "brands"; title: string; brands: string[]; poweredBy: string } // White-label
-  | ConnectVisual; // Inference: one API → the models
-
 /** Small interface strings used by shared components. */
 export type UiCopy = {
   newTab: string; // screen-reader suffix on external links
   breadcrumbLabel: string;
+};
+
+/* ---------------------------------------------------------------------------
+   Media
+   ------------------------------------------------------------------------ */
+/**
+ * A photo in public/images. `src` is the path without the width suffix: the files are
+ * `${src}-800.webp` and `${src}-1600.webp` (see scripts/fetch-images.mjs and docs/IMAGES.md).
+ */
+export type Photo = { src: string; alt: string };
+
+/** The one product-UI mockup on the homepage: Opsode's agent builder (sample UI). */
+export type BuilderMockup = {
+  title: string;
+  providers: { layer: string; value: string }[];
+  modes: string[];
+  deploy: string[];
 };
 
 export type Nav = {
@@ -161,8 +97,8 @@ export type Product = {
   /** Text in the frame's address bar (only shown with a real screenshot). */
   frameLabel?: string;
   icon: IconKey;
-  /** Shown in the bento cell when there is no real screenshot. */
-  mockup: ProductMockup;
+  /** Shown in the product frame until a real screenshot exists. */
+  mockup?: BuilderMockup;
   seo: Seo;
 };
 
@@ -177,7 +113,7 @@ export type ProductsCopy = {
 /* ---------------------------------------------------------------------------
    Services (content/services.ts)
    ------------------------------------------------------------------------ */
-export type ServiceGroup = { id: string; name: string; line: string; icon: IconKey; visual: ServiceVisual };
+export type ServiceGroup = { id: string; name: string; line: string; icon: IconKey; image: Photo };
 
 export type Service = {
   slug: string;
@@ -208,6 +144,7 @@ export type Industry = {
   slug: string;
   name: string;
   icon: IconKey;
+  image: Photo;
   /** One line for the homepage list and menus. */
   line: string;
   summary: string;
@@ -234,28 +171,31 @@ export type StackLayer = {
   id: string;
   icon: IconKey;
   name: string;
-  /** Short token for the hero strip (mono). */
+  /** Label on the plate in the isometric stack. */
+  plate: string;
+  /** Short token (mono). */
   token: string;
   body: string;
   tech: string[];
 };
 
-export type Step = { title: string; body: string; visual: HowVisual };
+export type Step = { title: string; body: string };
 
 export type HomeContent = {
   seo: Seo;
-  ui: { call: CallUi };
   hero: {
     /** Shiny pill above the H1. */
     eyebrow: Link;
     title: [string, string]; // two lines of the H1
     lede: string;
     ctas: [Cta, Cta];
-    stripLabel: string; // aria-label of the stack strip
-    /** Script that drives the voice orb and its live caption. */
-    call: CallScript;
-    /** Chips orbiting the orb: the layers of the stack. */
-    chips: { label: string; icon: IconKey }[];
+    /** Static render of the 3D sphere: phones, reduced motion, and before the 3D chunk loads. */
+    sphereFallback: { src: string; alt: string; width: number; height: number };
+  };
+  techStrip: {
+    label: string;
+    /** icon: a simple-icons export name (monochrome logo); without it the name is set as a mono wordmark. */
+    items: { name: string; icon?: "siWebrtc" | "siLivekit" | "siAsterisk" }[];
   };
   stack: SectionCopy & {
     inLabel: string;
@@ -265,9 +205,11 @@ export type HomeContent = {
     columns: { layer: string; build: string; tech: string };
     layers: StackLayer[];
   };
-  products: SectionCopy & { comingSoonTitle: string };
+  products: SectionCopy & { capabilitiesLabel: string };
+  comingSoon: SectionCopy;
   services: SectionCopy & { all: Cta };
   onPrem: SectionCopy & {
+    image: Photo;
     points: { title: string; body: string; icon: IconKey }[];
     /** Deployment options: each drawn as the stack inside its boundary, with the comparison facts. */
     options: {
@@ -284,6 +226,7 @@ export type HomeContent = {
   };
   industries: SectionCopy & { viewLabel: string };
   how: SectionCopy & { steps: Step[]; note: string };
+  statement: { text: string };
   faq: SectionCopy & {
     items: { question: string; answer: string }[];
     /** Side panel next to the accordion. */

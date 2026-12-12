@@ -13,6 +13,7 @@ export const industries: Industry[] = [
   {
     slug: "call-centers",
     icon: "headset",
+    image: { src: "/images/industries/call-centers", alt: "Contact center team working at their desks with headsets" },
     name: "Call centers & BPOs",
     line: "Overflow, after-hours and first-line calls, handed to advisors when it matters.",
     summary:
@@ -34,6 +35,7 @@ export const industries: Industry[] = [
   {
     slug: "banking",
     icon: "bank",
+    image: { src: "/images/industries/banking", alt: "Interior of a bank branch" },
     name: "Banking",
     line: "Card services, balance enquiries and payment reminders, with verification in the flow.",
     summary:
@@ -54,6 +56,7 @@ export const industries: Industry[] = [
   {
     slug: "insurance",
     icon: "insurance",
+    image: { src: "/images/industries/insurance", alt: "Colleagues reviewing documents in an office" },
     name: "Insurance",
     line: "Claims intake, policy questions and renewal reminders, handled on the phone.",
     summary: "Voice agents that open claims, answer policy questions and chase renewals, inside your own systems.",
@@ -73,6 +76,7 @@ export const industries: Industry[] = [
   {
     slug: "healthcare",
     icon: "clinic",
+    image: { src: "/images/industries/healthcare", alt: "Hospital corridor with staff" },
     name: "Healthcare",
     line: "Appointments, reminders and patient enquiries, with patient data kept in-house.",
     summary: "Voice agents for scheduling and patient calls, deployed where patient data is allowed to live.",
@@ -92,6 +96,7 @@ export const industries: Industry[] = [
   {
     slug: "agencies",
     icon: "agency",
+    image: { src: "/images/industries/agencies", alt: "Agency team working together around a table" },
     name: "Agencies",
     line: "Voice AI you sell to your clients under your own brand.",
     summary: "Build and sell voice agents to your clients under your own brand, on a stack you don't have to maintain.",

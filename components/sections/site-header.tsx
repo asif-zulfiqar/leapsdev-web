@@ -42,7 +42,7 @@ export function SiteHeader() {
 
       <div
         data-scrolled={scrolled}
-        className="pointer-events-auto mx-auto flex h-14 max-w-5xl items-center gap-6 rounded-full border border-white/10 bg-ink-950/45 pr-2 pl-5 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--color-ink-950)_70%,transparent)] backdrop-blur-xl transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-white/15 data-[scrolled=true]:bg-ink-950/75 lg:h-16 lg:pl-6"
+        className="pointer-events-auto mx-auto flex h-14 max-w-5xl items-center gap-6 rounded-full border border-white/10 bg-ink-950/45 pr-2 pl-5 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--color-ink-950)_70%,transparent)] backdrop-blur-xl transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-white/15 data-[scrolled=true]:bg-ink-950/90 lg:h-16 lg:pl-6"
       >
         <Logo priority imgClassName="h-6 lg:h-7" />
         <DesktopNav />

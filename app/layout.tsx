@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
-import { MotionProvider } from "@/components/ui/motion-provider";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { defaultSeo, site } from "@/content/site";
 import { fontVariables } from "./fonts";
@@ -27,11 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={fontVariables}>
       <body data-tone="dark">
         <SmoothScroll />
-        <MotionProvider>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-        </MotionProvider>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
