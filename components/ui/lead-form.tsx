@@ -38,8 +38,19 @@ function validate(copy: FormCopy, values: Values): Errors {
  * Success replaces the form; a failure, or a build without NEXT_PUBLIC_WEB3FORMS_KEY, shows an error
  * with a fallback link instead of failing silently. "botcheck" is the Web3Forms honeypot.
  */
-export function LeadForm({ copy, product, className }: { copy: FormCopy; product?: string; className?: string }) {
-  const empty = Object.fromEntries(copy.fields.map((f) => [f.name, ""])) as Values;
+export function LeadForm({
+  copy,
+  product,
+  initial,
+  className,
+}: {
+  copy: FormCopy;
+  product?: string;
+  /** Preset field values, e.g. the service a quote form is on. */
+  initial?: Values;
+  className?: string;
+}) {
+  const empty = Object.fromEntries(copy.fields.map((f) => [f.name, initial?.[f.name] ?? ""])) as Values;
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -79,7 +90,8 @@ export function LeadForm({ copy, product, className }: { copy: FormCopy; product
     }
 
     const name = (values.name ?? "").trim();
-    const vars = { name, product: product ?? "" };
+    // Every field value is available to the subject template ({service}, {company}…), plus {product}.
+    const vars = { ...values, name, product: product ?? "" };
     setStatus("sending");
     try {
       const res = await fetch(forms.endpoint, {
@@ -255,6 +267,15 @@ function Field({
               <option key={o} value={o} className="bg-background text-foreground">
                 {o}
               </option>
+            ))}
+            {(field.groups ?? []).map((g) => (
+              <optgroup key={g.label} label={g.label} className="bg-background text-foreground">
+                {g.options.map((o) => (
+                  <option key={o} value={o} className="bg-background text-foreground">
+                    {o}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />

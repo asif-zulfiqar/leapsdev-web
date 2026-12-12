@@ -80,6 +80,7 @@ export type Footer = {
 export type ProductStatus = "private-beta" | "coming-soon";
 
 export type Product = {
+  /** Function-based and permanent: names are working names, a rename never changes the URL. */
   slug: string;
   name: string;
   status: ProductStatus;
@@ -89,10 +90,19 @@ export type Product = {
   summary: string;
   /** "What it does" (private beta) / "What it will do" (coming soon). */
   capabilities: { title: string; body: string }[];
-  audience: string[];
+  /** "How it works": a flow of 4–6 nodes (drawn like the service flows). */
+  flow: { title: string; body: string; nodes: { label: string; detail: string }[] };
+  /** Who it's for: three audiences, each with a photo from content/photos.ts. */
+  audience: { title: string; body: string; photo: PhotoKey }[];
+  /** How it relates to our services: one sentence, then the service slugs. */
+  servicesNote: string;
+  services: string[];
+  faq: { q: string; a: string }[];
   /** Live / beta products link out; coming-soon products get the waitlist instead. */
   ctas: Cta[];
-  /** Real product screenshot. Leave undefined to show an empty browser frame. */
+  /** Hero visual for products without a real screenshot or builder mockup. */
+  visual?: ServiceVisualKey;
+  /** Real product screenshot. Leave undefined to show the builder mockup (Opsode) or the visual. */
   screenshot?: { src: string; alt: string; width: number; height: number };
   /** Text in the frame's address bar (only shown with a real screenshot). */
   frameLabel?: string;
@@ -108,17 +118,62 @@ export type ProductsCopy = {
   audienceTitle: string;
   waitlistTitle: string;
   viewLabel: string; // link text to a product page
+  breadcrumb: string; // "Products"
+  /** Coming soon: says plainly that the page describes a plan. {name} is replaced. */
+  plannedNote: string;
+  servicesTitle: string;
+  faqTitle: string;
+  /** Coming soon: hero buttons (waitlist anchor + talk to us). */
+  comingSoonCtas: [Cta, Cta];
+  waitlist: { title: string; body: string };
+  /** Private beta: the closing band. {name} is replaced. */
+  betaClosing: { title: string; body: string };
 };
 
 /* ---------------------------------------------------------------------------
    Services (content/services.ts)
    ------------------------------------------------------------------------ */
+/** The animated hero visual of a service (components/services/service-visual.tsx). */
+export type ServiceVisualKey =
+  | "bubbles" // conversation between caller and agent
+  | "waveform" // audio turning into text
+  | "pipeline" // providers plugged into one pipeline
+  | "packets" // packets routed between peers and a media server
+  | "callflow" // calls flowing through the phone network
+  | "migration" // blocks moving from A to B
+  | "rack" // isometric server rack
+  | "audit" // a trace being scanned and checked
+  | "pulse" // live calls watched over time
+  | "layers"; // your brand on top of our stack (white-label)
+
+/** The six layers of the voice stack (same ids as the homepage stack). */
+export type StackLayerId = "transport" | "audio" | "stt" | "llm" | "tts" | "telephony";
+
+/** A photo from the library in content/photos.ts (files listed in docs/IMAGES.md). */
+export type PhotoKey =
+  | "server-room"
+  | "agents"
+  | "on-premises"
+  | "speech"
+  | "real-time"
+  | "telephony"
+  | "migration"
+  | "integrations"
+  | "advisory"
+  | "operate"
+  | "call-centers"
+  | "banking"
+  | "insurance"
+  | "healthcare"
+  | "agencies";
+
 export type ServiceGroup = {
   id: string;
   name: string;
   line: string;
   icon: IconKey;
   image: Photo;
+  visual: ServiceVisualKey;
   /** Product slugs shown as "related products" on every service page in the group. */
   products: string[];
 };
@@ -131,12 +186,20 @@ export type Service = {
   line: string;
   /** Page hero sentence. */
   summary: string;
-  points: string[];
-  /** 4–6 steps, shown as a numbered strip. */
+  visual: ServiceVisualKey;
+  /** "What it is": two short paragraphs. */
+  intro: [string, string];
+  /** Layers of the voice stack this service works on (highlighted in the "what it is" diagram). */
+  layers: StackLayerId[];
+  /** Five capabilities (bento grid; the first one is the large card). */
+  capabilities: { title: string; body: string }[];
+  /** The service-specific diagram: a flow of 4–6 nodes, drawn in SVG. */
+  flow: { title: string; body: string; nodes: { label: string; detail: string }[] };
+  /** Five steps (sticky timeline). */
   process: { title: string; body: string }[];
-  /** 3–4 audiences. */
-  forWho: { title: string; body: string }[];
-  /** 3–4 questions. */
+  /** Four use cases (photo cards). */
+  useCases: { title: string; body: string; photo: PhotoKey }[];
+  /** Six questions (accordion + FAQPage JSON-LD). */
   faq: { q: string; a: string }[];
   /** Related service slugs. */
   related: string[];
@@ -149,13 +212,17 @@ export type ServicesCopy = {
   title: string;
   lede: string;
   breadcrumb: string; // "Services"
-  pointsTitle: string;
+  heroCtas: [Cta, Cta];
+  quote: { title: string; body: string };
+  introTitle: string;
+  layersLabel: string;
+  capabilitiesTitle: string;
   processTitle: string;
-  forWhoTitle: string;
+  processCta: Cta;
+  useCasesTitle: string;
   relatedTitle: string;
   productsTitle: string;
   faqTitle: string;
-  heroCtas: [Cta, Cta];
   closing: { title: string; body: string; ctas: [Cta, Cta] };
   viewLabel: string;
 };
@@ -173,16 +240,22 @@ export type Industry = {
   summary: string;
   useCases: { title: string; body: string }[];
   deployment: string;
+  /** Three to four questions (accordion + FAQPage JSON-LD). */
+  faq: { q: string; a: string }[];
   services: string[]; // Service slugs
   products: string[]; // Product slugs
   seo: Seo;
 };
 
 export type IndustriesCopy = {
+  breadcrumb: string; // "Industries"
   useCasesTitle: string;
   deploymentTitle: string;
+  deploymentLink: Cta;
   servicesTitle: string;
   productsTitle: string;
+  faqTitle: string;
+  heroCtas: [Cta, Cta];
 };
 
 /* ---------------------------------------------------------------------------
@@ -284,6 +357,8 @@ export type FormField = {
   placeholder?: string;
   autoComplete?: string;
   options?: string[]; // select only
+  /** Select only: options grouped under labels (rendered as <optgroup>). */
+  groups?: { label: string; options: string[] }[];
   /** Spans both columns on wide screens. */
   wide?: boolean;
 };
@@ -307,4 +382,4 @@ export type FormCopy = {
   errors: { required: string; email: string; phone: string; summary: string };
 };
 
-export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy };
+export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy; quote: FormCopy };

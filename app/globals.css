@@ -147,6 +147,85 @@
       transform: scaleX(1);
     }
   }
+  /* Service visuals, round 2: bubbles appearing, a scan line, a rack unit sliding out, a trace drawing */
+  --animate-svc-pop: svc-pop 8s var(--ease-out-quart) infinite;
+  --animate-svc-scan: svc-scan 4s ease-in-out infinite;
+  --animate-svc-slide: svc-slide 5s ease-in-out infinite;
+  --animate-svc-dash: svc-dash 3.6s linear infinite;
+  --animate-svc-glow: svc-glow 6s linear infinite;
+  /* A signal running along a track: left → right (wide screens), top → bottom (phones) */
+  --animate-svc-run-x: svc-run-x 6s linear infinite;
+  --animate-svc-run-y: svc-run-y 6s linear infinite;
+  @keyframes svc-run-x {
+    from {
+      left: 0%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+  @keyframes svc-run-y {
+    from {
+      top: 0%;
+    }
+    to {
+      top: 100%;
+    }
+  }
+  @keyframes svc-glow {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    4%,
+    16% {
+      opacity: 1;
+    }
+    28% {
+      opacity: 0;
+    }
+  }
+  @keyframes svc-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+    6%,
+    86% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes svc-scan {
+    0%,
+    10% {
+      transform: translateX(0);
+    }
+    90%,
+    100% {
+      transform: translateX(var(--scan, 300px));
+    }
+  }
+  @keyframes svc-slide {
+    0%,
+    25%,
+    100% {
+      transform: translate(0, 0);
+    }
+    45%,
+    80% {
+      transform: translate(var(--sx, -26px), var(--sy, 15px));
+    }
+  }
+  @keyframes svc-dash {
+    to {
+      stroke-dashoffset: var(--dash, -400);
+    }
+  }
   --animate-wave: wave 1.1s var(--ease-out-quart) infinite alternate;
 
   --animate-orb-breathe: orb-breathe 5s ease-in-out infinite;

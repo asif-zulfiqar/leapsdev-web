@@ -10,7 +10,7 @@ import { serviceGroups, servicesCopy as copy, servicesInGroup } from "@/content/
 import { cn } from "@/lib/utils";
 
 /**
- * /services: the six groups, each as its own band (alternating dark / light) with the group's
+ * /services: the service groups, each as its own band (alternating dark / light) with the group's
  * diagram, its line and its services as rows linking to their pages.
  */
 export function ServicesOverview() {
@@ -30,7 +30,7 @@ export function ServicesOverview() {
             <CtaLink cta={primary} size="lg" className="w-full rounded-full sm:w-auto" />
             <CtaLink cta={secondary} size="lg" className="w-full rounded-full border-white/15 bg-white/5 sm:w-auto" />
           </div>
-          {/* Jump links to the six groups */}
+          {/* Jump links to the groups */}
           <ul className="mt-14 flex flex-wrap gap-2">
             {serviceGroups.map((g) => (
               <li key={g.id}>
@@ -70,7 +70,7 @@ export function ServicesOverview() {
                 )}
                 data-tone="dark"
               >
-                <ServiceVisual group={g.id} />
+                <ServiceVisual visual={g.visual} />
               </div>
               <div>
                 <span className="flex items-center gap-3">

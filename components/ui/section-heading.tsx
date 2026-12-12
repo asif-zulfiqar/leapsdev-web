@@ -14,7 +14,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ id, eyebrow, title, lede, align = "left", className }: SectionHeadingProps) {
   return (
-    <header
+    <div
       className={cn(
         "flex max-w-3xl flex-col gap-4",
         align === "center" && "mx-auto items-center text-center",
@@ -26,6 +26,6 @@ export function SectionHeading({ id, eyebrow, title, lede, align = "left", class
         <KeepHyphenated text={title} />
       </h2>
       {lede ? <p className="max-w-prose text-lede text-muted-foreground">{lede}</p> : null}
-    </header>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ import { ServicesIndexRows } from "./services-index-rows";
 
 const copy = home.services;
 
-/** Light section: the six service groups as a big-type index; a related photo follows the cursor. */
+/** Light section: the service groups as a big-type index; a related photo follows the cursor. */
 export function ServicesIndex() {
   if (serviceGroups.length === 0) return null;
   const titleId = `${copy.id}-title`;
