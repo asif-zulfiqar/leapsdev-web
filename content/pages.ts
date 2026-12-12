@@ -1,3 +1,4 @@
+import { productName } from "./products";
 import type { SimplePage } from "./types";
 
 /* Simple pages (BRIEF §4). Facts only from BRIEF §1. */
@@ -15,7 +16,7 @@ export const about: SimplePage = {
       title: "What we do",
       body: [
         "We build every part of a voice agent ourselves: transport, audio, speech-to-text, language, text-to-speech and telephony.",
-        "We sell that work two ways: as engineering services for teams with their own requirements, and as products built on the same stack, starting with Opsode.",
+        `We sell that work two ways: as engineering services for teams with their own requirements, and as products built on the same stack, starting with ${productName("opsode")}.`,
       ],
     },
     {
@@ -37,6 +38,6 @@ export const contactPage: SimplePage = {
     description: "Book a demo or a discovery call with LeapsDev. Phone, WhatsApp, email and offices in Miami and Kasur.",
   },
   title: "Book a demo.",
-  lede: "Tell us about your calls, your stack and where it has to run. We'll set up a discovery call.",
+  lede: "Book a free discovery call, or reach the team directly by phone, WhatsApp or email.",
   blocks: [],
 };

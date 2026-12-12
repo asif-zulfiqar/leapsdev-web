@@ -50,7 +50,7 @@ export function ContactSection() {
                     )}
                   </span>
                   <span className="w-20 shrink-0 text-small text-muted-foreground">{c.label}</span>
-                  <span className="min-w-0 truncate text-body font-medium text-foreground group-hover:text-link">{c.value}</span>
+                  <span className="min-w-0 text-[15px] font-medium [overflow-wrap:anywhere] sm:text-body text-foreground group-hover:text-link">{c.value}</span>
                 </SmartLink>
               </li>
             ))}

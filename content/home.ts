@@ -1,3 +1,4 @@
+import { productName, productNames, products } from "./products";
 import type { HomeContent } from "./types";
 
 /* Homepage copy (BRIEF §4). Products, services and industries come from their own files. */
@@ -108,7 +109,7 @@ export const home: HomeContent = {
     eyebrow: "Products",
     title: "Products built on our own stack.",
     lede: "What we build for clients, packaged so you can run it yourself.",
-    capabilitiesLabel: "What Opsode does",
+    capabilitiesLabel: `What ${productName("opsode")} does`,
   },
 
   comingSoon: {
@@ -122,7 +123,7 @@ export const home: HomeContent = {
     id: "services",
     eyebrow: "Services",
     title: "Voice AI engineering for production, not demos.",
-    lede: "Six disciplines, one team. Hire us for a single layer or hand over the whole call.",
+    lede: "Nine disciplines, one team. Hire us for a single layer or hand over the whole call.",
     all: { label: "All services", href: "/services", variant: "link" },
   },
 
@@ -233,14 +234,14 @@ export const home: HomeContent = {
         answer: "Yes. Bring your own STT, TTS, LLM and SIP providers, or let us run any layer for you.",
       },
       {
-        question: "What is Opsode?",
+        question: `What is ${productName("opsode")}?`,
         answer:
           "Our voice AI agent platform, now in private beta. Bring your own providers, build with the no-code builder or the REST API, and run it in the cloud or on-prem. Request early access at opsode.com.",
       },
       {
         question: "Which products are coming next?",
         answer:
-          "LeapsDev On-Prem, Observe, White-label and Inference. Each product page has a waitlist, and we'll email you when yours opens.",
+          `${productNames(products.filter((x) => x.status === "coming-soon"))}. Each product page has a waitlist, and we'll email you when yours opens.`,
       },
       {
         question: "Can you move us off our current voice platform?",

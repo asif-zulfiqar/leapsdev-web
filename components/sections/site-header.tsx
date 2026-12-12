@@ -98,10 +98,10 @@ function DesktopNav() {
         {/* Services: the six groups with their services (mega menu) */}
         <NavigationMenuItem>
           <NavigationMenuTrigger className={navLinkClass}>{nav.services.label}</NavigationMenuTrigger>
-          <NavigationMenuContent className={cn(panelClass, "w-[52rem] md:w-[52rem]")}>
-            <div className="grid grid-cols-3 gap-1">
+          <NavigationMenuContent className={cn(panelClass, "max-h-[calc(100dvh-6rem)] w-[56rem] overflow-y-auto md:w-[56rem]")}>
+            <div className="grid grid-cols-3 gap-x-1">
               {serviceGroups.map((g) => (
-                <div key={g.id} className="flex flex-col gap-2.5 rounded-control p-3.5">
+                <div key={g.id} className="flex flex-col gap-2 rounded-control px-3.5 py-3">
                   <span className="flex items-center gap-2.5">
                     <span className="grid size-8 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
                       <Icon name={g.icon} className="size-4" />

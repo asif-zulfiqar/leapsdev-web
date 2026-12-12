@@ -1,4 +1,6 @@
 import { waHref } from "@/lib/links";
+import { productName } from "./products";
+import { serviceGroups, servicesInGroup } from "./services";
 import { site } from "./site";
 import type { Forms } from "./types";
 
@@ -27,16 +29,7 @@ export const forms: Forms = {
         type: "select",
         required: true,
         wide: true,
-        options: [
-          "A demo of Opsode",
-          "Custom voice agents",
-          "On-premises or private cloud",
-          "Speech and AI engineering",
-          "Real-time engineering",
-          "Telephony and integration",
-          "Migration",
-          "Something else",
-        ],
+        options: [`A demo of ${productName("opsode")}`, ...serviceGroups.map((g) => g.name), "Something else"],
       },
       {
         name: "details",
@@ -82,6 +75,41 @@ export const forms: Forms = {
     errorMessage: "That didn't go through. Check your connection and try again.",
     notConfiguredMessage: "This form isn't connected yet, so you weren't added. Email us instead.",
     fallback: { label: site.email, href: `mailto:${site.email}` },
+    errors,
+  },
+  /** Quote form on every service page; "service" is preselected to the page's service. */
+  quote: {
+    fields: [
+      { name: "name", label: "Full name", type: "text", required: true, autoComplete: "name" },
+      { name: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
+      { name: "phone", label: "Phone", type: "tel", required: false, autoComplete: "tel" },
+      { name: "company", label: "Company", type: "text", required: true, autoComplete: "organization" },
+      {
+        name: "service",
+        label: "Service required",
+        type: "select",
+        required: true,
+        wide: true,
+        groups: serviceGroups.map((g) => ({ label: g.name, options: servicesInGroup(g.id).map((s) => s.name) })),
+      },
+      {
+        name: "details",
+        label: "Message",
+        type: "textarea",
+        required: false,
+        wide: true,
+        placeholder: "Your calls, your current stack, and where it has to run.",
+      },
+    ],
+    selectPlaceholder: "Choose a service",
+    requiredHint: "Required",
+    subject: "Quote request: {service} ({name})",
+    submitLabel: "Get a quote",
+    sendingLabel: "Sending…",
+    successMessage: "Thanks, {name}. An engineer will reply to set up a discovery call.",
+    errorMessage: "Your request didn't send. Check your connection and try again, or reach us on WhatsApp.",
+    notConfiguredMessage: "This form isn't connected yet, so nothing was sent. Reach us on WhatsApp instead.",
+    fallback: whatsapp,
     errors,
   },
 };
