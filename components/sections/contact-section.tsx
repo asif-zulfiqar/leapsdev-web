@@ -1,7 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { KeepHyphenated } from "@/components/ui/keep-hyphenated";
+import { TwoPart } from "@/components/ui/two-part";
 import { LeadForm } from "@/components/ui/lead-form";
 import { SmartLink } from "@/components/ui/smart-link";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -27,7 +27,7 @@ export function ContactSection() {
         <div>
           <Eyebrow>{contact.eyebrow}</Eyebrow>
           <h2 id={titleId} className="mt-4 text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] font-bold tracking-[-0.03em] text-foreground">
-            <KeepHyphenated text={contact.title} />
+            <TwoPart text={contact.title} />
           </h2>
           {contact.lede ? <p className="mt-5 max-w-prose text-lede text-muted-foreground">{contact.lede}</p> : null}
 

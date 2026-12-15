@@ -2,26 +2,30 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { ServiceVisual } from "@/components/services/service-visual";
+import { Icon } from "@/components/ui/icon";
 import { SmartLink } from "@/components/ui/smart-link";
+import type { ServiceVisualKey } from "@/content/types";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import type { IconKey } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
-type Img = { src: string; srcSet: string; alt: string } | null;
 type Row = {
   id: string;
   name: string;
   line: string;
-  image: Img;
+  icon: IconKey;
+  visual: ServiceVisualKey;
   services: { name: string; href: string }[];
 };
 
-const SIZE = { w: 288, h: 196 }; // follower image
+const SIZE = { w: 320, h: 240 }; // follower card
 const EASE = 0.18; // share of the remaining distance covered each frame
 
 /**
- * Big-type rows. On devices with a fine pointer, hovering (or keyboard-focusing) a row shows its photo,
- * which eases after the cursor (a small rAF loop, no animation library). Touch devices get a thumbnail
- * in each row instead.
+ * Big-type rows. On devices with a fine pointer, hovering (or keyboard-focusing) a row shows the group's
+ * animated diagram in a dark card that eases after the cursor (a small rAF loop, no animation library).
+ * Touch devices get the group's icon in each row instead.
  */
 export function ServicesIndexRows({ rows }: { rows: Row[] }) {
   const reduced = usePrefersReducedMotion();
@@ -82,18 +86,10 @@ export function ServicesIndexRows({ rows }: { rows: Row[] }) {
             className="group grid grid-cols-1 gap-x-10 gap-y-4 border-t border-border py-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center lg:py-10"
           >
             <div className="flex items-center gap-4">
-              {row.image ? (
-                // Touch devices: a small thumbnail instead of the cursor photo
-                // eslint-disable-next-line @next/next/no-img-element -- static export
-                <img
-                  src={row.image.src}
-                  srcSet={row.image.srcSet}
-                  sizes="80px"
-                  alt=""
-                  loading="lazy"
-                  className="hidden size-16 shrink-0 rounded-xl object-cover pointer-coarse:block"
-                />
-              ) : null}
+              {/* Touch devices: the group's icon instead of the cursor card */}
+              <span className="hidden size-12 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-300 pointer-coarse:grid">
+                <Icon name={row.icon} className="size-6" />
+              </span>
               <div>
                 <h3
                   className={cn(
@@ -126,28 +122,22 @@ export function ServicesIndexRows({ rows }: { rows: Row[] }) {
         ))}
       </ul>
 
-      {/* The cursor photo: fine pointers only, never on touch; invisible until a row with a photo is active */}
+      {/* The cursor card: fine pointers only, never on touch; invisible until a row is active */}
       {mounted
         ? createPortal(
             <div
               ref={follower}
               aria-hidden
               className={cn(
-                "pointer-events-none fixed top-0 left-0 z-40 hidden overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_color-mix(in_oklab,var(--color-ink-950)_55%,transparent)] transition-opacity duration-300 will-change-transform pointer-fine:block",
-                current?.image ? "opacity-100" : "opacity-0",
+                "pointer-events-none fixed top-0 left-0 z-40 hidden overflow-hidden rounded-2xl bg-ink-950 p-4 shadow-[0_30px_60px_-20px_color-mix(in_oklab,var(--color-ink-950)_55%,transparent)] transition-opacity duration-300 will-change-transform pointer-fine:block",
+                current ? "opacity-100" : "opacity-0",
               )}
               style={{ width: SIZE.w, height: SIZE.h }}
             >
-              {current?.image ? (
-                // eslint-disable-next-line @next/next/no-img-element -- static export
-                <img
-                  key={current.id}
-                  src={current.image.src}
-                  srcSet={current.image.srcSet}
-                  sizes={`${SIZE.w}px`}
-                  alt=""
-                  className="absolute inset-0 size-full object-cover motion-safe:animate-in motion-safe:fade-in"
-                />
+              {current ? (
+                <div key={current.id} data-tone="dark" className="size-full bg-transparent motion-safe:animate-in motion-safe:fade-in">
+                  <ServiceVisual visual={current.visual} className="size-full" />
+                </div>
               ) : null}
             </div>,
             document.body,

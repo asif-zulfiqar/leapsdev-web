@@ -9,12 +9,11 @@ export const migration: Service[] = [
     group: "migration",
     name: "Voice platform migration",
     line: "Move voice agents to a new platform without dropping calls.",
-    summary:
-      "Move your voice agents from one platform to another, or onto your own stack, with flows rebuilt, tested side by side and switched over without downtime.",
+    summary: "You move your voice agents to a new platform or your own stack, tested side by side, without downtime.",
     visual: "migration",
     intro: [
-      "Teams move voice agents for cost, control or data reasons: off a hosted platform, onto their own stack, or into a private cloud. The risk is breaking flows that work today.",
-      "We rebuild each flow on the new platform, run both side by side on the same test calls, and move traffic over in stages with a way back at every step.",
+      "Teams move voice agents for cost, control or data reasons. The risk is breaking flows that work today.",
+      "We rebuild each flow on the new platform and run both side by side on the same test calls. Traffic moves in stages, with a way back at every step.",
     ],
     layers: ["transport", "stt", "llm", "tts", "telephony"],
     capabilities: [
@@ -25,8 +24,8 @@ export const migration: Service[] = [
       { title: "Data carried over", body: "Call history and records kept where you need them." },
     ],
     flow: {
-      title: "From the old platform to the new, one stage at a time.",
-      body: "How traffic moves during a migration.",
+      title: "From the old platform to the new. One stage at a time.",
+      body: "You can see how traffic moves during a migration.",
       nodes: [
         { label: "Current platform", detail: "Live calls today" },
         { label: "Rebuild", detail: "Flows on the new stack" },
@@ -43,10 +42,10 @@ export const migration: Service[] = [
       { title: "Cut over", body: "Traffic moved in stages, then the old platform retired." },
     ],
     useCases: [
-      { title: "Off a hosted platform", body: "Agents moved onto a stack you control.", photo: "migration" },
-      { title: "Into a private cloud", body: "Agents moved inside your own cloud account.", photo: "server-room" },
-      { title: "Cost at volume", body: "Calls moved to providers that fit your volume.", photo: "call-centers" },
-      { title: "Agency consolidation", body: "Client agents moved onto one platform.", photo: "agencies" },
+      { title: "Off a hosted platform", body: "Agents moved onto a stack you control." },
+      { title: "Into a private cloud", body: "Agents moved inside your own cloud account." },
+      { title: "Cost at volume", body: "Calls moved to providers that fit your volume." },
+      { title: "Agency consolidation", body: "Client agents moved onto one platform." },
     ],
     faq: [
       { q: "Will calls drop during the migration?", a: "No. Traffic moves in stages, and every stage has a rollback." },
@@ -68,12 +67,11 @@ export const migration: Service[] = [
     group: "migration",
     name: "Contact center migration",
     line: "A new contact center stack, without dropped calls.",
-    summary:
-      "Move your contact center to a new stack, legacy IVR and all, with voice agents added and every queue tested before the switch.",
+    summary: "You move your contact center to a new stack, legacy IVR and all, with every queue tested first.",
     visual: "migration",
     intro: [
-      "Contact center migrations touch everything: numbers, IVR menus, queues, recording, reporting and the advisors' desktops. Voice agents are often the reason to move, and the easiest part to get wrong.",
-      "We plan the move with your operations team, rebuild call flows with agents where they help, and switch over queue by queue outside your busiest hours.",
+      "Contact center migrations touch numbers, IVR menus, queues, recording, reporting and advisor desktops. Voice agents are often the reason to move.",
+      "We plan the move with your operations team and rebuild flows with agents where they help. Then we switch queue by queue, outside your busiest hours.",
     ],
     layers: ["telephony", "transport", "llm"],
     capabilities: [
@@ -84,8 +82,8 @@ export const migration: Service[] = [
       { title: "Out-of-hours cutover", body: "Switches planned around your traffic." },
     ],
     flow: {
-      title: "A contact center moved queue by queue.",
-      body: "How calls move from the old stack to the new one.",
+      title: "A contact center moved queue by queue. Calls keep flowing.",
+      body: "You can see how calls move from the old stack to the new one.",
       nodes: [
         { label: "Old IVR", detail: "Menus and queues today" },
         { label: "Map", detail: "Every route documented" },
@@ -102,10 +100,10 @@ export const migration: Service[] = [
       { title: "Complete the move", body: "Remaining queues moved in planned windows." },
     ],
     useCases: [
-      { title: "Legacy IVR replacement", body: "Callers speak instead of pressing buttons.", photo: "telephony" },
-      { title: "BPO platform changes", body: "Client lines moved without service gaps.", photo: "call-centers" },
-      { title: "Bank contact centers", body: "Moves planned around verification and recording rules.", photo: "banking" },
-      { title: "Clinic call lines", body: "Booking lines moved outside clinic hours.", photo: "healthcare" },
+      { title: "Legacy IVR replacement", body: "Callers speak instead of pressing buttons." },
+      { title: "BPO platform changes", body: "Client lines moved without service gaps." },
+      { title: "Bank contact centers", body: "Moves planned around verification and recording rules." },
+      { title: "Clinic call lines", body: "Booking lines moved outside clinic hours." },
     ],
     faq: [
       { q: "Do we have to add voice agents?", a: "No, but most teams use a migration to replace IVR menus where agents serve callers better." },

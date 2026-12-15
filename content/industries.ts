@@ -6,12 +6,14 @@ import type { IndustriesCopy, Industry } from "./types";
 
 export const industriesCopy: IndustriesCopy = {
   breadcrumb: "Industries",
-  useCasesTitle: "Where voice agents fit",
-  deploymentTitle: "Where it runs",
+  labels: { useCases: "Use cases", deployment: "Where it runs", services: "Services", faq: "FAQ" },
+  titles: {
+    useCases: "Where voice agents fit. On the calls you take today.",
+    services: "The services we'd use. One team, one stack.",
+    faq: "Questions teams ask. Straight answers.",
+  },
   deploymentLink: { label: "See deployment options", href: "/services/on-premises", variant: "secondary" },
-  servicesTitle: "Services we'd use",
   productsTitle: "Products",
-  faqTitle: "Questions teams ask",
   heroCtas: [
     { label: "Book a demo", href: "/contact", variant: "primary" },
     { label: "Explore services", href: "/services", variant: "secondary" },
@@ -26,7 +28,7 @@ export const industries: Industry[] = [
     name: "Call centers & BPOs",
     line: "Overflow, after-hours and first-line calls, handed to advisors when it matters.",
     summary:
-      "Voice agents that take the calls your advisors can't get to, and pass the rest on with the context already captured.",
+      "You get agents that take the calls your advisors can't reach, and pass the rest on with context.",
     useCases: [
       { title: "Overflow and after-hours", body: "Calls answered when every advisor is busy or the floor is closed." },
       { title: "First-line triage", body: "The agent finds out why someone is calling and routes them to the right queue." },
@@ -36,7 +38,7 @@ export const industries: Industry[] = [
       "Runs next to your current contact center platform, in our cloud, your private cloud or on your own servers.",
     faq: [
       { q: "Do voice agents replace our advisors?", a: "No. They take overflow, after-hours and first-line calls, and hand callers to an advisor with the context already captured." },
-      { q: "Will it work with our current contact center platform?", a: "Yes. Agents run next to the platform and dialer you already have; we connect them over SIP and your platform's APIs." },
+      { q: "Will it work with our current contact center platform?", a: "Yes. Agents run next to the platform and dialer you already have. We connect them over SIP and your platform's APIs." },
       { q: "Can we run it on our own servers?", a: "Yes. It runs in our cloud, your private cloud or on-premises." },
       { q: "How do we start?", a: "Book a free discovery call. We look at your call types and send a written plan within 48 hours." },
     ],
@@ -62,7 +64,7 @@ export const industries: Industry[] = [
     ],
     deployment: "On-premises or in your private cloud, so audio and transcripts never leave the bank's infrastructure.",
     faq: [
-      { q: "How are callers verified?", a: "Verification is a step in every flow: the agent confirms who's calling with the checks your bank already uses before it shares anything." },
+      { q: "How are callers verified?", a: "Verification is a step in every flow. The agent runs your bank's own checks before it shares anything." },
       { q: "Does call data leave the bank?", a: "Not if you don't want it to. We deploy on-premises or in your private cloud, so audio and transcripts stay in your infrastructure." },
       { q: "Can it connect to our core systems?", a: "Yes. Agents read and write through the APIs and middleware you already run, with the access your teams approve." },
       { q: "How do we start?", a: "Book a free discovery call. We look at your call types and send a written plan within 48 hours." },
@@ -132,7 +134,7 @@ export const industries: Industry[] = [
     image: photos["agencies"],
     name: "Agencies",
     line: "Voice AI you sell to your clients under your own brand.",
-    summary: "Build and sell voice agents to your clients under your own brand, on a stack you don't have to maintain.",
+    summary: "You sell voice agents to clients under your own brand, on a stack you don't maintain.",
     useCases: [
       { title: "Agents for your clients", body: "Set up voice agents for each client without building the stack yourself." },
       { title: "Your brand", body: "Clients deal with your agency from first call to renewal." },

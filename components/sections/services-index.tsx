@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
-import { photoProps } from "@/components/ui/photo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { home } from "@/content/home";
 import { serviceGroups, servicesInGroup } from "@/content/services";
@@ -8,7 +7,7 @@ import { ServicesIndexRows } from "./services-index-rows";
 
 const copy = home.services;
 
-/** Light section: the service groups as a big-type index; a related photo follows the cursor. */
+/** Light section: the service groups as a big-type index; the group's diagram follows the cursor. */
 export function ServicesIndex() {
   if (serviceGroups.length === 0) return null;
   const titleId = `${copy.id}-title`;
@@ -16,7 +15,8 @@ export function ServicesIndex() {
     id: g.id,
     name: g.name,
     line: g.line,
-    image: photoProps(g.image),
+    icon: g.icon,
+    visual: g.visual,
     services: servicesInGroup(g.id).map((s) => ({ name: s.name, href: `/services/${s.slug}` })),
   }));
 

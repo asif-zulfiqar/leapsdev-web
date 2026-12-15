@@ -8,12 +8,11 @@ export const integrations: Service[] = [
     group: "integrations",
     name: "LiveKit Agents development",
     line: "Voice agents built on the open-source LiveKit Agents framework.",
-    summary:
-      "Voice agents built on LiveKit Agents: the open-source framework for real-time agents, with your choice of speech and language providers.",
+    summary: "You get voice agents built on LiveKit Agents, with your choice of speech and language providers.",
     visual: "pipeline",
     intro: [
-      "LiveKit Agents is an open-source framework for building real-time voice agents on top of LiveKit. It handles turn-taking, streaming and plugins for speech and language providers.",
-      "We build your agent on it, connect it to your telephony and tools, and deploy it on LiveKit Cloud or your own LiveKit servers.",
+      "LiveKit Agents is an open-source framework for real-time voice agents. It handles turn-taking, streaming and plugins for speech and language providers.",
+      "We build your agent on it and connect your telephony and tools. Then we deploy it on LiveKit Cloud or your own servers.",
     ],
     layers: ["transport", "audio", "stt", "llm", "tts"],
     capabilities: [
@@ -24,8 +23,8 @@ export const integrations: Service[] = [
       { title: "Your deployment", body: "LiveKit Cloud or self-hosted LiveKit servers." },
     ],
     flow: {
-      title: "An agent that joins the call as a participant.",
-      body: "How a LiveKit agent connects callers, providers and your tools.",
+      title: "An agent that joins the call. Like any other participant.",
+      body: "You can see how a LiveKit agent connects callers, providers and your tools.",
       nodes: [
         { label: "Caller joins", detail: "SIP, web or app" },
         { label: "LiveKit room", detail: "Real-time media" },
@@ -42,10 +41,10 @@ export const integrations: Service[] = [
       { title: "Deploy and scale", body: "Workers deployed, monitored and scaled with demand." },
     ],
     useCases: [
-      { title: "In-app voice support", body: "Agents inside your web or mobile app.", photo: "integrations" },
-      { title: "Phone agents on SIP", body: "The same agent answering your phone lines.", photo: "call-centers" },
-      { title: "Self-hosted stacks", body: "Agents on your own LiveKit servers.", photo: "on-premises" },
-      { title: "Agency builds", body: "Agents per client on one framework.", photo: "agencies" },
+      { title: "In-app voice support", body: "Agents inside your web or mobile app." },
+      { title: "Phone agents on SIP", body: "The same agent answering your phone lines." },
+      { title: "Self-hosted stacks", body: "Agents on your own LiveKit servers." },
+      { title: "Agency builds", body: "Agents per client on one framework." },
     ],
     faq: [
       { q: "What's the difference between this and LiveKit development?", a: "This service builds the agent itself. LiveKit development covers the LiveKit servers, SIP and scaling underneath it." },
@@ -67,12 +66,11 @@ export const integrations: Service[] = [
     group: "integrations",
     name: "Pipecat development",
     line: "Voice agents built on the open-source Pipecat framework.",
-    summary:
-      "Voice agents built on Pipecat, the open-source Python framework for real-time voice pipelines, deployed where you choose.",
+    summary: "You get voice agents built on Pipecat, the open-source real-time pipeline framework, deployed where you choose.",
     visual: "pipeline",
     intro: [
-      "Pipecat is an open-source Python framework for voice and conversational agents. It chains transport, speech, language and voice services into a real-time pipeline you control.",
-      "We design the pipeline, build the agent and its tools, and deploy it on your infrastructure or a cloud of your choice.",
+      "Pipecat is an open-source Python framework for voice agents. It chains transport, speech, language and voice into a real-time pipeline you control.",
+      "We design the pipeline and build the agent and its tools. Then we deploy it on your infrastructure or your chosen cloud.",
     ],
     layers: ["transport", "audio", "stt", "llm", "tts"],
     capabilities: [
@@ -83,8 +81,8 @@ export const integrations: Service[] = [
       { title: "Deploy anywhere", body: "Containers on your cloud or servers." },
     ],
     flow: {
-      title: "A pipeline where every stage is yours.",
-      body: "The stages a Pipecat agent runs audio and text through on each turn.",
+      title: "A pipeline you control. Every stage of it.",
+      body: "You can follow the stages a Pipecat agent runs on each turn.",
       nodes: [
         { label: "Transport", detail: "Phone or WebRTC in" },
         { label: "VAD + STT", detail: "Speech to text" },
@@ -101,13 +99,13 @@ export const integrations: Service[] = [
       { title: "Deploy", body: "Containerized and deployed where you run services." },
     ],
     useCases: [
-      { title: "Custom agent logic", body: "Pipelines with your own checks between stages.", photo: "integrations" },
-      { title: "Self-hosted voice", body: "Every stage on infrastructure you control.", photo: "server-room" },
-      { title: "Contact center agents", body: "Phone agents built on an open stack.", photo: "call-centers" },
-      { title: "Prototypes to production", body: "Start small, keep the same code in production.", photo: "advisory" },
+      { title: "Custom agent logic", body: "Pipelines with your own checks between stages." },
+      { title: "Self-hosted voice", body: "Every stage on infrastructure you control." },
+      { title: "Contact center agents", body: "Phone agents built on an open stack." },
+      { title: "Prototypes to production", body: "Start small, keep the same code in production." },
     ],
     faq: [
-      { q: "Why Pipecat instead of a hosted platform?", a: "Full control of every stage and where it runs. The trade-off is that you own more of the engineering, which is where we come in." },
+      { q: "Why Pipecat instead of a hosted platform?", a: "Full control of every stage and where it runs. You own more of the engineering, which is where we come in." },
       { q: "Do we need Python developers?", a: "Not to start. We build and run it; your team can take it over later if you want." },
       { q: "Can it take phone calls?", a: "Yes, through telephony transports connected to your SIP trunks or phone provider." },
       { q: "Can it run on-premises?", a: "Yes, with self-hosted speech and language services for each stage." },
@@ -126,12 +124,11 @@ export const integrations: Service[] = [
     group: "integrations",
     name: "Hosted voice platform integration",
     line: "Connect a hosted voice agent platform to your phones and systems.",
-    summary:
-      "Already using a hosted voice agent platform? We connect it to your phone lines, CRM and internal tools, and make it production-ready.",
+    summary: "You keep your hosted voice platform, and we connect it to your phone lines, CRM and tools for production.",
     visual: "pipeline",
     intro: [
-      "Hosted voice agent platforms get a demo running quickly. Production is harder: your SIP trunks, your CRM, your verification rules and your reporting all have to be wired in.",
-      "We do that integration work on the platform you already use, and tell you plainly when a requirement would be better served by a different setup.",
+      "Hosted voice agent platforms get a demo running fast. Production is harder: SIP trunks, CRM, verification rules and reporting all need wiring in.",
+      "We do that work on the platform you already use. If another setup would serve you better, we say so plainly.",
     ],
     layers: ["telephony", "llm"],
     capabilities: [
@@ -142,8 +139,8 @@ export const integrations: Service[] = [
       { title: "Testing", body: "Scenario tests before each change goes live." },
     ],
     flow: {
-      title: "A hosted agent, wired into your business.",
-      body: "What sits around a hosted platform once it's in production.",
+      title: "A hosted agent. Wired into your business.",
+      body: "You can see what sits around a hosted platform once it's in production.",
       nodes: [
         { label: "Your numbers", detail: "SIP trunk or carrier" },
         { label: "Hosted agent", detail: "The platform you use" },
@@ -160,14 +157,14 @@ export const integrations: Service[] = [
       { title: "Go live", body: "Staged rollout with monitoring." },
     ],
     useCases: [
-      { title: "From demo to production", body: "A working demo turned into a live service.", photo: "integrations" },
-      { title: "Your own phone numbers", body: "Bring existing numbers and trunks to the platform.", photo: "telephony" },
-      { title: "CRM-connected agents", body: "Every call recorded against the right customer.", photo: "call-centers" },
-      { title: "Agency rollouts", body: "Client agents connected to each client's tools.", photo: "agencies" },
+      { title: "From demo to production", body: "A working demo turned into a live service." },
+      { title: "Your own phone numbers", body: "Bring existing numbers and trunks to the platform." },
+      { title: "CRM-connected agents", body: "Every call recorded against the right customer." },
+      { title: "Agency rollouts", body: "Client agents connected to each client's tools." },
     ],
     faq: [
-      { q: "Which platforms do you work with?", a: "Most hosted voice agent platforms with an API and webhooks. Tell us which one you use on the discovery call." },
-      { q: "Should we move off our hosted platform?", a: "Not necessarily. If it meets your needs we integrate it; if it doesn't, we'll explain why and what the move would involve." },
+      { q: "Which platforms do you work with?", a: "Most hosted voice agent platforms with an API and webhooks. Tell us yours on the discovery call." },
+      { q: "Should we move off our hosted platform?", a: "Not necessarily. If it meets your needs, we integrate it. If not, we explain what a move involves." },
       { q: "Can you connect our existing numbers?", a: "Usually, yes, through SIP or number porting, depending on the platform and your carrier." },
       { q: "Can calls be transferred to our team?", a: "Yes, into your queues or directly to advisors." },
       { q: "Do you build the agent too?", a: "If you want. Many teams have the agent and need the integration; others want both." },
@@ -185,12 +182,11 @@ export const integrations: Service[] = [
     group: "integrations",
     name: "Agentic voice pipelines",
     line: "Custom STT, LLM and TTS pipelines with tools, built for production.",
-    summary:
-      "Voice pipelines built from the parts you choose: transport, speech, language and voice, with tools and logic in between, tuned for low latency.",
+    summary: "You get a voice pipeline built from the parts you choose, tuned for low latency at every hand-over.",
     visual: "pipeline",
     intro: [
-      "An agentic voice pipeline is the chain of services behind every voice agent: audio in, speech-to-text, a language model that can use tools, text-to-speech, audio out. Building it yourself means control over each part.",
-      "We design the pipeline around your latency, cost and deployment needs, build it, and tune every hand-over between stages.",
+      "A voice pipeline is the chain behind every agent: audio in, speech-to-text, a model with tools, speech out. Building it yourself means control of each part.",
+      "We design it around your latency, cost and deployment needs. Then we build it and tune every hand-over.",
     ],
     layers: ["transport", "audio", "stt", "llm", "tts"],
     capabilities: [
@@ -201,8 +197,8 @@ export const integrations: Service[] = [
       { title: "Any deployment", body: "Cloud, private cloud or on-premises." },
     ],
     flow: {
-      title: "Every hand-over tuned for speed.",
-      body: "The stages of a voice pipeline and what each one passes on.",
+      title: "Every stage tuned for speed. Every hand-over measured.",
+      body: "You can see each stage of a voice pipeline and what it passes on.",
       nodes: [
         { label: "Audio in", detail: "Phone or WebRTC" },
         { label: "STT", detail: "Streaming transcript" },
@@ -219,10 +215,10 @@ export const integrations: Service[] = [
       { title: "Deploy", body: "Into your environment, with monitoring." },
     ],
     useCases: [
-      { title: "Products with voice inside", body: "Your platform adds voice agents on its own pipeline.", photo: "integrations" },
-      { title: "Cost control at volume", body: "Components chosen for your call volumes.", photo: "call-centers" },
-      { title: "Private deployments", body: "Every stage self-hosted for regulated data.", photo: "server-room" },
-      { title: "Specialist domains", body: "Tuned models in the stages that need them.", photo: "healthcare" },
+      { title: "Products with voice inside", body: "Your platform adds voice agents on its own pipeline." },
+      { title: "Cost control at volume", body: "Components chosen for your call volumes." },
+      { title: "Private deployments", body: "Every stage self-hosted for regulated data." },
+      { title: "Specialist domains", body: "Tuned models in the stages that need them." },
     ],
     faq: [
       { q: "Why build a pipeline instead of using a platform?", a: "Control over each component, where it runs and what it costs. Platforms are faster to start; pipelines are yours." },

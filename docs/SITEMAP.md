@@ -44,6 +44,8 @@ Resources		Case Studies	/case-studies	Later
 Resources		Blog	/blog	Later
 Company		About Us	/about	
 Company		Contact	/contact	
+Legal		Privacy	/privacy	
+Legal		Terms	/terms	
 
 Also generated: /sitemap.xml and /robots.txt (app/sitemap.ts, app/robots.ts), from the content arrays.
 

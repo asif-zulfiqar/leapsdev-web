@@ -16,11 +16,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function ProcessTimeline({
   id,
+  eyebrow,
   title,
   steps,
   cta,
 }: {
   id: string;
+  eyebrow?: string;
   title: string;
   steps: { title: string; body: string }[];
   cta: Cta;
@@ -31,7 +33,7 @@ export function ProcessTimeline({
   return (
     <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
       <div className="lg:sticky lg:top-32 lg:self-start">
-        <SectionHeading id={id} title={title} />
+        <SectionHeading id={id} eyebrow={eyebrow} title={title} className="lg:[&_h2]:text-[clamp(2.25rem,3.6vw,3.25rem)]" />
         <p aria-hidden className="mt-10 hidden items-end gap-3 lg:flex">
           <span className="font-display text-[clamp(6rem,10vw,9rem)] leading-[0.78] font-bold tracking-[-0.05em] text-brand-300 tabular-nums">
             {pad(active + 1)}

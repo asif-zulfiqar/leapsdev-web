@@ -9,12 +9,11 @@ export const advisory: Service[] = [
     group: "advisory",
     name: "Voice AI discovery & roadmap",
     line: "Which calls to automate, on which stack, in which order.",
-    summary:
-      "A structured look at your calls, systems and data rules that ends in a clear plan: which calls to automate first, on which stack, and where it runs.",
+    summary: "You get a clear plan: which calls to automate first, on which stack, and where it runs.",
     visual: "audit",
     intro: [
-      "Before building a voice agent, you need to know which calls are worth automating, what the agent must connect to, and where it's allowed to run. Discovery answers those questions with your own data.",
-      "We review your call reasons, systems and constraints with your team, and hand you a roadmap you can act on, with us or without us.",
+      "Before building an agent, you need to know which calls to automate and what it must connect to. Discovery answers that with your own data.",
+      "We review your call reasons, systems and constraints with your team. You get a roadmap you can act on, with us or without us.",
     ],
     layers: ["transport", "audio", "stt", "llm", "tts", "telephony"],
     capabilities: [
@@ -25,8 +24,8 @@ export const advisory: Service[] = [
       { title: "A phased roadmap", body: "What to build first, next and later." },
     ],
     flow: {
-      title: "From call recordings to a plan you can act on.",
-      body: "What goes into discovery, and what comes out.",
+      title: "From call recordings to a plan. One you can act on.",
+      body: "You can see what goes into discovery, and what comes out.",
       nodes: [
         { label: "Your calls", detail: "Reasons and recordings" },
         { label: "Your systems", detail: "CRM, telephony, data" },
@@ -43,13 +42,13 @@ export const advisory: Service[] = [
       { title: "Deliver the roadmap", body: "A written plan, walked through with your team." },
     ],
     useCases: [
-      { title: "First voice AI project", body: "Know where to start before spending on a build.", photo: "advisory" },
-      { title: "Regulated teams", body: "Deployment options checked against your data rules.", photo: "banking" },
-      { title: "Contact center leaders", body: "Call reasons ranked for automation.", photo: "call-centers" },
-      { title: "Agencies scoping clients", body: "A plan to take to a client before quoting.", photo: "agencies" },
+      { title: "First voice AI project", body: "Know where to start before spending on a build." },
+      { title: "Regulated teams", body: "Deployment options checked against your data rules." },
+      { title: "Contact center leaders", body: "Call reasons ranked for automation." },
+      { title: "Agencies scoping clients", body: "A plan to take to a client before quoting." },
     ],
     faq: [
-      { q: "Is this the same as the free discovery call?", a: "No. The discovery call is a free first conversation. This is a deeper review that ends in a written roadmap." },
+      { q: "Is this the same as the free discovery call?", a: "No. The discovery call is a free first conversation. This is a deeper review with a written roadmap." },
       { q: "Do we have to build with you afterwards?", a: "No. The roadmap is yours to act on with any team." },
       { q: "What do you need from us?", a: "Call reasons or reports, sample recordings if possible, and time with the people who run your calls and systems." },
       { q: `Will you recommend ${productName("opsode")}?`, a: "Only if it fits. The recommendation follows your requirements." },
@@ -68,12 +67,11 @@ export const advisory: Service[] = [
     group: "advisory",
     name: "WebRTC & SIP audit",
     line: "Find why calls drop, lag or sound bad, and how to fix it.",
-    summary:
-      "An audit of your WebRTC and SIP setup that finds the causes of dropped calls, delay and poor audio, with a prioritized list of fixes.",
+    summary: "You find out why calls drop, lag or sound bad, and get a prioritised list of fixes.",
     visual: "audit",
     intro: [
-      "Dropped calls, one-way audio, delay and broken-up voices usually come from a handful of causes: network setup, codecs, server configuration or carrier routing. An audit finds which ones apply to you.",
-      "We review your configuration, capture and analyze real call traffic, and give you a prioritized fix list. We can make the fixes too, if you want.",
+      "Dropped calls, one-way audio, delay and broken-up voices come from a handful of causes. Network setup, codecs, servers and carrier routing are the usual ones.",
+      "We review your configuration and analyse real call traffic. You get a prioritised fix list, and we can make the fixes too.",
     ],
     layers: ["transport", "audio", "telephony"],
     capabilities: [
@@ -84,8 +82,8 @@ export const advisory: Service[] = [
       { title: "Prioritized fixes", body: "What to fix first, and why." },
     ],
     flow: {
-      title: "Every hop of a call, checked.",
-      body: "Where an audit looks for problems along the call path.",
+      title: "Every hop of a call, checked. Every fault, ranked.",
+      body: "You can see where an audit looks for problems along the call path.",
       nodes: [
         { label: "Client / phone", detail: "Devices and networks" },
         { label: "Signaling", detail: "SIP and WebRTC setup" },
@@ -102,10 +100,10 @@ export const advisory: Service[] = [
       { title: "Report", body: "Findings and a prioritized fix list, walked through with your team." },
     ],
     useCases: [
-      { title: "Dropped agent calls", body: "Find why voice agent calls cut off.", photo: "real-time" },
-      { title: "One-way audio", body: "Trace the firewall or NAT issue behind it.", photo: "telephony" },
-      { title: "Delay on calls", body: "Find where latency is added along the path.", photo: "integrations" },
-      { title: "Before scaling up", body: "Check the setup before volume grows.", photo: "server-room" },
+      { title: "Dropped agent calls", body: "Find why voice agent calls cut off." },
+      { title: "One-way audio", body: "Trace the firewall or NAT issue behind it." },
+      { title: "Delay on calls", body: "Find where latency is added along the path." },
+      { title: "Before scaling up", body: "Check the setup before volume grows." },
     ],
     faq: [
       { q: "What access do you need?", a: "Read access to configurations and a way to capture traffic, agreed with your security team." },
@@ -127,12 +125,11 @@ export const advisory: Service[] = [
     group: "advisory",
     name: "Load & quality testing",
     line: "Many calls at once, with audio quality measured.",
-    summary:
-      "Load tests that place many concurrent calls against your voice stack and measure latency, audio quality and failures before real traffic does.",
+    summary: "You see how your voice stack holds up under many calls, before real traffic finds the limits.",
     visual: "audit",
     intro: [
-      "A voice agent that works on one call can fail on many: slower replies, choppy audio, calls that never connect. Load testing finds those limits before a busy Monday does.",
-      "We place realistic concurrent calls against your stack, measure every layer, and show you where it breaks and what to change.",
+      "An agent that works on one call can fail on many: slow replies, choppy audio, calls that never connect. Load testing finds those limits first.",
+      "We place realistic concurrent calls against your stack and measure every layer. You see where it breaks and what to change.",
     ],
     layers: ["transport", "audio", "stt", "llm", "tts", "telephony"],
     capabilities: [
@@ -143,8 +140,8 @@ export const advisory: Service[] = [
       { title: "Capacity plan", body: "What to change before you scale." },
     ],
     flow: {
-      title: "Ramp up, measure, find the limit.",
-      body: "How a load test runs against your voice stack.",
+      title: "Ramp up, measure, find the limit. Before your callers do.",
+      body: "You can follow a load test as it runs against your voice stack.",
       nodes: [
         { label: "Test plan", detail: "Call mix and ramp" },
         { label: "Call generators", detail: "Concurrent calls" },
@@ -161,13 +158,13 @@ export const advisory: Service[] = [
       { title: "Report and retest", body: "Fixes recommended, then the test run again." },
     ],
     useCases: [
-      { title: "Before launch", body: "Know your limits before customers call.", photo: "advisory" },
-      { title: "Seasonal peaks", body: "Check the stack before your busiest weeks.", photo: "call-centers" },
-      { title: "After a provider change", body: "Confirm a new provider holds up under load.", photo: "integrations" },
-      { title: "On-premises sizing", body: "Prove the hardware handles your volume.", photo: "on-premises" },
+      { title: "Before launch", body: "Know your limits before customers call." },
+      { title: "Seasonal peaks", body: "Check the stack before your busiest weeks." },
+      { title: "After a provider change", body: "Confirm a new provider holds up under load." },
+      { title: "On-premises sizing", body: "Prove the hardware handles your volume." },
     ],
     faq: [
-      { q: "How is this different from agent testing?", a: "Agent testing checks behavior on each call. Load testing checks how the whole system performs with many calls at once." },
+      { q: "How is this different from agent testing?", a: "Agent testing checks behaviour on each call. Load testing checks how the whole system copes with many calls." },
       { q: "Will it affect our live service?", a: "We test against a staging setup or in agreed windows, so live callers aren't affected." },
       { q: "Do the test calls go through our real telephony?", a: "They can. Testing the full path, carrier included, gives the truest result." },
       { q: "Will our providers charge for test calls?", a: "Usually, yes, at your normal rates. We plan the test to keep that cost known upfront." },

@@ -8,12 +8,11 @@ export const operate: Service[] = [
     group: "operate",
     name: "Managed operations",
     line: "We run, watch and tune your voice agents after launch.",
-    summary:
-      "We run your voice agents after launch: monitoring live calls, fixing what breaks, tuning flows and keeping providers and infrastructure up to date.",
+    summary: "You hand us the running of your agents after launch: monitoring, fixes, tuning and upkeep.",
     visual: "pulse",
     intro: [
-      "Launch is the start. Callers say new things, providers change, volumes grow. Managed operations keeps your voice agents working and improving without your team carrying it alone.",
-      "We monitor live calls, handle incidents, review failed calls and ship improvements on a regular rhythm, wherever the stack runs.",
+      "Launch is the start. Callers say new things, providers change and volumes grow.",
+      "We monitor live calls, handle incidents and review failed calls. Improvements ship on a regular rhythm, wherever the stack runs.",
     ],
     layers: ["transport", "audio", "stt", "llm", "tts", "telephony"],
     capabilities: [
@@ -24,8 +23,8 @@ export const operate: Service[] = [
       { title: "Reporting", body: "What happened, what changed and what's next." },
     ],
     flow: {
-      title: "Watch, fix, tune, repeat.",
-      body: "The loop we run on your voice agents after launch.",
+      title: "Watch, fix, tune, repeat. Long after launch.",
+      body: "You can see the loop we run on your voice agents after launch.",
       nodes: [
         { label: "Live calls", detail: "Your agents in production" },
         { label: "Monitoring", detail: "Health and outcomes" },
@@ -42,10 +41,10 @@ export const operate: Service[] = [
       { title: "Improve", body: "Regular tuning from real calls." },
     ],
     useCases: [
-      { title: "Teams without voice engineers", body: "Agents kept running without hiring a team.", photo: "operate" },
-      { title: "On-premises stacks", body: "Your servers, operated with your team.", photo: "server-room" },
-      { title: "High-volume contact centers", body: "Agents watched through peaks.", photo: "call-centers" },
-      { title: "Agency portfolios", body: "Every client agent monitored in one place.", photo: "agencies" },
+      { title: "Teams without voice engineers", body: "Agents kept running without hiring a team." },
+      { title: "On-premises stacks", body: "Your servers, operated with your team." },
+      { title: "High-volume contact centers", body: "Agents watched through peaks." },
+      { title: "Agency portfolios", body: "Every client agent monitored in one place." },
     ],
     faq: [
       { q: "Do you only operate agents you built?", a: "No. We can take over agents built by others, after a review." },
@@ -67,12 +66,11 @@ export const operate: Service[] = [
     group: "operate",
     name: "Call analytics & data",
     line: "Transcripts, outcomes and trends from every call.",
-    summary:
-      "Call data turned into answers: transcripts, summaries and outcomes from every call, in reports and pipelines your team already uses.",
+    summary: "You get transcripts, summaries and outcomes from every call, in the reports your team already uses.",
     visual: "pulse",
     intro: [
-      "Every voice agent call produces data: audio, transcript, actions taken and how it ended. Call analytics turns that into answers: why people call, where the agent struggles, what to fix next.",
-      "We build the pipeline from your calls to your reporting or data warehouse, with the outcomes and labels your business cares about.",
+      "Every call produces audio, a transcript, actions and an outcome. Call analytics turns that into answers: why people call and what to fix.",
+      "We build the pipeline from your calls to your reporting or warehouse. It carries the outcomes and labels your business cares about.",
     ],
     layers: ["stt", "llm"],
     capabilities: [
@@ -83,8 +81,8 @@ export const operate: Service[] = [
       { title: "Data you control", body: "Retention and access set by you." },
     ],
     flow: {
-      title: "From finished call to useful report.",
-      body: "How call data moves into your reporting.",
+      title: "From finished call to useful report. Automatically.",
+      body: "You can see how call data moves into your reporting.",
       nodes: [
         { label: "Finished call", detail: "Audio and events" },
         { label: "Transcript", detail: "Who said what" },
@@ -101,10 +99,10 @@ export const operate: Service[] = [
       { title: "Hand over reports", body: "Reports your team can use and change." },
     ],
     useCases: [
-      { title: "Why customers call", body: "Call reasons ranked to guide what to automate next.", photo: "call-centers" },
-      { title: "Agent performance", body: "Where the agent resolves calls and where it transfers.", photo: "operate" },
-      { title: "Claims insight", body: "Patterns across claims calls.", photo: "insurance" },
-      { title: "Client reporting", body: "Agencies show each client what their agent did.", photo: "agencies" },
+      { title: "Why customers call", body: "Call reasons ranked to guide what to automate next." },
+      { title: "Agent performance", body: "Where the agent resolves calls and where it transfers." },
+      { title: "Claims insight", body: "Patterns across claims calls." },
+      { title: "Client reporting", body: "Agencies show each client what their agent did." },
     ],
     faq: [
       { q: "Does this work with agents you didn't build?", a: "Yes, if we can get the call audio or transcripts and events." },

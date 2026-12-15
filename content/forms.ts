@@ -12,6 +12,12 @@ const errors = {
   phone: "Enter a phone number with digits, spaces or +.",
   summary: "Check the highlighted fields.",
 };
+/** Small print under every form: where the data goes. */
+const legal = {
+  before: "By sending this form you agree to our ",
+  link: { label: "privacy policy", href: "/privacy" },
+  after: ". Web3Forms delivers it to our inbox.",
+};
 const whatsapp = { label: "Message us on WhatsApp", href: waHref(site.whatsapp.digits), external: true };
 
 export const forms: Forms = {
@@ -50,6 +56,7 @@ export const forms: Forms = {
     notConfiguredMessage: "This form isn't connected yet, so nothing was sent. Reach us on WhatsApp instead.",
     fallback: whatsapp,
     alt: { prompt: "Prefer WhatsApp?", label: "Message us", href: waHref(site.whatsapp.digits), external: true },
+    legal,
     errors,
   },
 
@@ -75,8 +82,38 @@ export const forms: Forms = {
     errorMessage: "That didn't go through. Check your connection and try again.",
     notConfiguredMessage: "This form isn't connected yet, so you weren't added. Email us instead.",
     fallback: { label: site.email, href: `mailto:${site.email}` },
+    legal,
     errors,
   },
+  /** Opsode early access (hero form on the product page). */
+  earlyAccess: {
+    fields: [
+      { name: "name", label: "Full name", type: "text", required: true, autoComplete: "name" },
+      { name: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
+      { name: "company", label: "Company", type: "text", required: true, autoComplete: "organization" },
+      { name: "phone", label: "Phone", type: "tel", required: false, autoComplete: "tel" },
+      {
+        name: "details",
+        label: "What will your agents do?",
+        type: "textarea",
+        required: false,
+        wide: true,
+        placeholder: "Inbound support, outbound reminders, bookings…",
+      },
+    ],
+    selectPlaceholder: "Choose one",
+    requiredHint: "Required",
+    subject: "Early access: {product} ({name})",
+    submitLabel: "Request early access",
+    sendingLabel: "Sending…",
+    successMessage: "Thanks, {name}. We'll email you about early access to {product}.",
+    errorMessage: "Your request didn't send. Check your connection and try again, or reach us on WhatsApp.",
+    notConfiguredMessage: "This form isn't connected yet, so nothing was sent. Reach us on WhatsApp instead.",
+    fallback: whatsapp,
+    legal,
+    errors,
+  },
+
   /** Quote form on every service page; "service" is preselected to the page's service. */
   quote: {
     fields: [
@@ -110,6 +147,7 @@ export const forms: Forms = {
     errorMessage: "Your request didn't send. Check your connection and try again, or reach us on WhatsApp.",
     notConfiguredMessage: "This form isn't connected yet, so nothing was sent. Reach us on WhatsApp instead.",
     fallback: whatsapp,
+    legal,
     errors,
   },
 };

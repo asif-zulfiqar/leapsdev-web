@@ -6,16 +6,15 @@ import { StackLayers } from "@/components/services/stack-layers";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Eyebrow, numbered } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { FaqList } from "@/components/ui/faq-list";
 import { LeadForm } from "@/components/ui/lead-form";
-import { Photo } from "@/components/ui/photo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
+import { TwoPart } from "@/components/ui/two-part";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { forms } from "@/content/forms";
-import { photos } from "@/content/photos";
 import { productBySlug, productsCopy } from "@/content/products";
 import { groupById, serviceBySlug, servicesCopy as copy } from "@/content/services";
 import type { Service } from "@/content/types";
@@ -40,6 +39,8 @@ export function ServicePage({ service: s }: { service: Service }) {
   const related = s.related.map(serviceBySlug).filter((x): x is Service => Boolean(x));
   const products = (group?.products ?? []).map(productBySlug).filter((p) => p !== undefined);
   const [primary, secondary] = copy.heroCtas;
+  const title = (k: keyof typeof copy.titles) => (k === "related" ? copy.titles.related : (s.titles?.[k] ?? copy.titles[k]));
+  const L = copy.labels;
 
   return (
     <>
@@ -81,7 +82,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section data-tone="paper" aria-labelledby="service-intro" className="cv-auto relative">
         <Container className="grid grid-cols-1 items-center gap-12 py-section lg:grid-cols-2 lg:gap-20">
           <div className="lg:order-2">
-            <SectionHeading id="service-intro" title={copy.introTitle} />
+            <SectionHeading id="service-intro" eyebrow={numbered(1, L.intro)} title={title("intro")} />
             <div className="mt-6 flex max-w-prose flex-col gap-5 text-lede text-muted-foreground">
               {s.intro.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
@@ -96,7 +97,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section data-tone="dark" aria-labelledby="service-capabilities" className="cv-auto relative isolate">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:80%_30%]" />
         <Container className="py-section">
-          <SectionHeading id="service-capabilities" title={copy.capabilitiesTitle} />
+          <SectionHeading id="service-capabilities" eyebrow={numbered(2, L.capabilities)} title={title("capabilities")} />
           <Bento items={s.capabilities} icon={group?.icon ?? "agents"} />
         </Container>
       </section>
@@ -104,7 +105,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       {/* 5 · The service's own flow */}
       <section data-tone="paper" aria-labelledby="service-flow" className="cv-auto relative">
         <Container className="py-section">
-          <SectionHeading id="service-flow" title={s.flow.title} lede={s.flow.body} />
+          <SectionHeading id="service-flow" eyebrow={numbered(3, L.flow)} title={s.flow.title} lede={s.flow.body} />
           <FlowDiagram nodes={s.flow.nodes} className="mt-12 sm:mt-14" />
         </Container>
       </section>
@@ -113,24 +114,20 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section data-tone="dark" aria-labelledby="service-process" className="relative isolate">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:15%_50%]" />
         <Container className="py-section">
-          <ProcessTimeline id="service-process" title={copy.processTitle} steps={s.process} cta={copy.processCta} />
+          <ProcessTimeline id="service-process" eyebrow={numbered(4, L.process)} title={title("process")} steps={s.process} cta={copy.processCta} />
         </Container>
       </section>
 
       {/* 7 · Use cases: photo cards */}
       <section data-tone="paper" aria-labelledby="service-uses" className="cv-auto relative">
         <Container className="py-section">
-          <SectionHeading id="service-uses" title={copy.useCasesTitle} />
-          <ul className="mt-12 grid grid-cols-1 gap-x-5 gap-y-10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading id="service-uses" eyebrow={numbered(5, L.useCases)} title={title("useCases")} />
+          <ul className="mt-12 grid grid-cols-1 border-t border-border sm:mt-14 md:grid-cols-2">
             {s.useCases.map((u) => (
-              <li key={u.title} className="lg:even:mt-14">
-                <Photo
-                  image={photos[u.photo]}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="aspect-[4/3] w-full rounded-2xl"
-                />
-                <h3 className="mt-5 text-h3 text-foreground">{u.title}</h3>
-                <p className="mt-2 text-small text-muted-foreground">{u.body}</p>
+              <li key={u.title} className="flex flex-col gap-3 border-b border-border py-8 md:px-8 md:py-10 md:odd:border-r md:odd:pl-0 md:even:pr-0">
+                <span aria-hidden className="block h-1 w-10 rounded-full bg-brand-600" />
+                <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-bold tracking-[-0.025em] text-foreground">{u.title}</h3>
+                <p className="max-w-[46ch] text-body text-muted-foreground">{u.body}</p>
               </li>
             ))}
           </ul>
@@ -141,7 +138,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section data-tone="dark" aria-labelledby="service-related" className="cv-auto relative isolate">
         <Container className="grid grid-cols-1 gap-12 py-section lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-14">
           <div>
-            <SectionHeading id="service-related" title={copy.relatedTitle} />
+            <SectionHeading id="service-related" eyebrow={numbered(6, L.related)} title={title("related")} />
             <ul className="mt-10 border-b border-white/10">
               {related.map((r) => (
                 <li key={r.slug} className="border-t border-white/10">
@@ -190,7 +187,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       {/* 9 · FAQ (+ FAQPage structured data) */}
       <section data-tone="paper" aria-labelledby="service-faq" className="cv-auto relative">
         <Container className="grid grid-cols-1 gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <SectionHeading id="service-faq" title={copy.faqTitle} />
+          <SectionHeading id="service-faq" eyebrow={numbered(7, L.faq)} title={title("faq")} />
           <FaqList items={s.faq} />
         </Container>
       </section>
@@ -245,7 +242,7 @@ export function ClosingCta({ eyebrow = copy.eyebrow }: { eyebrow?: string | null
         <div className="max-w-2xl">
           {eyebrow ? <Eyebrow className="mb-4 text-ink-950/70 [&>span]:bg-ink-950">{eyebrow}</Eyebrow> : null}
           <h2 id="closing-cta" className="text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.03em]">
-            {copy.closing.title}
+            <TwoPart text={copy.closing.title} payoffClassName="text-ink-950/60" />
           </h2>
           <p className="mt-4 max-w-prose text-lede text-ink-950/80">{copy.closing.body}</p>
         </div>

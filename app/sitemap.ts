@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industries.map((i) => `/industries/${i.slug}`),
     "/about",
     "/contact",
+    "/privacy",
+    "/terms",
   ];
   return paths.map((path) => ({ url: new URL(path, site.url).toString() }));
 }

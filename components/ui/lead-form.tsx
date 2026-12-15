@@ -178,6 +178,15 @@ export function LeadForm({
           </p>
         ) : null}
       </div>
+      {copy.legal ? (
+        <p className="mt-4 text-[13px] leading-snug text-muted-foreground">
+          {copy.legal.before}
+          <SmartLink href={copy.legal.link.href} className="text-link underline underline-offset-2">
+            {copy.legal.link.label}
+          </SmartLink>
+          {copy.legal.after}
+        </p>
+      ) : null}
 
       <div role="status" className="empty:hidden">
         {failure ? (

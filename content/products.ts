@@ -1,77 +1,197 @@
 import type { Product, ProductsCopy } from "./types";
 
 /* Products (BRIEF §2). Names are working names and live only in this file: other content calls
-   productName(slug). Slugs describe the function, so a rename never changes a URL. Opsode is in
-   private beta; the rest are coming soon and their pages describe what is planned, nothing more:
-   no dashboards, metrics or customers. No model products. */
+   productName(slug). Slugs describe the function, so a rename never changes a URL.
+   Opsode is in private beta. The rest are coming soon: their pages describe what is planned, in the
+   future tense, with no dashboards, metrics or customers. Sample calls are labelled as samples.
+   Copy rules: two-part headlines, one benefit line to "you", sentences under 20 words. */
 
 export const productsCopy: ProductsCopy = {
   statusLabel: { "private-beta": "Private beta", "coming-soon": "Coming soon" },
-  capabilitiesTitle: { "private-beta": "What it does", "coming-soon": "What it will do" },
-  audienceTitle: "Who it's for",
   waitlistTitle: "Join the waitlist",
   viewLabel: "View product",
   breadcrumb: "Products",
-  plannedNote: "{name} is in development. This page describes what we plan to ship; details may change before launch.",
-  servicesTitle: "How it relates to our services",
-  faqTitle: "Questions about it",
+  plannedNote: "{name} is in development. This page describes what we plan to ship, and details may change.",
+  sampleLabel: "Sample call",
+  speakers: { caller: "Caller", agent: "Agent" },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions, answered. Before you sign up.",
+    lede: "You can also ask an engineer directly on a free call.",
+  },
   comingSoonCtas: [
     { label: "Join the waitlist", href: "#waitlist", variant: "primary" },
     { label: "Talk to an engineer", href: "/contact", variant: "secondary" },
   ],
   waitlist: {
-    title: "Be first when it opens.",
-    body: "Leave your details and what you'd use it for. We'll email you when early access starts, and nothing else.",
+    eyebrow: "Waitlist",
+    title: "Be first in. We'll email you when it opens.",
+    lede: "Tell us what you'd use it for, and you'll hear from us before anyone else.",
+  },
+  earlyAccess: {
+    title: "Request early access",
+    body: "We onboard teams in stages. Tell us what your agents will do.",
   },
   betaClosing: {
-    title: "Run your next voice agent on {name}.",
+    title: "Your providers, your numbers. Live on {name}.",
     body: "Request early access, or try the demo first.",
   },
 };
 
 export const products: Product[] = [
+  /* ---------------------------------------------------------------- Opsode */
   {
     slug: "opsode",
     name: "Opsode",
     status: "private-beta",
     line: "Voice AI agent platform. Bring your own providers.",
-    summary:
-      "A voice AI agent platform to build, train and deploy agents. Bring your own STT, TTS, LLM and SIP providers, work in the no-code builder or the REST API, and run it in the cloud or on-prem.",
+    headline: "Voice agents on your own stack. Built and run in one place.",
+    summary: "You bring the STT, LLM, TTS and SIP accounts. Opsode runs the calls.",
     capabilities: [
-      { title: "Bring your own providers", body: "Use the STT, TTS, LLM and SIP providers you already have contracts with." },
-      { title: "Builder or API", body: "Design agents in the no-code builder, or create and run them from your own code through the REST API." },
-      { title: "Train on your calls", body: "Refine prompts, tools and flows from how real calls go, then redeploy." },
-      { title: "Cloud or on-prem", body: "Run agents in the cloud, or on your own infrastructure when calls can't leave your network." },
+      { title: "Bring your own providers", body: "Use the STT, TTS, LLM and SIP accounts you already pay for." },
+      { title: "Builder or API", body: "Design agents without code, or create and run them from your own code." },
+      { title: "Made for contact centers", body: "Warm transfer, knowledge base, CRM actions and outbound campaigns." },
+      { title: "Cloud or on-prem", body: "Run in the cloud, or on your servers when calls can't leave." },
     ],
-    flow: {
-      title: "From idea to live agent in one place.",
-      body: "How an agent goes from first draft to answering calls.",
-      nodes: [
-        { label: "Connect providers", detail: "Your STT, LLM, TTS, SIP" },
-        { label: "Build", detail: "No-code builder or API" },
-        { label: "Train", detail: "Refine from test calls" },
-        { label: "Deploy", detail: "Cloud or on-prem" },
-        { label: "Take calls", detail: "Inbound and outbound" },
-      ],
-    },
-    audience: [
-      { title: "Teams running agents in production", body: "One platform for every agent, on your own providers.", photo: "integrations" },
-      { title: "Contact centers and BPOs", body: "Agents that work next to advisors, in the cloud or on-prem.", photo: "call-centers" },
-      { title: "Developers building on voice", body: "Create and run agents from your own code through the REST API.", photo: "advisory" },
+    sections: [
+      {
+        kind: "calls",
+        head: {
+          eyebrow: "Sample calls",
+          title: "Real call flows. Not chatbot scripts.",
+          lede: "You can read how an agent greets, checks, acts and hands off on three common lines.",
+        },
+        calls: [
+          {
+            id: "support",
+            label: "Support",
+            context: "Inbound support line",
+            lines: [
+              { who: "caller", text: "My order still hasn't arrived. Can you check it?" },
+              { who: "agent", text: "Of course. Is the order under the email you're calling from?" },
+              { who: "caller", text: "Yes, my work address." },
+              { who: "action", text: "Looked up the order in your order system" },
+              { who: "agent", text: "Found it. It left the warehouse yesterday and arrives on Thursday." },
+              { who: "caller", text: "Can I change the delivery address?" },
+              { who: "agent", text: "That needs a person. I'm passing you to an advisor with the details now." },
+              { who: "action", text: "Warm transfer to support, with a call summary" },
+            ],
+          },
+          {
+            id: "leads",
+            label: "Lead qualification",
+            context: "Outbound call to a new web lead",
+            lines: [
+              { who: "agent", text: "Hi, I'm calling about the quote you requested on our site. Is now a good time?" },
+              { who: "caller", text: "Yes, if it's quick." },
+              { who: "agent", text: "Is this for your home or for a business?" },
+              { who: "caller", text: "A business. We have two offices." },
+              { who: "agent", text: "And when are you hoping to start?" },
+              { who: "caller", text: "Next month, ideally." },
+              { who: "action", text: "Lead marked as qualified in your CRM" },
+              { who: "agent", text: "Great. I've booked you a call with a specialist on Tuesday morning." },
+              { who: "action", text: "Meeting booked in the sales calendar" },
+            ],
+          },
+          {
+            id: "booking",
+            label: "Booking",
+            context: "Inbound appointment line",
+            lines: [
+              { who: "caller", text: "I need to move my appointment on Friday." },
+              { who: "agent", text: "No problem. Can I have your full name and date of birth?" },
+              { who: "caller", text: "Sam Rivera, the fourth of March." },
+              { who: "action", text: "Caller verified against your records" },
+              { who: "agent", text: "Thanks, Sam. I have Monday morning or Tuesday afternoon." },
+              { who: "caller", text: "Tuesday afternoon, please." },
+              { who: "action", text: "Appointment moved in your calendar system" },
+              { who: "agent", text: "Done. A text confirmation is on its way to you now." },
+            ],
+          },
+        ],
+      },
+      {
+        kind: "providers",
+        head: {
+          eyebrow: "Bring your own",
+          title: "Your providers. Your contracts.",
+          lede: "You plug in the speech, language and phone accounts you already pay for.",
+        },
+        rows: [
+          { icon: "stt", layer: "Speech-to-text", body: "The streaming STT you trust, set per agent." },
+          { icon: "llm", layer: "LLM", body: "Your model, with your prompts and tools." },
+          { icon: "tts", layer: "Text-to-speech", body: "The voice you choose, from the provider you choose." },
+          { icon: "sip", layer: "SIP", body: "Your trunk and your numbers, connected over SIP." },
+        ],
+      },
+      {
+        kind: "steps",
+        head: {
+          eyebrow: "How it works",
+          title: "Four steps. Then it answers the phone.",
+          lede: "You go from API keys to a live phone number in one workspace.",
+        },
+        steps: [
+          { title: "Connect keys", body: "Add your STT, LLM, TTS and SIP credentials once." },
+          { title: "Build the agent", body: "Write the prompt, add tools and set hand-off rules." },
+          { title: "Assign a number", body: "Point a number from your SIP trunk at the agent." },
+          { title: "Go live", body: "Take inbound calls or start outbound ones." },
+        ],
+      },
+      {
+        kind: "pillars",
+        head: {
+          eyebrow: "Platform",
+          title: "One platform for the whole agent. From first prompt to live calls.",
+          lede: "You keep the agent, the calls and the data in one place.",
+        },
+        items: [
+          { title: "Build", body: "No-code builder or REST API.", points: ["Prompts and tools", "Knowledge base", "Hand-off rules"] },
+          { title: "Deploy", body: "Cloud or your own servers.", points: ["Inbound and outbound", "Numbers from your SIP trunk", "Same agent, any deployment"] },
+          { title: "Monitor", body: "Every call, readable afterwards.", points: ["Call transcripts", "Outcome of each call", "Logs to debug a failed call"] },
+        ],
+      },
+      {
+        kind: "features",
+        head: {
+          eyebrow: "Contact center",
+          title: "Made for the call floor. From hello to hand-off.",
+          lede: "You get the features a contact center needs, not a chat widget on a phone line.",
+        },
+        items: [
+          { icon: "dialer", title: "Warm transfer", body: "Callers reach a person with a summary attached, so they never repeat themselves." },
+          { icon: "workflow", title: "Conversational IVR", body: "Callers say what they need instead of pressing keys, then reach the right queue." },
+          { icon: "book", title: "Knowledge base", body: "Answers come from your documents and policies." },
+          { icon: "crm", title: "CRM actions", body: "Look up, create and update records while the caller is on the line." },
+          { icon: "outbound", title: "Outbound campaigns", body: "Reminders, follow-ups and lead calls, run from a list on your numbers." },
+        ],
+      },
+      {
+        kind: "checklist",
+        head: {
+          eyebrow: "Enterprise",
+          title: "Your data, your rules. On your servers if you need it.",
+          lede: "You decide where calls run, who can see them and where data is kept.",
+        },
+        items: [
+          { title: "On-prem option", body: "Run Opsode on your own servers when calls can't leave your network." },
+          { title: "Roles and access", body: "Give each person the access their job needs, and no more." },
+          { title: "Data control", body: "Keep audio, transcripts and call data in storage you control." },
+          { title: "Your provider contracts", body: "Your keys stay yours, and so do your terms with each provider." },
+        ],
+      },
     ],
-    servicesNote:
-      "Opsode is built on the same stack as our engineering work. When an agent needs custom integrations, tuning or an on-premises install, our services team does it on the platform.",
-    services: ["custom-voice-agents", "platform-migration", "on-premises"],
     faq: [
-      { q: "What does private beta mean?", a: "The platform is in use and we're onboarding teams in stages. Request early access and we'll get in touch." },
-      { q: "Do we need our own provider accounts?", a: "It's built for bring-your-own providers: you connect the STT, TTS, LLM and SIP accounts you already have." },
-      { q: "Can developers use it without the builder?", a: "Yes. Agents can be created and run through the REST API." },
-      { q: "Can it run on our own servers?", a: "Yes. It runs in the cloud or on-prem." },
-      { q: "Where do we sign up?", a: "At opsode.com. There's also a demo you can try first." },
+      { q: "What does private beta mean?", a: "The platform is in use, and we're onboarding teams in stages. Request early access and we'll get in touch." },
+      { q: "Do we need our own provider accounts?", a: "Yes. Opsode is built for bring-your-own providers: you connect your STT, TTS, LLM and SIP accounts." },
+      { q: "Can developers skip the builder?", a: "Yes. Agents can be created and run through the REST API." },
+      { q: "Can a call reach a person?", a: "Yes. Warm transfer hands the call to an advisor, with a summary of what was said." },
+      { q: "Can it run on our own servers?", a: "Yes. Opsode runs in the cloud or on-prem." },
+      { q: "Can we try it first?", a: "Yes. There's a demo at opsode.com, and the early-access form is on this page." },
     ],
     ctas: [
-      { label: "Request early access", href: "https://www.opsode.com", external: true, variant: "primary" },
       { label: "Try the demo", href: "https://www.opsode.com/demo", external: true, variant: "secondary" },
+      { label: "Visit opsode.com", href: "https://www.opsode.com", external: true, variant: "link" },
     ],
     // Set to { src: "/images/opsode.png", alt: "…", width, height } once the real product screenshot is in
     // place: it then replaces the agent-builder mockup in the tilted frames.
@@ -92,195 +212,346 @@ export const products: Product[] = [
     seo: {
       title: "Opsode | Voice AI agent platform | LeapsDev",
       description:
-        "Opsode, in private beta: build, train and deploy voice agents on your own STT, TTS, LLM and SIP providers, with a no-code builder or REST API, cloud or on-prem.",
+        "Opsode, in private beta: build, deploy and monitor voice agents on your own STT, LLM, TTS and SIP, with contact center features, in the cloud or on-prem.",
     },
   },
+
+  /* ----------------------------------------------------------------- On-Prem */
   {
     slug: "on-prem",
     name: "LeapsDev On-Prem",
     status: "coming-soon",
     line: "On-premises voice AI dashboard for call centers and banks.",
-    summary:
-      "A voice AI dashboard and module that will run inside your own data center, for call centers, BPOs, agencies, banks and insurers that can't send calls to the cloud.",
+    headline: "Voice AI inside your walls. Every layer on your servers.",
+    summary: "You'll run agents, models and the dashboard on hardware you control.",
     visual: "rack",
-    capabilities: [
-      { title: "Runs on your servers", body: "Agents, call data and the dashboard itself will stay inside your network." },
-      { title: "One dashboard", body: "Run and watch your voice agents from a single screen." },
-      { title: "Made for regulated teams", body: "Designed around the access and data rules of banks, insurers and BPOs." },
-      { title: "Fits your telephony", body: "Planned to connect to the PBX, dialer and SIP trunks you already run." },
+    sections: [
+      {
+        kind: "diagram",
+        diagram: "stack",
+        head: {
+          eyebrow: "The stack you bring",
+          title: "Your hardware. Our stack on top.",
+          lede: "You bring the servers and the phone system, and we plan to supply every layer in between.",
+        },
+        labels: ["Your data center", "Dashboard", "Text-to-speech", "Language model", "Speech-to-text", "Voice detection", "Your PBX and SIP", "Your storage"],
+        caption: "Planned layout. Everything inside the line runs on your servers.",
+      },
+      {
+        kind: "checklist",
+        head: {
+          eyebrow: "Data",
+          title: "Data never leaves your servers. Audio, transcripts or logs.",
+          lede: "You'll keep every recording and transcript inside your own network.",
+        },
+        items: [
+          { title: "No calls out", body: "Designed to run without sending data to outside services." },
+          { title: "Air-gapped option", body: "For sites with no internet connection at all." },
+          { title: "Your storage", body: "Recordings and transcripts land in storage you already manage." },
+          { title: "Your access rules", body: "Sign-in and permissions follow your own policies." },
+        ],
+      },
+      {
+        kind: "features",
+        head: {
+          eyebrow: "Self-hosted models",
+          title: "Models on your GPUs. No keys leaving the building.",
+          lede: "You'll run the speech and language models you choose on your own hardware.",
+        },
+        items: [
+          { icon: "stt", title: "Speech-to-text", body: "Transcription tuned to your call audio and vocabulary." },
+          { icon: "llm", title: "Language model", body: "The model you choose, with your prompts and tools." },
+          { icon: "tts", title: "Text-to-speech", body: "Voices generated on your own servers." },
+          { icon: "noise", title: "Voice detection and noise", body: "Clean speech before any model hears it." },
+          { icon: "server", title: "Your hardware", body: "Sized to your call volume with our engineers." },
+        ],
+      },
+      {
+        kind: "options",
+        head: {
+          eyebrow: "Deployment",
+          title: "Three ways to run it. One stack underneath.",
+          lede: "You choose who runs the hardware, and the agents work the same way.",
+        },
+        labels: { where: "Where it runs", who: "Who operates it" },
+        options: [
+          { icon: "server", name: "On-premises", where: "Your data center", who: "Your team or ours", body: "Every layer on your hardware, air-gapped if needed." },
+          { icon: "network", name: "Private cloud", where: "Your cloud account", who: "Your team or ours", body: "Your account, your keys, your region." },
+          { icon: "support", name: "Managed", where: "Your servers or cloud", who: "LeapsDev", body: "We run, update and watch it for you." },
+        ],
+      },
+      {
+        kind: "industries",
+        head: {
+          eyebrow: "Who it's for",
+          title: "Made for regulated call floors. From BPOs to banks.",
+          lede: "You get voice AI that fits the rules your industry already follows.",
+        },
+        slugs: ["call-centers", "banking", "insurance", "agencies"],
+      },
     ],
-    flow: {
-      title: "Planned: every part inside your walls.",
-      body: "How it is designed to sit in your data center.",
-      nodes: [
-        { label: "Your phone system", detail: "PBX, dialer, SIP" },
-        { label: "On-prem module", detail: "On your servers" },
-        { label: "Voice agents", detail: "Self-hosted models" },
-        { label: "Dashboard", detail: "Run and watch agents" },
-        { label: "Your storage", detail: "Recordings stay in" },
-      ],
-    },
-    audience: [
-      { title: "Call centers and BPOs", body: "Voice agents on the floor's own infrastructure.", photo: "call-centers" },
-      { title: "Banks", body: "Card and account calls handled inside the bank.", photo: "banking" },
-      { title: "Insurers and agencies", body: "Claims and client calls kept on your servers.", photo: "insurance" },
-    ],
-    servicesNote:
-      "Until it ships, our on-premises services deliver the same result as a project: the full stack installed and run on your hardware.",
-    services: ["on-premises", "private-cloud", "managed-operations"],
     faq: [
       { q: "When will it be available?", a: "We haven't set a date. Join the waitlist and we'll email you when early access opens." },
-      { q: "Can we get on-premises voice AI before then?", a: "Yes, as a service. Our on-premises deployment work installs the full stack on your servers today." },
-      { q: "Will it need internet access?", a: "It's being designed to run without calling out, for teams that need air-gapped setups." },
+      { q: "Can we run voice AI on-premises before then?", a: "Yes, as a service. Our on-premises team installs the full stack on your servers today." },
+      { q: "Will it need internet access?", a: "No. It's being designed to run air-gapped, for sites that need it." },
+      { q: "Which models will it run?", a: "Speech and language models you choose, hosted on your hardware. We don't sell models of our own." },
       { q: "Who is it for?", a: "Call centers, BPOs, agencies, banks and insurers whose calls can't go to the cloud." },
     ],
     ctas: [],
     icon: "server",
     seo: {
-      title: "LeapsDev On-Prem | On-premises voice AI dashboard | LeapsDev",
+      title: "LeapsDev On-Prem | On-premises voice AI | LeapsDev",
       description:
-        "LeapsDev On-Prem, coming soon: an on-premises voice AI dashboard and module for call centers, BPOs, agencies, banks and insurers. Join the waitlist.",
+        "LeapsDev On-Prem, coming soon: voice agents, self-hosted models and a dashboard on your own servers, for call centers, BPOs, banks and insurers. Join the waitlist.",
     },
   },
+
+  /* ----------------------------------------------------------------- Observe */
   {
     slug: "observability",
     name: "LeapsDev Observe",
     status: "coming-soon",
     line: "Testing, monitoring and post-call analysis for voice agents.",
-    summary:
-      "One place to test voice agents before launch and watch them after it: load and behavior testing, monitoring, debugging, evaluation, compliance management and post-call analysis.",
+    headline: "Test voice agents before callers do. Then watch every call after.",
+    summary: "You'll simulate, monitor, score and debug your agents in one place.",
     visual: "pulse",
-    capabilities: [
-      { title: "Load and behavior testing", body: "Run scripted calls at volume and see how agents hold up." },
-      { title: "Monitoring and debugging", body: "Follow live calls and trace a failed call back to the layer that broke it." },
-      { title: "Evaluation", body: "Score agents against the outcomes your calls have to reach." },
-      { title: "Compliance management", body: "Check calls against your scripts and disclosure rules." },
-      { title: "Post-call analysis", body: "Summaries, outcomes and trends from every finished call." },
+    sections: [
+      {
+        kind: "diagram",
+        diagram: "simulate",
+        head: {
+          eyebrow: "Simulate",
+          title: "Break it before launch. Not after.",
+          lede: "You'll run scripted callers against your agent at volume, before a customer dials in.",
+        },
+        labels: ["Impatient caller", "Noisy line", "Wrong account number", "Asks for a person", "Your agent", "Pass or fail, per call"],
+      },
+      {
+        kind: "scored-call",
+        head: {
+          eyebrow: "Monitor and score",
+          title: "Every live call, scored. Against your own rules.",
+          lede: "You'll see each call checked against your script and your compliance rules.",
+        },
+        scorecardTitle: "Checks on this call",
+        call: {
+          id: "scored",
+          label: "Scored call",
+          context: "Live call, insurance line",
+          lines: [
+            { who: "agent", text: "Thanks for calling. This call is recorded.", check: { ok: true, label: "Recording disclosure given" } },
+            { who: "caller", text: "I want to cancel my policy." },
+            { who: "agent", text: "I can help. Can you confirm your date of birth?", check: { ok: true, label: "Identity checked first" } },
+            { who: "caller", text: "Yes, the twelfth of May." },
+            { who: "agent", text: "Thanks. Your policy will end at the close of this month.", check: { ok: false, label: "Retention offer skipped" } },
+            { who: "agent", text: "Is there anything else I can help with?", check: { ok: true, label: "Closing question asked" } },
+          ],
+        },
+      },
+      {
+        kind: "diagram",
+        diagram: "trace",
+        head: {
+          eyebrow: "Root cause",
+          title: "Find the layer that broke. Not just the call.",
+          lede: "You'll trace a failed call through every layer to the exact point it went wrong.",
+        },
+        labels: ["Transport", "Audio", "!Speech-to-text", "Language model", "Text-to-speech", "Telephony", "Account number misheard"],
+      },
+      {
+        kind: "diagram",
+        diagram: "loop",
+        head: {
+          eyebrow: "Regression tests",
+          title: "Every failed call becomes a test. So the same fault gets caught next time.",
+          lede: "You'll turn a bad call into a test case and run it before every change.",
+        },
+        labels: ["Failed call", "Saved as a test", "Runs before each change", "Fix confirmed"],
+      },
+      {
+        kind: "integrations",
+        head: {
+          eyebrow: "Works with",
+          title: "Works with your agents. Whatever they're built on.",
+          lede: "You'll test agents built on Opsode, LiveKit, Pipecat or your own code.",
+        },
+        items: [
+          { name: "Opsode", body: "Built in, from the same team." },
+          { name: "LiveKit", body: "Agents built on LiveKit." },
+          { name: "Pipecat", body: "Pipelines built with Pipecat." },
+          { name: "Custom", body: "Your own stack, over SIP or WebRTC." },
+        ],
+      },
     ],
-    flow: {
-      title: "Planned: test, watch, explain, improve.",
-      body: "How it is designed to follow an agent through its life.",
-      nodes: [
-        { label: "Test", detail: "Load and behavior runs" },
-        { label: "Launch", detail: "Agent goes live" },
-        { label: "Monitor", detail: "Live calls followed" },
-        { label: "Debug", detail: "Failures traced" },
-        { label: "Analyze", detail: "Outcomes and trends" },
-      ],
-    },
-    audience: [
-      { title: "Teams with agents in production", body: "See what your agents do on every call.", photo: "operate" },
-      { title: "QA and operations teams", body: "Test suites and compliance checks in one place.", photo: "advisory" },
-      { title: "Contact centers", body: "Agent quality watched alongside advisor quality.", photo: "call-centers" },
-    ],
-    servicesNote:
-      "Our testing and operations services do this work by hand today; the product is planned to put the same checks in your team's hands.",
-    services: ["agent-testing", "load-quality-testing", "call-analytics-data"],
     faq: [
       { q: "When will it be available?", a: "We haven't set a date. Join the waitlist and we'll email you when early access opens." },
-      { q: "Will it work with agents built elsewhere?", a: "That's the plan: it's being designed to test and monitor voice agents whatever they're built on." },
+      { q: "Will it work with agents built elsewhere?", a: "That's the plan: agents on Opsode, LiveKit, Pipecat or your own code." },
       { q: "Can we get this kind of testing now?", a: "Yes. Our agent testing and load testing services run the same checks as a project." },
-      { q: "Will it cover compliance?", a: "Compliance management is one of the planned parts: checking calls against your scripts and disclosure rules." },
+      { q: "Will it cover compliance?", a: "Yes. Calls will be checked against your scripts and disclosure rules." },
+      { q: "What happens to a failed call?", a: "You'll find the layer that broke, then save the call as a test for next time." },
     ],
     ctas: [],
     icon: "observe",
     seo: {
       title: "LeapsDev Observe | Voice agent testing and monitoring | LeapsDev",
       description:
-        "LeapsDev Observe, coming soon: load and behavior testing, monitoring, debugging, evaluation, compliance management and post-call analysis for voice agents.",
+        "LeapsDev Observe, coming soon: simulate callers, monitor and score live calls, check compliance and trace failed calls to the layer that broke.",
     },
   },
+
+  /* ------------------------------------------------------------- White-label */
   {
     slug: "white-label",
     name: "LeapsDev White-label",
     status: "coming-soon",
     line: "A voice AI platform agencies resell under their own brand.",
-    summary: "A voice AI platform your agency will sell as its own: your brand, your clients, our stack underneath.",
+    headline: "Your voice AI platform. Built on ours.",
+    summary: "You'll sell voice agents under your brand, on your domain, at your prices.",
     visual: "layers",
-    capabilities: [
-      { title: "Your brand", body: "Your clients will see your agency on the platform, not ours." },
-      { title: "Your clients", body: "Set up and manage voice agents for each client from one account." },
-      { title: "Our stack", body: "Telephony, speech and language layers run by LeapsDev behind your brand." },
-      { title: "Separate client spaces", body: "Each client's agents, numbers and call data kept apart." },
+    sections: [
+      {
+        kind: "checklist",
+        head: {
+          eyebrow: "Your brand",
+          title: "Your name on everything. Your prices on every invoice.",
+          lede: "You'll show clients your brand, your domain and your own pricing.",
+        },
+        items: [
+          { title: "Your brand and domain", body: "Clients sign in on your domain and see your logo, not ours." },
+          { title: "Your prices", body: "Set your own price for each client and each plan." },
+          { title: "Your billing", body: "Bill each client directly, on your own terms." },
+          { title: "Your support line", body: "Clients come to you; LeapsDev stays behind the scenes." },
+        ],
+      },
+      {
+        kind: "diagram",
+        diagram: "workspaces",
+        head: {
+          eyebrow: "Agency console",
+          title: "One console. A workspace for every client.",
+          lede: "You'll manage every client from one place, with their data kept apart.",
+        },
+        labels: ["Your agency console", "Client A", "Client B", "Client C", "Agents, numbers and call data, kept apart"],
+      },
+      {
+        kind: "audience",
+        head: {
+          eyebrow: "Who it's for",
+          title: "Made for the people who sell voice. Not just the ones who build it.",
+          lede: "You add voice agents to what you already sell, without building a platform.",
+        },
+        items: [
+          { icon: "agency", title: "Agencies", body: "Sell voice agents to clients as your own product." },
+          { icon: "api", title: "SaaS and CRM companies", body: "Add voice agents inside the product your customers already use." },
+          { icon: "telephony", title: "PBX and VoIP providers", body: "Offer voice agents on the lines you already run." },
+        ],
+      },
+      {
+        kind: "steps",
+        head: {
+          eyebrow: "Getting started",
+          title: "Four steps to your first paying client. No platform to build.",
+          lede: "You'll go from sign-up to a billed client without writing telephony code.",
+        },
+        steps: [
+          { title: "Add your brand", body: "Logo, colours and your own domain." },
+          { title: "Set your prices", body: "Plans and prices for your clients." },
+          { title: "Create a client", body: "A workspace with its own agents and numbers." },
+          { title: "Go live and bill", body: "The agent takes calls; you send the invoice." },
+        ],
+      },
     ],
-    flow: {
-      title: "Planned: you sell it, we run the stack.",
-      body: "How it is designed to sit between your agency and your clients.",
-      nodes: [
-        { label: "Your brand", detail: "Logo, domain, pricing" },
-        { label: "Your clients", detail: "One space each" },
-        { label: "Their agents", detail: "Set up by your team" },
-        { label: "Our stack", detail: "Telephony to voice" },
-        { label: "Their callers", detail: "Served under your name" },
-      ],
-    },
-    audience: [
-      { title: "Agencies", body: "Add voice agents to what you sell clients.", photo: "agencies" },
-      { title: "Consultancies", body: "Deliver voice AI projects on a platform with your name on it.", photo: "advisory" },
-      { title: "Resellers", body: "Offer voice AI without building a platform.", photo: "integrations" },
-    ],
-    servicesNote:
-      "Agencies can already build and run client agents with us as a service; the product is planned to let you do it yourself, under your brand.",
-    services: ["custom-voice-agents", "agent-testing", "managed-operations"],
     faq: [
       { q: "When will it be available?", a: "We haven't set a date. Join the waitlist and we'll email you when early access opens." },
-      { q: "Will our clients see LeapsDev?", a: "No. The plan is for clients to see your brand only." },
+      { q: "Will our clients see LeapsDev?", a: "No. The plan is for clients to see your brand and your domain only." },
+      { q: "Can we set our own prices?", a: "Yes. You'll set prices per client and bill them directly." },
       { q: "Can we sell voice agents to clients now?", a: "Yes. Our services team builds and runs client agents for agencies today." },
-      { q: "Who supports the platform?", a: "LeapsDev will run the stack underneath; your agency stays the face to your clients." },
+      { q: "Who supports the platform?", a: "LeapsDev will run the stack underneath; you stay the face to your clients." },
     ],
     ctas: [],
     icon: "agency",
     seo: {
       title: "LeapsDev White-label | Voice AI platform for agencies | LeapsDev",
       description:
-        "LeapsDev White-label, coming soon: a voice AI platform agencies resell under their own brand, with LeapsDev's stack underneath. Join the waitlist.",
+        "LeapsDev White-label, coming soon: resell voice agents under your brand and domain, with a workspace and your own prices per client. Join the waitlist.",
     },
   },
+
+  /* --------------------------------------------------------------- Inference */
   {
     slug: "inference",
     name: "LeapsDev Inference",
     status: "coming-soon",
     line: "One API for STT, TTS, LLM, VAD, noise cancellation and WebRTC.",
-    summary:
-      "One place for every layer of a voice agent: speech-to-text, text-to-speech, LLM, voice activity detection, noise cancellation and WebRTC, behind a single API.",
+    headline: "One API for the whole voice stack. Not six integrations.",
+    summary: "You'll get STT, TTS, LLM, VAD, noise cancellation and WebRTC behind one key.",
     visual: "pipeline",
-    capabilities: [
-      { title: "One API, every layer", body: "STT, TTS, LLM, VAD, noise cancellation and WebRTC behind a single interface." },
-      { title: "Built for real time", body: "Streaming in and out, for live calls rather than batch jobs." },
-      { title: "One integration", body: "One integration to maintain instead of one per provider." },
-      { title: "One bill", body: "Every layer metered in one place instead of several invoices." },
+    sections: [
+      {
+        kind: "diagram",
+        diagram: "one-api",
+        head: {
+          eyebrow: "One API",
+          title: "One API. Every layer of a voice turn.",
+          lede: "You'll send audio in and get speech back, with every layer handled in between.",
+        },
+        labels: ["Your app", "One API", "WebRTC", "Voice detection", "Noise cancellation", "Speech-to-text", "LLM", "Text-to-speech"],
+      },
+      {
+        kind: "catalog",
+        head: {
+          eyebrow: "Model catalog",
+          title: "Pick a model per layer. Switch without rewriting.",
+          lede: "You'll choose what runs at each layer, then change it with a setting.",
+        },
+        labels: { layer: "Layer", options: "What you'll choose from" },
+        rows: [
+          { layer: "Speech-to-text", options: ["Streaming models", "Batch models", "Models tuned to your audio"] },
+          { layer: "LLM", options: ["Hosted models", "Open-weight models"] },
+          { layer: "Text-to-speech", options: ["Stock voices", "Custom voices"] },
+          { layer: "Voice detection", options: ["Turn detection", "Barge-in"] },
+          { layer: "Noise cancellation", options: ["Background noise", "Echo"] },
+          { layer: "WebRTC", options: ["Rooms", "SIP bridge"] },
+        ],
+      },
+      {
+        kind: "diagram",
+        diagram: "routing",
+        head: {
+          eyebrow: "Routing and failover",
+          title: "A provider goes down. Your calls don't.",
+          lede: "You'll set a primary and a backup per layer, and traffic moves when one fails.",
+        },
+        labels: ["Request", "Router", "Primary", "Backup", "Primary down: rerouted"],
+      },
+      {
+        kind: "checklist",
+        head: {
+          eyebrow: "SDKs",
+          title: "Connect from wherever you build. Server, browser or phone line.",
+          lede: "You'll reach the same API from your backend, a web page or a SIP trunk.",
+        },
+        items: [
+          { title: "REST API", body: "Set up models, keys and routing." },
+          { title: "Streaming over WebSocket", body: "Audio in and speech out, in real time." },
+          { title: "Browser SDK", body: "WebRTC calls from a web page." },
+          { title: "SIP", body: "Phone calls straight into the pipeline." },
+        ],
+      },
     ],
-    flow: {
-      title: "Planned: one call in, every layer handled.",
-      body: "How a single session is designed to cover a whole voice turn.",
-      nodes: [
-        { label: "WebRTC in", detail: "Caller audio" },
-        { label: "VAD + denoise", detail: "Clean speech only" },
-        { label: "STT", detail: "Streaming text" },
-        { label: "LLM", detail: "Your prompt and tools" },
-        { label: "TTS out", detail: "Streaming voice" },
-      ],
-    },
-    audience: [
-      { title: "Developers building agents", body: "Every layer from one API key.", photo: "integrations" },
-      { title: "Platforms adding voice", body: "Voice features without stitching providers together.", photo: "real-time" },
-      { title: "Teams replacing several providers", body: "One integration and one bill instead of many.", photo: "operate" },
-    ],
-    servicesNote:
-      "Until it ships, our pipeline and real-time engineering services assemble the same layers for you, on providers you choose.",
-    services: ["voice-pipelines", "webrtc", "noise-cancellation"],
     faq: [
       { q: "When will it be available?", a: "We haven't set a date. Join the waitlist and we'll email you when early access opens." },
-      { q: "Will it include its own models?", a: "No. It's planned as one interface to speech, language and real-time layers, not a model of our own." },
-      { q: "Can we get a single pipeline now?", a: "Yes. Our voice pipeline service builds one for you on the providers you choose." },
-      { q: "Will it support real-time calls?", a: "Yes, that's the point: streaming in and out, built for live calls." },
+      { q: "Will it include models of your own?", a: "No. It's one interface to speech, language and real-time layers, not our own model." },
+      { q: "Can we get a single pipeline now?", a: "Yes. Our voice pipeline service builds one for you, on the providers you choose." },
+      { q: "Will it support real-time calls?", a: "Yes. Streaming in and out, built for live calls rather than batch jobs." },
+      { q: "What happens when a provider fails?", a: "You'll set a backup per layer, and traffic moves to it." },
     ],
     ctas: [],
     icon: "api",
     seo: {
       title: "LeapsDev Inference | One API for voice AI | LeapsDev",
       description:
-        "LeapsDev Inference, coming soon: one API for STT, TTS, LLM, VAD, noise cancellation and WebRTC, built for real-time voice. Join the waitlist.",
+        "LeapsDev Inference, coming soon: one API for STT, TTS, LLM, VAD, noise cancellation and WebRTC, with a model catalog, routing and failover.",
     },
   },
 ];

@@ -79,6 +79,72 @@ export type Footer = {
    ------------------------------------------------------------------------ */
 export type ProductStatus = "private-beta" | "coming-soon";
 
+/** Heading of a template section. The template numbers the eyebrow ("01 …") from the section's position. */
+export type SectionHead = {
+  eyebrow: string;
+  /** Two-part headline: "Claim. Payoff." */
+  title: string;
+  /** One benefit line, written to "you". */
+  lede: string;
+};
+
+/** A sample call, shown as a transcript. `action` lines are what the agent did in your systems. */
+export type SampleCall = {
+  id: string;
+  label: string; // tab label
+  context: string; // "Inbound support line"
+  lines: {
+    who: "caller" | "agent" | "action";
+    text: string;
+    /** Observe: a check against the script or a rule, shown beside the line. */
+    check?: { ok: boolean; label: string };
+  }[];
+};
+
+/**
+ * One section of a product page. Each kind has its own visual device, so a page never repeats one.
+ * The template alternates light and dark backgrounds and numbers the eyebrows.
+ */
+export type ProductSection =
+  /** Tabbed sample calls (transcripts with the actions taken). */
+  | { kind: "calls"; head: SectionHead; calls: SampleCall[] }
+  /** One transcript checked line by line, with a scorecard beside it. */
+  | { kind: "scored-call"; head: SectionHead; call: SampleCall; scorecardTitle: string }
+  /** Provider rows plugged into the product, beside the product frame. */
+  | { kind: "providers"; head: SectionHead; rows: { icon: IconKey; layer: string; body: string }[] }
+  /** Numbered steps on a line (a real sequence). */
+  | { kind: "steps"; head: SectionHead; steps: { title: string; body: string }[] }
+  /** Three giant words, each with a short list. */
+  | { kind: "pillars"; head: SectionHead; items: { title: string; body: string; points: string[] }[] }
+  /** Bento of features with icons. */
+  | { kind: "features"; head: SectionHead; items: { icon: IconKey; title: string; body: string }[] }
+  /** A ruled checklist beside the headline. */
+  | { kind: "checklist"; head: SectionHead; items: { title: string; body: string }[] }
+  /** Comparison columns: where it runs and who operates it. */
+  | { kind: "options"; head: SectionHead; labels: { where: string; who: string }; options: { icon: IconKey; name: string; where: string; who: string; body: string }[] }
+  /** Industry pages it's made for (links). */
+  | { kind: "industries"; head: SectionHead; slugs: string[] }
+  /** Big-type rows of audiences. */
+  | { kind: "audience"; head: SectionHead; items: { icon: IconKey; title: string; body: string }[] }
+  /** Wordmark tiles of what it works with (names set as text, never as logos). */
+  | { kind: "integrations"; head: SectionHead; items: { name: string; body: string }[] }
+  /** A table of what you can pick per layer. */
+  | { kind: "catalog"; head: SectionHead; labels: { layer: string; options: string }; rows: { layer: string; options: string[] }[] }
+  /** A diagram drawn for the product. Labels come from content; the drawing is chosen by `diagram`. */
+  | { kind: "diagram"; head: SectionHead; diagram: ProductDiagram; labels: string[]; caption?: string };
+
+/**
+ * Product diagrams (components/products/diagrams.tsx) and the labels each expects, in order:
+ * - stack: [boundary, ...layers inside (top first), ...the last two are "yours" (phone system, storage)]
+ * - simulate: [...simulated callers, agent, report]
+ * - trace: [...layers, the failure note]
+ * - loop: [four steps of the loop]
+ * - one-api: [your app, the API, ...six layers]
+ * - routing: [request, router, primary, backup, failure note]
+ * - workspaces: [console, ...client workspaces, what each holds]
+ */
+export type ProductDiagram = "stack" | "simulate" | "trace" | "loop" | "one-api" | "routing" | "workspaces";
+
 export type Product = {
   /** Function-based and permanent: names are working names, a rename never changes the URL. */
   slug: string;
@@ -86,17 +152,14 @@ export type Product = {
   status: ProductStatus;
   /** One line for menus, the footer and the homepage. */
   line: string;
-  /** Page hero sentence. */
+  /** H1: a two-part headline ("Claim. Payoff."). The product name sits above it. */
+  headline: string;
+  /** Hero benefit line, written to "you". */
   summary: string;
-  /** "What it does" (private beta) / "What it will do" (coming soon). */
-  capabilities: { title: string; body: string }[];
-  /** "How it works": a flow of 4–6 nodes (drawn like the service flows). */
-  flow: { title: string; body: string; nodes: { label: string; detail: string }[] };
-  /** Who it's for: three audiences, each with a photo from content/photos.ts. */
-  audience: { title: string; body: string; photo: PhotoKey }[];
-  /** How it relates to our services: one sentence, then the service slugs. */
-  servicesNote: string;
-  services: string[];
+  /** Homepage highlights (Opsode only). */
+  capabilities?: { title: string; body: string }[];
+  /** The page body, in order (FAQ and the closing form or band are added by the template). */
+  sections: ProductSection[];
   faq: { q: string; a: string }[];
   /** Live / beta products link out; coming-soon products get the waitlist instead. */
   ctas: Cta[];
@@ -104,7 +167,7 @@ export type Product = {
   visual?: ServiceVisualKey;
   /** Real product screenshot. Leave undefined to show the builder mockup (Opsode) or the visual. */
   screenshot?: { src: string; alt: string; width: number; height: number };
-  /** Text in the frame's address bar (only shown with a real screenshot). */
+  /** Text in the frame's address bar. */
   frameLabel?: string;
   icon: IconKey;
   /** Shown in the product frame until a real screenshot exists. */
@@ -114,18 +177,20 @@ export type Product = {
 
 export type ProductsCopy = {
   statusLabel: Record<ProductStatus, string>;
-  capabilitiesTitle: Record<ProductStatus, string>;
-  audienceTitle: string;
   waitlistTitle: string;
   viewLabel: string; // link text to a product page
   breadcrumb: string; // "Products"
   /** Coming soon: says plainly that the page describes a plan. {name} is replaced. */
   plannedNote: string;
-  servicesTitle: string;
-  faqTitle: string;
+  /** Label on sample transcripts, so nobody mistakes them for recordings. */
+  sampleLabel: string;
+  speakers: { caller: string; agent: string };
+  faq: SectionHead;
   /** Coming soon: hero buttons (waitlist anchor + talk to us). */
   comingSoonCtas: [Cta, Cta];
-  waitlist: { title: string; body: string };
+  waitlist: SectionHead;
+  /** Private beta: the hero form. */
+  earlyAccess: { title: string; body: string };
   /** Private beta: the closing band. {name} is replaced. */
   betaClosing: { title: string; body: string };
 };
@@ -172,7 +237,6 @@ export type ServiceGroup = {
   name: string;
   line: string;
   icon: IconKey;
-  image: Photo;
   visual: ServiceVisualKey;
   /** Product slugs shown as "related products" on every service page in the group. */
   products: string[];
@@ -197,12 +261,14 @@ export type Service = {
   flow: { title: string; body: string; nodes: { label: string; detail: string }[] };
   /** Five steps (sticky timeline). */
   process: { title: string; body: string }[];
-  /** Four use cases (photo cards). */
-  useCases: { title: string; body: string; photo: PhotoKey }[];
+  /** Four use cases. */
+  useCases: { title: string; body: string }[];
   /** Six questions (accordion + FAQPage JSON-LD). */
   faq: { q: string; a: string }[];
   /** Related service slugs. */
   related: string[];
+  /** Two-part headlines for this service, in place of the template defaults. */
+  titles?: Partial<Record<"intro" | "capabilities" | "process" | "useCases" | "faq", string>>;
   seo: Seo;
 };
 
@@ -214,15 +280,13 @@ export type ServicesCopy = {
   breadcrumb: string; // "Services"
   heroCtas: [Cta, Cta];
   quote: { title: string; body: string };
-  introTitle: string;
+  /** Eyebrow labels of the template's sections (numbered by the template). */
+  labels: Record<"intro" | "capabilities" | "flow" | "process" | "useCases" | "related" | "faq", string>;
+  /** Default two-part headlines; a service can override them with `titles`. */
+  titles: Record<"intro" | "capabilities" | "process" | "useCases" | "related" | "faq", string>;
   layersLabel: string;
-  capabilitiesTitle: string;
-  processTitle: string;
   processCta: Cta;
-  useCasesTitle: string;
-  relatedTitle: string;
   productsTitle: string;
-  faqTitle: string;
   closing: { title: string; body: string; ctas: [Cta, Cta] };
   viewLabel: string;
 };
@@ -249,12 +313,12 @@ export type Industry = {
 
 export type IndustriesCopy = {
   breadcrumb: string; // "Industries"
-  useCasesTitle: string;
-  deploymentTitle: string;
+  /** Eyebrow labels (numbered by the template). */
+  labels: Record<"useCases" | "deployment" | "services" | "faq", string>;
+  /** Two-part headlines. */
+  titles: Record<"useCases" | "services" | "faq", string>;
   deploymentLink: Cta;
-  servicesTitle: string;
   productsTitle: string;
-  faqTitle: string;
   heroCtas: [Cta, Cta];
 };
 
@@ -305,7 +369,6 @@ export type HomeContent = {
   comingSoon: SectionCopy;
   services: SectionCopy & { all: Cta };
   onPrem: SectionCopy & {
-    image: Photo;
     points: { title: string; body: string; icon: IconKey }[];
     /** Deployment options: each drawn as the stack inside its boundary, with the comparison facts. */
     options: {
@@ -377,9 +440,11 @@ export type FormCopy = {
   notConfiguredMessage: string;
   /** Fallback link shown with an error. */
   fallback: Link;
+  /** Small print under the button: "{before}{link}{after}" (the privacy policy and the form processor). */
+  legal?: { before: string; link: Link; after: string };
   /** Optional secondary link under the button: "{prompt} {label}". */
   alt?: Link & { prompt: string };
   errors: { required: string; email: string; phone: string; summary: string };
 };
 
-export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy; quote: FormCopy };
+export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy; quote: FormCopy; earlyAccess: FormCopy };

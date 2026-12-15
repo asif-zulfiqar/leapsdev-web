@@ -41,7 +41,7 @@ export function Opsode() {
 
             <p className="mt-9 font-mono text-eyebrow tracking-[0.14em] text-muted-foreground uppercase">{copy.capabilitiesLabel}</p>
             <ul className="mt-4 flex w-full flex-col border-t border-border">
-              {p.capabilities.map((c) => (
+              {(p.capabilities ?? []).map((c) => (
                 <li key={c.title} className="flex items-start gap-3.5 border-b border-border py-4">
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
                     <Check aria-hidden className="size-3.5" strokeWidth={3} />
@@ -55,9 +55,16 @@ export function Opsode() {
             </ul>
 
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-              {p.ctas.map((cta) => (
-                <CtaLink key={cta.label} cta={cta} size="lg" className="w-full rounded-full sm:w-auto" />
-              ))}
+              <CtaLink
+                cta={{ label: productsCopy.earlyAccess.title, href: `/products/${p.slug}#early-access`, variant: "primary" }}
+                size="lg"
+                className="w-full rounded-full sm:w-auto"
+              />
+              {p.ctas
+                .filter((cta) => cta.variant !== "link")
+                .map((cta) => (
+                  <CtaLink key={cta.label} cta={cta} size="lg" className="w-full rounded-full sm:w-auto" />
+                ))}
               <SmartLink
                 href={`/products/${p.slug}`}
                 className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-small font-semibold whitespace-nowrap text-link hover:underline"

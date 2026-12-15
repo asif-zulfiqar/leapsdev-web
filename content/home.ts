@@ -1,7 +1,9 @@
 import { productName, productNames, products } from "./products";
 import type { HomeContent } from "./types";
 
-/* Homepage copy (BRIEF §4). Products, services and industries come from their own files. */
+/* Homepage copy (BRIEF §4). Products, services and industries come from their own files.
+   Copy rules: numbered eyebrows ("01 …"), two-part headlines ("Claim. Payoff."), one benefit line to "you",
+   sentences under 20 words. */
 
 export const home: HomeContent = {
   seo: {
@@ -13,7 +15,7 @@ export const home: HomeContent = {
   hero: {
     eyebrow: { label: "The Frontier AI Company", href: "#stack" },
     title: ["Voice AI you own.", "Every layer of it."],
-    lede: "We build the full voice AI stack, from real-time transport to speech and language, and run it on your terms: cloud, private cloud or on-premises.",
+    lede: "You get the full voice stack, built by one team. It runs in the cloud, your private cloud or on-premises.",
     ctas: [
       { label: "Book a demo", href: "/contact", variant: "primary" },
       { label: "Explore products", href: "#products", variant: "secondary" },
@@ -39,9 +41,9 @@ export const home: HomeContent = {
 
   stack: {
     id: "stack",
-    eyebrow: "Our stack",
-    title: "Every layer of voice AI, under one roof.",
-    lede: "A call can fail at any layer: lag, room noise, a misheard number, a slow answer, a flat voice, a dropped transfer. One team builds all six, so one team answers for the whole call.",
+    eyebrow: "01 Our stack",
+    title: "Every layer of voice AI. Under one roof.",
+    lede: "You get one team that answers for the whole call, from the first packet to your CRM.",
     inLabel: "Caller audio in",
     outLabel: "Action in your systems",
     bracket: "One team, every layer",
@@ -106,33 +108,32 @@ export const home: HomeContent = {
 
   products: {
     id: "products",
-    eyebrow: "Products",
-    title: "Products built on our own stack.",
-    lede: "What we build for clients, packaged so you can run it yourself.",
+    eyebrow: "02 Products",
+    title: "Products on our own stack. Ready for your team to run.",
+    lede: "You get what we build for clients, packaged so you can run it yourself.",
     capabilitiesLabel: `What ${productName("opsode")} does`,
   },
 
   comingSoon: {
     id: "coming-soon",
-    eyebrow: "Coming soon",
-    title: "Four more products on the same stack.",
-    lede: "Each one has a waitlist. Join it and we'll email you when it opens.",
+    eyebrow: "03 Coming soon",
+    title: "Four more products. Same stack underneath.",
+    lede: "You can join each waitlist and hear first when it opens.",
   },
 
   services: {
     id: "services",
-    eyebrow: "Services",
-    title: "Voice AI engineering for production, not demos.",
-    lede: "Nine disciplines, one team. Hire us for a single layer or hand over the whole call.",
+    eyebrow: "04 Services",
+    title: "Voice AI engineering. For production, not demos.",
+    lede: "You can hire us for a single layer or hand over the whole call.",
     all: { label: "All services", href: "/services", variant: "link" },
   },
 
   onPrem: {
     id: "on-prem",
-    eyebrow: "On-premises",
-    image: { src: "/images/on-prem/server-room", alt: "Rows of server racks in a data center" },
-    title: "Your calls stay inside your walls.",
-    lede: "Some calls can't leave your network. Every layer of our stack can run where you decide.",
+    eyebrow: "05 On-premises",
+    title: "Your calls stay inside your walls. Every layer, on your servers.",
+    lede: "You keep audio, transcripts and keys on systems you control.",
     points: [
       { icon: "lock", title: "Data stays in your network", body: "Audio, transcripts and call data live on systems you control." },
       { icon: "key", title: "Your keys, your providers", body: "Your cloud keys and your choice of STT, TTS, LLM and SIP providers." },
@@ -182,15 +183,17 @@ export const home: HomeContent = {
 
   industries: {
     id: "industries",
-    eyebrow: "Industries",
-    title: "Built for high-volume, regulated voice.",
+    eyebrow: "06 Industries",
+    title: "Built for regulated, high-volume voice. Five industries, one stack.",
+    lede: "You get call flows designed around the rules your industry already follows.",
     viewLabel: "See how it works",
   },
 
   how: {
     id: "how",
-    eyebrow: "How we work",
-    title: "From first call to full production.",
+    eyebrow: "07 How we work",
+    title: "From first call to full production. In four steps.",
+    lede: "You hear a working agent on your own calls before anything goes live.",
     steps: [
       {
         title: "Discovery & architecture",
@@ -202,7 +205,7 @@ export const home: HomeContent = {
       },
       {
         title: "Production rollout",
-        body: "Deployed to the cloud, your private cloud or your servers, and connected to telephony and your CRM.",
+        body: "Deployed where you decide, and connected to your telephony and CRM.",
       },
       {
         title: "Managed operations & tuning",
@@ -216,13 +219,14 @@ export const home: HomeContent = {
 
   faq: {
     id: "faq",
-    eyebrow: "FAQ",
-    title: "Questions teams ask before they start.",
+    eyebrow: "08 FAQ",
+    title: "Questions before you start. Straight answers.",
+    lede: "You can also ask an engineer directly, on a free call.",
     items: [
       {
         question: "What does LeapsDev do?",
         answer:
-          "We build the full voice AI stack (real-time transport, speech-to-text, LLMs, text-to-speech and telephony) and run it in our cloud, your private cloud or on your servers. You can hire us as an engineering team or use our products.",
+          "We build the full voice AI stack, from real-time transport to telephony. We run it in our cloud, your private cloud or on your servers. Hire us as an engineering team, or use our products.",
       },
       {
         question: "Can the whole stack run on-premises?",
@@ -236,22 +240,22 @@ export const home: HomeContent = {
       {
         question: `What is ${productName("opsode")}?`,
         answer:
-          "Our voice AI agent platform, now in private beta. Bring your own providers, build with the no-code builder or the REST API, and run it in the cloud or on-prem. Request early access at opsode.com.",
+          "Our voice AI agent platform, now in private beta. Bring your own providers and build with the no-code builder or the REST API. Request early access on its product page.",
       },
       {
         question: "Which products are coming next?",
         answer:
-          `${productNames(products.filter((x) => x.status === "coming-soon"))}. Each product page has a waitlist, and we'll email you when yours opens.`,
+          `${productNames(products.filter((x) => x.status === "coming-soon"))}. Each has a waitlist, and we'll email you when yours opens.`,
       },
       {
         question: "Can you move us off our current voice platform?",
         answer:
-          "Yes. We run the old and new platforms side by side and move traffic in stages, so calls keep flowing during the switch.",
+          "Yes. We run the old and new platforms side by side and move traffic in stages. Calls keep flowing during the switch.",
       },
       {
         question: "How does a project start?",
         answer:
-          "With a discovery call. We map your call flows, systems and data rules, then build a proof of concept on your own scenarios. Most projects start within 48 hours of the discovery call.",
+          "With a free discovery call. We map your calls, systems and data rules, then build a proof of concept. Most projects start within 48 hours of that call.",
       },
       {
         question: "Do you support agents after launch?",
@@ -267,9 +271,9 @@ export const home: HomeContent = {
 
   contact: {
     id: "contact",
-    eyebrow: "Contact",
-    title: "Let's put voice AI on your infrastructure.",
-    lede: "Tell us about your calls, your stack and where it has to run. We'll set up a discovery call.",
+    eyebrow: "09 Contact",
+    title: "Tell us about your calls. The first call is free.",
+    lede: "You tell us about your calls and your stack, and we set up a discovery call.",
     detailsTitle: "Talk to us directly",
     emailLabel: "Email",
     hoursLabel: "Hours",

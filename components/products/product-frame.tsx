@@ -21,7 +21,7 @@ export function ProductFrame({ product: p, priority = false, className }: { prod
     <div className={cn("[perspective:2200px]", className)}>
       <figure
         data-tone="dark"
-        className="overflow-hidden rounded-[1.25rem] border border-ink-950/15 bg-ink-950 shadow-[0_60px_120px_-40px_color-mix(in_oklab,var(--color-ink-950)_55%,transparent),0_20px_40px_-24px_color-mix(in_oklab,var(--color-ink-950)_45%,transparent)] lg:[transform:rotateY(-13deg)_rotateX(6deg)_rotateZ(1.2deg)]"
+        className="overflow-hidden rounded-[1.25rem] border border-white/12 bg-ink-950 shadow-[0_60px_120px_-40px_color-mix(in_oklab,var(--color-ink-950)_55%,transparent),0_20px_40px_-24px_color-mix(in_oklab,var(--color-ink-950)_45%,transparent)] lg:[transform:rotateY(-13deg)_rotateX(6deg)_rotateZ(1.2deg)]"
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
           <span aria-hidden className="flex gap-1.5">
