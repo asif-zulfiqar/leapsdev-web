@@ -13,7 +13,7 @@ export const home: HomeContent = {
   },
 
   hero: {
-    eyebrow: { label: "The Frontier AI Company", href: "#stack" },
+    eyebrow: { label: "Voice AI infrastructure", href: "#stack" },
     title: ["Voice AI you own.", "Every layer of it."],
     lede: "You get the full voice stack, built by one team. It runs in the cloud, your private cloud or on-premises.",
     ctas: [
@@ -215,7 +215,7 @@ export const home: HomeContent = {
     note: "Most projects start within 48 hours of the discovery call.",
   },
 
-  statement: { text: "Own every layer · The Frontier AI Company ·" },
+  statement: { text: "Every layer of voice AI. One team. ·" },
 
   faq: {
     id: "faq",

@@ -14,7 +14,7 @@ export type Cta = Link & { variant?: "primary" | "secondary" | "link" };
 export type Site = {
   name: string;
   legalName: string;
-  tagline: string; // "The Frontier AI Company"
+  tagline: string;
   url: string;
   logo: { src: string; alt: string; width: number; height: number };
   /** Light-text logo, same size, for the dark site. */
@@ -131,7 +131,21 @@ export type ProductSection =
   /** A table of what you can pick per layer. */
   | { kind: "catalog"; head: SectionHead; labels: { layer: string; options: string }; rows: { layer: string; options: string[] }[] }
   /** A diagram drawn for the product. Labels come from content; the drawing is chosen by `diagram`. */
-  | { kind: "diagram"; head: SectionHead; diagram: ProductDiagram; labels: string[]; caption?: string };
+  | { kind: "diagram"; head: SectionHead; diagram: ProductDiagram; labels: string[]; caption?: string }
+  /** A grid of use cases, one icon each. */
+  | { kind: "use-cases"; head: SectionHead; items: { icon: IconKey; title: string; body: string }[] }
+  /** Price plans side by side. The featured plan is set dark. Prices are only ever ones the product states. */
+  | { kind: "pricing"; head: SectionHead; plans: PricePlan[]; note: string };
+
+export type PricePlan = {
+  name: string;
+  price: string;
+  unit: string;
+  body: string;
+  items: string[];
+  cta: Link;
+  featured?: boolean;
+};
 
 /**
  * Product diagrams (components/products/diagrams.tsx) and the labels each expects, in order:
@@ -217,15 +231,6 @@ export type StackLayerId = "transport" | "audio" | "stt" | "llm" | "tts" | "tele
 /** A photo from the library in content/photos.ts (files listed in docs/IMAGES.md). */
 export type PhotoKey =
   | "server-room"
-  | "agents"
-  | "on-premises"
-  | "speech"
-  | "real-time"
-  | "telephony"
-  | "migration"
-  | "integrations"
-  | "advisory"
-  | "operate"
   | "call-centers"
   | "banking"
   | "insurance"
@@ -302,6 +307,8 @@ export type Industry = {
   /** One line for the homepage list and menus. */
   line: string;
   summary: string;
+  /** A fictional call on this industry's line, shown as a transcript labelled "Sample call". */
+  sampleCall: SampleCall;
   useCases: { title: string; body: string }[];
   deployment: string;
   /** Three to four questions (accordion + FAQPage JSON-LD). */
@@ -314,9 +321,10 @@ export type Industry = {
 export type IndustriesCopy = {
   breadcrumb: string; // "Industries"
   /** Eyebrow labels (numbered by the template). */
-  labels: Record<"useCases" | "deployment" | "services" | "faq", string>;
+  labels: Record<"sampleCall" | "useCases" | "deployment" | "services" | "faq", string>;
   /** Two-part headlines. */
-  titles: Record<"useCases" | "services" | "faq", string>;
+  titles: Record<"sampleCall" | "useCases" | "services" | "faq", string>;
+  sampleLede: string;
   deploymentLink: Cta;
   productsTitle: string;
   heroCtas: [Cta, Cta];

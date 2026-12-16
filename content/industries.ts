@@ -6,12 +6,14 @@ import type { IndustriesCopy, Industry } from "./types";
 
 export const industriesCopy: IndustriesCopy = {
   breadcrumb: "Industries",
-  labels: { useCases: "Use cases", deployment: "Where it runs", services: "Services", faq: "FAQ" },
+  labels: { sampleCall: "Sample call", useCases: "Use cases", deployment: "Where it runs", services: "Services", faq: "FAQ" },
   titles: {
+    sampleCall: "A call on your line. Start to finish.",
     useCases: "Where voice agents fit. On the calls you take today.",
     services: "The services we'd use. One team, one stack.",
     faq: "Questions teams ask. Straight answers.",
   },
+  sampleLede: "You can read what the agent says, checks and does, step by step.",
   deploymentLink: { label: "See deployment options", href: "/services/on-premises", variant: "secondary" },
   productsTitle: "Products",
   heroCtas: [
@@ -29,6 +31,23 @@ export const industries: Industry[] = [
     line: "Overflow, after-hours and first-line calls, handed to advisors when it matters.",
     summary:
       "You get agents that take the calls your advisors can't reach, and pass the rest on with context.",
+    sampleCall: {
+      id: "call-centers",
+      label: "Sample call",
+      context: "Overflow line, after hours",
+      lines: [
+        { who: "agent", text: "Thanks for calling. The team is closed, but I can help. What's the call about?" },
+        { who: "caller", text: "I was charged twice for my subscription this month." },
+        { who: "agent", text: "Sorry about that. Can I take the email on your account?" },
+        { who: "caller", text: "Sure. It's the address on my last bill." },
+        { who: "action", text: "Account found and caller verified" },
+        { who: "agent", text: "I can see both charges. I've flagged the duplicate for a refund." },
+        { who: "action", text: "Refund request logged in your ticketing system" },
+        { who: "caller", text: "Will someone confirm it?" },
+        { who: "agent", text: "Yes. An advisor will email you tomorrow morning, with the case notes attached." },
+        { who: "action", text: "Case queued for the morning shift, with a summary" },
+      ],
+    },
     useCases: [
       { title: "Overflow and after-hours", body: "Calls answered when every advisor is busy or the floor is closed." },
       { title: "First-line triage", body: "The agent finds out why someone is calling and routes them to the right queue." },
@@ -57,6 +76,23 @@ export const industries: Industry[] = [
     line: "Card services, balance enquiries and payment reminders, with verification in the flow.",
     summary:
       "Voice agents for banking lines, with caller verification built into every flow and call data kept inside the bank.",
+    sampleCall: {
+      id: "banking",
+      label: "Sample call",
+      context: "Card services line",
+      lines: [
+        { who: "agent", text: "Welcome to card services. How can I help today?" },
+        { who: "caller", text: "I think I've lost my debit card." },
+        { who: "agent", text: "Let's protect your account first. Please confirm your date of birth and postcode." },
+        { who: "caller", text: "The twelfth of May, and it's the postcode on my account." },
+        { who: "action", text: "Caller verified with your security checks" },
+        { who: "agent", text: "Thanks. I've frozen the card, so no new payments can go through." },
+        { who: "action", text: "Card frozen in the card system" },
+        { who: "caller", text: "Can you send me a new one?" },
+        { who: "agent", text: "Yes. A replacement is on its way to your home address." },
+        { who: "action", text: "Replacement card ordered" },
+      ],
+    },
     useCases: [
       { title: "Card services", body: "Lost and stolen cards blocked, replacements ordered, all after verification." },
       { title: "Balance and transaction enquiries", body: "Answered on the call, once the caller is verified." },
@@ -83,6 +119,23 @@ export const industries: Industry[] = [
     name: "Insurance",
     line: "Claims intake, policy questions and renewal reminders, handled on the phone.",
     summary: "Voice agents that open claims, answer policy questions and chase renewals, inside your own systems.",
+    sampleCall: {
+      id: "insurance",
+      label: "Sample call",
+      context: "Claims line, first notice of loss",
+      lines: [
+        { who: "caller", text: "Someone hit my car in a car park this morning." },
+        { who: "agent", text: "I'm sorry to hear that. Is anyone hurt?" },
+        { who: "caller", text: "No, it's just the rear bumper." },
+        { who: "agent", text: "Good. Can I have the email on your policy?" },
+        { who: "caller", text: "Yes, it's my personal email." },
+        { who: "action", text: "Policy found and caller verified" },
+        { who: "agent", text: "Thanks. Where and when did it happen?" },
+        { who: "caller", text: "At the supermarket, around nine." },
+        { who: "action", text: "Claim opened with the details captured" },
+        { who: "agent", text: "Your claim is open. A handler will call you today, and you can send photos by text." },
+      ],
+    },
     useCases: [
       { title: "First notice of loss", body: "The agent takes the details of a new claim and opens it in your system." },
       { title: "Policy questions", body: "Cover, documents and status answered from your policy data." },
@@ -109,6 +162,21 @@ export const industries: Industry[] = [
     name: "Healthcare",
     line: "Appointments, reminders and patient enquiries, with patient data kept in-house.",
     summary: "Voice agents for scheduling and patient calls, deployed where patient data is allowed to live.",
+    sampleCall: {
+      id: "healthcare",
+      label: "Sample call",
+      context: "Clinic appointment line",
+      lines: [
+        { who: "caller", text: "I need a follow-up appointment after my blood test." },
+        { who: "agent", text: "I can help. Can I have your full name and date of birth?" },
+        { who: "caller", text: "Alex Morgan, the second of July." },
+        { who: "action", text: "Patient matched in your scheduling system" },
+        { who: "agent", text: "Thanks, Alex. The clinic has Wednesday at ten or Thursday at three." },
+        { who: "caller", text: "Thursday works." },
+        { who: "action", text: "Appointment booked and reminder scheduled" },
+        { who: "agent", text: "You're booked. We'll text you a reminder the day before." },
+      ],
+    },
     useCases: [
       { title: "Appointment scheduling", body: "Bookings, changes and cancellations straight into your calendar system." },
       { title: "Reminders", body: "Outbound reminders before appointments." },
@@ -135,6 +203,22 @@ export const industries: Industry[] = [
     name: "Agencies",
     line: "Voice AI you sell to your clients under your own brand.",
     summary: "You sell voice agents to clients under your own brand, on a stack you don't maintain.",
+    sampleCall: {
+      id: "agencies",
+      label: "Sample call",
+      context: "A client's booking line, under the client's brand",
+      lines: [
+        { who: "agent", text: "Thanks for calling. I can book a visit or answer questions about our services." },
+        { who: "caller", text: "My boiler stopped working. Can someone come out?" },
+        { who: "agent", text: "Yes. What's the address for the visit?" },
+        { who: "caller", text: "The flat above the bakery on Mill Street." },
+        { who: "action", text: "Service area checked for the address" },
+        { who: "agent", text: "We cover that area. The earliest slot is tomorrow morning. Shall I book it?" },
+        { who: "caller", text: "Yes, please." },
+        { who: "action", text: "Visit booked in the client's calendar" },
+        { who: "agent", text: "Booked. You'll get a confirmation text in a moment." },
+      ],
+    },
     useCases: [
       { title: "Agents for your clients", body: "Set up voice agents for each client without building the stack yourself." },
       { title: "Your brand", body: "Clients deal with your agency from first call to renewal." },

@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/icon";
 import { Photo } from "@/components/ui/photo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
+import { Transcript } from "@/components/products/transcript";
 import { industriesCopy as copy } from "@/content/industries";
 import { productBySlug, productsCopy } from "@/content/products";
 import { groupById, serviceBySlug } from "@/content/services";
@@ -15,13 +16,14 @@ import type { Industry, Product, Service } from "@/content/types";
 import { ClosingCta } from "./service-page";
 
 /**
- * /industries/[slug]. Six sections, alternating dark / light:
+ * /industries/[slug]. Seven sections:
  *  1 photo hero (dark): full-bleed photo under an ink gradient, breadcrumb, H1, CTAs
- *  2 use cases (light): editorial ruled rows
- *  3 deployment (dark): the deployment note as one large statement
- *  4 related services (white cards) and products (ink cards) (light)
- *  5 FAQ (dark) + FAQPage JSON-LD
- *  6 closing CTA (teal band)
+ *  2 sample call (tint): the industry's transcript, the same component as the product pages
+ *  3 use cases (light): editorial ruled rows
+ *  4 deployment (dark): the deployment note as one large statement
+ *  5 related services (white cards) and products (ink cards) (light)
+ *  6 FAQ (dark) + FAQPage JSON-LD
+ *  7 closing CTA (teal band)
  */
 export function IndustryPage({ industry: x }: { industry: Industry }) {
   const services = x.services.map(serviceBySlug).filter((s): s is Service => Boolean(s));
@@ -57,11 +59,25 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
         </Container>
       </section>
 
-      {/* 2 · Use cases */}
+      {/* 2 · Sample call */}
+      <section data-tone="tint" aria-labelledby={id("call")} className="cv-auto relative">
+        <Container className="grid grid-cols-1 items-start gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <SectionHeading
+            id={id("call")}
+            eyebrow={numbered(1, copy.labels.sampleCall)}
+            title={copy.titles.sampleCall}
+            lede={copy.sampleLede}
+            className="lg:sticky lg:top-32"
+          />
+          <Transcript call={x.sampleCall} label={productsCopy.sampleLabel} speakers={productsCopy.speakers} />
+        </Container>
+      </section>
+
+      {/* 3 · Use cases */}
       {x.useCases.length > 0 ? (
         <section data-tone="paper" aria-labelledby={id("uses")} className="cv-auto relative">
           <Container className="py-section">
-            <SectionHeading id={id("uses")} eyebrow={numbered(1, copy.labels.useCases)} title={copy.titles.useCases} />
+            <SectionHeading id={id("uses")} eyebrow={numbered(2, copy.labels.useCases)} title={copy.titles.useCases} />
             <ul className="mt-12 border-b border-border sm:mt-14">
               {x.useCases.map((u) => (
                 <li key={u.title} className="grid grid-cols-1 gap-2 border-t border-border py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 md:py-9">
@@ -74,12 +90,12 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
         </section>
       ) : null}
 
-      {/* 3 · Deployment */}
+      {/* 4 · Deployment */}
       <section data-tone="dark" aria-labelledby={id("deploy")} className="cv-auto relative isolate overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:85%_50%]" />
         <Container className="py-section">
           <h2 id={id("deploy")}>
-            <Eyebrow as="span">{numbered(2, copy.labels.deployment)}</Eyebrow>
+            <Eyebrow as="span">{numbered(3, copy.labels.deployment)}</Eyebrow>
           </h2>
           <p className="mt-8 max-w-5xl border-l-2 border-brand-300 pl-6 font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-foreground sm:pl-8">
             {x.deployment}
@@ -88,11 +104,11 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
         </Container>
       </section>
 
-      {/* 4 · Related services and products */}
+      {/* 5 · Related services and products */}
       {services.length + products.length > 0 ? (
         <section data-tone="paper" aria-labelledby={id("services")} className="cv-auto relative">
           <Container className="py-section">
-            <SectionHeading id={id("services")} eyebrow={numbered(3, copy.labels.services)} title={copy.titles.services} />
+            <SectionHeading id={id("services")} eyebrow={numbered(4, copy.labels.services)} title={copy.titles.services} />
             <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-3">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -141,17 +157,17 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
         </section>
       ) : null}
 
-      {/* 5 · FAQ */}
+      {/* 6 · FAQ */}
       {x.faq.length > 0 ? (
         <section data-tone="dark" aria-labelledby={id("faq")} className="cv-auto relative isolate">
           <Container className="grid grid-cols-1 gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <SectionHeading id={id("faq")} eyebrow={numbered(4, copy.labels.faq)} title={copy.titles.faq} />
+            <SectionHeading id={id("faq")} eyebrow={numbered(5, copy.labels.faq)} title={copy.titles.faq} />
             <FaqList items={x.faq} />
           </Container>
         </section>
       ) : null}
 
-      {/* 6 · Closing CTA */}
+      {/* 7 · Closing CTA */}
       <ClosingCta eyebrow={null} />
     </>
   );

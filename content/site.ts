@@ -4,7 +4,7 @@ import type { Footer, Nav, Seo, Site, UiCopy } from "./types";
 export const site: Site = {
   name: "LeapsDev",
   legalName: "LeapsDev.com (Pvt) Ltd.",
-  tagline: "The Frontier AI Company",
+  tagline: "Every layer of voice AI. One team.",
   url: "https://leapsdev.com",
   logo: {
     src: "/brand/leapsdev-wordmark.png", // wordmark without the tagline; swap for an .svg when available

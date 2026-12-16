@@ -1,4 +1,5 @@
 import { ArrowRight, Check, CircleCheck, TriangleAlert } from "lucide-react";
+import { CtaLink } from "@/components/ui/cta-link";
 import { numbered } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -309,6 +310,64 @@ export function ProductSectionView({ section: s, n, id, product }: { section: Pr
         <>
           {head}
           <ProductDiagramView diagram={s.diagram} labels={s.labels} caption={s.caption} />
+        </>
+      );
+
+    case "use-cases":
+      return (
+        <>
+          {head}
+          <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[1.5rem] border border-border bg-border sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
+            {s.items.map((u) => (
+              <li key={u.title} className="flex flex-col gap-6 bg-background p-7 sm:gap-10 sm:p-8">
+                <span className="grid size-12 place-items-center rounded-full border border-border text-link">
+                  <Icon name={u.icon} className="size-5" />
+                </span>
+                <span>
+                  <h3 className="font-display text-[1.75rem] leading-tight font-bold tracking-[-0.025em] text-foreground">{u.title}</h3>
+                  <p className="mt-2 text-body text-muted-foreground">{u.body}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      );
+
+    case "pricing":
+      return (
+        <>
+          {head}
+          <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2 lg:gap-5">
+            {s.plans.map((plan) => (
+              <li
+                key={plan.name}
+                data-tone={plan.featured ? "dark" : undefined}
+                className={cn(
+                  "flex flex-col gap-8 rounded-[1.75rem] border p-7 sm:p-9",
+                  plan.featured ? "border-brand-300/40 bg-ink-950 text-foreground" : "border-border bg-card",
+                )}
+              >
+                <span>
+                  <h3 className="font-display text-[1.5rem] leading-tight font-bold tracking-[-0.02em] text-foreground">{plan.name}</h3>
+                  <p className="mt-1.5 text-small text-muted-foreground">{plan.body}</p>
+                </span>
+                <p className="flex items-baseline gap-3">
+                  <span className="font-display text-[clamp(3.5rem,7vw,5.5rem)] leading-[0.9] font-bold tracking-[-0.05em] text-foreground tabular-nums">{plan.price}</span>
+                  <span className="text-body text-muted-foreground">{plan.unit}</span>
+                </p>
+                <ul className="flex-1 border-t border-border">
+                  {plan.items.map((it) => (
+                    <li key={it} className="flex items-center gap-3 border-b border-border py-3 text-body text-foreground">
+                      <Check aria-hidden className="size-4 shrink-0 text-link" strokeWidth={2.5} />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+                <CtaLink cta={{ ...plan.cta, variant: plan.featured ? "primary" : "secondary" }} size="lg" className="self-start rounded-full" />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-small text-muted-foreground">{s.note}</p>
         </>
       );
   }

@@ -6,7 +6,7 @@ import type { SimplePage } from "./types";
 
 export const about: SimplePage = {
   seo: {
-    title: "About LeapsDev | The Frontier AI Company",
+    title: "About LeapsDev | Every layer of voice AI, one team",
     description:
       "LeapsDev builds the full voice AI stack and runs it in the cloud, in private clouds and on-premises, from offices in Miami and Kasur.",
   },
