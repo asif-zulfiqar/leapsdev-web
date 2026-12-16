@@ -101,64 +101,6 @@ export type SampleCall = {
   }[];
 };
 
-/**
- * One section of a product page. Each kind has its own visual device, so a page never repeats one.
- * The template alternates light and dark backgrounds and numbers the eyebrows.
- */
-export type ProductSection =
-  /** Tabbed sample calls (transcripts with the actions taken). */
-  | { kind: "calls"; head: SectionHead; calls: SampleCall[] }
-  /** One transcript checked line by line, with a scorecard beside it. */
-  | { kind: "scored-call"; head: SectionHead; call: SampleCall; scorecardTitle: string }
-  /** Provider rows plugged into the product, beside the product frame. */
-  | { kind: "providers"; head: SectionHead; rows: { icon: IconKey; layer: string; body: string }[] }
-  /** Numbered steps on a line (a real sequence). */
-  | { kind: "steps"; head: SectionHead; steps: { title: string; body: string }[] }
-  /** Three giant words, each with a short list. */
-  | { kind: "pillars"; head: SectionHead; items: { title: string; body: string; points: string[] }[] }
-  /** Bento of features with icons. */
-  | { kind: "features"; head: SectionHead; items: { icon: IconKey; title: string; body: string }[] }
-  /** A ruled checklist beside the headline. */
-  | { kind: "checklist"; head: SectionHead; items: { title: string; body: string }[] }
-  /** Comparison columns: where it runs and who operates it. */
-  | { kind: "options"; head: SectionHead; labels: { where: string; who: string }; options: { icon: IconKey; name: string; where: string; who: string; body: string }[] }
-  /** Industry pages it's made for (links). */
-  | { kind: "industries"; head: SectionHead; slugs: string[] }
-  /** Big-type rows of audiences. */
-  | { kind: "audience"; head: SectionHead; items: { icon: IconKey; title: string; body: string }[] }
-  /** Wordmark tiles of what it works with (names set as text, never as logos). */
-  | { kind: "integrations"; head: SectionHead; items: { name: string; body: string }[] }
-  /** A table of what you can pick per layer. */
-  | { kind: "catalog"; head: SectionHead; labels: { layer: string; options: string }; rows: { layer: string; options: string[] }[] }
-  /** A diagram drawn for the product. Labels come from content; the drawing is chosen by `diagram`. */
-  | { kind: "diagram"; head: SectionHead; diagram: ProductDiagram; labels: string[]; caption?: string }
-  /** A grid of use cases, one icon each. */
-  | { kind: "use-cases"; head: SectionHead; items: { icon: IconKey; title: string; body: string }[] }
-  /** Price plans side by side. The featured plan is set dark. Prices are only ever ones the product states. */
-  | { kind: "pricing"; head: SectionHead; plans: PricePlan[]; note: string };
-
-export type PricePlan = {
-  name: string;
-  price: string;
-  unit: string;
-  body: string;
-  items: string[];
-  cta: Link;
-  featured?: boolean;
-};
-
-/**
- * Product diagrams (components/products/diagrams.tsx) and the labels each expects, in order:
- * - stack: [boundary, ...layers inside (top first), ...the last two are "yours" (phone system, storage)]
- * - simulate: [...simulated callers, agent, report]
- * - trace: [...layers, the failure note]
- * - loop: [four steps of the loop]
- * - one-api: [your app, the API, ...six layers]
- * - routing: [request, router, primary, backup, failure note]
- * - workspaces: [console, ...client workspaces, what each holds]
- */
-export type ProductDiagram = "stack" | "simulate" | "trace" | "loop" | "one-api" | "routing" | "workspaces";
-
 export type Product = {
   /** Function-based and permanent: names are working names, a rename never changes the URL. */
   slug: string;
@@ -172,13 +114,9 @@ export type Product = {
   summary: string;
   /** Homepage highlights (Opsode only). */
   capabilities?: { title: string; body: string }[];
-  /** The page body, in order (FAQ and the closing form or band are added by the template). */
-  sections: ProductSection[];
   faq: { q: string; a: string }[];
   /** Live / beta products link out; coming-soon products get the waitlist instead. */
   ctas: Cta[];
-  /** Hero visual for products without a real screenshot or builder mockup. */
-  visual?: ServiceVisualKey;
   /** Real product screenshot. Leave undefined to show the builder mockup (Opsode) or the visual. */
   screenshot?: { src: string; alt: string; width: number; height: number };
   /** Text in the frame's address bar. */
@@ -194,19 +132,13 @@ export type ProductsCopy = {
   waitlistTitle: string;
   viewLabel: string; // link text to a product page
   breadcrumb: string; // "Products"
-  /** Coming soon: says plainly that the page describes a plan. {name} is replaced. */
-  plannedNote: string;
   /** Label on sample transcripts, so nobody mistakes them for recordings. */
   sampleLabel: string;
   speakers: { caller: string; agent: string };
-  faq: SectionHead;
   /** Coming soon: hero buttons (waitlist anchor + talk to us). */
   comingSoonCtas: [Cta, Cta];
-  waitlist: SectionHead;
   /** Private beta: the hero form. */
   earlyAccess: { title: string; body: string };
-  /** Private beta: the closing band. {name} is replaced. */
-  betaClosing: { title: string; body: string };
 };
 
 /* ---------------------------------------------------------------------------

@@ -7,13 +7,7 @@ export function FaqList({ items, className }: { items: { q: string; a: string }[
   if (items.length === 0) return null;
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-        }}
-      />
+      <FaqJsonLd items={items} />
       <Accordion type="single" collapsible defaultValue="q-0" className={cn("border-b border-border", className)}>
         {items.map((item, i) => (
           <AccordionItem key={item.q} value={`q-${i}`} className="border-t border-border not-last:border-b-0">
@@ -27,5 +21,18 @@ export function FaqList({ items, className }: { items: { q: string; a: string }[
         ))}
       </Accordion>
     </>
+  );
+}
+
+/** FAQPage JSON-LD on its own, for FAQ layouts that don't use the accordion. */
+export function FaqJsonLd({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }}
+    />
   );
 }
