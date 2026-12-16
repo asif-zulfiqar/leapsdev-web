@@ -1,6 +1,7 @@
 import type { Service } from "../types";
 
-/* Voice Platform Integrations. Open-source frameworks are named; hosted platforms and competitors never are. */
+/* Voice Platform Integrations. Open-source frameworks are named. Hosted platforms are named only on their own
+   integration pages (Vapi, Retell, Ultravox), as the system we connect to, never as a partner. */
 
 export const integrations: Service[] = [
   {
@@ -233,6 +234,238 @@ export const integrations: Service[] = [
       title: "Agentic voice pipelines | LeapsDev",
       description:
         "Custom voice pipelines: transport, STT, LLM with tools and TTS, built from components you choose and tuned for low latency, deployed anywhere.",
+    },
+  },
+  {
+    slug: "mcp-servers",
+    group: "integrations",
+    name: "MCP servers",
+    line: "Model Context Protocol servers that give agents safe access to your systems.",
+    summary: "You get MCP servers that let AI agents read and act on your systems, with the permissions you set.",
+    visual: "pipeline",
+    intro: [
+      "The Model Context Protocol (MCP) is an open standard for connecting AI agents to tools and data. One server can serve many agents and models.",
+      "We build MCP servers for your systems. Each one exposes only the actions you approve, with sign-in and a log of every call.",
+    ],
+    layers: ["llm"],
+    capabilities: [
+      { title: "Your systems as agent tools", body: "CRM, tickets, bookings and databases, each exposed as a clear, named action." },
+      { title: "Permissions", body: "Each tool limited to the data and actions you allow." },
+      { title: "Sign-in", body: "Agents authenticate like any other client." },
+      { title: "Logging", body: "Every call to every tool recorded." },
+      { title: "Works across agents", body: "Any client that supports MCP can use the same server." },
+    ],
+    flow: {
+      title: "One server. Many agents. Your rules.",
+      body: "You can see how an agent reaches your systems through an MCP server.",
+      nodes: [
+        { label: "Agent", detail: "Voice, chat or app" },
+        { label: "MCP client", detail: "Inside the agent" },
+        { label: "MCP server", detail: "Your tools" },
+        { label: "Your systems", detail: "APIs and data" },
+        { label: "Logs", detail: "Every call kept" },
+      ],
+    },
+    process: [
+      { title: "List the actions", body: "What agents should be able to read and do." },
+      { title: "Design the tools", body: "Names, inputs and limits for each action." },
+      { title: "Build the server", body: "Wrapped around your existing APIs." },
+      { title: "Secure it", body: "Sign-in, rate limits and access reviewed with your team." },
+      { title: "Deploy and document", body: "Running where you choose, with docs for your developers." },
+    ],
+    useCases: [
+      { title: "Voice agents with live data", body: "Callers get answers from your real systems." },
+      { title: "Internal assistants", body: "Staff ask, and the assistant looks it up in your tools." },
+      { title: "Build once, use everywhere", body: "One integration shared by every agent you run." },
+      { title: "Partner access", body: "A safe set of actions for partners' agents." },
+    ],
+    faq: [
+      { q: "What is MCP?", a: "An open protocol for connecting AI applications to tools and data, so one integration works across agents." },
+      { q: "Can an MCP server change our data?", a: "Only if you allow it. Read and write tools are set up separately." },
+      { q: "Which agents can use it?", a: "Any client that supports MCP, including agents we build for you." },
+      { q: "Where does the server run?", a: "On your infrastructure or ours." },
+      { q: "Can you wrap our existing APIs?", a: "Yes. That's the usual starting point." },
+      { q: "Do we own the code?", a: "Yes." },
+    ],
+    related: ["agentic-ai", "crm-integration", "voice-pipelines"],
+    seo: {
+      title: "MCP server development | LeapsDev",
+      description:
+        "Model Context Protocol servers that give AI agents controlled access to your CRM, tickets, bookings and data, with sign-in and logs.",
+    },
+  },
+  {
+    slug: "vapi-integration",
+    group: "integrations",
+    name: "Vapi integration",
+    line: "Vapi assistants connected to your phone lines, CRM and tools.",
+    summary: "You keep building on Vapi, and we connect it to your numbers, systems and tests so it holds up in production.",
+    visual: "pipeline",
+    intro: [
+      "Vapi is a hosted platform for voice agents, run through its API. It gets an assistant talking quickly.",
+      "Production needs more: your own trunks, tools that read and write your data, hand-offs and tests. We build those around your Vapi setup.",
+    ],
+    layers: ["telephony", "llm"],
+    capabilities: [
+      { title: "Your numbers and trunks", body: "Existing numbers and SIP trunks connected to your assistants, so callers dial what they already know." },
+      { title: "Tool endpoints", body: "Server endpoints that let assistants act in your systems." },
+      { title: "CRM records", body: "Outcomes, transcripts and summaries saved where your team works." },
+      { title: "Transfers", body: "Hand-offs to your queues and people, with context." },
+      { title: "Tests before changes", body: "Scenario calls run before each prompt or setting change." },
+    ],
+    flow: {
+      title: "Vapi on the call. Your systems behind it.",
+      body: "You can see what we build around a Vapi assistant in production.",
+      nodes: [
+        { label: "Caller", detail: "Your number" },
+        { label: "Vapi assistant", detail: "Hosted agent" },
+        { label: "Your endpoints", detail: "Tools we build" },
+        { label: "Your systems", detail: "CRM, bookings" },
+        { label: "Hand-off", detail: "Your team" },
+      ],
+    },
+    process: [
+      { title: "Review your assistants", body: "What they do today, and what production needs." },
+      { title: "Plan the integrations", body: "Numbers, tools and data flows agreed." },
+      { title: "Build the endpoints", body: "Tool endpoints built, secured and logged." },
+      { title: "Test", body: "Scenario calls through the full path." },
+      { title: "Go live", body: "A staged rollout with monitoring." },
+    ],
+    useCases: [
+      { title: "From demo to production", body: "A working assistant turned into a live service." },
+      { title: "Agencies on Vapi", body: "Client assistants connected to each client's tools." },
+      { title: "Outbound on your numbers", body: "Campaigns placed from numbers callers recognise." },
+      { title: "Bookings and lookups", body: "Assistants that read and write your real records." },
+    ],
+    faq: [
+      { q: "Are you a Vapi partner?", a: "No. We're an independent engineering team, working through Vapi's public API and documentation." },
+      { q: "Can you build the assistant too?", a: "Yes, or improve one you already have." },
+      { q: "Can we use our own numbers?", a: "Usually, through SIP trunks or imported numbers, depending on your carrier." },
+      { q: "Where do the tool endpoints run?", a: "On your infrastructure or ours, as you prefer." },
+      { q: "What if we outgrow it?", a: "We can move your agents to your own stack without dropping calls. See voice platform migration." },
+      { q: "How do we start?", a: "Show us your setup on a free discovery call." },
+    ],
+    related: ["hosted-platform-integration", "platform-migration", "crm-integration"],
+    seo: {
+      title: "Vapi integration services | LeapsDev",
+      description:
+        "Vapi assistants connected to your numbers, SIP trunks, CRM and internal tools, with tests and a staged rollout. Independent engineering team.",
+    },
+  },
+  {
+    slug: "retell-integration",
+    group: "integrations",
+    name: "Retell integration",
+    line: "Retell agents wired into your phone system, tools and reporting.",
+    summary: "You keep your Retell agents, and we connect them to your phone lines, systems and reporting for production.",
+    visual: "pipeline",
+    intro: [
+      "Retell is a hosted platform for phone voice agents. Teams use it to launch agents without running the speech stack themselves.",
+      "We do the work around it: telephony, functions that act in your systems, post-call data and testing.",
+    ],
+    layers: ["telephony", "llm"],
+    capabilities: [
+      { title: "Your carrier and numbers", body: "Your SIP trunks and numbers connected, so calls arrive on lines you already own." },
+      { title: "Functions", body: "Agents call your APIs during the call, securely." },
+      { title: "Your own logic", body: "Custom logic behind the agent, where the platform allows it." },
+      { title: "Post-call data", body: "Transcripts, outcomes and analysis pushed to your systems." },
+      { title: "Regression tests", body: "Known calls replayed before each change goes live." },
+    ],
+    flow: {
+      title: "Retell on the line. Your data after every call.",
+      body: "You can see what we connect around a Retell agent.",
+      nodes: [
+        { label: "Caller", detail: "Your phone line" },
+        { label: "Retell agent", detail: "Hosted agent" },
+        { label: "Functions", detail: "Your endpoints" },
+        { label: "Post-call", detail: "Data to your systems" },
+        { label: "Reports", detail: "Outcomes tracked" },
+      ],
+    },
+    process: [
+      { title: "Review your agents", body: "Flows, functions and what production needs." },
+      { title: "Plan the integrations", body: "Telephony, functions and data flows agreed." },
+      { title: "Build", body: "Endpoints, webhooks and CRM connections built and secured." },
+      { title: "Test", body: "Scenario calls and replays through the full path." },
+      { title: "Go live", body: "A staged rollout with monitoring." },
+    ],
+    useCases: [
+      { title: "Agents on your phone system", body: "Calls routed from your existing lines." },
+      { title: "Agents that act", body: "Bookings, lookups and updates during the call." },
+      { title: "Reporting your team trusts", body: "Every call's outcome in your CRM and dashboards." },
+      { title: "Agency rollouts", body: "Client agents wired into each client's tools." },
+    ],
+    faq: [
+      { q: "Are you a Retell partner?", a: "No. We're an independent engineering team, working through Retell's public API and documentation." },
+      { q: "Can we bring our own model or logic?", a: "Where the platform supports it, yes. We build and host that part for you." },
+      { q: "Can you connect our existing numbers?", a: "Usually, through SIP trunking, depending on your carrier." },
+      { q: "Where does call data end up?", a: "In your CRM, data warehouse or dashboards, through post-call webhooks." },
+      { q: "What if we outgrow it?", a: "We can move your agents to your own stack without dropping calls. See voice platform migration." },
+      { q: "How do we start?", a: "Show us your setup on a free discovery call." },
+    ],
+    related: ["hosted-platform-integration", "sip-trunking", "call-analytics-data"],
+    seo: {
+      title: "Retell integration services | LeapsDev",
+      description:
+        "Retell agents connected to your SIP trunks, numbers, internal tools and reporting, with tests before every change. Independent engineering team.",
+    },
+  },
+  {
+    slug: "ultravox-integration",
+    group: "integrations",
+    name: "Ultravox integration",
+    line: "Agents built on Ultravox, the speech-native model, hosted or self-hosted.",
+    summary: "You get voice agents built on Ultravox, connected to your phones and tools, on its hosted API or your own GPUs.",
+    visual: "waveform",
+    intro: [
+      "Ultravox is a speech-native model: it takes audio straight in, without a separate speech-to-text step. It's available as open weights and as a hosted API.",
+      "We build agents on it, connect telephony and tools, and help you choose between hosted and self-hosted.",
+    ],
+    layers: ["stt", "llm", "tts", "telephony"],
+    capabilities: [
+      { title: "Agents on a speech-native model", body: "The model hears the caller directly, so there's no transcript step in the middle." },
+      { title: "Tools", body: "Function calls into your systems during the call." },
+      { title: "Telephony", body: "SIP and phone numbers connected to your agents." },
+      { title: "Hosted or self-hosted", body: "Its hosted API, or the open weights on your GPUs." },
+      { title: "Side-by-side tests", body: "Compared with a classic pipeline on your own calls." },
+    ],
+    flow: {
+      title: "Audio straight to the model. Answers straight back.",
+      body: "You can see how a call runs on an Ultravox agent.",
+      nodes: [
+        { label: "Caller", detail: "Phone or web" },
+        { label: "Ultravox", detail: "Audio into the model" },
+        { label: "Tools", detail: "Your systems" },
+        { label: "Voice out", detail: "Text-to-speech" },
+        { label: "Logs", detail: "Every call kept" },
+      ],
+    },
+    process: [
+      { title: "Scope the agent", body: "Calls, tools and where it must run." },
+      { title: "Choose hosted or self-hosted", body: "Trade-offs on cost, privacy and effort laid out." },
+      { title: "Build", body: "Agent, tools and telephony wired together." },
+      { title: "Test", body: "Accuracy and turn-taking checked on your calls." },
+      { title: "Deploy", body: "On the hosted API or your own servers." },
+    ],
+    useCases: [
+      { title: "Noisy or accented calls", body: "A model that listens to the audio, not a transcript of it." },
+      { title: "Private deployments", body: "Open weights on your GPUs, so audio stays inside." },
+      { title: "Pipeline comparisons", body: "Ultravox and a classic pipeline tried on the same calls." },
+      { title: "Phone agents", body: "Inbound and outbound lines on your own numbers." },
+    ],
+    faq: [
+      { q: "Are you an Ultravox partner?", a: "No. We're an independent engineering team, working from the public model, API and documentation." },
+      { q: "Hosted or self-hosted?", a: "Hosted is quicker to start. Self-hosted keeps audio inside your walls but needs GPUs. We help you decide." },
+      { q: "Does it replace speech-to-text?", a: "For the model's input, yes: it hears audio directly. You may still keep transcripts for records." },
+      { q: "Can it use our tools?", a: "Yes, through function calls to your systems." },
+      { q: "Can it run on-premises?", a: "The open-weight model can, on your GPUs. See on-premises deployment." },
+      { q: "How do we start?", a: "Book a free discovery call and tell us about your calls." },
+    ],
+    related: ["speech-to-speech-tuning", "voice-pipelines", "on-premises"],
+    seo: {
+      title: "Ultravox integration services | LeapsDev",
+      description:
+        "Voice agents built on Ultravox, the speech-native model, with tools and telephony, on its hosted API or self-hosted on your GPUs.",
     },
   },
 ];

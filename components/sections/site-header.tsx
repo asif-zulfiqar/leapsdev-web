@@ -23,6 +23,7 @@ import { industries } from "@/content/industries";
 import { products, productsCopy } from "@/content/products";
 import { serviceGroups, servicesInGroup } from "@/content/services";
 import { nav } from "@/content/site";
+import { useCases } from "@/content/use-cases";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -95,7 +96,7 @@ function DesktopNav() {
           </NavigationMenuContent>
         </NavigationMenuItem>
 
-        {/* Services: the six groups with their services (mega menu) */}
+        {/* Services: the groups with their services (mega menu) */}
         <NavigationMenuItem>
           <NavigationMenuTrigger className={navLinkClass}>{nav.services.label}</NavigationMenuTrigger>
           <NavigationMenuContent className={cn(panelClass, "max-h-[calc(100dvh-6rem)] w-[56rem] overflow-y-auto md:w-[56rem]")}>
@@ -134,10 +135,42 @@ function DesktopNav() {
           </NavigationMenuContent>
         </NavigationMenuItem>
 
+        {/* Use cases: two columns, each with its one line */}
+        <NavigationMenuItem>
+          <NavigationMenuTrigger className={navLinkClass}>{nav.useCases.label}</NavigationMenuTrigger>
+          <NavigationMenuContent className={cn(panelClass, "w-[40rem] md:w-[40rem]")}>
+            <ul className="grid grid-cols-2 gap-1">
+              {useCases.map((u) => (
+                <li key={u.slug}>
+                  <NavigationMenuLink asChild className="items-start gap-3 rounded-control p-3 hover:bg-muted">
+                    <SmartLink href={`/use-cases/${u.slug}`}>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-control bg-brand-600/15 text-brand-300">
+                        <Icon name={u.icon} className="size-4" />
+                      </span>
+                      <span className="flex min-w-0 flex-col gap-0.5">
+                        <span className="text-small font-semibold text-foreground">{u.name}</span>
+                        <span className="text-mock text-muted-foreground">{u.line}</span>
+                      </span>
+                    </SmartLink>
+                  </NavigationMenuLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-1 flex justify-end rounded-control bg-foreground/5 px-3.5 py-3">
+              <NavigationMenuLink asChild className="p-0 text-mock font-semibold text-link hover:bg-transparent hover:underline">
+                <SmartLink href={nav.useCases.all.href}>
+                  {nav.useCases.all.label}
+                  <ArrowRight className="size-3.5" />
+                </SmartLink>
+              </NavigationMenuLink>
+            </div>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+
         <NavigationMenuItem>
           <NavigationMenuTrigger className={navLinkClass}>{nav.industries.label}</NavigationMenuTrigger>
-          <NavigationMenuContent className={cn(panelClass, "w-72 md:w-72")}>
-            <ul className="flex flex-col gap-0.5">
+          <NavigationMenuContent className={cn(panelClass, "w-[32rem] md:w-[32rem]")}>
+            <ul className="grid grid-cols-2 gap-0.5">
               {industries.map((ind) => (
                 <li key={ind.slug}>
                   <NavigationMenuLink asChild className="gap-3 rounded-control px-3 py-2.5 text-small font-medium text-foreground hover:bg-muted">
@@ -246,6 +279,30 @@ function MobileNav() {
                 </ul>
               </li>
             ))}
+          </ul>
+
+          <p className="mt-7 font-mono text-eyebrow text-muted-foreground uppercase">{nav.useCases.label}</p>
+          <ul className="mt-3 flex flex-col gap-0.5">
+            {useCases.map((u) => (
+              <li key={u.slug}>
+                <SmartLink
+                  href={`/use-cases/${u.slug}`}
+                  className="-mx-2 flex items-center gap-3 rounded-control p-2 text-small font-medium hover:bg-muted"
+                >
+                  <Icon name={u.icon} className="size-4 text-brand-300" />
+                  {u.name}
+                </SmartLink>
+              </li>
+            ))}
+            <li>
+              <SmartLink
+                href={nav.useCases.all.href}
+                className="-mx-2 flex items-center gap-3 rounded-control p-2 text-small font-medium text-link hover:bg-muted"
+              >
+                <ArrowRight aria-hidden className="size-4" />
+                {nav.useCases.all.label}
+              </SmartLink>
+            </li>
           </ul>
 
           <p className="mt-7 font-mono text-eyebrow text-muted-foreground uppercase">{nav.industries.label}</p>

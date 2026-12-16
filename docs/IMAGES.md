@@ -20,6 +20,12 @@ Photos appear only on the industry pages. Service and product pages use diagrams
 | `industries/insurance` | Industry page hero | Colleagues reviewing documents | https://unsplash.com/photos/two-colleagues-reviewing-documents-at-an-office-desk-zQXdDfmkevA | [Vitaly Gariev](https://unsplash.com/@silverkblack) |
 | `industries/healthcare` | Industry page hero | Clinic reception with staff | https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-holding-white-printer-paper-xM_1ZYHOc9E | [Cdn Pages](https://unsplash.com/@cdnpagesca) |
 | `industries/agencies` | Industry page hero | Team working on laptops | https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg | [Annie Spratt](https://unsplash.com/@anniespratt) |
+| `industries/debt-collection` | Industry page hero | Man on a desk phone in an open-plan office | https://unsplash.com/photos/man-using-ip-phone-inside-room-WEDDt-u3q3o | [Berkeley Communications](https://unsplash.com/@berkeleycommunications) |
+| `industries/logistics` | Industry page hero | Workers walking through a warehouse aisle | https://unsplash.com/photos/workers-walking-through-warehouse-aisle-c_4eaGRDSVU | [Adrian Sulyok](https://unsplash.com/@sulyok_imaging) |
+| `industries/education` | Industry page hero | Students walking through a campus archway | https://unsplash.com/photos/students-walking-through-a-university-campus-archway-MUiv880yORo | [Brelyn Bashrum](https://unsplash.com/@brelynkk) |
+| `industries/travel-hospitality` | Industry page hero | Hotel lobby with a reception desk | https://unsplash.com/photos/hotel-reception-desk-with-modern-wooden-furniture-and-seating-kfnWOD1Tbp8 | [Neon Wang](https://unsplash.com/@neonwangphotography) |
+| `industries/retail` | Industry page hero | Shopkeeper at a small store counter | https://unsplash.com/photos/man-in-white-dress-shirt-standing-in-front-of-counter-SEDw7QockoU | [Michael Krahn](https://unsplash.com/@michael_g_krahn) |
+| `industries/telecom` | Industry page hero | Technician on a lift at a mobile mast | https://unsplash.com/photos/a-man-on-a-lift-working-on-a-cell-phone-tower-pjW5WezrdJk | [iStrfry, Marcus](https://unsplash.com/@istrfry) |
 
 `hero-sphere.webp` is not a photo: it is a render of the site's own 3D sphere (scripts/capture-sphere.mjs).
 

@@ -29,9 +29,9 @@ export function Transcript({
         className,
       )}
     >
-      <figcaption className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 sm:px-6">
-        <span className="font-mono text-[12px] text-brand-300 uppercase">{label}</span>
-        <span className="truncate text-[13px] text-muted-foreground">{call.context}</span>
+      <figcaption className="flex flex-col items-start gap-1 border-b border-white/10 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+        <span className="shrink-0 whitespace-nowrap font-mono text-[12px] text-brand-300 uppercase">{label}</span>
+        <span className="min-w-0 text-[13px] text-muted-foreground sm:truncate">{call.context}</span>
       </figcaption>
       <ol className="flex flex-col gap-3.5 p-5 sm:p-6">
         {call.lines.map((line, i) => {

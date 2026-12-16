@@ -241,4 +241,62 @@ export const telephony: Service[] = [
         "Answering machine detection for outbound voice agents: person or voicemail decided in the first seconds, tuned and measured on your calls.",
     },
   },
+  {
+    slug: "asterisk-freeswitch",
+    group: "telephony",
+    name: "Asterisk & FreeSWITCH",
+    line: "Voice agents connected to Asterisk and FreeSWITCH phone systems.",
+    summary: "You get voice agents on your Asterisk or FreeSWITCH system, with dial plans, media and transfers done right.",
+    visual: "callflow",
+    intro: [
+      "Asterisk and FreeSWITCH are open-source phone systems behind many PBXs, dialers and contact centers. They're powerful, and easy to get wrong.",
+      "We connect voice agents to them, write the dial plans and stream the audio. Your existing phone setup keeps working.",
+    ],
+    layers: ["telephony", "transport"],
+    capabilities: [
+      { title: "Agents on the PBX you run", body: "A voice agent added to your Asterisk or FreeSWITCH system, without replacing it." },
+      { title: "Dial plans", body: "Calls routed to agents, queues and people by your rules." },
+      { title: "Media streaming", body: "Call audio streamed to the agent and back." },
+      { title: "Transfers", body: "Warm and cold transfers to extensions and queues." },
+      { title: "Trunks and security", body: "Carriers configured, fraud protection on, everything monitored." },
+    ],
+    flow: {
+      title: "Your PBX. A voice agent on the line.",
+      body: "You can see how a call reaches a voice agent through Asterisk or FreeSWITCH.",
+      nodes: [
+        { label: "Inbound call", detail: "SIP trunk" },
+        { label: "Your PBX", detail: "Dial plan" },
+        { label: "Media stream", detail: "Audio to the agent" },
+        { label: "Voice agent", detail: "Answers and acts" },
+        { label: "Transfer", detail: "Extension or queue" },
+      ],
+    },
+    process: [
+      { title: "Review your setup", body: "Versions, trunks, dial plans and call volumes." },
+      { title: "Plan the call flows", body: "Which calls go to the agent, and how they come back." },
+      { title: "Build", body: "Dial plans, media streaming and the agent connection." },
+      { title: "Test", body: "Calls, transfers and failure cases on a test line." },
+      { title: "Go live", body: "A staged rollout, with monitoring and a rollback plan." },
+    ],
+    useCases: [
+      { title: "Agents on an existing PBX", body: "A voice agent added without new phone hardware." },
+      { title: "Dialer platforms", body: "Agents inside dialers built on these systems." },
+      { title: "Open-source contact centers", body: "Agents next to your advisors on the same platform." },
+      { title: "VoIP providers", body: "Voice agents offered on the lines you already run." },
+    ],
+    faq: [
+      { q: "Do we need to replace our PBX?", a: "No. The agent connects to the system you already run." },
+      { q: "Asterisk or FreeSWITCH?", a: "We work with both. If you're choosing, we'll lay out the trade-offs for your calls." },
+      { q: "Can you fix call quality problems?", a: "Yes. See our WebRTC & SIP audit." },
+      { q: "Can calls go back to people?", a: "Yes, by warm or cold transfer to any extension or queue." },
+      { q: "Can everything run on our servers?", a: "Yes, PBX and voice agent included." },
+      { q: "Do you work with VICIdial?", a: "Yes. See dialer integration." },
+    ],
+    related: ["sip-trunking", "dialer-integration", "media-servers"],
+    seo: {
+      title: "Asterisk and FreeSWITCH voice AI integration | LeapsDev",
+      description:
+        "Voice agents connected to Asterisk and FreeSWITCH: dial plans, media streaming, transfers, SIP trunks and security, on your existing phone system.",
+    },
+  },
 ];

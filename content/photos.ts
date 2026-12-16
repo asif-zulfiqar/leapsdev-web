@@ -10,4 +10,10 @@ export const photos: Record<PhotoKey, Photo> = {
   insurance: { src: "/images/industries/insurance", alt: "Colleagues reviewing documents at an office desk" },
   healthcare: { src: "/images/industries/healthcare", alt: "Clinic reception with staff reviewing paperwork" },
   agencies: { src: "/images/industries/agencies", alt: "Team working together on laptops around a table" },
+  "debt-collection": { src: "/images/industries/debt-collection", alt: "Man on a desk phone in an open-plan office" },
+  logistics: { src: "/images/industries/logistics", alt: "Workers walking through a large warehouse between rows of shelving" },
+  education: { src: "/images/industries/education", alt: "Students walking through a stone archway on a university campus" },
+  "travel-hospitality": { src: "/images/industries/travel-hospitality", alt: "Hotel lobby with a long wooden reception desk and staff behind it" },
+  retail: { src: "/images/industries/retail", alt: "Shopkeeper behind the glass counter of a small store, with a customer in the foreground" },
+  telecom: { src: "/images/industries/telecom", alt: "Technician on a lift working on a mobile phone mast" },
 };

@@ -57,6 +57,7 @@ export type Nav = {
   products: { label: string; featuredLabel: string; moreLabel: string };
   services: { label: string; all: Link };
   industries: { label: string };
+  useCases: { label: string; all: Link };
   company: { label: string; links: Link[] };
   cta: Cta;
   menuLabel: string; // mobile menu button
@@ -66,7 +67,7 @@ export type Nav = {
 export type Footer = {
   navLabel: string; // aria-label of the footer <nav>
   blurb: string;
-  columns: { products: string; services: string; industries: string; company: string; contact: string };
+  columns: { products: string; services: string; useCases: string; industries: string; company: string; contact: string };
   companyLinks: Link[];
   hoursLabel: string;
   officesLabel: string;
@@ -167,7 +168,13 @@ export type PhotoKey =
   | "banking"
   | "insurance"
   | "healthcare"
-  | "agencies";
+  | "agencies"
+  | "debt-collection"
+  | "logistics"
+  | "education"
+  | "travel-hospitality"
+  | "retail"
+  | "telecom";
 
 export type ServiceGroup = {
   id: string;
@@ -263,6 +270,50 @@ export type IndustriesCopy = {
 };
 
 /* ---------------------------------------------------------------------------
+   Use cases (content/use-cases.ts): one page per kind of call, at /use-cases/[slug]
+   ------------------------------------------------------------------------ */
+export type UseCase = {
+  slug: string;
+  name: string;
+  icon: IconKey;
+  /** Hero visual (the same animated visuals as the service pages). */
+  visual: ServiceVisualKey;
+  /** One line for menus and lists. */
+  line: string;
+  /** Hero sentence, written to "you". */
+  summary: string;
+  /** A fictional call, shown as a transcript labelled "Sample call". */
+  sampleCall: SampleCall;
+  /** How the call flows: 4–6 nodes, drawn as the service flow diagram. */
+  flow: { title: string; body: string; nodes: { label: string; detail: string }[] };
+  /** What the agent does on these calls. */
+  tasks: { title: string; body: string }[];
+  /** The systems it needs to reach, named generically (never a vendor). */
+  integrations: { name: string; body: string }[];
+  industries: string[]; // Industry slugs
+  services: string[]; // Service slugs
+  products: string[]; // Product slugs
+  /** Four questions (accordion + FAQPage JSON-LD). */
+  faq: { q: string; a: string }[];
+  seo: Seo;
+};
+
+export type UseCasesCopy = {
+  breadcrumb: string; // "Use cases"
+  /** The /use-cases index page. */
+  index: { seo: Seo; eyebrow: string; title: string; lede: string };
+  /** Eyebrow labels (numbered by the template). */
+  labels: Record<"sampleCall" | "flow" | "tasks" | "integrations" | "industries" | "related" | "faq", string>;
+  /** Two-part headlines. */
+  titles: Record<"sampleCall" | "tasks" | "integrations" | "industries" | "related" | "faq", string>;
+  sampleLede: string;
+  integrationsColumns: { system: string; role: string };
+  productsTitle: string;
+  heroCtas: [Cta, Cta];
+  viewLabel: string;
+};
+
+/* ---------------------------------------------------------------------------
    Homepage (content/home.ts)
    ------------------------------------------------------------------------ */
 export type SectionCopy = { id: string; eyebrow: string; title: string; lede?: string };
@@ -323,7 +374,8 @@ export type HomeContent = {
     parts: string[];
     cta: Cta;
   };
-  industries: SectionCopy & { viewLabel: string };
+  /** Tiles for the featured industries; every other industry is listed as a link under them. */
+  industries: SectionCopy & { viewLabel: string; featured: string[]; moreLabel: string };
   how: SectionCopy & { steps: Step[]; note: string };
   statement: { text: string };
   faq: SectionCopy & {

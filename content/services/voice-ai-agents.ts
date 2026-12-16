@@ -305,4 +305,63 @@ export const voiceAiAgents: Service[] = [
         "Voice agents that answer calls to your WhatsApp business number, with the same flows, systems and hand-offs as your phone lines.",
     },
   },
+  {
+    slug: "agentic-ai",
+    group: "voice-ai-agents",
+    name: "Agentic AI",
+    line: "AI agents that plan, use your tools and finish the task.",
+    summary: "You get AI agents that read a request, call your systems and finish the job, by voice, chat or API.",
+    visual: "bubbles",
+    intro: [
+      "An agent does more than answer. It plans the steps, calls tools, checks the results and decides what to do next.",
+      "We build agents around your real tasks and systems. Every action has limits, a log and a path to a person.",
+    ],
+    layers: ["stt", "llm", "tts"],
+    capabilities: [
+      { title: "Agents that finish the job", body: "A request broken into steps and worked through, so your team gets the result, not a ticket." },
+      { title: "Tool use", body: "Calls into your APIs, databases and apps, with the access you approve." },
+      { title: "Guardrails", body: "Limits on what each agent can do, and checks before anything changes." },
+      { title: "Hand-off to people", body: "Anything risky or unclear goes to your team, with the context." },
+      { title: "Voice, chat or API", body: "The same agent behind a phone line, a chat window or your backend." },
+    ],
+    flow: {
+      title: "A request in. A finished task out.",
+      body: "You can follow how an agent turns one request into checked actions.",
+      nodes: [
+        { label: "Request", detail: "Call, chat or API" },
+        { label: "Plan", detail: "Steps decided" },
+        { label: "Tools", detail: "Your systems called" },
+        { label: "Check", detail: "Results verified" },
+        { label: "Done or hand-off", detail: "Closed or passed on" },
+      ],
+    },
+    process: [
+      { title: "Pick the tasks", body: "Workflows where an agent saves real time, chosen with your team." },
+      { title: "Map the tools", body: "The APIs, data and permissions each task needs." },
+      { title: "Build the agent", body: "Prompts, tools and guardrails, tested on real cases." },
+      { title: "Test the edges", body: "Failures, bad inputs and hand-offs checked before launch." },
+      { title: "Launch and watch", body: "A staged rollout, with every action logged." },
+    ],
+    useCases: [
+      { title: "Back-office tasks", body: "Updates, lookups and follow-ups done without a ticket queue." },
+      { title: "Voice agents that act", body: "Callers get the task done on the call, not a promise of a callback." },
+      { title: "Internal assistants", body: "Staff ask in plain words; the agent pulls the answer from your systems." },
+      { title: "Multi-step workflows", body: "Jobs that touch several systems, run from start to finish." },
+    ],
+    faq: [
+      { q: "What's the difference between a chatbot and an agent?", a: "A chatbot answers. An agent also takes actions in your systems, inside the limits you set." },
+      { q: "Can agents make mistakes?", a: "Yes, like any software. So every action has limits, checks and a log, and risky steps go to a person." },
+      { q: "Which models do you use?", a: "Whichever fits the task, the cost and where it must run: hosted or open-weight, chosen after testing." },
+      { q: "Can it run on our servers?", a: "Yes, with open-weight models on your hardware or in your private cloud." },
+      { q: "Does an agent get access to everything?", a: "No. Each agent gets only the tools and data its task needs." },
+      { q: "How do we start?", a: "Book a free discovery call. We pick one task and show it working before anything bigger." },
+    ],
+    related: ["mcp-servers", "llm-development", "custom-voice-agents"],
+    titles: { intro: "Agents that act. Inside the limits you set." },
+    seo: {
+      title: "Agentic AI development | LeapsDev",
+      description:
+        "AI agents that plan, call your tools and finish tasks, with guardrails, logs and hand-off to people. By voice, chat or API.",
+    },
+  },
 ];

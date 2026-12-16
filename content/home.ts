@@ -184,9 +184,11 @@ export const home: HomeContent = {
   industries: {
     id: "industries",
     eyebrow: "06 Industries",
-    title: "Built for regulated, high-volume voice. Five industries, one stack.",
+    title: "Built for regulated, high-volume voice. One stack for every line.",
     lede: "You get call flows designed around the rules your industry already follows.",
     viewLabel: "See how it works",
+    featured: ["call-centers", "banking", "insurance", "healthcare", "agencies"],
+    moreLabel: "Also built for",
   },
 
   how: {

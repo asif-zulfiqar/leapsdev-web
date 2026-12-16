@@ -7,12 +7,13 @@ import { industries } from "@/content/industries";
 import { products } from "@/content/products";
 import { serviceGroups } from "@/content/services";
 import { footer, site } from "@/content/site";
+import { useCases } from "@/content/use-cases";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
 const linkClass = "text-small text-muted-foreground transition-colors hover:text-foreground";
 const titleClass = "font-mono text-eyebrow font-medium text-link uppercase";
 
-/** Mirrors the navbar: Products · Services (by group) · Industries · Company, plus one short contact line. */
+/** Mirrors the navbar: Products, Services (by group), Use cases, Industries, Company, plus one short contact line. */
 export function SiteFooter() {
   return (
     <footer data-tone="dark" className="relative isolate overflow-x-clip">
@@ -45,7 +46,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:gap-x-8">
+          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
             <Column title={footer.columns.products}>
               {products.map((p) => (
                 <li key={p.slug}>
@@ -61,6 +62,16 @@ export function SiteFooter() {
                 <li key={g.id}>
                   <SmartLink href={`/services#${g.id}`} className={linkClass}>
                     {g.name}
+                  </SmartLink>
+                </li>
+              ))}
+            </Column>
+
+            <Column title={footer.columns.useCases}>
+              {useCases.map((u) => (
+                <li key={u.slug}>
+                  <SmartLink href={`/use-cases/${u.slug}`} className={linkClass}>
+                    {u.name}
                   </SmartLink>
                 </li>
               ))}

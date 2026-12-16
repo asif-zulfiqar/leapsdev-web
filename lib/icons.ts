@@ -41,6 +41,13 @@ import {
   Volume2,
   Waypoints,
   Workflow,
+  GraduationCap,
+  HandCoins,
+  ListTree,
+  Plane,
+  RefreshCw,
+  Truck,
+  UserCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -95,6 +102,14 @@ export const icons = {
   insurance: Umbrella,
   agency: Briefcase,
   observe: Activity,
+  collections: HandCoins,
+  logistics: Truck,
+  education: GraduationCap,
+  travel: Plane,
+  // use cases
+  qualify: UserCheck,
+  renew: RefreshCw,
+  ivr: ListTree,
 } satisfies Record<string, LucideIcon>;
 
 export type IconKey = keyof typeof icons;

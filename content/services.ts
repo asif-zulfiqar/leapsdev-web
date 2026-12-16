@@ -9,8 +9,9 @@ import { telephony } from "./services/telephony";
 import { voiceAiAgents } from "./services/voice-ai-agents";
 import type { Service, ServiceGroup, ServicesCopy } from "./types";
 
-/* Services: 9 groups, 29 pages at /services/[slug]. The copy for each group lives in content/services/.
-   Facts only from BRIEF §1: no numbers, clients, certifications, prices or named competitors. */
+/* Services: 9 groups, 47 pages at /services/[slug]. The copy for each group lives in content/services/.
+   Facts only from BRIEF §1: no numbers, clients, certifications or prices. Hosted platforms are named only
+   on their integration pages. */
 
 export const servicesCopy: ServicesCopy = {
   seo: {
@@ -129,7 +130,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: "operate",
     name: "Operate & Scale",
-    line: "We run, watch and tune your voice agents after launch.",
+    line: "We run, tune and staff your voice AI, during and after launch.",
     icon: "support",
     visual: "pulse",
     products: ["observability", "opsode"],

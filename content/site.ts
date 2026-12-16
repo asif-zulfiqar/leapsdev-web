@@ -47,6 +47,7 @@ export const nav: Nav = {
   products: { label: "Products", featuredLabel: "Available now", moreLabel: "Coming soon" },
   services: { label: "Services", all: { label: "All services", href: "/services" } },
   industries: { label: "Industries" },
+  useCases: { label: "Use cases", all: { label: "All use cases", href: "/use-cases" } },
   company: {
     label: "Company",
     links: [
@@ -65,6 +66,7 @@ export const footer: Footer = {
   columns: {
     products: "Products",
     services: "Services",
+    useCases: "Use cases",
     industries: "Industries",
     company: "Company",
     contact: "Contact",

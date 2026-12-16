@@ -240,7 +240,7 @@ export function ClosingCta({ eyebrow = copy.eyebrow }: { eyebrow?: string | null
     <section aria-labelledby="closing-cta" className="cv-auto relative bg-brand-600 text-ink-950">
       <Container className="flex flex-col items-start gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          {eyebrow ? <Eyebrow className="mb-4 text-ink-950/70 [&>span]:bg-ink-950">{eyebrow}</Eyebrow> : null}
+          {eyebrow ? <Eyebrow className="mb-4 text-ink-950/70 [&>span:first-child]:bg-ink-950 [&>span:last-child]:text-current">{eyebrow}</Eyebrow> : null}
           <h2 id="closing-cta" className="text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.03em]">
             <TwoPart text={copy.closing.title} payoffClassName="text-ink-950/60" />
           </h2>

@@ -183,4 +183,62 @@ export const realTime: Service[] = [
         "Asterisk, FreeSWITCH and media servers set up for voice agents: SIP and WebRTC bridging, audio streaming, recording and advisor barge-in.",
     },
   },
+  {
+    slug: "real-time-streaming",
+    group: "real-time",
+    name: "Real-time audio streaming",
+    line: "Low-delay audio streams between callers, apps and models.",
+    summary: "You get audio that streams both ways with low delay, from phone or browser to your models and back.",
+    visual: "packets",
+    intro: [
+      "Voice agents feel slow when audio waits. Streaming sends it in small chunks, so speech-to-text, the model and the voice can all start at once.",
+      "We build the streams: transports, codecs, buffering and reconnects. Each one is measured on real networks.",
+    ],
+    layers: ["transport", "audio"],
+    capabilities: [
+      { title: "Streaming at every stage", body: "Audio and text move in small chunks through the whole pipeline, so no stage waits for the last." },
+      { title: "WebSocket and WebRTC", body: "The right transport for browsers, apps and servers." },
+      { title: "Codecs and resampling", body: "Audio converted between phone, browser and model formats." },
+      { title: "Jitter and packet loss", body: "Buffers tuned so audio stays clear on bad networks." },
+      { title: "Reconnects", body: "Dropped connections picked back up without losing the call." },
+    ],
+    flow: {
+      title: "Small chunks. No waiting.",
+      body: "You can see where audio streams on a voice call, stage by stage.",
+      nodes: [
+        { label: "Caller audio", detail: "Phone or browser" },
+        { label: "Transport", detail: "WebRTC or WebSocket" },
+        { label: "STT stream", detail: "Partial transcripts" },
+        { label: "Model stream", detail: "Tokens as they come" },
+        { label: "Voice stream", detail: "Audio back out" },
+      ],
+    },
+    process: [
+      { title: "Measure today", body: "Where the delay comes from, stage by stage." },
+      { title: "Design the streams", body: "Transports, formats and buffers chosen." },
+      { title: "Build", body: "Streaming added or rebuilt at each stage." },
+      { title: "Test on real networks", body: "Mobile data, Wi-Fi and phone lines." },
+      { title: "Deploy and monitor", body: "Timings watched on every call." },
+    ],
+    useCases: [
+      { title: "Faster agent replies", body: "Less waiting between the caller and the answer." },
+      { title: "Live transcription", body: "Captions and notes while the call is still going." },
+      { title: "Voice in browsers and apps", body: "Clear audio on the networks people really use." },
+      { title: "Recording and analytics", body: "Audio sent to storage and analytics as it happens." },
+    ],
+    faq: [
+      { q: "WebSocket or WebRTC?", a: "WebRTC for browsers and apps on shaky networks. WebSocket for server-to-server links and simple clients." },
+      { q: "Can you fix a slow pipeline we already have?", a: "Yes. We measure each stage first, then fix the biggest delays." },
+      { q: "Do phone calls stream too?", a: "Yes, through media servers or your telephony provider's streaming." },
+      { q: "Which codecs do you work with?", a: "Whatever your callers and models need. We handle the conversions." },
+      { q: "Will you promise a latency number?", a: "Not before we measure. You get real timings from your calls after testing." },
+      { q: "Do we own the code?", a: "Yes." },
+    ],
+    related: ["webrtc", "media-servers", "voice-pipelines"],
+    seo: {
+      title: "Real-time audio streaming for voice AI | LeapsDev",
+      description:
+        "Low-delay audio streaming for voice agents: WebRTC and WebSocket transports, codecs, buffering and reconnects, measured on real networks.",
+    },
+  },
 ];
