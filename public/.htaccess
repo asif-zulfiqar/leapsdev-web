@@ -6,6 +6,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Next.js segment files: map flat names to the folder layout on this server.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*/)?__next\.([^/.]+)\.__PAGE__\.txt$ $1__next.$2/__PAGE__.txt [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*/)?__next\.([^/.]+)\.([^/.]+)\.__PAGE__\.txt$ $1__next.$2/$3/__PAGE__.txt [L]
+
   # 1. Force HTTPS and the bare domain (leapsdev.com, no www).
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
