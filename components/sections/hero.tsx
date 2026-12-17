@@ -73,7 +73,7 @@ export function Hero() {
           </div>
         </div>
 
-        <HeroSphereLoader fallback={fallback} className="mx-auto max-w-[22rem] sm:max-w-[28rem] lg:max-w-[38rem]" />
+        <HeroSphereLoader fallback={fallback} className="mx-auto aspect-[6/5] max-w-[26rem] sm:max-w-[34rem] lg:max-w-none lg:w-[112%]" />
       </Container>
     </section>
   );

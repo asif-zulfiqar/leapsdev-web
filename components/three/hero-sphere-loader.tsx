@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
-const HeroSphere = dynamic(() => import("./hero-sphere"), { ssr: false });
+const HeroSphere = dynamic(() => import("./hero-voice-stack"), { ssr: false });
 
 /**
  * Shows the static render first (it is also the only version on phones and under reduced motion),

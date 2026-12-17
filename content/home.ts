@@ -13,7 +13,7 @@ export const home: HomeContent = {
   },
 
   hero: {
-    eyebrow: { label: "Voice AI infrastructure", href: "#stack" },
+    eyebrow: { label: "The Frontier AI Company", href: "#stack" },
     title: ["Voice AI you own.", "Every layer of it."],
     lede: "You get the full voice stack, built by one team. It runs in the cloud, your private cloud or on-premises.",
     ctas: [
@@ -21,10 +21,10 @@ export const home: HomeContent = {
       { label: "Explore products", href: "#products", variant: "secondary" },
     ],
     sphereFallback: {
-      src: "/images/hero-sphere.webp",
+      src: "/images/hero-voice-stack.webp",
       alt: "",
-      width: 960,
-      height: 960,
+      width: 1200,
+      height: 1000,
     },
   },
 
