@@ -22,5 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
   ];
-  return paths.map((path) => ({ url: new URL(path, site.url).toString() }));
+  const lastModified = new Date();
+  return paths.map((path) => ({
+    url: new URL(path.endsWith("/") ? path : `${path}/`, site.url).toString(),
+    lastModified,
+    changeFrequency: path === "/" ? "weekly" : "monthly",
+    priority: path === "/" ? 1 : path.split("/").length === 2 ? 0.8 : 0.6,
+  }));
 }

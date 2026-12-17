@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
 import { serviceGroups } from "@/content/services";
-import { footer, site } from "@/content/site";
+import { footer, site, socials } from "@/content/site";
 import { useCases } from "@/content/use-cases";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
@@ -41,6 +41,18 @@ export function SiteFooter() {
                   className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
                 >
                   <Mail className="size-[18px]" strokeWidth={1.75} />
+                </SmartLink>
+              </li>
+              <li>
+                <SmartLink
+                  href={socials.linkedin}
+                  external
+                  aria-label="LinkedIn"
+                  className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
+                >
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-[17px]" fill="currentColor">
+                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z" />
+                  </svg>
                 </SmartLink>
               </li>
             </ul>

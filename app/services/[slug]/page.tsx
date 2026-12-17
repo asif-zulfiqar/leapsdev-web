@@ -1,3 +1,4 @@
+import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/components/templates/service-page";
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   return {
     title: { absolute: service.seo.title },
     description: service.seo.description,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: service.seo.title, description: service.seo.description, url: `/services/${service.slug}` },
+    alternates: { canonical: `/services/${service.slug}/` },
+    openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: service.seo.title, description: service.seo.description, url: `/services/${service.slug}/` },
   };
 }
 

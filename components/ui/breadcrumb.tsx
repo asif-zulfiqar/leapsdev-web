@@ -21,7 +21,7 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
             "@type": "ListItem",
             position: i + 1,
             name: c.label,
-            item: new URL(c.href, site.url).toString(),
+            item: new URL(c.href.includes("#") || c.href.endsWith("/") ? c.href : `${c.href}/`, site.url).toString(),
           })),
         }}
       />

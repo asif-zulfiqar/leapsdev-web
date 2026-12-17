@@ -1,3 +1,4 @@
+import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InferencePage } from "@/components/templates/products/inference-page";
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   return {
     title: { absolute: product.seo.title },
     description: product.seo.description,
-    alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title: product.seo.title, description: product.seo.description, url: `/products/${product.slug}` },
+    alternates: { canonical: `/products/${product.slug}/` },
+    openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: product.seo.title, description: product.seo.description, url: `/products/${product.slug}/` },
   };
 }
 

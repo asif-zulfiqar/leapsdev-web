@@ -9,6 +9,7 @@ import { CtaLink } from "@/components/ui/cta-link";
 import { Eyebrow, numbered } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { FaqList } from "@/components/ui/faq-list";
+import { JsonLd } from "@/components/ui/json-ld";
 import { LeadForm } from "@/components/ui/lead-form";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
@@ -16,6 +17,7 @@ import { TwoPart } from "@/components/ui/two-part";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { forms } from "@/content/forms";
 import { productBySlug, productsCopy } from "@/content/products";
+import { site } from "@/content/site";
 import { groupById, serviceBySlug, servicesCopy as copy } from "@/content/services";
 import type { Service } from "@/content/types";
 import type { IconKey } from "@/lib/icons";
@@ -87,6 +89,18 @@ export function ServicePage({ service: s }: { service: Service }) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: s.name,
+          description: s.summary,
+          serviceType: group?.name ?? s.name,
+          url: `${site.url}/services/${s.slug}/`,
+          areaServed: "Worldwide",
+          provider: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
+        }}
+      />
       {/* Hero: copy left, large group visual right */}
       <section data-tone="dark" aria-labelledby="service-title" className="relative isolate overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:75%_45%]" />

@@ -1,3 +1,4 @@
+import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/sections/coming-soon";
 import { ContactSection } from "@/components/sections/contact-section";
@@ -11,12 +12,14 @@ import { ServicesIndex } from "@/components/sections/services-index";
 import { Stack3D } from "@/components/sections/stack-3d";
 import { Statement } from "@/components/sections/statement";
 import { TechStrip } from "@/components/sections/tech-strip";
+import { OrganizationJsonLd } from "@/components/ui/org-json-ld";
 import { home } from "@/content/home";
 
 export const metadata: Metadata = {
   title: { absolute: home.seo.title },
   description: home.seo.description,
   alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: home.seo.title, description: home.seo.description, url: "/" },
 };
 
 /**
@@ -26,6 +29,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <OrganizationJsonLd />
       <Hero />
       <TechStrip />
       <Stack3D />

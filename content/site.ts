@@ -84,3 +84,9 @@ export const footer: Footer = {
     { label: "Terms", href: "/terms" },
   ],
 };
+
+/** Company social profiles: footer icons and Organization "sameAs". Add more as they go live. */
+export const socials = { linkedin: "https://www.linkedin.com/company/leapsdev" };
+
+/** Social share image (1200x630) used by every page. */
+export const ogImages = [{ url: "/og.png", width: 1200, height: 630, alt: "LeapsDev: voice AI you own, every layer of it" }];
