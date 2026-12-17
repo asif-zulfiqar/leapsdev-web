@@ -79,6 +79,20 @@
   --animate-svc-travel: svc-travel 2.8s ease-in-out infinite;
   --animate-svc-shift: svc-shift 3.2s ease-in-out infinite;
   --animate-svc-reveal: svc-reveal 3.2s ease-in-out infinite;
+  @keyframes sv-bar {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes sv-dash {
+    to {
+      stroke-dashoffset: -14;
+    }
+  }
   @keyframes svc-flow {
     to {
       stroke-dashoffset: -24;
