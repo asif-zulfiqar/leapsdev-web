@@ -10,7 +10,7 @@ import { OpsodeDashboard } from "@/components/sections/opsode-dashboard";
 import { OurStack } from "@/components/sections/our-stack";
 import { Pricing } from "@/components/sections/pricing";
 import { Products } from "@/components/sections/products";
-import { StackStrip } from "@/components/sections/stack-strip";
+import { TechStrip } from "@/components/sections/tech-strip";
 import { OrganizationJsonLd } from "@/components/ui/org-json-ld";
 import { home } from "@/content/home";
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 /**
  * Homepage (DESIGN-BRIEF §7): a sales landing page, top to bottom. Tones alternate so neighbours never
  * share a background, and no two sections in a row share a layout:
- * hero (light, split) · stack strip · our stack (dark, sticky scroll) · [§7.6 call story, light] ·
+ * hero (light, split) · tech strip (paper, logo marquee) · our stack (dark, sticky scroll) · [§7.6 call story, light] ·
  * Opsode dashboard (dark, product screen) · developer first (light, split + steps) · industries (dark,
  * list + detail) · products (light, feature card + list) · pricing (dark, calculator) · deployment
  * (light, table) · FAQ (dark, sticky heading + accordion) · closing CTA (light, one dark block).
@@ -34,7 +34,7 @@ export default function Home() {
     <>
       <OrganizationJsonLd />
       <Hero />
-      <StackStrip />
+      <TechStrip />
       <OurStack />
       {/* §7.6 One call, step by step goes here (light), between the two dark sections */}
       <OpsodeDashboard />

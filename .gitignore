@@ -23,3 +23,6 @@ next-env.d.ts
 /coverage
 # Original photos for scripts/prepare-images.mjs (only the WebP renditions in public/ ship)
 images-src/
+
+# Playwright MCP screenshots and snapshots
+.playwright-mcp/

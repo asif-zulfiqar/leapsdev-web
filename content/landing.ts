@@ -56,21 +56,7 @@ export const heroCall: HeroCall = {
   follow: { label: "Follow this call through the stack", href: "#call-story" },
 };
 
-/* --------------------------------------------------------------------- Stack strip (§7.4) */
-
-export const stackStrip: { label: string; items: Link[] } = {
-  label: "Built on and around the stack you already run",
-  items: [
-    { label: "LiveKit", href: "/services/livekit-agents-development" },
-    { label: "Pipecat", href: "/services/pipecat-development" },
-    { label: "Asterisk", href: "/services/asterisk-freeswitch" },
-    { label: "FreeSWITCH", href: "/services/asterisk-freeswitch" },
-    { label: "Vapi", href: "/services/vapi-integration" },
-    { label: "Retell", href: "/services/retell-integration" },
-    { label: "Ultravox", href: "/services/ultravox-integration" },
-    { label: "WhatsApp", href: "/services/whatsapp-voice-agents" },
-  ],
-};
+/* The strip under the hero (§7.4) is the logo marquee: its copy is home.techStrip in content/home.ts. */
 
 /* --------------------------------------------------------------------- One call, step by step (§7.6) */
 
