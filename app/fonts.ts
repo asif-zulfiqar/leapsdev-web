@@ -1,18 +1,26 @@
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
-import localFont from "next/font/local";
+import { Geist_Mono, Inter, Inter_Tight } from "next/font/google";
 
-/** Satoshi variable (Fontshare, ITF Free Font License): needed for the 600 weight. */
-export const satoshi = localFont({
-  src: "../public/fonts/Satoshi-Variable.woff2",
-  variable: "--font-satoshi",
-  weight: "300 900",
-  style: "normal",
+/* DESIGN-BRIEF §4: Inter Tight for display, Inter for body, Geist Mono for labels, prices and code. */
+
+export const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-inter-tight",
   display: "swap",
-  adjustFontFallback: "Arial",
 });
 
-export const geistSans = GeistSans; // --font-geist-sans
-export const geistMono = GeistMono; // --font-geist-mono
+export const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
-export const fontVariables = [satoshi.variable, geistSans.variable, geistMono.variable].join(" ");
+export const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+export const fontVariables = [interTight.variable, inter.variable, geistMono.variable].join(" ");

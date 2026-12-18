@@ -1,8 +1,8 @@
 import { Mail } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Logo } from "@/components/ui/logo";
 import { SmartLink } from "@/components/ui/smart-link";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { developers, footerDevelopers } from "@/content/chrome";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
 import { serviceGroups } from "@/content/services";
@@ -10,47 +10,37 @@ import { footer, site, socials } from "@/content/site";
 import { useCases } from "@/content/use-cases";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
-const linkClass = "text-small text-muted-foreground transition-colors hover:text-foreground";
-const titleClass = "font-mono text-eyebrow font-medium text-link uppercase";
+const linkClass = "text-[0.875rem] leading-snug text-foreground/75 transition-colors duration-200 hover:text-foreground";
+const iconClass =
+  "grid size-9 place-items-center rounded-full border border-graphite text-muted-foreground transition-colors duration-200 hover:bg-carbon hover:text-foreground";
 
-/** Mirrors the navbar: Products, Services (by group), Use cases, Industries, Company, plus one short contact line. */
+/**
+ * Ink footer (DESIGN-BRIEF §7.15): the brand line and contact, the same columns as the nav, one meta
+ * row, then the "LeapsDev." wordmark across the full width, cut off by the bottom of the page.
+ */
 export function SiteFooter() {
   return (
-    <footer data-tone="dark" className="relative isolate overflow-x-clip">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:50%_75%]" />
-      <Container className="pt-16 pb-10 sm:pt-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,3.25fr)] lg:gap-12">
-          <div className="flex flex-col items-start gap-5">
-            <Logo imgClassName="h-8" />
-            <p className="max-w-[34ch] text-small text-muted-foreground">{footer.blurb}</p>
+    <footer data-tone="dark" className="relative isolate overflow-hidden">
+      <Container className="pt-20 sm:pt-28">
+        <div className="flex flex-col gap-16 lg:gap-20">
+          <div className="flex flex-col items-start gap-6 border-b border-graphite pb-12 sm:flex-row sm:items-end sm:justify-between lg:pb-16">
+            <p className="max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.035em] text-foreground">
+              {footer.blurb}
+            </p>
             <ul aria-label={footer.columns.contact} className="flex gap-2">
               <li>
-                <SmartLink
-                  href={waHref(site.whatsapp.digits)}
-                  external
-                  aria-label={site.whatsapp.label}
-                  className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
-                >
-                  <WhatsAppIcon className="size-[18px]" />
+                <SmartLink href={waHref(site.whatsapp.digits)} external aria-label={site.whatsapp.label} className={iconClass}>
+                  <WhatsAppIcon className="size-4" />
                 </SmartLink>
               </li>
               <li>
-                <SmartLink
-                  href={mailHref(site.email)}
-                  aria-label={site.email}
-                  className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
-                >
-                  <Mail className="size-[18px]" strokeWidth={1.75} />
+                <SmartLink href={mailHref(site.email)} aria-label={site.email} className={iconClass}>
+                  <Mail className="size-4" strokeWidth={1.75} />
                 </SmartLink>
               </li>
               <li>
-                <SmartLink
-                  href={socials.linkedin}
-                  external
-                  aria-label="LinkedIn"
-                  className="grid size-10 place-items-center rounded-full border border-white/12 bg-white/5 text-foreground/80 transition-colors hover:border-brand-300/50 hover:text-brand-300"
-                >
-                  <svg aria-hidden viewBox="0 0 24 24" className="size-[17px]" fill="currentColor">
+                <SmartLink href={socials.linkedin} external aria-label="LinkedIn" className={iconClass}>
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-[15px]" fill="currentColor">
                     <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z" />
                   </svg>
                 </SmartLink>
@@ -58,12 +48,22 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+          <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-10">
             <Column title={footer.columns.products}>
               {products.map((p) => (
                 <li key={p.slug}>
-                  <SmartLink href={`/products/${p.slug}`} className={`${linkClass} whitespace-nowrap`}>
+                  <SmartLink href={`/products/${p.slug}`} className={linkClass}>
                     {p.name}
+                  </SmartLink>
+                </li>
+              ))}
+            </Column>
+
+            <Column title={footerDevelopers.title}>
+              {developers.links.map((l) => (
+                <li key={l.label}>
+                  <SmartLink href={l.href} className={linkClass}>
+                    {l.label}
                   </SmartLink>
                 </li>
               ))}
@@ -108,18 +108,16 @@ export function SiteFooter() {
                 </li>
               ))}
             </Column>
-
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col gap-3 pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
           {/* One short contact line (every number is on /contact) */}
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <SmartLink href={mailHref(site.email)} className="hover:text-foreground">
               {site.email}
             </SmartLink>
-            <span aria-hidden>·</span>
             <SmartLink href={telHref(site.phones[0]!.e164)} className="whitespace-nowrap hover:text-foreground">
               {site.phones[0]!.label} {site.phones[0]!.display}
             </SmartLink>
@@ -138,12 +136,15 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      {/* The giant wordmark across the bottom, cropped by the page edge */}
-      <div aria-hidden className="pointer-events-none h-[15vw] overflow-hidden select-none">
-        <p className="text-center font-display text-[21vw] leading-[0.8] font-bold tracking-[-0.055em] text-ink-800">
-          {site.name}
-        </p>
-      </div>
+      {/* The wordmark spans the container and is cropped by the page edge just above its baseline. */}
+      <Container aria-hidden className="pointer-events-none mt-12 select-none sm:mt-16">
+        <div className="footer-wordmark overflow-hidden">
+          <p className="font-display leading-[0.8] font-semibold whitespace-nowrap text-linen">
+            {site.name}
+            <span className="text-cobalt">.</span>
+          </p>
+        </div>
+      </Container>
     </footer>
   );
 }
@@ -151,8 +152,8 @@ export function SiteFooter() {
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className={titleClass}>{title}</h2>
-      <ul className="mt-4 flex flex-col gap-2.5">{children}</ul>
+      <h2 className="label-mono text-muted-foreground">{title}</h2>
+      <ul className="mt-5 flex flex-col gap-3">{children}</ul>
     </div>
   );
 }

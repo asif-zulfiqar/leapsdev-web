@@ -27,17 +27,21 @@ export const metadata: Metadata = {
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const viewport: Viewport = {
-  themeColor: "#0a1a16", // --color-ink-950 (metadata can't read CSS variables)
+  themeColor: "#f2f1ed", // --color-linen (metadata can't read CSS variables)
 };
 
-/** Every page: header, main, footer, on the dark matte page (BRIEF §3). */
+/** Every page: announcement bar and nav (fixed), main, footer, on the linen page (DESIGN-BRIEF §3). */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
-      <body data-tone="dark">
+      <body>
         <SmoothScroll />
         <SiteHeader />
-        <main id="main">{children}</main>
+        {/* Dark until the page sections are rebuilt: older sections without their own data-tone were
+            designed on the dark page. New sections set data-tone themselves (components/ui/section.tsx). */}
+        <main id="main" data-tone="dark">
+          {children}
+        </main>
         <SiteFooter />
         {GA_ID ? (
           <>

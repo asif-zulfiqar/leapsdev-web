@@ -1,0 +1,322 @@
+- generic [ref=e1]:
+  - dialog "Cookie Consent Banner" [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and targeted advertising. To learn more, view the following link:"
+      - link "Privacy Policy" [active] [ref=e5] [cursor=pointer]:
+        - /url: https://vapi.ai/privacy
+    - button "Manage Preferences" [ref=e7] [cursor=pointer]
+    - button "Close this consent banner" [ref=e8] [cursor=pointer]
+  - generic [ref=e10]:
+    - link "Skip to main content" [ref=e11] [cursor=pointer]:
+      - /url: "#main-content"
+    - main [ref=e12]:
+      - paragraph [ref=e15]:
+        - text: Recursive self-improvement is here. Get early access to Agent Loop•
+        - link "Join the waitlist" [ref=e16] [cursor=pointer]:
+          - /url: https://vapi.ai/agent-loop
+      - navigation [ref=e17]:
+        - generic [ref=e18]:
+          - link "Vapi Logo" [ref=e19] [cursor=pointer]:
+            - /url: /
+          - list [ref=e21]:
+            - listitem [ref=e22]:
+              - button "Solutions" [ref=e23] [cursor=pointer]
+            - listitem [ref=e26]:
+              - button "Platform" [ref=e27] [cursor=pointer]
+            - listitem [ref=e30]:
+              - link "Customers" [ref=e31] [cursor=pointer]:
+                - /url: /customers
+            - listitem [ref=e32]:
+              - link "Pricing" [ref=e33] [cursor=pointer]:
+                - /url: /pricing
+            - listitem [ref=e34]:
+              - link "Careers" [ref=e35] [cursor=pointer]:
+                - /url: /careers
+            - listitem [ref=e36]:
+              - button "Resources" [ref=e37] [cursor=pointer]
+          - generic [ref=e40]:
+            - link "Login" [ref=e41] [cursor=pointer]:
+              - /url: https://dashboard.vapi.ai/login
+            - link "Contact sales" [ref=e42] [cursor=pointer]:
+              - /url: /sales
+            - link "Get started" [ref=e43] [cursor=pointer]:
+              - /url: https://dashboard.vapi.ai/register
+      - generic [ref=e45]:
+        - generic [ref=e48]:
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - heading "Voice agents for builders" [level=1] [ref=e52]: Voice agentsfor builders
+              - paragraph [ref=e53]: Your agents, your rules. Build, deploy, and improve voice agents as fast as you ship.
+              - generic [ref=e54]:
+                - link "Get started" [ref=e55] [cursor=pointer]:
+                  - /url: https://dashboard.vapi.ai/register
+                - generic [ref=e57]:
+                  - link "Build with MCP" [ref=e58] [cursor=pointer]:
+                    - /url: https://docs.vapi.ai/build-with-your-ai-agent
+                  - link "Claude" [ref=e61] [cursor=pointer]:
+                    - /url: https://claude.ai/directory/vapi-mcp
+                    - img "Claude" [ref=e62]
+                  - link "ChatGPT" [ref=e65] [cursor=pointer]:
+                    - /url: https://chatgpt.com/plugins/plugin_asdk_app_6af4ce1d1ab48191a416867774b11af1
+                    - img "ChatGPT" [ref=e66]
+                  - link "Cursor" [ref=e69] [cursor=pointer]:
+                    - /url: https://docs.vapi.ai/build-with-your-ai-agent
+                    - img "Cursor" [ref=e70]
+            - generic [ref=e71]:
+              - generic [ref=e73]:
+                - generic [ref=e74]:
+                  - button "Customer Support Demo scenario" [ref=e75] [cursor=pointer]:
+                    - generic [ref=e76]: Customer Support
+                  - combobox [ref=e81]
+                - button "Start call" [ref=e82] [cursor=pointer]
+              - button "Grant microphone permission" [ref=e87] [cursor=pointer]: Mic permissions needed
+          - generic [aria-hidden] [ref=e88]:
+            - generic [ref=e89]:
+              - generic [ref=e90]:
+                - button [ref=e91] [cursor=pointer]:
+                  - generic [ref=e94]: Back
+                - heading [level=1] [ref=e95]: Resolve support issues with a Vapi agent
+              - link [ref=e96] [cursor=pointer]:
+                - /url: /platform
+                - text: Learn how
+              - generic [ref=e97]:
+                - button [ref=e98] [cursor=pointer]
+                - generic [ref=e101]: 0:00
+            - generic:
+              - log [ref=e122]:
+                - listitem [ref=e123]:
+                  - generic [ref=e124]: Support Agent
+              - complementary [ref=e129]:
+                - list [ref=e130]
+        - generic [ref=e133]:
+          - generic [ref=e134]:
+            - img "Amazon Ring" [ref=e136]
+            - paragraph [ref=e138]:
+              - text: "\"When Ring customers call in, they expect fast, high-quality support. We went from"
+              - strong [ref=e139]: zero to production in two weeks, and 100% of our inbound volume
+              - text: now runs through Vapi. Most importantly, we've maintained our high bar of support for our customers and
+              - strong [ref=e140]: CSAT scores have improved
+              - text: ."
+            - generic [ref=e144]:
+              - paragraph [ref=e145]: Jason Mitura
+              - paragraph [ref=e146]: VP of Software Development
+          - generic [ref=e147]:
+            - paragraph [ref=e148]: Trusted at enterprise scale
+            - generic [ref=e149]:
+              - img "Amazon Ring" [ref=e151]
+              - img "Intuit" [ref=e153]
+              - img "ServiceTitan" [ref=e155]
+              - img "New York Life" [ref=e157]
+        - generic [ref=e159]:
+          - generic [ref=e161]:
+            - paragraph [ref=e162]: Unified Platform
+            - heading "One platform for all your voice agents." [level=2] [ref=e163]
+            - paragraph [ref=e164]: Orchestration, real-time monitoring, and enterprise-grade configurability built for scale.
+          - generic [ref=e166]:
+            - img "https://vapimarketingsite.cdn.prismic.io/vapimarketingsite/ah56JAeQX7-eWhtK_product-content-0-icon-waveform.svg?auto=compress,format" [ref=e167]
+            - heading "Build, test, and deploy in minutes." [level=3] [ref=e168]
+            - paragraph [ref=e169]: Configure everything from voice and conversation flow, to telephony and integrations. Vapi handles the infrastructure so you can go from prompt to production fast.
+          - generic [ref=e173]:
+            - img "https://vapimarketingsite.cdn.prismic.io/vapimarketingsite/ah56KgeQX7-eWhtN_product-content-1-icon-thermometer.svg?auto=compress,format" [ref=e174]
+            - heading "Ship better agents. Faster. Every time." [level=3] [ref=e175]
+            - paragraph [ref=e176]: Track what's working across every call, surface what isn't, and continuously improve the experiences that drive your business forward.
+        - generic [ref=e180]:
+          - heading "Hear for yourself" [level=2] [ref=e181]
+          - link "Call Vapi at 1-844-HEY-VAPI" [ref=e182] [cursor=pointer]:
+            - /url: tel:+18444398274
+            - text: 1-844-HEY-VAPI
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - generic [ref=e187]:
+              - paragraph [ref=e188]: Integrations
+              - heading "API-native by design" [level=2] [ref=e189]
+            - link "Explore the Vapi platform" [ref=e190] [cursor=pointer]:
+              - /url: "#"
+          - generic [ref=e192]:
+            - list [ref=e194]:
+              - listitem [ref=e195]:
+                - img "OpenAI integration" [ref=e196]
+              - listitem [ref=e197]:
+                - img "Anthropic integration" [ref=e198]
+              - listitem [ref=e199]:
+                - img "11 Labs integration" [ref=e200]
+              - listitem [ref=e201]:
+                - img "Deepgram Cartesia integration" [ref=e202]
+              - listitem [ref=e203]:
+                - img "Assembly AI integration" [ref=e204]
+              - listitem [ref=e205]:
+                - img "PlayHT integration" [ref=e206]
+              - listitem [ref=e207]:
+                - img "Azure integration" [ref=e208]
+              - listitem [ref=e209]:
+                - img "Gemini integration" [ref=e210]
+              - listitem [ref=e211]:
+                - img "Groq integration" [ref=e212]
+              - listitem [ref=e213]:
+                - img "Perplexity integration" [ref=e214]
+              - listitem [ref=e215]:
+                - img "Gladia integration" [ref=e216]
+              - listitem [ref=e217]:
+                - img "Langfuse integration" [ref=e218]
+              - listitem [ref=e219]:
+                - img "Twilio integration" [ref=e220]
+            - list [ref=e222]:
+              - listitem [ref=e223]:
+                - img "AWS S3 integration" [ref=e224]
+              - listitem [ref=e225]:
+                - img "GCP Cloud integration" [ref=e226]
+              - listitem [ref=e227]:
+                - img "Google Calendar integration" [ref=e228]
+              - listitem [ref=e229]:
+                - img "Zendesk integration" [ref=e230]
+              - listitem [ref=e231]:
+                - img "Notion integration" [ref=e232]
+              - listitem [ref=e233]:
+                - img "Zapier integration" [ref=e234]
+              - listitem [ref=e235]:
+                - img "Apollo.io integration" [ref=e236]
+              - listitem [ref=e237]:
+                - img "Google Sheets integration" [ref=e238]
+              - listitem [ref=e239]:
+                - img "Salesforce integration" [ref=e240]
+              - listitem [ref=e241]:
+                - img "HubSpot integration" [ref=e242]
+              - listitem [ref=e243]:
+                - img "Five9 integration" [ref=e244]
+              - listitem [ref=e245]:
+                - img "Genesys integration" [ref=e246]
+              - listitem [ref=e247]:
+                - img "Avaya integration" [ref=e248]
+              - listitem [ref=e249]:
+                - img "Telnyx integration" [ref=e250]
+              - listitem [ref=e251]:
+                - img "Make integration" [ref=e252]
+              - listitem [ref=e253]:
+                - img "Slack integration" [ref=e254]
+              - listitem [ref=e255]:
+                - img "GoHighLevel integration" [ref=e256]
+              - listitem [ref=e257]:
+                - img "Clay integration" [ref=e258]
+        - generic [ref=e260]:
+          - generic [ref=e261]:
+            - paragraph [ref=e262]: Built for Enterprises
+            - heading "Enterprise-ready capabilities" [level=2] [ref=e263]
+            - paragraph [ref=e264]: Everything a Fortune 100 needs to deploy at scale
+          - generic [ref=e265]:
+            - generic [ref=e267]:
+              - img "headphone" [ref=e269]
+              - generic [ref=e270]:
+                - paragraph [ref=e271]: Support SLA
+                - paragraph [ref=e272]: Contractual uptime and performance guarantees, with reserved capacity sized to your volume.
+            - generic [ref=e274]:
+              - img "handshake" [ref=e276]
+              - generic [ref=e277]:
+                - paragraph [ref=e278]: Dedicated Deployment Support
+                - paragraph [ref=e279]: A dedicated engineer embedded in your team to get you live in a week.
+            - generic [ref=e281]:
+              - img "lock" [ref=e283]
+              - generic [ref=e284]:
+                - paragraph [ref=e285]: SSO, OAuth, and RBAC
+                - paragraph [ref=e286]: Enterprise sign-on, OAuth2 for secure integrations, and granular access controls.
+            - generic [ref=e288]:
+              - img "trend-up" [ref=e290]
+              - generic [ref=e291]:
+                - paragraph [ref=e292]: Scalable Infrastructure
+                - paragraph [ref=e293]: Scale up to millions of calls with sub-500ms latency.
+            - generic [ref=e295]:
+              - img "select-area" [ref=e297]
+              - generic [ref=e298]:
+                - paragraph [ref=e299]: AI Guardrails
+                - paragraph [ref=e300]: Built-in conversation guardrails prevent model hallucinations and ensure data integrity.
+            - generic [ref=e302]:
+              - img "shield-check" [ref=e304]
+              - generic [ref=e305]:
+                - paragraph [ref=e306]: SOC 2, HIPAA, and PCI compliant
+                - paragraph [ref=e307]: Build agents that meet the standards your business runs on.
+        - generic [ref=e310]:
+          - generic [ref=e312]:
+            - img "Kavak" [ref=e314]
+            - generic [ref=e315]:
+              - paragraph [ref=e316]: Leading Latin American Automotive Marketplace
+              - paragraph [ref=e317]: "\"We reached profitability in Mexico due to this transformation. We're serving twice the customers we were before... and we did this while focusing on the most important part that was the level of service and the experience that our customers were having.\""
+              - generic [ref=e318]:
+                - img "Alejandro Maza," [ref=e320]
+                - paragraph [ref=e321]: Alejandro Maza, Chief Product & AI Officer, Kavak
+              - link "Read case study" [ref=e322] [cursor=pointer]:
+                - /url: /customers
+          - button "Watch the case study" [ref=e324] [cursor=pointer]
+        - generic [ref=e331]:
+          - link "Unity AI 5X revenue growth, 250k monthly calls Read the case study Healthcare" [ref=e332] [cursor=pointer]:
+            - /url: /customers
+            - generic [ref=e333]:
+              - img "Unity AI" [ref=e335]
+              - paragraph [ref=e336]: 5X revenue growth, 250k monthly calls
+            - generic [ref=e337]: Read the case study
+            - generic [ref=e338]: Healthcare
+          - link "Instawork 1M+ calls per month across dozens of use cases. Read the case study Marketplace Staffing" [ref=e340] [cursor=pointer]:
+            - /url: /customers
+            - generic [ref=e341]:
+              - img "Instawork" [ref=e343]
+              - paragraph [ref=e344]: 1M+ calls per month across dozens of use cases.
+            - generic [ref=e345]: Read the case study
+            - generic [ref=e346]:
+              - generic [ref=e347]: Marketplace
+              - generic [ref=e348]: Staffing
+        - generic [ref=e350]:
+          - heading "Everyday Calls. Extraordinary Outcomes." [level=2] [ref=e352]
+          - generic [ref=e353]:
+            - generic [ref=e354]:
+              - paragraph [ref=e355]: 1 Billion
+              - paragraph [ref=e356]: calls supported
+            - generic [ref=e357]:
+              - paragraph [ref=e358]: 99.9%
+              - paragraph [ref=e359]: uptime for enterprise clients
+            - generic [ref=e360]:
+              - paragraph [ref=e361]: 2.5M+
+              - paragraph [ref=e362]: agents launched
+            - generic [ref=e363]:
+              - paragraph [ref=e364]: 1M+
+              - paragraph [ref=e365]: developers
+            - generic [ref=e366]:
+              - paragraph [ref=e367]: <500ms
+              - paragraph [ref=e368]: average latency
+      - generic [ref=e370]:
+        - generic [ref=e373]:
+          - generic [ref=e374]:
+            - paragraph [ref=e375]: Product
+            - link "Docs" [ref=e376] [cursor=pointer]:
+              - /url: https://docs.vapi.ai/
+            - link "Pricing" [ref=e377] [cursor=pointer]:
+              - /url: /pricing
+            - link "Platform" [ref=e378] [cursor=pointer]:
+              - /url: /platform
+            - link "Security" [ref=e379] [cursor=pointer]:
+              - /url: https://security.vapi.ai/
+          - generic [ref=e380]:
+            - paragraph [ref=e381]: Company
+            - link "Blog" [ref=e382] [cursor=pointer]:
+              - /url: /blog
+            - link "Careers" [ref=e383] [cursor=pointer]:
+              - /url: /careers
+            - link "Community" [ref=e384] [cursor=pointer]:
+              - /url: /community
+            - link "Partnerships" [ref=e385] [cursor=pointer]:
+              - /url: /partnerships
+            - link "Contact" [ref=e386] [cursor=pointer]:
+              - /url: https://docs.vapi.ai/support
+        - generic [ref=e387]:
+          - generic [ref=e388]:
+            - paragraph [ref=e389]: © 2026 Vapi, Inc. All rights reserved.
+            - button "Your Privacy Choices" [ref=e390]
+            - link "Privacy Policy" [ref=e391] [cursor=pointer]:
+              - /url: /privacy
+            - link "Terms of Service" [ref=e392] [cursor=pointer]:
+              - /url: /terms-of-service
+          - generic [ref=e393]:
+            - link "GitHub" [ref=e394] [cursor=pointer]:
+              - /url: https://github.com/VapiAI
+            - link "LinkedIn" [ref=e397] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/vapi-ai
+            - link "X" [ref=e400] [cursor=pointer]:
+              - /url: https://x.com/Vapi_AI
+  - alert [ref=e402]

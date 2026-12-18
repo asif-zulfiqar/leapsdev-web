@@ -6,68 +6,87 @@
 @custom-variant dark (&:where([data-tone="dark"], [data-tone="dark"] *));
 
 /* =========================================================================
-   1. Raw palette: BRIEF §3 only. Tailwind's default colors are removed so
-      nothing off-brand can be used by accident.
+   1. Raw palette: DESIGN-BRIEF §3, monochrome with one cobalt accent.
+      Tailwind's default colors are removed so nothing off-brand can be used by accident.
    ========================================================================= */
 @theme {
   --color-*: initial;
 
-  --color-ink-950: #0a1a16; /* near-black teal: dark sections, headings */
-  --color-ink-800: #13302a;
-  --color-ink-500: #5b6b66; /* BRIEF "--muted": secondary text (renamed: shadcn owns "muted") */
-  --color-brand-700: #237a65; /* primary buttons (white text 5.2:1), links on white */
-  --color-brand-600: #2b9077; /* logo teal: accents, waveform, highlights, active tabs */
-  --color-brand-500: #34a587;
-  --color-brand-300: #7fcdb6; /* waveform + lines on dark */
-  --color-brand-50: #ecf7f3; /* tinted sections, badges */
-  --color-paper: #f7f9f8; /* page background */
-  --color-white: #ffffff; /* cards */
-  --color-line: #e3e9e6; /* borders */
-  --color-danger: #d64545; /* only inside mockups */
+  --color-ink: #0a0a0a; /* text on light, dark sections, primary buttons */
+  --color-carbon: #141414; /* cards on dark */
+  --color-graphite: #232322; /* borders on dark */
+  --color-ash: #6b6963; /* small grey text on light (4.9:1 on linen) */
+  --color-stone: #8e8c86; /* grey text on dark, large grey headline parts on light */
+  --color-fog: #d5d3cc; /* borders on light */
+  --color-linen: #f2f1ed; /* page background */
+  --color-paper: #fbfaf8; /* cards on light */
+  --color-cobalt: #2f5bff; /* the single accent: always a FILL, never a border or outline */
+  --color-on-cobalt: #ffffff; /* text and icons on cobalt (5.2:1) */
+  --color-white: #ffffff;
+
+  /* Legacy names (teal theme). Re-pointed at the new palette so templates not yet rebuilt keep
+     rendering in monochrome. Do not use in new code; remove once every template is rebuilt (§8). */
+  --color-ink-950: var(--color-ink);
+  --color-ink-800: var(--color-carbon);
+  --color-ink-500: var(--color-ash);
+  --color-brand-700: var(--color-cobalt);
+  --color-brand-600: var(--color-cobalt);
+  --color-brand-500: var(--color-cobalt);
+  --color-brand-300: var(--color-stone);
+  --color-brand-50: var(--color-paper);
+  --color-line: var(--color-fog);
+  --color-danger: #d64545; /* only inside mockups (error states) */
 
   /* Fonts: CSS variables are set by next/font in app/fonts.ts */
-  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Type scale: BRIEF §3 */
-  --text-h1: clamp(2.75rem, 6vw, 5.5rem); /* 44 → 88px */
-  --text-h1--line-height: 1.02;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h1--font-weight: 700;
-  --text-h2: clamp(2.25rem, 5.2vw, 4.25rem); /* 36 → 68px: big, bold startup headlines */
-  --text-h2--line-height: 1.02;
-  --text-h2--letter-spacing: -0.035em;
-  --text-h2--font-weight: 700;
-  --text-h3: 1.375rem; /* 22px card titles */
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.01em;
+  /* Type scale: DESIGN-BRIEF §4. Display is Inter Tight 600, tracked tight and set solid. */
+  /* 116px at wide screens; on phones each hero line ("Every layer of it.") must still fit one line. */
+  --text-hero: min(clamp(3rem, 7.6vw, 7.25rem), calc((100vw - 2.5rem) / 7.4));
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.052em;
+  --text-hero--font-weight: 600;
+  --text-h1: clamp(2.75rem, 6.2vw, 5.75rem); /* inner-page H1: 44 → 92px */
+  --text-h1--line-height: 0.96;
+  --text-h1--letter-spacing: -0.05em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(2.5rem, 5vw, 4.5rem); /* section headings: 40 → 72px */
+  --text-h2--line-height: 0.98;
+  --text-h2--letter-spacing: -0.045em;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.5rem; /* 24px card titles */
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.025em;
   --text-h3--font-weight: 600;
   --text-lede: 1.1875rem; /* 19px section intros */
   --text-lede--line-height: 1.55;
-  --text-body: 1.0625rem; /* 17px / 1.6 */
+  --text-body: 1.0625rem; /* 17px */
   --text-body--line-height: 1.6;
   --text-small: 0.9375rem; /* 15px */
   --text-small--line-height: 1.5;
-  --text-eyebrow: 0.75rem; /* 12px mono uppercase */
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.12em;
-  --text-mock: 0.8125rem; /* 13px inside mockups */
+  --text-eyebrow: 0.6875rem; /* 11px Geist Mono label, small caps style */
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.11em;
+  --text-mock: 0.8125rem; /* 13px inside product screens */
   --text-mock--line-height: 1.45;
 
-  /* Layout */
-  --container-page: 76rem; /* max-w-page (1216px) */
-  --container-prose: 40rem; /* max-w-prose for ledes */
-  --spacing-section: clamp(5rem, 10vw, 8rem); /* py-section */
+  /* Layout: 1312px of content at 1440 (64px gutters), like the reference sites */
+  --container-page: 90rem;
+  --container-prose: 40rem; /* ~68 characters of body text */
+  --spacing-section: clamp(5.5rem, 11vw, 10rem); /* py-section: 88 → 160px */
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 4rem); /* px-gutter: 20 → 64px */
 
-  /* Radius hierarchy */
-  --radius-control: 0.75rem; /* buttons, inputs, tabs */
-  --radius-card: 1rem; /* cards (= Tailwind's 2xl, BRIEF) */
-  --radius-frame: 1.5rem; /* mockup device / window frames */
+  /* Radius hierarchy: buttons and chips are full pills (rounded-full); fields, menu rows and tabs
+     use control; cards and frames get progressively softer. */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-frame: 1.5rem;
 
-  /* Shadows tinted with ink, not grey */
-  --shadow-card: 0 1px 2px rgb(10 26 22 / 0.04), 0 8px 24px -12px rgb(10 26 22 / 0.1);
-  --shadow-frame: 0 2px 4px rgb(10 26 22 / 0.04), 0 32px 64px -24px rgb(10 26 22 / 0.28);
+  /* Shadows tinted with ink, never grey */
+  --shadow-card: 0 1px 2px rgb(10 10 10 / 0.04), 0 12px 32px -20px rgb(10 10 10 / 0.18);
+  --shadow-frame: 0 2px 4px rgb(10 10 10 / 0.04), 0 40px 80px -32px rgb(10 10 10 / 0.35);
 
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -301,70 +320,76 @@
    2. Semantic layer: shadcn's variables, re-pointed at the brand palette.
       A section sets data-tone and everything inside it follows.
    ========================================================================= */
-/* Light tones re-declare the full set, so a light mockup can sit inside a dark section. */
+/* Light is the default. Light tones re-declare the full set, so a light card can sit inside a dark section.
+   "paper", "white" and "tint" are legacy tone names: all of them are now light surfaces. */
 :root,
+[data-tone="light"],
 [data-tone="paper"],
 [data-tone="white"],
 [data-tone="tint"] {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink-950);
-  --card: var(--color-white);
-  --card-foreground: var(--color-ink-950);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-ink-950);
-  --primary: var(--color-brand-700);
-  --primary-foreground: var(--color-white);
-  --primary-hover: var(--color-ink-800);
-  --secondary: var(--color-brand-50);
-  --secondary-foreground: var(--color-ink-950);
-  --muted: var(--color-brand-50);
-  --muted-foreground: var(--color-ink-500);
-  --accent: var(--color-brand-50);
-  --accent-foreground: var(--color-ink-950);
+  --background: var(--color-linen);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-ink); /* primary buttons: ink on light */
+  --primary-foreground: var(--color-linen);
+  --primary-hover: color-mix(in oklab, var(--color-ink) 82%, var(--color-linen));
+  --secondary: var(--color-paper);
+  --secondary-foreground: var(--color-ink);
+  --muted: color-mix(in oklab, var(--color-ink) 5%, var(--color-linen)); /* hover wash */
+  --muted-foreground: var(--color-ash);
+  --quiet: var(--color-stone); /* second half of large headlines (24px+ only: 3:1) */
+  --accent: color-mix(in oklab, var(--color-ink) 5%, var(--color-linen));
+  --accent-foreground: var(--color-ink);
+  --highlight: var(--color-cobalt); /* the accent, as a fill */
+  --highlight-foreground: var(--color-on-cobalt);
   --destructive: var(--color-danger);
-  --border: var(--color-line);
-  --input: var(--color-line);
-  --ring: var(--color-brand-600);
-  --link: var(--color-brand-700);
-  --dot: color-mix(in oklab, var(--color-ink-950) 10%, transparent);
-  --radius: 0.75rem;
+  --border: var(--color-fog);
+  --input: var(--color-fog);
+  --ring: var(--color-ink); /* focus ring stays neutral: cobalt is never an outline */
+  --link: var(--color-ink);
+  --dot: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --radius: 0.625rem;
 }
 
+[data-tone="paper"],
 [data-tone="white"] {
-  --background: var(--color-white);
-}
-
-[data-tone="tint"] {
-  --background: var(--color-brand-50);
-  --muted: var(--color-white);
-  --secondary: var(--color-white);
-  --accent: var(--color-white);
+  --background: var(--color-paper);
+  --muted: var(--color-linen);
+  --accent: var(--color-linen);
 }
 
 [data-tone="dark"] {
-  --background: var(--color-ink-950);
-  --foreground: var(--color-white);
-  --card: var(--color-ink-800);
-  --card-foreground: var(--color-white);
-  --popover: var(--color-ink-950);
-  --popover-foreground: var(--color-white);
-  /* ink-800 would vanish against ink-950, so hover darkens the teal instead */
-  --primary-hover: color-mix(in oklab, var(--color-brand-700) 80%, var(--color-ink-950));
-  --secondary: var(--color-ink-800);
-  --secondary-foreground: var(--color-white);
-  --muted: var(--color-ink-800);
-  --muted-foreground: color-mix(in oklab, var(--color-white) 70%, var(--color-ink-950));
-  --accent: var(--color-ink-800);
-  --accent-foreground: var(--color-white);
-  --border: color-mix(in oklab, var(--color-white) 12%, var(--color-ink-950));
-  --input: color-mix(in oklab, var(--color-white) 18%, var(--color-ink-950));
-  --ring: var(--color-brand-300);
-  --link: var(--color-brand-300);
+  --background: var(--color-ink);
+  --foreground: var(--color-linen);
+  --card: var(--color-carbon);
+  --card-foreground: var(--color-linen);
+  --popover: var(--color-carbon);
+  --popover-foreground: var(--color-linen);
+  --primary: var(--color-linen); /* primary buttons: linen on dark */
+  --primary-foreground: var(--color-ink);
+  --primary-hover: var(--color-white);
+  --secondary: var(--color-carbon);
+  --secondary-foreground: var(--color-linen);
+  --muted: var(--color-carbon);
+  --muted-foreground: var(--color-stone);
+  --quiet: var(--color-ash);
+  --accent: var(--color-carbon);
+  --accent-foreground: var(--color-linen);
+  --border: var(--color-graphite);
+  --input: color-mix(in oklab, var(--color-linen) 16%, var(--color-ink));
+  --ring: var(--color-linen);
+  --link: var(--color-linen);
   --dot: color-mix(in oklab, var(--color-white) 8%, transparent);
 }
 
 @theme inline {
-  --font-heading: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --color-quiet: var(--quiet);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -448,33 +473,30 @@
   * {
     @apply border-border outline-ring;
   }
-  /* One continuous page background (BRIEF §3: the whole page is dark). Sections stay transparent. */
+  /* Linen page (DESIGN-BRIEF §3). Every section with a data-tone paints its own background. */
   html {
-    background-color: var(--color-ink-950);
+    background-color: var(--color-linen);
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     /* Smooth scrolling comes from Lenis (components/ui/smooth-scroll.tsx); native smooth would fight it. */
-    scroll-padding-top: 5.5rem; /* floating navbar */
+    scroll-padding-top: 5rem; /* fixed navbar */
   }
   body {
-    @apply bg-ink-950 text-body text-foreground antialiased;
+    @apply bg-linen text-body text-foreground antialiased;
     text-rendering: optimizeLegibility;
   }
   [data-tone] {
     background-color: var(--background);
     color: var(--foreground);
   }
-  /* Dark sections stay transparent so the page's ink and glows run through them. Light ("paper")
-     and colour sections paint their own background: those edges are deliberate, full-width steps. */
-  main > section[data-tone="dark"],
-  body > footer[data-tone="dark"] {
-    background-color: transparent;
-  }
   h1,
   h2,
   h3 {
     @apply font-display;
     text-wrap: balance;
+  }
+  :where(h1, h2) {
+    font-weight: 600;
   }
   p {
     text-wrap: pretty;
@@ -488,59 +510,46 @@
     cursor: pointer;
   }
   ::selection {
-    background-color: var(--color-brand-300);
-    color: var(--color-ink-950);
+    background-color: var(--color-cobalt);
+    color: var(--color-on-cobalt);
   }
 }
 
-/* Teal glow for dark sections (BRIEF §3: never flat). Position with --glow-at.
-   The layer fades to fully transparent at its top and bottom edges, so a glow can never end in a
-   hard line at a section boundary (both sides of every boundary are plain ink-950). */
+/* Legacy glow (teal theme). Now a faint neutral lift on dark sections, no colour wash
+   (DESIGN-BRIEF §2: no generic gradient washes). Position with --glow-at. */
 @utility bg-glow {
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-  background-image:
-    radial-gradient(
-      60% 55% at var(--glow-at, 50% 0%),
-      color-mix(in oklab, var(--color-brand-600) 26%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      35% 30% at var(--glow-at, 50% 0%),
-      color-mix(in oklab, var(--color-brand-300) 10%, transparent),
-      transparent 70%
-    );
+  background-image: radial-gradient(
+    55% 50% at var(--glow-at, 50% 0%),
+    color-mix(in oklab, var(--color-white) 4%, transparent),
+    transparent 70%
+  );
 }
 
-/* Glass card on dark: a translucent ink-800 fill that lets the section glows through.
-   Used with MagicCard, which paints var(--background) as its fill. */
+/* Card on dark: carbon. Used with MagicCard, which paints var(--background) as its fill. */
 @utility glass-surface {
-  --background: color-mix(in oklab, var(--color-ink-800) 48%, transparent);
+  --background: var(--color-carbon);
 }
 
-/* Vertical fade for any decorative layer that must not show an edge (same mask as bg-glow). */
+/* Vertical fade for any decorative layer that must not show an edge. */
 @utility glow-fade {
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
-/* Hero H1 size: follows the viewport on phones instead of the 44px floor. Desktop keeps the
-   two-line hero compact enough for the orb to fit at 1440x900. */
-@utility text-hero {
-  /* Each H1 line ("Voice AI you own." / "Every layer of it.") is ~7.8em and must stay on one line. */
-  font-size: min(var(--text-h1), calc((100vw - 2.5rem) / 8.4));
-  line-height: var(--text-h1--line-height);
-  letter-spacing: var(--text-h1--letter-spacing);
-  font-weight: var(--text-h1--font-weight);
-  @media (width >= 64rem) {
-    font-size: clamp(2.75rem, 5vw, 4.5rem);
-  }
+/* Legacy: gradient text is gone. Kept as a no-op so old templates still compile. */
+@utility text-gradient-brand {
+  color: inherit;
 }
 
-/* The only gradient text allowed: brand-300 → brand-600. */
-@utility text-gradient-brand {
-  background-image: linear-gradient(100deg, var(--color-brand-300), var(--color-brand-600));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+/* Mono label (DESIGN-BRIEF §4): Geist Mono, small caps style, tracked. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Dot grid (light sections) */
@@ -566,9 +575,9 @@
 /* Oversized statement type (marquee band). */
 @utility text-statement {
   font-size: clamp(3.5rem, 10vw, 9rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -626,4 +635,18 @@
       opacity: 0.3;
     }
   }
+}
+
+/* =========================================================================
+   Footer wordmark (DESIGN-BRIEF §7.15): "LeapsDev." as wide as the container, cropped by the page's
+   bottom edge just above the baseline. Sized from the container width, so it never wraps or overflows.
+   ========================================================================= */
+.footer-wordmark {
+  --wm-size: calc((min(100vw, var(--container-page)) - 2 * var(--spacing-gutter)) * 0.238);
+  font-size: var(--wm-size);
+  height: 0.71em; /* the edge cuts ~0.05em above the baseline: the cobalt full stop stays half visible */
+}
+.footer-wordmark > p {
+  letter-spacing: -0.062em;
+  margin-left: -0.045em; /* optical: the L's sidebearing */
 }

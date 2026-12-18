@@ -1,0 +1,212 @@
+- generic [active] [ref=f17e1]:
+  - banner [ref=f17e2]:
+    - link "Skip to content" [ref=f17e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Announcement" [ref=f17e4]:
+      - link "Opsode is live in private beta at $0.04 per minute." [ref=f17e5] [cursor=pointer]:
+        - /url: /products/opsode/#opsode-platform
+    - generic [ref=f17e11]:
+      - link "LeapsDev home" [ref=f17e12] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f17e17]: LeapsDev
+      - button "Open menu" [ref=f17e19] [cursor=pointer]
+  - main [ref=f17e20]:
+    - region "We build voice AI from the wire up. Every layer, one team." [ref=f17e21]:
+      - generic [ref=f17e22]:
+        - heading "We build voice AI from the wire up. Every layer, one team." [level=1] [ref=f17e23]
+        - paragraph [ref=f17e24]: LeapsDev is an engineering company for voice AI. We build every layer of the stack and run it where you need it.
+    - generic [ref=f17e27]:
+      - generic [ref=f17e28]:
+        - heading "What we do" [level=2] [ref=f17e29]
+        - generic [ref=f17e30]:
+          - paragraph [ref=f17e31]: "We build every part of a voice agent ourselves: transport, audio, speech-to-text, language, text-to-speech and telephony."
+          - paragraph [ref=f17e32]: "We sell it two ways: as engineering services, and as products on the same stack, starting with Opsode."
+      - generic [ref=f17e33]:
+        - heading "How we work" [level=2] [ref=f17e34]
+        - paragraph [ref=f17e36]: Every project starts with a discovery call and a proof of concept on the client's own scenarios. After launch we stay on to monitor live calls and keep tuning.
+      - generic [ref=f17e37]:
+        - heading "Where we are" [level=2] [ref=f17e38]
+        - paragraph [ref=f17e40]: Offices in Miami, Florida and Kasur, Pakistan.
+    - region "Tell us where your calls run today. We'll map the rest." [ref=f17e41]:
+      - generic [ref=f17e42]:
+        - generic [ref=f17e43]:
+          - heading "Tell us where your calls run today. We'll map the rest." [level=2] [ref=f17e44]
+          - paragraph [ref=f17e45]: You get a free discovery call, and most projects start within 48 hours of it.
+        - generic [ref=f17e46]:
+          - link "Book a demo" [ref=f17e47] [cursor=pointer]:
+            - /url: /contact/
+          - link "Talk to an engineer" [ref=f17e48] [cursor=pointer]:
+            - /url: /contact/
+  - contentinfo [ref=f17e49]:
+    - generic [ref=f17e50]:
+      - generic [ref=f17e51]:
+        - generic [ref=f17e52]:
+          - paragraph [ref=f17e53]: The full voice AI stack, built by one team and run where you decide.
+          - list "Contact" [ref=f17e54]:
+            - listitem [ref=f17e55]:
+              - link "WhatsApp" [ref=f17e56] [cursor=pointer]:
+                - /url: https://wa.me/923271080439
+                - generic [ref=f17e59]: (opens in a new tab)
+            - listitem [ref=f17e60]:
+              - link "Contact@leapsdev.com" [ref=f17e61] [cursor=pointer]:
+                - /url: mailto:Contact@leapsdev.com
+            - listitem [ref=f17e65]:
+              - link "LinkedIn" [ref=f17e66] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/leapsdev
+                - generic [ref=f17e69]: (opens in a new tab)
+        - navigation "Footer" [ref=f17e70]:
+          - generic [ref=f17e71]:
+            - heading "Products" [level=2] [ref=f17e72]
+            - list [ref=f17e73]:
+              - listitem [ref=f17e74]:
+                - link "Opsode" [ref=f17e75] [cursor=pointer]:
+                  - /url: /products/opsode/
+              - listitem [ref=f17e76]:
+                - link "LeapsDev On-Prem" [ref=f17e77] [cursor=pointer]:
+                  - /url: /products/on-prem/
+              - listitem [ref=f17e78]:
+                - link "LeapsDev Observe" [ref=f17e79] [cursor=pointer]:
+                  - /url: /products/observability/
+              - listitem [ref=f17e80]:
+                - link "LeapsDev White-label" [ref=f17e81] [cursor=pointer]:
+                  - /url: /products/white-label/
+              - listitem [ref=f17e82]:
+                - link "LeapsDev Inference" [ref=f17e83] [cursor=pointer]:
+                  - /url: /products/inference/
+          - generic [ref=f17e84]:
+            - heading "Developers" [level=2] [ref=f17e85]
+            - list [ref=f17e86]:
+              - listitem [ref=f17e87]:
+                - link "REST API" [ref=f17e88] [cursor=pointer]:
+                  - /url: /products/opsode/#opsode-platform
+              - listitem [ref=f17e89]:
+                - link "How it works" [ref=f17e90] [cursor=pointer]:
+                  - /url: /products/opsode/#opsode-steps
+              - listitem [ref=f17e91]:
+                - link "Pricing" [ref=f17e92] [cursor=pointer]:
+                  - /url: /products/opsode/#opsode-pricing
+              - listitem [ref=f17e93]:
+                - link "Request API access" [ref=f17e94] [cursor=pointer]:
+                  - /url: /products/opsode/#early-access
+          - generic [ref=f17e95]:
+            - heading "Services" [level=2] [ref=f17e96]
+            - list [ref=f17e97]:
+              - listitem [ref=f17e98]:
+                - link "Voice AI & Agents" [ref=f17e99] [cursor=pointer]:
+                  - /url: /services/#voice-ai-agents
+              - listitem [ref=f17e100]:
+                - link "Speech & Model Engineering" [ref=f17e101] [cursor=pointer]:
+                  - /url: /services/#speech-ai
+              - listitem [ref=f17e102]:
+                - link "Voice Platform Integrations" [ref=f17e103] [cursor=pointer]:
+                  - /url: /services/#integrations
+              - listitem [ref=f17e104]:
+                - link "Real-Time Engineering" [ref=f17e105] [cursor=pointer]:
+                  - /url: /services/#real-time
+              - listitem [ref=f17e106]:
+                - link "Telephony & Integration" [ref=f17e107] [cursor=pointer]:
+                  - /url: /services/#telephony
+              - listitem [ref=f17e108]:
+                - link "Migration" [ref=f17e109] [cursor=pointer]:
+                  - /url: /services/#migration
+              - listitem [ref=f17e110]:
+                - link "On-Premises" [ref=f17e111] [cursor=pointer]:
+                  - /url: /services/#on-premises
+              - listitem [ref=f17e112]:
+                - link "Advisory & Audits" [ref=f17e113] [cursor=pointer]:
+                  - /url: /services/#advisory
+              - listitem [ref=f17e114]:
+                - link "Operate & Scale" [ref=f17e115] [cursor=pointer]:
+                  - /url: /services/#operate
+          - generic [ref=f17e116]:
+            - heading "Use cases" [level=2] [ref=f17e117]
+            - list [ref=f17e118]:
+              - listitem [ref=f17e119]:
+                - link "Collections" [ref=f17e120] [cursor=pointer]:
+                  - /url: /use-cases/collections/
+              - listitem [ref=f17e121]:
+                - link "Customer service" [ref=f17e122] [cursor=pointer]:
+                  - /url: /use-cases/customer-service/
+              - listitem [ref=f17e123]:
+                - link "Lead qualification" [ref=f17e124] [cursor=pointer]:
+                  - /url: /use-cases/lead-qualification/
+              - listitem [ref=f17e125]:
+                - link "Claims intake" [ref=f17e126] [cursor=pointer]:
+                  - /url: /use-cases/claims-intake/
+              - listitem [ref=f17e127]:
+                - link "Appointment scheduling" [ref=f17e128] [cursor=pointer]:
+                  - /url: /use-cases/appointment-scheduling/
+              - listitem [ref=f17e129]:
+                - link "Renewals" [ref=f17e130] [cursor=pointer]:
+                  - /url: /use-cases/renewals/
+              - listitem [ref=f17e131]:
+                - link "IVR replacement" [ref=f17e132] [cursor=pointer]:
+                  - /url: /use-cases/ivr-replacement/
+              - listitem [ref=f17e133]:
+                - link "Outbound campaigns" [ref=f17e134] [cursor=pointer]:
+                  - /url: /use-cases/outbound-campaigns/
+          - generic [ref=f17e135]:
+            - heading "Industries" [level=2] [ref=f17e136]
+            - list [ref=f17e137]:
+              - listitem [ref=f17e138]:
+                - link "Call centers & BPOs" [ref=f17e139] [cursor=pointer]:
+                  - /url: /industries/call-centers/
+              - listitem [ref=f17e140]:
+                - link "Banking" [ref=f17e141] [cursor=pointer]:
+                  - /url: /industries/banking/
+              - listitem [ref=f17e142]:
+                - link "Insurance" [ref=f17e143] [cursor=pointer]:
+                  - /url: /industries/insurance/
+              - listitem [ref=f17e144]:
+                - link "Healthcare" [ref=f17e145] [cursor=pointer]:
+                  - /url: /industries/healthcare/
+              - listitem [ref=f17e146]:
+                - link "Agencies" [ref=f17e147] [cursor=pointer]:
+                  - /url: /industries/agencies/
+              - listitem [ref=f17e148]:
+                - link "Debt collection" [ref=f17e149] [cursor=pointer]:
+                  - /url: /industries/debt-collection/
+              - listitem [ref=f17e150]:
+                - link "Logistics" [ref=f17e151] [cursor=pointer]:
+                  - /url: /industries/logistics/
+              - listitem [ref=f17e152]:
+                - link "Education" [ref=f17e153] [cursor=pointer]:
+                  - /url: /industries/education/
+              - listitem [ref=f17e154]:
+                - link "Travel & hospitality" [ref=f17e155] [cursor=pointer]:
+                  - /url: /industries/travel-hospitality/
+              - listitem [ref=f17e156]:
+                - link "Retail" [ref=f17e157] [cursor=pointer]:
+                  - /url: /industries/retail/
+              - listitem [ref=f17e158]:
+                - link "Telecom" [ref=f17e159] [cursor=pointer]:
+                  - /url: /industries/telecom/
+          - generic [ref=f17e160]:
+            - heading "Company" [level=2] [ref=f17e161]
+            - list [ref=f17e162]:
+              - listitem [ref=f17e163]:
+                - link "About" [ref=f17e164] [cursor=pointer]:
+                  - /url: /about/
+              - listitem [ref=f17e165]:
+                - link "Contact" [ref=f17e166] [cursor=pointer]:
+                  - /url: /contact/
+              - listitem [ref=f17e167]:
+                - link "Book a demo" [ref=f17e168] [cursor=pointer]:
+                  - /url: /contact/
+      - generic [ref=f17e169]:
+        - paragraph [ref=f17e170]: © 2026 LeapsDev.com (Pvt) Ltd.
+        - paragraph [ref=f17e171]:
+          - link "Contact@leapsdev.com" [ref=f17e172] [cursor=pointer]:
+            - /url: mailto:Contact@leapsdev.com
+          - link "US +1 786 952 0251" [ref=f17e173] [cursor=pointer]:
+            - /url: tel:+17869520251
+        - list [ref=f17e174]:
+          - listitem [ref=f17e175]:
+            - link "Privacy" [ref=f17e176] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=f17e177]:
+            - link "Terms" [ref=f17e178] [cursor=pointer]:
+              - /url: /terms/
+    - generic [aria-hidden]:
+      - generic:
+        - paragraph: LeapsDev.

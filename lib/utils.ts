@@ -9,7 +9,7 @@ import { createCn } from "cn/config";
 export const cn = createCn({
   extend: {
     theme: {
-      text: ["h1", "h2", "h3", "lede", "body", "small", "eyebrow", "mock"],
+      text: ["hero", "h1", "h2", "h3", "lede", "body", "small", "eyebrow", "mock"],
       radius: ["control", "card", "frame"],
       shadow: ["card", "frame"],
       container: ["page", "prose"],

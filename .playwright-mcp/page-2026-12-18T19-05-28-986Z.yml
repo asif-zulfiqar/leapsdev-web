@@ -1,0 +1,973 @@
+- generic [active] [ref=f16e1]:
+  - banner [ref=f16e2]:
+    - link "Skip to content" [ref=f16e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Announcement" [ref=f16e4]:
+      - link "Opsode is live in private beta at $0.04 per minute. See the API" [ref=f16e5] [cursor=pointer]:
+        - /url: /products/opsode/#opsode-platform
+        - generic [ref=f16e9]: Opsode is live in private beta at $0.04 per minute.
+        - generic [ref=f16e10]: See the API
+    - generic [ref=f16e12]:
+      - link "LeapsDev home" [ref=f16e13] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f16e18]: LeapsDev
+      - navigation "Main" [ref=f16e19]:
+        - list [ref=f16e21]:
+          - listitem [ref=f16e22]:
+            - button "Products" [ref=f16e23] [cursor=pointer]
+          - listitem [ref=f16e26]:
+            - button "Developers" [ref=f16e27] [cursor=pointer]
+          - listitem [ref=f16e30]:
+            - button "Services" [ref=f16e31] [cursor=pointer]
+          - listitem [ref=f16e34]:
+            - button "Use cases" [ref=f16e35] [cursor=pointer]
+          - listitem [ref=f16e38]:
+            - button "Industries" [ref=f16e39] [cursor=pointer]
+          - listitem [ref=f16e42]:
+            - button "Company" [ref=f16e43] [cursor=pointer]
+      - generic [ref=f16e46]:
+        - link "Book a demo" [ref=f16e47] [cursor=pointer]:
+          - /url: /contact/
+        - link "Start building" [ref=f16e48] [cursor=pointer]:
+          - /url: /products/opsode/#early-access
+  - main [ref=f16e49]:
+    - region "Voice AI you own. Every layer of it." [ref=f16e50]:
+      - generic [ref=f16e52]:
+        - link "The Frontier AI Company" [ref=f16e53] [cursor=pointer]:
+          - /url: "#stack"
+        - heading "Voice AI you own. Every layer of it." [level=1] [ref=f16e60]:
+          - generic [ref=f16e61]: Voice AI you own.
+          - generic [ref=f16e62]: Every layer of it.
+        - paragraph [ref=f16e63]: You get the full voice stack, built by one team. It runs in the cloud, your private cloud or on-premises.
+        - generic [ref=f16e64]:
+          - link "Book a demo" [ref=f16e65] [cursor=pointer]:
+            - /url: /contact
+          - link "Explore products" [ref=f16e71] [cursor=pointer]:
+            - /url: "#products"
+    - region "Built on and around" [ref=f16e74]:
+      - generic [ref=f16e75]:
+        - paragraph [ref=f16e76]: Built on and around
+        - generic [ref=f16e77]:
+          - generic [ref=f16e78]:
+            - generic [ref=f16e79]:
+              - img "WebRTC" [ref=f16e80]
+              - generic [ref=f16e82]: WebRTC
+            - generic [ref=f16e83]:
+              - img "LiveKit" [ref=f16e84]
+              - generic [ref=f16e86]: LiveKit
+            - generic [ref=f16e87]: SIP
+            - generic [ref=f16e89]:
+              - img "Asterisk" [ref=f16e90]
+              - generic [ref=f16e92]: Asterisk
+            - generic [ref=f16e93]: FreeSWITCH
+          - generic [ref=f16e95]:
+            - generic [ref=f16e96]:
+              - img "WebRTC" [ref=f16e97]
+              - generic [ref=f16e99]: WebRTC
+            - generic [ref=f16e100]:
+              - img "LiveKit" [ref=f16e101]
+              - generic [ref=f16e103]: LiveKit
+            - generic [ref=f16e104]: SIP
+            - generic [ref=f16e106]:
+              - img "Asterisk" [ref=f16e107]
+              - generic [ref=f16e109]: Asterisk
+            - generic [ref=f16e110]: FreeSWITCH
+          - generic [ref=f16e112]:
+            - generic [ref=f16e113]:
+              - img "WebRTC" [ref=f16e114]
+              - generic [ref=f16e116]: WebRTC
+            - generic [ref=f16e117]:
+              - img "LiveKit" [ref=f16e118]
+              - generic [ref=f16e120]: LiveKit
+            - generic [ref=f16e121]: SIP
+            - generic [ref=f16e123]:
+              - img "Asterisk" [ref=f16e124]
+              - generic [ref=f16e126]: Asterisk
+            - generic [ref=f16e127]: FreeSWITCH
+          - generic [ref=f16e129]:
+            - generic [ref=f16e130]:
+              - img "WebRTC" [ref=f16e131]
+              - generic [ref=f16e133]: WebRTC
+            - generic [ref=f16e134]:
+              - img "LiveKit" [ref=f16e135]
+              - generic [ref=f16e137]: LiveKit
+            - generic [ref=f16e138]: SIP
+            - generic [ref=f16e140]:
+              - img "Asterisk" [ref=f16e141]
+              - generic [ref=f16e143]: Asterisk
+            - generic [ref=f16e144]: FreeSWITCH
+          - generic [ref=f16e146]:
+            - generic [ref=f16e147]:
+              - img "WebRTC" [ref=f16e148]
+              - generic [ref=f16e150]: WebRTC
+            - generic [ref=f16e151]:
+              - img "LiveKit" [ref=f16e152]
+              - generic [ref=f16e154]: LiveKit
+            - generic [ref=f16e155]: SIP
+            - generic [ref=f16e157]:
+              - img "Asterisk" [ref=f16e158]
+              - generic [ref=f16e160]: Asterisk
+            - generic [ref=f16e161]: FreeSWITCH
+          - generic [ref=f16e163]:
+            - generic [ref=f16e164]:
+              - img "WebRTC" [ref=f16e165]
+              - generic [ref=f16e167]: WebRTC
+            - generic [ref=f16e168]:
+              - img "LiveKit" [ref=f16e169]
+              - generic [ref=f16e171]: LiveKit
+            - generic [ref=f16e172]: SIP
+            - generic [ref=f16e174]:
+              - img "Asterisk" [ref=f16e175]
+              - generic [ref=f16e177]: Asterisk
+            - generic [ref=f16e178]: FreeSWITCH
+    - region "Every layer of voice AI. Under one roof." [ref=f16e180]:
+      - generic [ref=f16e181]:
+        - generic [ref=f16e182]:
+          - paragraph [ref=f16e183]:
+            - generic [ref=f16e184]: "01"
+            - generic [ref=f16e185]: Our stack
+          - heading "Every layer of voice AI. Under one roof." [level=2] [ref=f16e186]: Every layer of voice AI.Under one roof.
+          - paragraph [ref=f16e187]: You get one team that answers for the whole call, from the first packet to your CRM.
+        - generic [ref=f16e188]:
+          - generic [ref=f16e191]:
+            - generic [ref=f16e192]: Transport
+            - generic [ref=f16e196]: Audio
+            - generic [ref=f16e200]: STT
+            - generic [ref=f16e204]: Language
+            - generic [ref=f16e208]: TTS
+            - generic [ref=f16e212]: Telephony
+          - list [ref=f16e216]:
+            - listitem [ref=f16e217]:
+              - generic [ref=f16e218]: "01"
+              - heading "Transport" [level=3] [ref=f16e228]
+              - paragraph [ref=f16e229]: Real-time audio between callers, browsers, apps and agents.
+              - 'list "Transport: Technology" [ref=f16e230]':
+                - listitem [ref=f16e231]: WebRTC
+                - listitem [ref=f16e232]: LiveKit
+                - listitem [ref=f16e233]: Media servers
+            - listitem [ref=f16e234]:
+              - generic [ref=f16e235]: "02"
+              - heading "Audio" [level=3] [ref=f16e240]
+              - paragraph [ref=f16e241]: Voice activity detection decides who is speaking; noise cancellation removes everything else.
+              - 'list "Audio: Technology" [ref=f16e242]':
+                - listitem [ref=f16e243]: VAD
+                - listitem [ref=f16e244]: Noise cancellation
+            - listitem [ref=f16e245]:
+              - generic [ref=f16e246]: "03"
+              - heading "Speech-to-text" [level=3] [ref=f16e252]
+              - paragraph [ref=f16e253]: Streaming transcription tuned to your vocabulary and your call audio.
+              - 'list "Speech-to-text: Technology" [ref=f16e254]':
+                - listitem [ref=f16e255]: Streaming STT
+                - listitem [ref=f16e256]: Custom STT
+            - listitem [ref=f16e257]:
+              - generic [ref=f16e258]: "04"
+              - heading "Language" [level=3] [ref=f16e264]
+              - paragraph [ref=f16e265]: "Reasoning over the conversation: your rules, your tools, the next action."
+              - 'list "Language: Technology" [ref=f16e266]':
+                - listitem [ref=f16e267]: LLM
+                - listitem [ref=f16e268]: Fine-tuning
+                - listitem [ref=f16e269]: Tool calling
+            - listitem [ref=f16e270]:
+              - generic [ref=f16e271]: "05"
+              - heading "Text-to-speech" [level=3] [ref=f16e278]
+              - paragraph [ref=f16e279]: Low-latency speech in a voice fitted to your brand.
+              - 'list "Text-to-speech: Technology" [ref=f16e280]':
+                - listitem [ref=f16e281]: Streaming TTS
+                - listitem [ref=f16e282]: Fine-tuning
+            - listitem [ref=f16e283]:
+              - generic [ref=f16e284]: "06"
+              - heading "Telephony" [level=3] [ref=f16e291]
+              - paragraph [ref=f16e292]: Phone lines, dialers, contact center platforms and CRMs, where a call turns into work.
+              - 'list "Telephony: Technology" [ref=f16e293]':
+                - listitem [ref=f16e294]: SIP trunks
+                - listitem [ref=f16e295]: Dialers
+                - listitem [ref=f16e296]: CRM
+    - region "Products on our own stack. Ready for your team to run." [ref=f16e297]:
+      - generic [ref=f16e298]:
+        - generic [ref=f16e299]:
+          - paragraph [ref=f16e300]:
+            - generic [ref=f16e301]: "02"
+            - generic [ref=f16e302]: Products
+          - heading "Products on our own stack. Ready for your team to run." [level=2] [ref=f16e303]: Products on our own stack.Ready for your team to run.
+          - paragraph [ref=f16e304]: You get what we build for clients, packaged so you can run it yourself.
+        - generic [ref=f16e305]:
+          - generic [ref=f16e306]:
+            - generic [ref=f16e307]:
+              - heading "Opsode" [level=3] [ref=f16e308]
+              - generic [ref=f16e309]: Private beta
+            - paragraph [ref=f16e313]: You bring the STT, LLM, TTS and SIP accounts. Opsode runs the calls.
+            - paragraph [ref=f16e314]: What Opsode does
+            - list [ref=f16e315]:
+              - listitem [ref=f16e316]:
+                - generic [ref=f16e320]:
+                  - generic [ref=f16e321]: Bring your own providers
+                  - generic [ref=f16e322]: Use the STT, TTS, LLM, storage and SIP accounts you already pay for.
+              - listitem [ref=f16e323]:
+                - generic [ref=f16e327]:
+                  - generic [ref=f16e328]: Builder or API
+                  - generic [ref=f16e329]: Design agents without code, or create and run them from your own code.
+              - listitem [ref=f16e330]:
+                - generic [ref=f16e334]:
+                  - generic [ref=f16e335]: Every call, kept running
+                  - generic [ref=f16e336]: Orchestration, retries and multi-region failover, handled for you.
+              - listitem [ref=f16e337]:
+                - generic [ref=f16e341]:
+                  - generic [ref=f16e342]: Cloud or on-prem
+                  - generic [ref=f16e343]: Run in the cloud, or on your servers when calls can't leave.
+            - generic [ref=f16e344]:
+              - link "Request early access" [ref=f16e345] [cursor=pointer]:
+                - /url: /products/opsode/#early-access
+              - link "Try the live demo (opens in a new tab)" [ref=f16e346] [cursor=pointer]:
+                - /url: https://www.opsode.com/demo
+                - text: Try the live demo
+                - generic [ref=f16e347]: (opens in a new tab)
+              - link "View product" [ref=f16e348] [cursor=pointer]:
+                - /url: /products/opsode/
+          - figure [ref=f16e352]:
+            - generic [ref=f16e353]: opsode.com
+            - generic [aria-hidden] [ref=f16e361]:
+              - paragraph [ref=f16e362]: Agent providers
+              - list [ref=f16e363]:
+                - listitem [ref=f16e364]:
+                  - generic [ref=f16e365]: Speech-to-text
+                  - generic [ref=f16e366]: Your provider
+                - listitem [ref=f16e372]:
+                  - generic [ref=f16e373]: LLM
+                  - generic [ref=f16e374]: Your provider
+                - listitem [ref=f16e380]:
+                  - generic [ref=f16e381]: Text-to-speech
+                  - generic [ref=f16e382]: Your provider
+                - listitem [ref=f16e388]:
+                  - generic [ref=f16e389]: SIP
+                  - generic [ref=f16e390]: Your trunk
+              - generic [ref=f16e396]:
+                - generic [ref=f16e397]:
+                  - generic [ref=f16e398]: No-code builder
+                  - generic [ref=f16e399]: REST API
+                - generic [ref=f16e400]:
+                  - generic [ref=f16e401]: Cloud
+                  - generic [ref=f16e402]: On-prem
+    - region "Four more products. Same stack underneath." [ref=f16e403]:
+      - generic [ref=f16e404]:
+        - generic [ref=f16e405]:
+          - paragraph [ref=f16e406]:
+            - generic [ref=f16e407]: "03"
+            - generic [ref=f16e408]: Coming soon
+          - heading "Four more products. Same stack underneath." [level=2] [ref=f16e409]: Four more products.Same stack underneath.
+          - paragraph [ref=f16e410]: You can join each waitlist and hear first when it opens.
+        - list [ref=f16e411]:
+          - listitem [ref=f16e412]:
+            - link "02 LeapsDev On-Prem Coming soon On-premises voice AI dashboard for call centers and banks. Join the waitlist" [ref=f16e413] [cursor=pointer]:
+              - /url: /products/on-prem/
+              - generic [ref=f16e414]: "02"
+              - generic [ref=f16e419]:
+                - generic [ref=f16e420]:
+                  - generic [ref=f16e421]: LeapsDev On-Prem
+                  - generic [ref=f16e422]: Coming soon
+                - generic [ref=f16e423]: On-premises voice AI dashboard for call centers and banks.
+              - generic [ref=f16e424]: Join the waitlist
+          - listitem [ref=f16e427]:
+            - link "03 LeapsDev Observe Coming soon Testing, monitoring and post-call analysis for voice agents. Join the waitlist" [ref=f16e428] [cursor=pointer]:
+              - /url: /products/observability/
+              - generic [ref=f16e429]: "03"
+              - generic [ref=f16e433]:
+                - generic [ref=f16e434]:
+                  - generic [ref=f16e435]: LeapsDev Observe
+                  - generic [ref=f16e436]: Coming soon
+                - generic [ref=f16e437]: Testing, monitoring and post-call analysis for voice agents.
+              - generic [ref=f16e438]: Join the waitlist
+          - listitem [ref=f16e441]:
+            - link "04 LeapsDev White-label Coming soon A voice AI platform agencies resell under their own brand. Join the waitlist" [ref=f16e442] [cursor=pointer]:
+              - /url: /products/white-label/
+              - generic [ref=f16e443]: "04"
+              - generic [ref=f16e448]:
+                - generic [ref=f16e449]:
+                  - generic [ref=f16e450]: LeapsDev White-label
+                  - generic [ref=f16e451]: Coming soon
+                - generic [ref=f16e452]: A voice AI platform agencies resell under their own brand.
+              - generic [ref=f16e453]: Join the waitlist
+          - listitem [ref=f16e456]:
+            - link "05 LeapsDev Inference Coming soon One API for STT, TTS, LLM, VAD, noise cancellation and WebRTC. Join the waitlist" [ref=f16e457] [cursor=pointer]:
+              - /url: /products/inference/
+              - generic [ref=f16e458]: "05"
+              - generic [ref=f16e464]:
+                - generic [ref=f16e465]:
+                  - generic [ref=f16e466]: LeapsDev Inference
+                  - generic [ref=f16e467]: Coming soon
+                - generic [ref=f16e468]: One API for STT, TTS, LLM, VAD, noise cancellation and WebRTC.
+              - generic [ref=f16e469]: Join the waitlist
+    - region "Voice AI engineering. For production, not demos." [ref=f16e472]:
+      - generic [ref=f16e473]:
+        - generic [ref=f16e474]:
+          - generic [ref=f16e475]:
+            - paragraph [ref=f16e476]:
+              - generic [ref=f16e477]: "04"
+              - generic [ref=f16e478]: Services
+            - heading "Voice AI engineering. For production, not demos." [level=2] [ref=f16e479]: Voice AI engineering.For production, not demos.
+            - paragraph [ref=f16e480]: You can hire us for a single layer or hand over the whole call.
+          - link "All services" [ref=f16e481] [cursor=pointer]:
+            - /url: /services/
+        - list [ref=f16e482]:
+          - listitem [ref=f16e483]:
+            - generic [ref=f16e485]:
+              - heading "Voice AI & Agents" [level=3] [ref=f16e486]
+              - paragraph [ref=f16e487]: Inbound and outbound agents, built and tested on your calls.
+            - list [ref=f16e488]:
+              - listitem [ref=f16e489]:
+                - link "Custom voice agents" [ref=f16e490] [cursor=pointer]:
+                  - /url: /services/custom-voice-agents/
+              - listitem [ref=f16e491]:
+                - link "AI contact center" [ref=f16e492] [cursor=pointer]:
+                  - /url: /services/ai-contact-center/
+              - listitem [ref=f16e493]:
+                - link "Agent testing & QA" [ref=f16e494] [cursor=pointer]:
+                  - /url: /services/agent-testing/
+              - listitem [ref=f16e495]:
+                - link "Multilingual voice agents" [ref=f16e496] [cursor=pointer]:
+                  - /url: /services/multilingual-agents/
+              - listitem [ref=f16e497]:
+                - link "WhatsApp voice agents" [ref=f16e498] [cursor=pointer]:
+                  - /url: /services/whatsapp-voice-agents/
+              - listitem [ref=f16e499]:
+                - link "Agentic AI" [ref=f16e500] [cursor=pointer]:
+                  - /url: /services/agentic-ai/
+          - listitem [ref=f16e501]:
+            - generic [ref=f16e503]:
+              - heading "Speech & Model Engineering" [level=3] [ref=f16e504]
+              - paragraph [ref=f16e505]: Speech and language models tuned to your callers and domain.
+            - list [ref=f16e506]:
+              - listitem [ref=f16e507]:
+                - link "Custom speech-to-text" [ref=f16e508] [cursor=pointer]:
+                  - /url: /services/custom-stt/
+              - listitem [ref=f16e509]:
+                - link "TTS fine-tuning" [ref=f16e510] [cursor=pointer]:
+                  - /url: /services/tts-fine-tuning/
+              - listitem [ref=f16e511]:
+                - link "LLM fine-tuning" [ref=f16e512] [cursor=pointer]:
+                  - /url: /services/llm-fine-tuning/
+              - listitem [ref=f16e513]:
+                - link "Noise cancellation" [ref=f16e514] [cursor=pointer]:
+                  - /url: /services/noise-cancellation/
+              - listitem [ref=f16e515]:
+                - link "LLM development" [ref=f16e516] [cursor=pointer]:
+                  - /url: /services/llm-development/
+              - listitem [ref=f16e517]:
+                - link "Speech-to-speech tuning" [ref=f16e518] [cursor=pointer]:
+                  - /url: /services/speech-to-speech-tuning/
+              - listitem [ref=f16e519]:
+                - link "SLM training" [ref=f16e520] [cursor=pointer]:
+                  - /url: /services/slm-training/
+          - listitem [ref=f16e521]:
+            - generic [ref=f16e523]:
+              - heading "Voice Platform Integrations" [level=3] [ref=f16e524]
+              - paragraph [ref=f16e525]: Agent frameworks and hosted platforms, wired into your stack.
+            - list [ref=f16e526]:
+              - listitem [ref=f16e527]:
+                - link "LiveKit Agents development" [ref=f16e528] [cursor=pointer]:
+                  - /url: /services/livekit-agents-development/
+              - listitem [ref=f16e529]:
+                - link "Pipecat development" [ref=f16e530] [cursor=pointer]:
+                  - /url: /services/pipecat-development/
+              - listitem [ref=f16e531]:
+                - link "Hosted voice platform integration" [ref=f16e532] [cursor=pointer]:
+                  - /url: /services/hosted-platform-integration/
+              - listitem [ref=f16e533]:
+                - link "Agentic voice pipelines" [ref=f16e534] [cursor=pointer]:
+                  - /url: /services/voice-pipelines/
+              - listitem [ref=f16e535]:
+                - link "MCP servers" [ref=f16e536] [cursor=pointer]:
+                  - /url: /services/mcp-servers/
+              - listitem [ref=f16e537]:
+                - link "Vapi integration" [ref=f16e538] [cursor=pointer]:
+                  - /url: /services/vapi-integration/
+              - listitem [ref=f16e539]:
+                - link "Retell integration" [ref=f16e540] [cursor=pointer]:
+                  - /url: /services/retell-integration/
+              - listitem [ref=f16e541]:
+                - link "Ultravox integration" [ref=f16e542] [cursor=pointer]:
+                  - /url: /services/ultravox-integration/
+          - listitem [ref=f16e543]:
+            - generic [ref=f16e545]:
+              - heading "Real-Time Engineering" [level=3] [ref=f16e546]
+              - paragraph [ref=f16e547]: Low-latency audio for browsers, apps and phone lines.
+            - list [ref=f16e548]:
+              - listitem [ref=f16e549]:
+                - link "WebRTC engineering" [ref=f16e550] [cursor=pointer]:
+                  - /url: /services/webrtc/
+              - listitem [ref=f16e551]:
+                - link "LiveKit development" [ref=f16e552] [cursor=pointer]:
+                  - /url: /services/livekit/
+              - listitem [ref=f16e553]:
+                - link "Media servers" [ref=f16e554] [cursor=pointer]:
+                  - /url: /services/media-servers/
+              - listitem [ref=f16e555]:
+                - link "Real-time audio streaming" [ref=f16e556] [cursor=pointer]:
+                  - /url: /services/real-time-streaming/
+          - listitem [ref=f16e557]:
+            - generic [ref=f16e559]:
+              - heading "Telephony & Integration" [level=3] [ref=f16e560]
+              - paragraph [ref=f16e561]: Agents wired into your phone lines, dialers and CRM.
+            - list [ref=f16e562]:
+              - listitem [ref=f16e563]:
+                - link "SIP trunking" [ref=f16e564] [cursor=pointer]:
+                  - /url: /services/sip-trunking/
+              - listitem [ref=f16e565]:
+                - link "Dialer integration" [ref=f16e566] [cursor=pointer]:
+                  - /url: /services/dialer-integration/
+              - listitem [ref=f16e567]:
+                - link "CRM integration" [ref=f16e568] [cursor=pointer]:
+                  - /url: /services/crm-integration/
+              - listitem [ref=f16e569]:
+                - link "Answering machine detection" [ref=f16e570] [cursor=pointer]:
+                  - /url: /services/ai-answering-machine-detection/
+              - listitem [ref=f16e571]:
+                - link "Asterisk & FreeSWITCH" [ref=f16e572] [cursor=pointer]:
+                  - /url: /services/asterisk-freeswitch/
+          - listitem [ref=f16e573]:
+            - generic [ref=f16e575]:
+              - heading "Migration" [level=3] [ref=f16e576]
+              - paragraph [ref=f16e577]: Change platforms without dropping calls.
+            - list [ref=f16e578]:
+              - listitem [ref=f16e579]:
+                - link "Voice platform migration" [ref=f16e580] [cursor=pointer]:
+                  - /url: /services/platform-migration/
+              - listitem [ref=f16e581]:
+                - link "Contact center migration" [ref=f16e582] [cursor=pointer]:
+                  - /url: /services/contact-center-migration/
+          - listitem [ref=f16e583]:
+            - generic [ref=f16e585]:
+              - heading "On-Premises" [level=3] [ref=f16e586]
+              - paragraph [ref=f16e587]: The full stack on your servers or in your cloud account.
+            - list [ref=f16e588]:
+              - listitem [ref=f16e589]:
+                - link "On-premises deployment" [ref=f16e590] [cursor=pointer]:
+                  - /url: /services/on-premises/
+              - listitem [ref=f16e591]:
+                - link "Private cloud" [ref=f16e592] [cursor=pointer]:
+                  - /url: /services/private-cloud/
+              - listitem [ref=f16e593]:
+                - link "HIPAA-ready voice AI" [ref=f16e594] [cursor=pointer]:
+                  - /url: /services/hipaa-ready-voice-ai/
+              - listitem [ref=f16e595]:
+                - link "Full-duplex self-hosting" [ref=f16e596] [cursor=pointer]:
+                  - /url: /services/full-duplex-self-hosting/
+              - listitem [ref=f16e597]:
+                - link "Cloud setup" [ref=f16e598] [cursor=pointer]:
+                  - /url: /services/cloud-setup/
+          - listitem [ref=f16e599]:
+            - generic [ref=f16e601]:
+              - heading "Advisory & Audits" [level=3] [ref=f16e602]
+              - paragraph [ref=f16e603]: Know what to build, and what's breaking, before you spend.
+            - list [ref=f16e604]:
+              - listitem [ref=f16e605]:
+                - link "Voice AI discovery & roadmap" [ref=f16e606] [cursor=pointer]:
+                  - /url: /services/ai-discovery-roadmap/
+              - listitem [ref=f16e607]:
+                - link "WebRTC & SIP audit" [ref=f16e608] [cursor=pointer]:
+                  - /url: /services/webrtc-sip-audit/
+              - listitem [ref=f16e609]:
+                - link "Load & quality testing" [ref=f16e610] [cursor=pointer]:
+                  - /url: /services/load-quality-testing/
+              - listitem [ref=f16e611]:
+                - link "Feasibility study" [ref=f16e612] [cursor=pointer]:
+                  - /url: /services/feasibility-study/
+              - listitem [ref=f16e613]:
+                - link "PoC & MVP" [ref=f16e614] [cursor=pointer]:
+                  - /url: /services/poc-mvp/
+          - listitem [ref=f16e615]:
+            - generic [ref=f16e617]:
+              - heading "Operate & Scale" [level=3] [ref=f16e618]
+              - paragraph [ref=f16e619]: We run, tune and staff your voice AI, during and after launch.
+            - list [ref=f16e620]:
+              - listitem [ref=f16e621]:
+                - link "Managed operations" [ref=f16e622] [cursor=pointer]:
+                  - /url: /services/managed-operations/
+              - listitem [ref=f16e623]:
+                - link "Call analytics & data" [ref=f16e624] [cursor=pointer]:
+                  - /url: /services/call-analytics-data/
+              - listitem [ref=f16e625]:
+                - link "DevOps & observability" [ref=f16e626] [cursor=pointer]:
+                  - /url: /services/devops-observability/
+              - listitem [ref=f16e627]:
+                - link "Staff augmentation" [ref=f16e628] [cursor=pointer]:
+                  - /url: /services/staff-augmentation/
+              - listitem [ref=f16e629]:
+                - link "Dedicated teams" [ref=f16e630] [cursor=pointer]:
+                  - /url: /services/dedicated-teams/
+    - region "Your calls stay inside your walls. Every layer, on your servers." [ref=f16e631]:
+      - generic [ref=f16e632]:
+        - generic [ref=f16e634]:
+          - generic [ref=f16e635]:
+            - paragraph [ref=f16e636]:
+              - generic [ref=f16e637]: "05"
+              - generic [ref=f16e638]: On-premises
+            - heading "Your calls stay inside your walls. Every layer, on your servers." [level=2] [ref=f16e639]: Your calls stay inside your walls.Every layer, on your servers.
+            - paragraph [ref=f16e640]: You keep audio, transcripts and keys on systems you control.
+          - list [ref=f16e641]:
+            - listitem [ref=f16e642]:
+              - generic [ref=f16e647]:
+                - generic [ref=f16e648]: Data stays in your network
+                - generic [ref=f16e649]: Audio, transcripts and call data live on systems you control.
+            - listitem [ref=f16e650]:
+              - generic [ref=f16e655]:
+                - generic [ref=f16e656]: Your keys, your providers
+                - generic [ref=f16e657]: Your cloud keys and your choice of STT, TTS, LLM and SIP providers.
+            - listitem [ref=f16e658]:
+              - generic [ref=f16e663]:
+                - generic [ref=f16e664]: Air-gapped when required
+                - generic [ref=f16e665]: On-premises setups for regulated environments.
+        - generic [ref=f16e736]:
+          - generic [ref=f16e737]:
+            - term [ref=f16e738]: Cloud
+            - definition [ref=f16e741]:
+              - generic [ref=f16e742]:
+                - generic [ref=f16e743]: Where it runs
+                - generic [ref=f16e744]: LeapsDev cloud
+              - generic [ref=f16e745]:
+                - generic [ref=f16e746]: Keys
+                - generic [ref=f16e747]: LeapsDev
+              - generic [ref=f16e748]:
+                - generic [ref=f16e749]: Operated by
+                - generic [ref=f16e750]: Our team
+          - generic [ref=f16e751]:
+            - term [ref=f16e752]: Private cloud
+            - definition [ref=f16e758]:
+              - generic [ref=f16e759]:
+                - generic [ref=f16e760]: Where it runs
+                - generic [ref=f16e761]: Your cloud account
+              - generic [ref=f16e762]:
+                - generic [ref=f16e763]: Keys
+                - generic [ref=f16e764]: Yours
+              - generic [ref=f16e765]:
+                - generic [ref=f16e766]: Operated by
+                - generic [ref=f16e767]: Our team or yours
+          - generic [ref=f16e768]:
+            - term [ref=f16e769]: On-premises
+            - definition [ref=f16e773]:
+              - generic [ref=f16e774]:
+                - generic [ref=f16e775]: Where it runs
+                - generic [ref=f16e776]: Your servers
+              - generic [ref=f16e777]:
+                - generic [ref=f16e778]: Keys
+                - generic [ref=f16e779]: Yours
+              - generic [ref=f16e780]:
+                - generic [ref=f16e781]: Operated by
+                - generic [ref=f16e782]: Our team or yours
+        - link "On-premises deployment" [ref=f16e783] [cursor=pointer]:
+          - /url: /services/on-premises/
+    - region "Built for regulated, high-volume voice. One stack for every line." [ref=f16e784]:
+      - generic [ref=f16e785]:
+        - generic [ref=f16e786]:
+          - paragraph [ref=f16e787]:
+            - generic [ref=f16e788]: "06"
+            - generic [ref=f16e789]: Industries
+          - heading "Built for regulated, high-volume voice. One stack for every line." [level=2] [ref=f16e790]: Built for regulated, high-volume voice.One stack for every line.
+          - paragraph [ref=f16e791]: You get call flows designed around the rules your industry already follows.
+        - list [ref=f16e792]:
+          - listitem [ref=f16e793]:
+            - link "Call centers & BPOs Overflow, after-hours and first-line calls, handed to advisors when it matters. Overflow and after-hours First-line triage Outbound campaigns" [ref=f16e794] [cursor=pointer]:
+              - /url: /industries/call-centers/
+              - generic [ref=f16e803]:
+                - generic [ref=f16e804]: Call centers & BPOs
+                - generic [ref=f16e805]: Overflow, after-hours and first-line calls, handed to advisors when it matters.
+              - generic [ref=f16e806]:
+                - generic [ref=f16e807]: Overflow and after-hours
+                - generic [ref=f16e808]: First-line triage
+                - generic [ref=f16e809]: Outbound campaigns
+          - listitem [ref=f16e810]:
+            - link "Banking Card services, balance enquiries and payment reminders, with verification in the flow. Card services Balance and transaction enquiries Payment reminders" [ref=f16e811] [cursor=pointer]:
+              - /url: /industries/banking/
+              - generic [ref=f16e819]:
+                - generic [ref=f16e820]: Banking
+                - generic [ref=f16e821]: Card services, balance enquiries and payment reminders, with verification in the flow.
+              - generic [ref=f16e822]:
+                - generic [ref=f16e823]: Card services
+                - generic [ref=f16e824]: Balance and transaction enquiries
+                - generic [ref=f16e825]: Payment reminders
+          - listitem [ref=f16e826]:
+            - link "Insurance Claims intake, policy questions and renewal reminders, handled on the phone. First notice of loss Policy questions Renewals" [ref=f16e827] [cursor=pointer]:
+              - /url: /industries/insurance/
+              - generic [ref=f16e836]:
+                - generic [ref=f16e837]: Insurance
+                - generic [ref=f16e838]: Claims intake, policy questions and renewal reminders, handled on the phone.
+              - generic [ref=f16e839]:
+                - generic [ref=f16e840]: First notice of loss
+                - generic [ref=f16e841]: Policy questions
+                - generic [ref=f16e842]: Renewals
+          - listitem [ref=f16e843]:
+            - link "Healthcare Appointments, reminders and patient enquiries, with patient data kept in-house. Appointment scheduling Reminders Patient enquiries" [ref=f16e844] [cursor=pointer]:
+              - /url: /industries/healthcare/
+              - generic [ref=f16e854]:
+                - generic [ref=f16e855]: Healthcare
+                - generic [ref=f16e856]: Appointments, reminders and patient enquiries, with patient data kept in-house.
+              - generic [ref=f16e857]:
+                - generic [ref=f16e858]: Appointment scheduling
+                - generic [ref=f16e859]: Reminders
+                - generic [ref=f16e860]: Patient enquiries
+          - listitem [ref=f16e861]:
+            - link "Agencies Voice AI you sell to your clients under your own brand. Agents for your clients Your brand More clients, same stack" [ref=f16e862] [cursor=pointer]:
+              - /url: /industries/agencies/
+              - generic [ref=f16e871]:
+                - generic [ref=f16e872]: Agencies
+                - generic [ref=f16e873]: Voice AI you sell to your clients under your own brand.
+              - generic [ref=f16e874]:
+                - generic [ref=f16e875]: Agents for your clients
+                - generic [ref=f16e876]: Your brand
+                - generic [ref=f16e877]: More clients, same stack
+        - generic [ref=f16e878]:
+          - paragraph [ref=f16e879]: Also built for
+          - list [ref=f16e880]:
+            - listitem [ref=f16e881]:
+              - link "Debt collection" [ref=f16e882] [cursor=pointer]:
+                - /url: /industries/debt-collection/
+            - listitem [ref=f16e889]:
+              - link "Logistics" [ref=f16e890] [cursor=pointer]:
+                - /url: /industries/logistics/
+            - listitem [ref=f16e896]:
+              - link "Education" [ref=f16e897] [cursor=pointer]:
+                - /url: /industries/education/
+            - listitem [ref=f16e901]:
+              - link "Travel & hospitality" [ref=f16e902] [cursor=pointer]:
+                - /url: /industries/travel-hospitality/
+            - listitem [ref=f16e905]:
+              - link "Retail" [ref=f16e906] [cursor=pointer]:
+                - /url: /industries/retail/
+            - listitem [ref=f16e910]:
+              - link "Telecom" [ref=f16e911] [cursor=pointer]:
+                - /url: /industries/telecom/
+    - region "From first call to full production. In four steps." [ref=f16e913]:
+      - generic [ref=f16e914]:
+        - generic [ref=f16e915]:
+          - paragraph [ref=f16e916]:
+            - generic [ref=f16e917]: "07"
+            - generic [ref=f16e918]: How we work
+          - heading "From first call to full production. In four steps." [level=2] [ref=f16e919]: From first call to full production.In four steps.
+          - paragraph [ref=f16e920]: You hear a working agent on your own calls before anything goes live.
+        - list [ref=f16e921]:
+          - listitem [ref=f16e922]:
+            - generic [aria-hidden] [ref=f16e923]: "01"
+            - heading "Discovery & architecture" [level=3] [ref=f16e927]
+            - paragraph [ref=f16e928]: We map your call flows, systems and data rules, then decide where each layer runs.
+          - listitem [ref=f16e929]:
+            - generic [aria-hidden] [ref=f16e930]: "02"
+            - heading "Proof of concept" [level=3] [ref=f16e934]
+            - paragraph [ref=f16e935]: A working agent on your own scenarios, tested before anything goes live.
+          - listitem [ref=f16e936]:
+            - generic [aria-hidden] [ref=f16e937]: "03"
+            - heading "Production rollout" [level=3] [ref=f16e941]
+            - paragraph [ref=f16e942]: Deployed where you decide, and connected to your telephony and CRM.
+          - listitem [ref=f16e943]:
+            - generic [aria-hidden] [ref=f16e944]: "04"
+            - heading "Managed operations & tuning" [level=3] [ref=f16e948]
+            - paragraph [ref=f16e949]: We monitor live calls and keep tuning prompts, models and flows.
+        - paragraph [ref=f16e950]: Most projects start within 48 hours of the discovery call.
+    - region "Every layer of voice AI. One team. ·" [ref=f16e955]:
+      - generic [aria-hidden] [ref=f16e956]:
+        - generic [ref=f16e957]: Every layer of voice AI. One team. ·
+        - generic [ref=f16e959]: Every layer of voice AI. One team. ·
+    - region "Questions before you start. Straight answers." [ref=f16e961]:
+      - generic [ref=f16e962]:
+        - generic [ref=f16e963]:
+          - generic [ref=f16e964]:
+            - paragraph [ref=f16e965]:
+              - generic [ref=f16e966]: "08"
+              - generic [ref=f16e967]: FAQ
+            - heading "Questions before you start. Straight answers." [level=2] [ref=f16e968]: Questions before you start.Straight answers.
+            - paragraph [ref=f16e969]: You can also ask an engineer directly, on a free call.
+          - paragraph [ref=f16e970]: Still have questions?
+          - paragraph [ref=f16e971]: Talk to an engineer about your calls, your stack and where it has to run.
+          - link "Book a demo" [ref=f16e972] [cursor=pointer]:
+            - /url: /contact/
+        - generic [ref=f16e973]:
+          - generic [ref=f16e974]:
+            - heading [level=3] [ref=f16e975]:
+              - button "What does LeapsDev do?" [expanded] [ref=f16e976] [cursor=pointer]
+            - region "What does LeapsDev do?":
+              - paragraph [ref=f16e978]: We build the full voice AI stack, from real-time transport to telephony. We run it in our cloud, your private cloud or on your servers. Hire us as an engineering team, or use our products.
+          - heading [level=3] [ref=f16e980]:
+            - button "Can the whole stack run on-premises?" [ref=f16e981] [cursor=pointer]
+          - heading [level=3] [ref=f16e983]:
+            - button "Can we keep the providers we already use?" [ref=f16e984] [cursor=pointer]
+          - heading [level=3] [ref=f16e986]:
+            - button "What is Opsode?" [ref=f16e987] [cursor=pointer]
+          - heading [level=3] [ref=f16e989]:
+            - button "Which products are coming next?" [ref=f16e990] [cursor=pointer]
+          - heading [level=3] [ref=f16e992]:
+            - button "Can you move us off our current voice platform?" [ref=f16e993] [cursor=pointer]
+          - heading [level=3] [ref=f16e995]:
+            - button "How does a project start?" [ref=f16e996] [cursor=pointer]
+          - heading [level=3] [ref=f16e998]:
+            - button "Do you support agents after launch?" [ref=f16e999] [cursor=pointer]
+    - region "Tell us about your calls. The first call is free." [ref=f16e1000]:
+      - generic [ref=f16e1001]:
+        - generic [ref=f16e1002]:
+          - paragraph [ref=f16e1003]:
+            - generic [ref=f16e1004]: "09"
+            - generic [ref=f16e1005]: Contact
+          - heading "Tell us about your calls. The first call is free." [level=2] [ref=f16e1006]
+          - paragraph [ref=f16e1007]: You tell us about your calls and your stack, and we set up a discovery call.
+          - heading "Talk to us directly" [level=3] [ref=f16e1008]
+          - list [ref=f16e1009]:
+            - listitem [ref=f16e1010]:
+              - link "US +1 786 952 0251" [ref=f16e1011] [cursor=pointer]:
+                - /url: tel:+17869520251
+                - generic [ref=f16e1015]: US
+                - generic [ref=f16e1016]: +1 786 952 0251
+            - listitem [ref=f16e1017]:
+              - link "UK +44 7886 116711" [ref=f16e1018] [cursor=pointer]:
+                - /url: tel:+447886116711
+                - generic [ref=f16e1022]: UK
+                - generic [ref=f16e1023]: +44 7886 116711
+            - listitem [ref=f16e1024]:
+              - link "WhatsApp +92 327 1080439 (opens in a new tab)" [ref=f16e1025] [cursor=pointer]:
+                - /url: https://wa.me/923271080439
+                - generic [ref=f16e1029]: WhatsApp
+                - generic [ref=f16e1030]: +92 327 1080439
+                - generic [ref=f16e1031]: (opens in a new tab)
+            - listitem [ref=f16e1032]:
+              - link "Email Contact@leapsdev.com" [ref=f16e1033] [cursor=pointer]:
+                - /url: mailto:Contact@leapsdev.com
+                - generic [ref=f16e1038]: Email
+                - generic [ref=f16e1039]: Contact@leapsdev.com
+          - generic [ref=f16e1040]:
+            - generic [ref=f16e1041]:
+              - heading "Hours" [level=3] [ref=f16e1042]
+              - generic [ref=f16e1046]:
+                - generic [ref=f16e1047]:
+                  - term [ref=f16e1048]: Mon–Fri
+                  - definition [ref=f16e1049]: 9:00 AM – 6:00 PM EST
+                - generic [ref=f16e1050]:
+                  - term [ref=f16e1051]: Sat
+                  - definition [ref=f16e1052]: 10:00 AM – 4:00 PM EST
+            - generic [ref=f16e1053]:
+              - heading "Offices" [level=3] [ref=f16e1054]
+              - list [ref=f16e1058]:
+                - listitem [ref=f16e1059]:
+                  - text: Miami
+                  - generic [ref=f16e1060]: ", Florida, USA"
+                - listitem [ref=f16e1061]:
+                  - text: Kasur
+                  - generic [ref=f16e1062]: ", Pakistan"
+        - generic [ref=f16e1064]:
+          - paragraph [aria-hidden] [ref=f16e1065]: "* Required"
+          - generic [ref=f16e1066]:
+            - generic [ref=f16e1067]:
+              - generic [ref=f16e1068]: Full name*
+              - textbox "Full name" [ref=f16e1069]
+            - generic [ref=f16e1070]:
+              - generic [ref=f16e1071]: Work email*
+              - textbox "Work email" [ref=f16e1072]
+            - generic [ref=f16e1073]:
+              - generic [ref=f16e1074]: Company*
+              - textbox "Company" [ref=f16e1075]
+            - generic [ref=f16e1076]:
+              - generic [ref=f16e1077]: Phone
+              - textbox "Phone" [ref=f16e1078]
+            - generic [ref=f16e1079]:
+              - generic [ref=f16e1080]: What are you looking at?*
+              - combobox "What are you looking at?" [ref=f16e1082]:
+                - option "Choose one" [disabled] [selected]
+                - option "A demo of Opsode"
+                - option "Voice AI & Agents"
+                - option "Speech & Model Engineering"
+                - option "Voice Platform Integrations"
+                - option "Real-Time Engineering"
+                - option "Telephony & Integration"
+                - option "Migration"
+                - option "On-Premises"
+                - option "Advisory & Audits"
+                - option "Operate & Scale"
+                - option "Something else"
+            - generic [ref=f16e1083]:
+              - generic [ref=f16e1084]: About your calls*
+              - textbox "About your calls" [ref=f16e1085]:
+                - /placeholder: Call volume, current stack, and where it has to run.
+          - generic [ref=f16e1086]:
+            - button "Send" [ref=f16e1087] [cursor=pointer]
+            - paragraph [ref=f16e1093]:
+              - text: Prefer WhatsApp?
+              - link "Message us (opens in a new tab)" [ref=f16e1094] [cursor=pointer]:
+                - /url: https://wa.me/923271080439
+                - text: Message us
+                - generic [ref=f16e1095]: (opens in a new tab)
+          - paragraph [ref=f16e1096]:
+            - text: By sending this form you agree to our
+            - link "privacy policy" [ref=f16e1097] [cursor=pointer]:
+              - /url: /privacy/
+            - text: . Web3Forms delivers it to our inbox.
+  - contentinfo [ref=f16e1098]:
+    - generic [ref=f16e1099]:
+      - generic [ref=f16e1100]:
+        - generic [ref=f16e1101]:
+          - link "LeapsDev home" [ref=f16e1102] [cursor=pointer]:
+            - /url: /
+            - generic [aria-hidden] [ref=f16e1107]: LeapsDev
+          - paragraph [ref=f16e1108]: The full voice AI stack, built by one team and run where you decide.
+          - list "Contact" [ref=f16e1109]:
+            - listitem [ref=f16e1110]:
+              - link "WhatsApp" [ref=f16e1111] [cursor=pointer]:
+                - /url: https://wa.me/923271080439
+                - generic [ref=f16e1114]: (opens in a new tab)
+            - listitem [ref=f16e1115]:
+              - link "Contact@leapsdev.com" [ref=f16e1116] [cursor=pointer]:
+                - /url: mailto:Contact@leapsdev.com
+            - listitem [ref=f16e1120]:
+              - link "LinkedIn" [ref=f16e1121] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/leapsdev
+                - generic [ref=f16e1124]: (opens in a new tab)
+        - navigation "Footer" [ref=f16e1125]:
+          - generic [ref=f16e1126]:
+            - heading "Products" [level=2] [ref=f16e1127]
+            - list [ref=f16e1128]:
+              - listitem [ref=f16e1129]:
+                - link "Opsode" [ref=f16e1130] [cursor=pointer]:
+                  - /url: /products/opsode/
+              - listitem [ref=f16e1131]:
+                - link "LeapsDev On-Prem" [ref=f16e1132] [cursor=pointer]:
+                  - /url: /products/on-prem/
+              - listitem [ref=f16e1133]:
+                - link "LeapsDev Observe" [ref=f16e1134] [cursor=pointer]:
+                  - /url: /products/observability/
+              - listitem [ref=f16e1135]:
+                - link "LeapsDev White-label" [ref=f16e1136] [cursor=pointer]:
+                  - /url: /products/white-label/
+              - listitem [ref=f16e1137]:
+                - link "LeapsDev Inference" [ref=f16e1138] [cursor=pointer]:
+                  - /url: /products/inference/
+          - generic [ref=f16e1139]:
+            - heading "Developers" [level=2] [ref=f16e1140]
+            - list [ref=f16e1141]:
+              - listitem [ref=f16e1142]:
+                - link "REST API" [ref=f16e1143] [cursor=pointer]:
+                  - /url: /products/opsode/#opsode-platform
+              - listitem [ref=f16e1144]:
+                - link "How it works" [ref=f16e1145] [cursor=pointer]:
+                  - /url: /products/opsode/#opsode-steps
+              - listitem [ref=f16e1146]:
+                - link "Pricing" [ref=f16e1147] [cursor=pointer]:
+                  - /url: /products/opsode/#opsode-pricing
+              - listitem [ref=f16e1148]:
+                - link "Request API access" [ref=f16e1149] [cursor=pointer]:
+                  - /url: /products/opsode/#early-access
+          - generic [ref=f16e1150]:
+            - heading "Services" [level=2] [ref=f16e1151]
+            - list [ref=f16e1152]:
+              - listitem [ref=f16e1153]:
+                - link "Voice AI & Agents" [ref=f16e1154] [cursor=pointer]:
+                  - /url: /services/#voice-ai-agents
+              - listitem [ref=f16e1155]:
+                - link "Speech & Model Engineering" [ref=f16e1156] [cursor=pointer]:
+                  - /url: /services/#speech-ai
+              - listitem [ref=f16e1157]:
+                - link "Voice Platform Integrations" [ref=f16e1158] [cursor=pointer]:
+                  - /url: /services/#integrations
+              - listitem [ref=f16e1159]:
+                - link "Real-Time Engineering" [ref=f16e1160] [cursor=pointer]:
+                  - /url: /services/#real-time
+              - listitem [ref=f16e1161]:
+                - link "Telephony & Integration" [ref=f16e1162] [cursor=pointer]:
+                  - /url: /services/#telephony
+              - listitem [ref=f16e1163]:
+                - link "Migration" [ref=f16e1164] [cursor=pointer]:
+                  - /url: /services/#migration
+              - listitem [ref=f16e1165]:
+                - link "On-Premises" [ref=f16e1166] [cursor=pointer]:
+                  - /url: /services/#on-premises
+              - listitem [ref=f16e1167]:
+                - link "Advisory & Audits" [ref=f16e1168] [cursor=pointer]:
+                  - /url: /services/#advisory
+              - listitem [ref=f16e1169]:
+                - link "Operate & Scale" [ref=f16e1170] [cursor=pointer]:
+                  - /url: /services/#operate
+          - generic [ref=f16e1171]:
+            - heading "Use cases" [level=2] [ref=f16e1172]
+            - list [ref=f16e1173]:
+              - listitem [ref=f16e1174]:
+                - link "Collections" [ref=f16e1175] [cursor=pointer]:
+                  - /url: /use-cases/collections/
+              - listitem [ref=f16e1176]:
+                - link "Customer service" [ref=f16e1177] [cursor=pointer]:
+                  - /url: /use-cases/customer-service/
+              - listitem [ref=f16e1178]:
+                - link "Lead qualification" [ref=f16e1179] [cursor=pointer]:
+                  - /url: /use-cases/lead-qualification/
+              - listitem [ref=f16e1180]:
+                - link "Claims intake" [ref=f16e1181] [cursor=pointer]:
+                  - /url: /use-cases/claims-intake/
+              - listitem [ref=f16e1182]:
+                - link "Appointment scheduling" [ref=f16e1183] [cursor=pointer]:
+                  - /url: /use-cases/appointment-scheduling/
+              - listitem [ref=f16e1184]:
+                - link "Renewals" [ref=f16e1185] [cursor=pointer]:
+                  - /url: /use-cases/renewals/
+              - listitem [ref=f16e1186]:
+                - link "IVR replacement" [ref=f16e1187] [cursor=pointer]:
+                  - /url: /use-cases/ivr-replacement/
+              - listitem [ref=f16e1188]:
+                - link "Outbound campaigns" [ref=f16e1189] [cursor=pointer]:
+                  - /url: /use-cases/outbound-campaigns/
+          - generic [ref=f16e1190]:
+            - heading "Industries" [level=2] [ref=f16e1191]
+            - list [ref=f16e1192]:
+              - listitem [ref=f16e1193]:
+                - link "Call centers & BPOs" [ref=f16e1194] [cursor=pointer]:
+                  - /url: /industries/call-centers/
+              - listitem [ref=f16e1195]:
+                - link "Banking" [ref=f16e1196] [cursor=pointer]:
+                  - /url: /industries/banking/
+              - listitem [ref=f16e1197]:
+                - link "Insurance" [ref=f16e1198] [cursor=pointer]:
+                  - /url: /industries/insurance/
+              - listitem [ref=f16e1199]:
+                - link "Healthcare" [ref=f16e1200] [cursor=pointer]:
+                  - /url: /industries/healthcare/
+              - listitem [ref=f16e1201]:
+                - link "Agencies" [ref=f16e1202] [cursor=pointer]:
+                  - /url: /industries/agencies/
+              - listitem [ref=f16e1203]:
+                - link "Debt collection" [ref=f16e1204] [cursor=pointer]:
+                  - /url: /industries/debt-collection/
+              - listitem [ref=f16e1205]:
+                - link "Logistics" [ref=f16e1206] [cursor=pointer]:
+                  - /url: /industries/logistics/
+              - listitem [ref=f16e1207]:
+                - link "Education" [ref=f16e1208] [cursor=pointer]:
+                  - /url: /industries/education/
+              - listitem [ref=f16e1209]:
+                - link "Travel & hospitality" [ref=f16e1210] [cursor=pointer]:
+                  - /url: /industries/travel-hospitality/
+              - listitem [ref=f16e1211]:
+                - link "Retail" [ref=f16e1212] [cursor=pointer]:
+                  - /url: /industries/retail/
+              - listitem [ref=f16e1213]:
+                - link "Telecom" [ref=f16e1214] [cursor=pointer]:
+                  - /url: /industries/telecom/
+          - generic [ref=f16e1215]:
+            - heading "Company" [level=2] [ref=f16e1216]
+            - list [ref=f16e1217]:
+              - listitem [ref=f16e1218]:
+                - link "About" [ref=f16e1219] [cursor=pointer]:
+                  - /url: /about/
+              - listitem [ref=f16e1220]:
+                - link "Contact" [ref=f16e1221] [cursor=pointer]:
+                  - /url: /contact/
+              - listitem [ref=f16e1222]:
+                - link "Book a demo" [ref=f16e1223] [cursor=pointer]:
+                  - /url: /contact/
+      - generic [ref=f16e1224]:
+        - paragraph [ref=f16e1225]: © 2026 LeapsDev.com (Pvt) Ltd.
+        - paragraph [ref=f16e1226]:
+          - link "Contact@leapsdev.com" [ref=f16e1227] [cursor=pointer]:
+            - /url: mailto:Contact@leapsdev.com
+          - link "US +1 786 952 0251" [ref=f16e1228] [cursor=pointer]:
+            - /url: tel:+17869520251
+        - list [ref=f16e1229]:
+          - listitem [ref=f16e1230]:
+            - link "Privacy" [ref=f16e1231] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=f16e1232]:
+            - link "Terms" [ref=f16e1233] [cursor=pointer]:
+              - /url: /terms/
+    - generic [aria-hidden]:
+      - generic:
+        - paragraph: LeapsDev.

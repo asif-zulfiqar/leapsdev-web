@@ -6,7 +6,7 @@ type ContainerProps<T extends React.ElementType> = {
   children: React.ReactNode;
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children">;
 
-/** Page-width wrapper: 1216px max, 20px gutters on mobile, 32px from md. */
+/** Page-width wrapper: 1440px max with fluid gutters (20px on phones, 64px at 1440), so content runs 1312px wide. */
 export function Container<T extends React.ElementType = "div">({
   as,
   className,
@@ -15,7 +15,7 @@ export function Container<T extends React.ElementType = "div">({
 }: ContainerProps<T>) {
   const Comp = as ?? "div";
   return (
-    <Comp className={cn("mx-auto w-full max-w-page px-5 md:px-8", className)} {...props}>
+    <Comp className={cn("mx-auto w-full max-w-page px-gutter", className)} {...props}>
       {children}
     </Comp>
   );

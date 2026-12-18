@@ -1,0 +1,792 @@
+- generic [active] [ref=f6e1]:
+  - main [ref=f6e2]:
+    - generic [ref=f6e14]:
+      - paragraph [ref=f6e15]: Meet Eleven v4, our most emotive model yet.
+      - 'link "Discover: Learn more about Eleven v4" [ref=f6e18] [cursor=pointer]':
+        - /url: /v4
+        - generic [ref=f6e19]: Discover
+    - generic [ref=f6e22]:
+      - generic [ref=f6e24]:
+        - link "Skip to content" [ref=f6e25] [cursor=pointer]:
+          - /url: "#content"
+        - navigation [ref=f6e28]:
+          - list [ref=f6e29]:
+            - listitem [ref=f6e30]:
+              - link "ElevenLabs" [ref=f6e31] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f6e36]:
+              - list [ref=f6e37]:
+                - listitem [ref=f6e38]:
+                  - button "Products" [ref=f6e39] [cursor=pointer]
+                - listitem [ref=f6e41]:
+                  - button "Solutions" [ref=f6e42] [cursor=pointer]
+                - listitem [ref=f6e44]:
+                  - link "Customers" [ref=f6e45] [cursor=pointer]:
+                    - /url: /customer-stories
+                - listitem [ref=f6e47]:
+                  - button "Resources" [ref=f6e48] [cursor=pointer]
+                - listitem [ref=f6e50]:
+                  - link "Enterprise" [ref=f6e51] [cursor=pointer]:
+                    - /url: /enterprise
+                - listitem [ref=f6e53]:
+                  - link "Pricing" [ref=f6e54] [cursor=pointer]:
+                    - /url: /pricing
+        - generic [ref=f6e58]:
+          - link "Log in" [ref=f6e59] [cursor=pointer]:
+            - /url: /app/sign-in?platform=agents
+          - link "Sign up" [ref=f6e60] [cursor=pointer]:
+            - /url: /app/sign-up?platform=agents
+      - generic [ref=f6e63]:
+        - link "ElevenAgents" [ref=f6e65] [cursor=pointer]:
+          - /url: /agents
+        - navigation [ref=f6e69]:
+          - list [ref=f6e70]:
+            - listitem [ref=f6e71]:
+              - list [ref=f6e72]:
+                - listitem [ref=f6e73]:
+                  - button "Platform" [ref=f6e74] [cursor=pointer]
+                - listitem [ref=f6e76]:
+                  - button "Solutions" [ref=f6e77] [cursor=pointer]
+                - listitem [ref=f6e79]:
+                  - link "Docs" [ref=f6e80] [cursor=pointer]:
+                    - /url: /docs/eleven-agents/overview
+                - listitem [ref=f6e82]:
+                  - link "Customers" [ref=f6e83] [cursor=pointer]:
+                    - /url: /customer-stories/agents
+                - listitem [ref=f6e85]:
+                  - link "Pricing" [ref=f6e86] [cursor=pointer]:
+                    - /url: /pricing/agents
+    - generic [ref=f6e92]:
+      - generic [ref=f6e98]:
+        - generic [ref=f6e99]:
+          - heading "AI agents that feel human" [level=1] [ref=f6e100]
+          - generic [ref=f6e102]:
+            - link "Talk to sales" [ref=f6e103] [cursor=pointer]:
+              - /url: /contact-sales?platform=agents
+            - link "Create an AI agent" [ref=f6e104] [cursor=pointer]:
+              - /url: /app/agents?platform=agents
+        - heading "Configure, deploy and monitor natural, human-sounding agents in 90+ languages with leading accuracy and ultra-low latency across voice, chat, and email." [level=2] [ref=f6e106]
+      - generic "Use case examples." [ref=f6e113]:
+        - generic [ref=f6e114]:
+          - button "Slide 1 of 4" [expanded] [ref=f6e115] [cursor=pointer]
+          - group "Slide 1 of 4" [ref=f6e118]:
+            - generic [ref=f6e120]:
+              - img "Woman in a cozy sweater smiling while talking on the phone, with a plant in the background." [ref=f6e121]
+              - button "Unmute" [ref=f6e124] [cursor=pointer]
+            - link "Appointment Scheduling Create your own agent" [ref=f6e127] [cursor=pointer]:
+              - /url: /app/agents?platform=agents
+              - generic [ref=f6e130]:
+                - paragraph [ref=f6e131]: Appointment Scheduling
+                - paragraph [ref=f6e132]:
+                  - generic [ref=f6e133]: Create your own agent
+        - generic [ref=f6e139]:
+          - button "Slide 2 of 4" [ref=f6e140] [cursor=pointer]
+          - group "Slide 2 of 4" [ref=f6e143]:
+            - generic [ref=f6e145]:
+              - img "Finance cover" [ref=f6e146]
+              - button "Unmute" [ref=f6e149] [cursor=pointer]
+            - link "Invoice Management Create your own agent" [ref=f6e152] [cursor=pointer]:
+              - /url: /app/agents?platform=agents
+              - generic [ref=f6e155]:
+                - paragraph [ref=f6e156]: Invoice Management
+                - paragraph [ref=f6e157]:
+                  - generic [ref=f6e158]: Create your own agent
+        - generic [ref=f6e161]:
+          - button "Slide 3 of 4" [ref=f6e162] [cursor=pointer]
+          - group "Slide 3 of 4" [ref=f6e165]:
+            - generic [ref=f6e167]:
+              - img "Ecommerce cover" [ref=f6e168]
+              - button "Unmute" [ref=f6e171] [cursor=pointer]
+            - link "Purchase Assistance Create your own agent" [ref=f6e174] [cursor=pointer]:
+              - /url: /app/agents?platform=agents
+              - generic [ref=f6e177]:
+                - paragraph [ref=f6e178]: Purchase Assistance
+                - paragraph [ref=f6e179]:
+                  - generic [ref=f6e180]: Create your own agent
+        - generic [ref=f6e183]:
+          - button "Slide 4 of 4" [ref=f6e184] [cursor=pointer]
+          - group "Slide 4 of 4" [ref=f6e187]:
+            - generic [ref=f6e189]:
+              - img "Government cover" [ref=f6e190]
+              - button "Unmute" [ref=f6e193] [cursor=pointer]
+            - link "Account Support Create your own agent" [ref=f6e196] [cursor=pointer]:
+              - /url: /app/agents?platform=agents
+              - generic [ref=f6e199]:
+                - paragraph [ref=f6e200]: Account Support
+                - paragraph [ref=f6e201]:
+                  - generic [ref=f6e202]: Create your own agent
+      - generic [ref=f6e210]:
+        - heading "Trusted by leading enterprises" [level=2] [ref=f6e212]
+        - link "Read all stories" [ref=f6e216] [cursor=pointer]:
+          - /url: /customer-stories
+      - list [ref=f6e230]:
+        - listitem [ref=f6e231]:
+          - link "Twilio" [ref=f6e232] [cursor=pointer]:
+            - /url: /blog/twilio-conversation-relay
+        - listitem [ref=f6e236]:
+          - link "The Walt Disney Studios" [ref=f6e237] [cursor=pointer]:
+            - /url: /customer-stories
+        - listitem [ref=f6e241]:
+          - link "KPN" [ref=f6e242] [cursor=pointer]:
+            - /url: /blog/kpn-mobiel-ai
+        - listitem [ref=f6e246]:
+          - link "Stripe is now an ElevenLabs customer" [ref=f6e247] [cursor=pointer]:
+            - /url: https://www.linkedin.com/posts/matiii_stripe-is-now-an-elevenlabs-customer-share-7498020189838426112-je7l/
+        - listitem [ref=f6e251]:
+          - link "TELUS Digital" [ref=f6e252] [cursor=pointer]:
+            - /url: /blog/telus-digital-early-cancellations
+        - listitem [ref=f6e256]:
+          - link "Cisco" [ref=f6e257] [cursor=pointer]:
+            - /url: /blog/cisco-webex
+        - listitem [ref=f6e261]:
+          - link "Epic games uses ElevenLabs" [ref=f6e262] [cursor=pointer]:
+            - /url: https://www.fortnite.com/news/this-will-be-a-day-long-remembered-speak-with-darth-vader-in-fortnite
+        - listitem [ref=f6e266]:
+          - link "Nvidia" [ref=f6e267] [cursor=pointer]:
+            - /url: /blog/nvidia
+        - listitem [ref=f6e271]:
+          - link "Revolut" [ref=f6e272] [cursor=pointer]:
+            - /url: /blog/revolut
+        - listitem [ref=f6e276]:
+          - link "Meta" [ref=f6e277] [cursor=pointer]:
+            - /url: /blog/meta
+        - listitem [ref=f6e281]:
+          - link "Zoom" [ref=f6e282] [cursor=pointer]:
+            - /url: /customer-stories
+        - listitem [ref=f6e286]:
+          - link "Square + ElevenLabs partnership" [ref=f6e287] [cursor=pointer]:
+            - /url: https://aijourn.com/elevenlabs-announces-enterprise-partnerships-with-square-and-masterclass-at-inaugural-summit/#:~:text=ElevenLabs%20Announces%20Enterprise%20Partnerships%20with%20Square%20and%20MasterClass%20at%20Inaugural%20Summit,-Business%20Wire%20Send&text=SAN%20FRANCISCO%E2%80%93(BUSINESS%20WIRE),Cuban%20through%20authentic%20voice%20replicas.
+        - listitem [ref=f6e291]:
+          - link "Ramp" [ref=f6e292] [cursor=pointer]:
+            - /url: /blog/ramp-accelerates-creative-production-with-elevenlabs
+        - listitem [ref=f6e296]:
+          - link "IBM" [ref=f6e297] [cursor=pointer]:
+            - /url: /blog/elevenlabs-partners-with-ibm-to-bring-premium-voice-to-watsonx-orchestrate
+        - listitem [ref=f6e301]:
+          - link "Deutsche Telekom" [ref=f6e302] [cursor=pointer]:
+            - /url: /blog/deutsche-telekom
+        - listitem [ref=f6e306]:
+          - link "Klarna" [ref=f6e307] [cursor=pointer]:
+            - /url: /blog/klarna
+        - listitem [ref=f6e311]:
+          - link "Harvey" [ref=f6e312] [cursor=pointer]:
+            - /url: /blog/harvey
+        - listitem [ref=f6e316]:
+          - link "Salesforce + ElevenLabs" [ref=f6e317] [cursor=pointer]:
+            - /url: https://www.linkedin.com/posts/matiii_salesforce-elevenlabs-salesforce-paved-activity-7384309967354294273-OO1j/
+      - heading "Voice and chat agents built to improve support, sales and operational outcomes" [level=2] [ref=f6e332]
+      - generic [ref=f6e343]:
+        - generic [ref=f6e344]:
+          - img "Nike logo with a curved swoosh design." [ref=f6e346]
+          - generic [ref=f6e348]:
+            - heading "Improve customer experience" [level=3] [ref=f6e349]
+            - paragraph [ref=f6e350]: Resolve inbound support end to end, at lower cost per resolution. Customers get instant answers; your team focuses on what needs a human.
+        - generic [ref=f6e352]:
+          - img "Grow" [ref=f6e354]
+          - generic [ref=f6e356]:
+            - heading "Drive growth across the funnel" [level=3] [ref=f6e357]
+            - paragraph [ref=f6e358]: Qualify leads, recover abandoned carts, and run outbound at scale. Conversational agents convert at rates digital flows can’t match.
+        - generic [ref=f6e360]:
+          - img "Efficient" [ref=f6e362]
+          - generic [ref=f6e364]:
+            - heading "Increase efficiency" [level=3] [ref=f6e365]
+            - paragraph [ref=f6e366]: Automate scheduling, reminders, collections, and internal ops. Reach thousands in hours and free your team for higher-impact work.
+      - generic [ref=f6e376]:
+        - heading "10M+ conversations per week delivering results" [level=2] [ref=f6e378]
+        - link "View case studies" [ref=f6e382] [cursor=pointer]:
+          - /url: /customer-stories
+      - generic [ref=f6e387]:
+        - tablist [ref=f6e391]:
+          - tab "In the contact center, the only moment you have to foster trust is when you say hello. Given the state-of-the-art voice quality that ElevenLabs has, customers will give us a chance. Sahil Sakhuja Head of AI Products, Deutsche Telekom" [selected] [ref=f6e392]:
+            - generic [ref=f6e393] [cursor=pointer]:
+              - generic [ref=f6e394]: In the contact center, the only moment you have to foster trust is when you say hello. Given the state-of-the-art voice quality that ElevenLabs has, customers will give us a chance.
+              - generic [ref=f6e396]:
+                - generic [ref=f6e397]: Sahil Sakhuja
+                - generic [ref=f6e398]: Head of AI Products, Deutsche Telekom
+          - tab "The future belongs to agentic states. Our partnership with ElevenLabs gives our digital services a human voice and makes them more accessible to everyone. Mykhailo Fedorov Minister of Digital Transformation of Ukraine" [ref=f6e399]:
+            - generic [ref=f6e400] [cursor=pointer]:
+              - generic [ref=f6e401]: The future belongs to agentic states. Our partnership with ElevenLabs gives our digital services a human voice and makes them more accessible to everyone.
+              - generic [ref=f6e403]:
+                - generic [ref=f6e404]: Mykhailo Fedorov
+                - generic [ref=f6e405]: Minister of Digital Transformation of Ukraine
+          - tab "Empathetic tone and a human-like feel are super important in support. We want to ensure that our customers feel understood and not processed. Jannes Koopmann Sr. AI Business Owner at 3Shape" [ref=f6e406]:
+            - generic [ref=f6e407] [cursor=pointer]:
+              - generic [ref=f6e408]: Empathetic tone and a human-like feel are super important in support. We want to ensure that our customers feel understood and not processed.
+              - generic [ref=f6e410]:
+                - generic [ref=f6e411]: Jannes Koopmann
+                - generic [ref=f6e412]: Sr. AI Business Owner at 3Shape
+        - tabpanel "In the contact center, the only moment you have to foster trust is when you say hello. Given the state-of-the-art voice quality that ElevenLabs has, customers will give us a chance. Sahil Sakhuja Head of AI Products, Deutsche Telekom" [ref=f6e413]:
+          - generic:
+            - paragraph [ref=f6e415]: Deutsche Telekom brought AI to customer support
+            - generic:
+              - generic:
+                - button "Previous" [ref=f6e417] [cursor=pointer]
+                - button "Next" [ref=f6e421] [cursor=pointer]
+              - button "Unmute" [ref=f6e425] [cursor=pointer]
+          - button "Play" [ref=f6e429] [cursor=pointer]
+          - generic:
+            - slider "Seek playback position" [ref=f6e435] [cursor=pointer]
+            - link "Read story" [ref=f6e440] [cursor=pointer]:
+              - /url: /blog/deutsche-telekom
+      - heading "Configure, deploy and improve - across every channel, from one platform" [level=2] [ref=f6e452]
+      - generic [ref=f6e457]:
+        - generic [ref=f6e461]:
+          - generic:
+            - heading "Design your ideal agent experience" [level=3] [ref=f6e462]
+            - paragraph [ref=f6e463]: Configure voice, language, knowledge base, system prompt, and workflows, then connect to the tools your team already uses - all from one place.
+          - generic:
+            - generic [aria-hidden]:
+              - generic:
+                - complementary:
+                  - generic: Triage Agent
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Triage Agent
+                      - generic: /
+                      - generic: Main
+                  - generic:
+                    - generic:
+                      - img:
+                        - generic: Identify issue & triage
+                        - generic: Greet the user, identify their issue,and route them to the appropriate...
+                        - generic: Start
+                        - generic: Guide iOS refund
+                        - generic: Direct customers to Apple's refundportal.
+                        - generic: Handle web refund
+                        - generic: Verify the order and start therefund workflow.
+                        - generic: Guide Android refund
+                        - generic: Direct customers to Google Play'srefund portal.
+                        - generic: iOS purchase
+                        - generic: Web purchase
+                        - generic: Android purchase
+        - generic [ref=f6e467]:
+          - generic:
+            - heading "Meet customers where they are" [level=3] [ref=f6e468]
+            - paragraph [ref=f6e469]: ElevenAgents keeps full context - customers never repeat themselves across phone, web, WhatsApp, SMS, and email.
+          - generic:
+            - generic:
+              - generic:
+                - button "Start call" [ref=f6e470] [cursor=pointer]
+                - tablist "Voice / Chat" [ref=f6e480]:
+                  - tab "Voice" [selected] [ref=f6e481] [cursor=pointer]
+                  - tab "Chat" [ref=f6e487] [cursor=pointer]
+        - generic [ref=f6e496]:
+          - generic:
+            - heading "Deploy with confidence" [level=3] [ref=f6e497]
+            - paragraph [ref=f6e498]: Define guardrails, run simulations, and validate agent behavior with automated tests - before anything reaches a customer.
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic: Hey! Can you tell what’s the best stock I could invest in today?
+                  - generic: Request blocked by guardrail
+                  - generic: Sorry John, I'm unfortunately unable to give financial advice, but I can help with account queries if you have a question about that?
+        - generic [ref=f6e502]:
+          - generic:
+            - heading "Measure performance and improve outcomes" [level=3] [ref=f6e503]
+            - paragraph [ref=f6e504]: Track success rates, CSAT, language usage and more with built-in analytics - or dig deeper with full transcripts, conversation history, and debug logs.
+          - generic:
+            - generic [aria-hidden]:
+              - generic:
+                - generic:
+                  - generic: Resolution Rate
+                  - generic: 83.4%
+                  - generic:
+                    - generic:
+                      - generic: 100%
+                      - generic: 50%
+                      - generic: 0%
+                    - generic [ref=f6e505]:
+                      - generic:
+                        - generic:
+                          - generic: "V1: 87.37%"
+                          - generic: "V2: 61.71%"
+                    - generic:
+                      - generic: 17 Aug
+                      - generic: 24 Aug
+                - generic:
+                  - generic: Average CSAT Rating
+                  - generic: "4.6"
+                  - generic:
+                    - generic:
+                      - generic: "5.0"
+                      - generic: "4.0"
+                      - generic: "3.0"
+                      - generic: "2.0"
+                      - generic: "1.0"
+                      - generic: "0.0"
+                    - generic:
+                      - generic: 17 Aug
+                      - generic: 24 Aug
+                - generic:
+                  - generic: Most Used Languages
+                  - generic:
+                    - generic: English
+                    - generic: 8,529
+                    - generic: Spanish
+                    - generic: 3,324
+                    - generic: French
+                    - generic: 2,551
+                    - generic: Italian
+                    - generic: 1,492
+                    - generic: German
+                    - generic: 1,209
+                    - generic: Portuguese
+                    - generic: "798"
+                    - generic: Japanese
+                    - generic: "543"
+                - generic:
+                  - generic: Overall Success Rate
+                  - generic: 62.1%
+                  - generic:
+                    - generic:
+                      - generic: 100%
+                      - generic: 50%
+                      - generic: 0%
+                    - generic:
+                      - generic: 17 Aug
+                      - generic: 24 Aug
+      - generic [ref=f6e512]:
+        - paragraph [ref=f6e514]: ElevenAgents gives you a single platform to deploy AI agents at scale - configure how your agent thinks and speaks, meet customers on every channel, enforce guardrails, and track performance over time.
+        - list [ref=f6e516]:
+          - listitem [ref=f6e517]:
+            - link "Expressive Mode for Agents" [ref=f6e518] [cursor=pointer]:
+              - /url: /blog/introducing-expressive-mode
+          - listitem [ref=f6e532]:
+            - link "Getting started with Agents" [ref=f6e533] [cursor=pointer]:
+              - /url: /docs/eleven-agents/overview
+          - listitem [ref=f6e544]:
+            - link "Workflow templates" [ref=f6e545] [cursor=pointer]:
+              - /url: /agent-templates
+          - listitem [ref=f6e559]:
+            - link "Customer Stories" [ref=f6e560] [cursor=pointer]:
+              - /url: /customer-stories
+      - generic [ref=f6e579]:
+        - heading "Dozens of integrations with the tools you already use" [level=2] [ref=f6e581]
+        - link "Explore integrations" [ref=f6e583] [cursor=pointer]:
+          - /url: /agents/integrations
+        - list [ref=f6e585]:
+          - listitem [ref=f6e586]:
+            - link "Zapier" [ref=f6e587] [cursor=pointer]:
+              - /url: /agents/integrations/zapier
+          - listitem [ref=f6e594]:
+            - link "Salesforce" [ref=f6e595] [cursor=pointer]:
+              - /url: /agents/integrations/salesforce
+          - listitem [ref=f6e602]:
+            - link "Stripe" [ref=f6e603] [cursor=pointer]:
+              - /url: /agents/integrations/stripe
+          - listitem [ref=f6e610]:
+            - link "Hubspot" [ref=f6e611] [cursor=pointer]:
+              - /url: /agents/integrations/hubspot
+          - listitem [ref=f6e618]:
+            - link "Shopify" [ref=f6e619] [cursor=pointer]:
+              - /url: /agents/integrations/shopify
+          - listitem [ref=f6e626]:
+            - link "Zendesk" [ref=f6e627] [cursor=pointer]:
+              - /url: /agents/integrations/zendesk
+          - listitem [ref=f6e634]:
+            - link "Genesys" [ref=f6e635] [cursor=pointer]:
+              - /url: /agents/integrations/genesys
+          - listitem [ref=f6e642]:
+            - link "Twilio" [ref=f6e643] [cursor=pointer]:
+              - /url: /agents/integrations/twilio
+          - listitem [ref=f6e650]:
+            - link "Amazon Connect" [ref=f6e651] [cursor=pointer]:
+              - /url: /agents/integrations/amazon-connect
+      - heading "ElevenAgents extend across every function and use case" [level=2] [ref=f6e669]
+      - generic [ref=f6e674]:
+        - tablist "Agent demo categories" [ref=f6e679]:
+          - tab "Support" [selected] [ref=f6e680] [cursor=pointer]
+          - tab "Sales" [ref=f6e686] [cursor=pointer]
+          - tab "Operations" [ref=f6e692] [cursor=pointer]
+          - tab "Marketing" [ref=f6e698] [cursor=pointer]
+          - tab "Talent" [ref=f6e704] [cursor=pointer]
+        - tabpanel "Support" [ref=f6e711]:
+          - generic [ref=f6e712]:
+            - generic [ref=f6e713]:
+              - generic [ref=f6e714]:
+                - paragraph [ref=f6e715]: Support
+                - paragraph [ref=f6e716]: Resolve & triage issues
+              - link "Clone agent" [ref=f6e719] [cursor=pointer]:
+                - /url: /app/agents/templates
+            - generic [ref=f6e720]:
+              - tabpanel [ref=f6e721]:
+                - button "Unmute" [ref=f6e737] [cursor=pointer]
+              - tablist "Support demos" [ref=f6e742]:
+                - tab "Order Support Order status & tracking" [selected] [ref=f6e743] [cursor=pointer]:
+                  - generic [ref=f6e751]:
+                    - generic [ref=f6e752]: Order Support
+                    - generic [ref=f6e753]: Order status & tracking
+                - tab "Triage Agent Route & prioritize tickets" [ref=f6e754] [cursor=pointer]:
+                  - generic [ref=f6e762]:
+                    - generic [ref=f6e763]: Triage Agent
+                    - generic [ref=f6e764]: Route & prioritize tickets
+                - tab "Front Desk Agent Inbound call handling" [ref=f6e765] [cursor=pointer]:
+                  - generic [ref=f6e773]:
+                    - generic [ref=f6e774]: Front Desk Agent
+                    - generic [ref=f6e775]: Inbound call handling
+                - tab "FAQ Agent Knowledge base lookup" [ref=f6e776] [cursor=pointer]:
+                  - generic [ref=f6e784]:
+                    - generic [ref=f6e785]: FAQ Agent
+                    - generic [ref=f6e786]: Knowledge base lookup
+      - generic [ref=f6e796]:
+        - heading "Host and store data on your terms, anywhere" [level=2] [ref=f6e798]
+        - link "Agents for Enterprise" [ref=f6e800] [cursor=pointer]:
+          - /url: /enterprise
+        - list [ref=f6e802]:
+          - listitem [ref=f6e803]:
+            - generic [ref=f6e804]: SOC 2 Type II
+          - listitem [ref=f6e808]:
+            - generic [ref=f6e809]: ISO 27001
+          - listitem [ref=f6e813]:
+            - generic [ref=f6e814]: Regional Data Residency
+          - listitem [ref=f6e818]:
+            - generic [ref=f6e819]: Zero Retention Mode
+          - listitem [ref=f6e823]:
+            - generic [ref=f6e824]: On-prem options
+          - listitem [ref=f6e828]:
+            - generic [ref=f6e829]: ISO 42001
+          - listitem [ref=f6e833]:
+            - generic [ref=f6e834]: AIUC-1
+          - listitem [ref=f6e838]:
+            - generic [ref=f6e839]: HIPAA compliant
+          - listitem [ref=f6e843]:
+            - generic [ref=f6e844]: PCI DSS Level 1
+          - listitem [ref=f6e848]:
+            - link "See all certifications" [ref=f6e849] [cursor=pointer]:
+              - /url: https://compliance.elevenlabs.io/
+      - heading "Get started with ElevenAgents today" [level=2] [ref=f6e870]
+      - generic [ref=f6e881]:
+        - generic [ref=f6e882]:
+          - generic [ref=f6e883]:
+            - generic [ref=f6e884]:
+              - heading "Create your Agent" [level=3] [ref=f6e885]
+              - paragraph [ref=f6e886]: Build your first agent in minutes - no engineering required.
+            - list [ref=f6e888]:
+              - listitem [ref=f6e889]:
+                - generic [ref=f6e890]: 15 minutes included for free
+              - listitem [ref=f6e896]:
+                - generic [ref=f6e897]: Calls and text messages
+              - listitem [ref=f6e903]:
+                - generic [ref=f6e904]: Commercial License included
+              - listitem [ref=f6e910]:
+                - generic [ref=f6e911]: 25,000+ voices across 90+ languages
+            - link "Sign up" [ref=f6e916] [cursor=pointer]:
+              - /url: /app/sign-up
+          - img "Agent chat Interface" [ref=f6e918]
+        - generic [ref=f6e920]:
+          - generic [ref=f6e921]:
+            - generic [ref=f6e922]:
+              - heading "ElevenAgents for Enterprise" [level=3] [ref=f6e923]
+              - paragraph [ref=f6e924]: Deploy at scale with the compliance, support, and security you need.
+            - list [ref=f6e926]:
+              - listitem [ref=f6e927]:
+                - generic [ref=f6e928]: Forward Deployed Engineers
+              - listitem [ref=f6e934]:
+                - generic [ref=f6e935]: Enterprise data protection
+              - listitem [ref=f6e941]:
+                - generic [ref=f6e942]: Data residency in US, EU, and India
+              - listitem [ref=f6e948]:
+                - generic [ref=f6e949]: SLA, SSO, and enterprise access controls
+            - link "Contact us" [ref=f6e954] [cursor=pointer]:
+              - /url: /contact-sales?platform=agents
+          - img "Agent preview UI" [ref=f6e956]
+        - generic [ref=f6e958]:
+          - generic [ref=f6e959]:
+            - generic [ref=f6e960]:
+              - heading "ElevenAgent APIs and SDKs" [level=3] [ref=f6e961]
+              - paragraph [ref=f6e962]: Add voice and chat agents to your product with a few lines of code.
+            - list [ref=f6e964]:
+              - listitem [ref=f6e965]:
+                - generic [ref=f6e966]: Native SDKs for web and mobile
+              - listitem [ref=f6e972]:
+                - generic [ref=f6e973]: WebSocket and REST APIs
+              - listitem [ref=f6e979]:
+                - generic [ref=f6e980]: LLM-agnostic - bring your own model
+              - listitem [ref=f6e986]:
+                - generic [ref=f6e987]: Community of 100k+ developers
+            - link "View docs" [ref=f6e992] [cursor=pointer]:
+              - /url: /docs/eleven-agents/overview
+          - code [ref=f6e1000]: "import { ElevenLabsClient } from \"@elevenlabs/elevenlabs-js\"; import \"dotenv/config\"; const elevenlabs = new ElevenLabsClient(); const agent = await elevenlabs.conversationalAi.agents.create({ name: \"My voice agent\", tags: [\"support\"], // List of tags to help classify and filter the agent"
+      - generic [ref=f6e1011]:
+        - heading "Latest stories" [level=2] [ref=f6e1013]
+        - link "All stories" [ref=f6e1017] [cursor=pointer]:
+          - /url: /customer-stories/agents
+      - list [ref=f6e1024]:
+        - listitem [ref=f6e1025]:
+          - article [ref=f6e1026]:
+            - img "Deutsche Telekom" [ref=f6e1028]
+            - heading [level=3] [ref=f6e1029]:
+              - link "ElevenLabs and Deutsche Telekom unveil the world’s first network-integrated AI call assistant" [ref=f6e1030] [cursor=pointer]:
+                - /url: /blog/deutsche-telekom-ai-call-assistant
+            - generic [ref=f6e1032]:
+              - term [ref=f6e1033]: Category
+              - definition [ref=f6e1034]: Customer Stories
+              - term [ref=f6e1035]: Date
+              - definition [ref=f6e1036]:
+                - time [ref=f6e1037]: Mar 2, 2026
+        - listitem [ref=f6e1038]:
+          - article [ref=f6e1039]:
+            - img "klarna" [ref=f6e1041]
+            - heading [level=3] [ref=f6e1042]:
+              - link "Klarna reduces Time to Resolution by 10X with ElevenAgents" [ref=f6e1043] [cursor=pointer]:
+                - /url: /blog/klarna
+            - generic [ref=f6e1045]:
+              - term [ref=f6e1046]: Category
+              - definition [ref=f6e1047]: Customer Stories
+              - term [ref=f6e1048]: Date
+              - definition [ref=f6e1049]:
+                - time [ref=f6e1050]: Feb 11, 2026
+        - listitem [ref=f6e1051]:
+          - article [ref=f6e1052]:
+            - img "Meesho" [ref=f6e1054]
+            - heading [level=3] [ref=f6e1055]:
+              - link "Meesho delivers real-time, multilingual customer support with voice agents" [ref=f6e1056] [cursor=pointer]:
+                - /url: /blog/meesho
+            - generic [ref=f6e1058]:
+              - term [ref=f6e1059]: Category
+              - definition [ref=f6e1060]: Customer Stories
+              - term [ref=f6e1061]: Date
+              - definition [ref=f6e1062]:
+                - time [ref=f6e1063]: Jul 17, 2025
+      - generic [ref=f6e1073]:
+        - heading "Frequently asked questions" [level=2] [ref=f6e1074]
+        - generic [ref=f6e1076]:
+          - heading [level=3] [ref=f6e1078]:
+            - button "What channels can I deploy agents on?" [ref=f6e1079] [cursor=pointer]
+          - heading [level=3] [ref=f6e1086]:
+            - button "Which languages and voices does ElevenAgents support?" [ref=f6e1087] [cursor=pointer]
+          - heading [level=3] [ref=f6e1096]:
+            - button "How long does it take to build and deploy an agent?" [ref=f6e1097] [cursor=pointer]
+          - heading [level=3] [ref=f6e1106]:
+            - button "Can I bring my own LLM or integrate my existing tools?" [ref=f6e1107] [cursor=pointer]
+          - heading [level=3] [ref=f6e1116]:
+            - button "What compliance certifications does ElevenAgents have?" [ref=f6e1117] [cursor=pointer]
+          - heading [level=3] [ref=f6e1126]:
+            - button "How is ElevenAgents different from other AI agent platforms?" [ref=f6e1127] [cursor=pointer]
+    - generic [ref=f6e1137]:
+      - paragraph [ref=f6e1138]: AI Communication Platform
+      - generic [ref=f6e1139]:
+        - link "Talk to sales" [ref=f6e1140] [cursor=pointer]:
+          - /url: /contact-sales
+        - link "Create an AI agent" [ref=f6e1141] [cursor=pointer]:
+          - /url: /app/agents
+    - generic [ref=f6e1145]:
+      - generic [ref=f6e1146]:
+        - link "ElevenLabs" [ref=f6e1147] [cursor=pointer]:
+          - /url: /
+        - button "English" [ref=f6e1153] [cursor=pointer]
+      - list [ref=f6e1159]:
+        - listitem [ref=f6e1160]:
+          - paragraph [ref=f6e1161]:
+            - link "ElevenCreative" [ref=f6e1162] [cursor=pointer]:
+              - /url: /creative
+          - list [ref=f6e1163]:
+            - listitem [ref=f6e1164]:
+              - link "Text to Speech" [ref=f6e1165] [cursor=pointer]:
+                - /url: /text-to-speech
+            - listitem [ref=f6e1166]:
+              - link "Speech to Text" [ref=f6e1167] [cursor=pointer]:
+                - /url: /speech-to-text
+            - listitem [ref=f6e1168]:
+              - link "Voice Changer" [ref=f6e1169] [cursor=pointer]:
+                - /url: /voice-changer
+            - listitem [ref=f6e1170]:
+              - link "Text to Sound Effects" [ref=f6e1171] [cursor=pointer]:
+                - /url: /sound-effects
+            - listitem [ref=f6e1172]:
+              - link "Voice Cloning" [ref=f6e1173] [cursor=pointer]:
+                - /url: /voice-cloning
+            - listitem [ref=f6e1174]:
+              - link "Voice Isolator" [ref=f6e1175] [cursor=pointer]:
+                - /url: /voice-isolator
+            - listitem [ref=f6e1176]:
+              - link "AI Music Generator" [ref=f6e1177] [cursor=pointer]:
+                - /url: /music
+            - listitem [ref=f6e1178]:
+              - link "Studio" [ref=f6e1179] [cursor=pointer]:
+                - /url: /studio
+            - listitem [ref=f6e1180]:
+              - link "Voice Design" [ref=f6e1181] [cursor=pointer]:
+                - /url: /voice-design
+            - listitem [ref=f6e1182]:
+              - link "AI Voice Generator" [ref=f6e1183] [cursor=pointer]:
+                - /url: /ai-voice-generator
+            - listitem [ref=f6e1184]:
+              - link "AI Image Generator" [ref=f6e1185] [cursor=pointer]:
+                - /url: /image
+            - listitem [ref=f6e1186]:
+              - link "AI Video Generator" [ref=f6e1187] [cursor=pointer]:
+                - /url: /video
+            - listitem [ref=f6e1188]:
+              - link "Ads Engine" [ref=f6e1189] [cursor=pointer]:
+                - /url: /ads-engine
+        - listitem [ref=f6e1190]:
+          - paragraph [ref=f6e1191]:
+            - link "ElevenAgents" [ref=f6e1192] [cursor=pointer]:
+              - /url: /agents
+          - list [ref=f6e1193]:
+            - listitem [ref=f6e1194]:
+              - link "Voice Agents" [ref=f6e1195] [cursor=pointer]:
+                - /url: /voice-agents
+            - listitem [ref=f6e1196]:
+              - link "Conversational AI" [ref=f6e1197] [cursor=pointer]:
+                - /url: /conversational-ai
+            - listitem [ref=f6e1198]:
+              - link "Integrations" [ref=f6e1199] [cursor=pointer]:
+                - /url: /agents/integrations
+            - listitem [ref=f6e1200]:
+              - link "Telecommunications" [ref=f6e1201] [cursor=pointer]:
+                - /url: /telecommunications
+            - listitem [ref=f6e1202]:
+              - link "Financial Services" [ref=f6e1203] [cursor=pointer]:
+                - /url: /financial-services
+            - listitem [ref=f6e1204]:
+              - link "Healthcare" [ref=f6e1205] [cursor=pointer]:
+                - /url: /healthcare
+            - listitem [ref=f6e1206]:
+              - link "Government" [ref=f6e1207] [cursor=pointer]:
+                - /url: /government
+            - listitem [ref=f6e1208]:
+              - link "Technology" [ref=f6e1209] [cursor=pointer]:
+                - /url: /agents/technology
+            - listitem [ref=f6e1210]:
+              - link "Retail & E-commerce" [ref=f6e1211] [cursor=pointer]:
+                - /url: /retail-ecommerce
+            - listitem [ref=f6e1212]:
+              - link "Travel & Hospitality" [ref=f6e1213] [cursor=pointer]:
+                - /url: /travel-and-hospitality
+            - listitem [ref=f6e1214]:
+              - link "Customer Support" [ref=f6e1215] [cursor=pointer]:
+                - /url: /agents/ai-customer-support
+            - listitem [ref=f6e1216]:
+              - link "Chatbots" [ref=f6e1217] [cursor=pointer]:
+                - /url: /chatbot
+        - listitem [ref=f6e1218]:
+          - paragraph [ref=f6e1219]:
+            - link "ElevenAPI" [ref=f6e1220] [cursor=pointer]:
+              - /url: /api
+          - list [ref=f6e1221]:
+            - listitem [ref=f6e1222]:
+              - link "API Reference" [ref=f6e1223] [cursor=pointer]:
+                - /url: /docs/api-reference/text-to-speech/convert
+            - listitem [ref=f6e1224]:
+              - link "Agents API" [ref=f6e1225] [cursor=pointer]:
+                - /url: /docs/eleven-api/quickstart
+            - listitem [ref=f6e1226]:
+              - link "Speech Engine" [ref=f6e1227] [cursor=pointer]:
+                - /url: /docs/overview/capabilities/speech-engine
+            - listitem [ref=f6e1228]:
+              - link "Dubbing API" [ref=f6e1229] [cursor=pointer]:
+                - /url: /docs/eleven-api/guides/cookbooks/dubbing
+            - listitem [ref=f6e1230]:
+              - link "Text to Speech API" [ref=f6e1231] [cursor=pointer]:
+                - /url: /text-to-speech-api
+            - listitem [ref=f6e1232]:
+              - link "Speech to Text API" [ref=f6e1233] [cursor=pointer]:
+                - /url: /speech-to-text-api
+            - listitem [ref=f6e1234]:
+              - link "Sound Effects API" [ref=f6e1235] [cursor=pointer]:
+                - /url: /docs/eleven-api/guides/cookbooks/sound-effects
+            - listitem [ref=f6e1236]:
+              - link "Music API" [ref=f6e1237] [cursor=pointer]:
+                - /url: /docs/eleven-api/guides/cookbooks/music
+            - listitem [ref=f6e1238]:
+              - link "Image & Video API" [ref=f6e1239] [cursor=pointer]:
+                - /url: /docs/eleven-api/guides/cookbooks/image-and-video
+            - listitem [ref=f6e1240]:
+              - link "API Key" [ref=f6e1241] [cursor=pointer]:
+                - /url: /app/developers/api-keys
+        - listitem [ref=f6e1242]:
+          - paragraph [ref=f6e1243]:
+            - generic [ref=f6e1244]: Resources
+          - list [ref=f6e1245]:
+            - listitem [ref=f6e1246]:
+              - link "Blog" [ref=f6e1247] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=f6e1248]:
+              - link "Iconic Marketplace" [ref=f6e1249] [cursor=pointer]:
+                - /url: /iconic-marketplace
+            - listitem [ref=f6e1250]:
+              - link "Impact Program" [ref=f6e1251] [cursor=pointer]:
+                - /url: /impact
+            - listitem [ref=f6e1252]:
+              - link "Startup Grants" [ref=f6e1253] [cursor=pointer]:
+                - /url: /startup-grants
+            - listitem [ref=f6e1254]:
+              - link "Help Center" [ref=f6e1255] [cursor=pointer]:
+                - /url: /docs/help-center/help-center-directory
+            - listitem [ref=f6e1256]:
+              - link "Webinars" [ref=f6e1257] [cursor=pointer]:
+                - /url: /webinars
+            - listitem [ref=f6e1258]:
+              - link "Docs" [ref=f6e1259] [cursor=pointer]:
+                - /url: /docs/overview/intro
+            - listitem [ref=f6e1260]:
+              - link "Enterprise" [ref=f6e1261] [cursor=pointer]:
+                - /url: /enterprise
+            - listitem [ref=f6e1262]:
+              - link "Trust Center" [ref=f6e1263] [cursor=pointer]:
+                - /url: https://compliance.elevenlabs.io/
+            - listitem [ref=f6e1264]:
+              - link "India" [ref=f6e1265] [cursor=pointer]:
+                - /url: /india
+        - listitem [ref=f6e1266]:
+          - paragraph [ref=f6e1267]:
+            - generic [ref=f6e1268]: Socials
+          - list [ref=f6e1269]:
+            - listitem [ref=f6e1270]:
+              - button "X" [ref=f6e1272] [cursor=pointer]
+            - listitem [ref=f6e1275]:
+              - button "LinkedIn" [ref=f6e1277] [cursor=pointer]
+            - listitem [ref=f6e1280]:
+              - link "GitHub" [ref=f6e1281] [cursor=pointer]:
+                - /url: https://github.com/elevenlabs
+            - listitem [ref=f6e1282]:
+              - button "YouTube" [ref=f6e1284] [cursor=pointer]
+            - listitem [ref=f6e1287]:
+              - link "Discord" [ref=f6e1288] [cursor=pointer]:
+                - /url: https://discord.gg/elevenlabs
+            - listitem [ref=f6e1289]:
+              - link "TikTok" [ref=f6e1290] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@elevenlabs
+            - listitem [ref=f6e1291]:
+              - link "Instagram" [ref=f6e1292] [cursor=pointer]:
+                - /url: https://www.instagram.com/elevenlabs
+            - listitem [ref=f6e1293]:
+              - link "Facebook" [ref=f6e1294] [cursor=pointer]:
+                - /url: https://www.facebook.com/elevenlabsio/
+            - listitem [ref=f6e1295]:
+              - link "Reddit" [ref=f6e1296] [cursor=pointer]:
+                - /url: https://www.reddit.com/r/ElevenLabs/
+            - listitem [ref=f6e1297]:
+              - link "Wikipedia" [ref=f6e1298] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/ElevenLabs
+            - listitem [ref=f6e1299]:
+              - link "Google" [ref=f6e1300] [cursor=pointer]:
+                - /url: https://profile.google.com/@elevenlabs
+        - listitem [ref=f6e1301]:
+          - paragraph [ref=f6e1302]:
+            - generic [ref=f6e1303]: Company
+          - list [ref=f6e1304]:
+            - listitem [ref=f6e1305]:
+              - link "About" [ref=f6e1306] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f6e1307]:
+              - link "Careers" [ref=f6e1308] [cursor=pointer]:
+                - /url: /careers
+            - listitem [ref=f6e1309]:
+              - link "Safety" [ref=f6e1310] [cursor=pointer]:
+                - /url: /safety
+            - listitem [ref=f6e1311]:
+              - link "Brand & Press Kit" [ref=f6e1312] [cursor=pointer]:
+                - /url: /brand
+            - listitem [ref=f6e1313]:
+              - link "ElevenLabs Summit" [ref=f6e1314] [cursor=pointer]:
+                - /url: /events/elevenlabs-summit
+            - listitem [ref=f6e1315]:
+              - button "Policies" [ref=f6e1317] [cursor=pointer]
+            - listitem [ref=f6e1320]:
+              - button "Cookie Settings" [ref=f6e1321] [cursor=pointer]
+  - button "Voice chat" [ref=f6e1325] [cursor=pointer]
