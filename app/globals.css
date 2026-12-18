@@ -650,3 +650,55 @@
   letter-spacing: -0.062em;
   margin-left: -0.045em; /* optical: the L's sidebearing */
 }
+
+/* =========================================================================
+   Homepage redesign (DESIGN-BRIEF §5, §6): the ribbon's slow drift and the call card's reveal.
+   Applied with motion-safe:, so reduced motion shows the resting state.
+   ========================================================================= */
+@theme {
+  --animate-ribbon-drift: ribbon-drift 22s ease-in-out infinite alternate;
+  --animate-line-in: line-in 0.5s var(--ease-out-quart) both;
+  --animate-caret: caret 1s steps(1, end) infinite;
+  @keyframes ribbon-drift {
+    from {
+      transform: translate3d(-3%, 1%, 0) scale(1.06);
+    }
+    to {
+      transform: translate3d(3%, -2%, 0) scale(1.14);
+    }
+  }
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* Hero H1 on desktop: sized to its column so "Voice AI you own." (7.06em wide) always holds one line.
+   The column is the container minus the call card and the gap (both set on the hero grid). */
+@utility text-hero-fit {
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
+  font-weight: var(--text-hero--font-weight);
+  @media (width >= 64rem) {
+    font-size: min(
+      7.25rem,
+      calc((min(100vw, var(--container-page)) - 2 * var(--spacing-gutter) - var(--hero-card) - var(--hero-gap)) / 7.35)
+    );
+  }
+}

@@ -9,9 +9,9 @@ import { Industries } from "@/components/sections/industries";
 import { OnPrem } from "@/components/sections/on-prem";
 import { Opsode } from "@/components/sections/opsode";
 import { ServicesIndex } from "@/components/sections/services-index";
-import { Stack3D } from "@/components/sections/stack-3d";
+import { OurStack } from "@/components/sections/our-stack";
 import { Statement } from "@/components/sections/statement";
-import { TechStrip } from "@/components/sections/tech-strip";
+import { StackStrip } from "@/components/sections/stack-strip";
 import { OrganizationJsonLd } from "@/components/ui/org-json-ld";
 import { home } from "@/content/home";
 
@@ -31,8 +31,8 @@ export default function Home() {
     <>
       <OrganizationJsonLd />
       <Hero />
-      <TechStrip />
-      <Stack3D />
+      <StackStrip />
+      <OurStack />
       <Opsode />
       <ComingSoon />
       <ServicesIndex />
