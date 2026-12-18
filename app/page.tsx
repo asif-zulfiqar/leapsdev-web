@@ -1,16 +1,15 @@
 import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/sections/coming-soon";
-import { ContactSection } from "@/components/sections/contact-section";
+import { ClosingCta } from "@/components/sections/closing-cta";
+import { Deployment } from "@/components/sections/deployment";
+import { DeveloperFirst } from "@/components/sections/developer-first";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
-import { HowWeWork } from "@/components/sections/how-we-work";
 import { Industries } from "@/components/sections/industries";
-import { OnPrem } from "@/components/sections/on-prem";
-import { Opsode } from "@/components/sections/opsode";
-import { ServicesIndex } from "@/components/sections/services-index";
+import { OpsodeDashboard } from "@/components/sections/opsode-dashboard";
 import { OurStack } from "@/components/sections/our-stack";
-import { Statement } from "@/components/sections/statement";
+import { Pricing } from "@/components/sections/pricing";
+import { Products } from "@/components/sections/products";
 import { StackStrip } from "@/components/sections/stack-strip";
 import { OrganizationJsonLd } from "@/components/ui/org-json-ld";
 import { home } from "@/content/home";
@@ -23,8 +22,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Homepage (BRIEF §4), one visual device per section, alternating backgrounds:
- * dark · band · dark · light · dark · light · photo · dark · light · teal · dark · light.
+ * Homepage (DESIGN-BRIEF §7): a sales landing page, top to bottom. Tones alternate so neighbours never
+ * share a background, and no two sections in a row share a layout:
+ * hero (light, split) · stack strip · our stack (dark, sticky scroll) · [§7.6 call story, light] ·
+ * Opsode dashboard (dark, product screen) · developer first (light, split + steps) · industries (dark,
+ * list + detail) · products (light, feature card + list) · pricing (dark, calculator) · deployment
+ * (light, table) · FAQ (dark, sticky heading + accordion) · closing CTA (light, one dark block).
  */
 export default function Home() {
   return (
@@ -33,15 +36,15 @@ export default function Home() {
       <Hero />
       <StackStrip />
       <OurStack />
-      <Opsode />
-      <ComingSoon />
-      <ServicesIndex />
-      <OnPrem />
+      {/* §7.6 One call, step by step goes here (light), between the two dark sections */}
+      <OpsodeDashboard />
+      <DeveloperFirst />
       <Industries />
-      <HowWeWork />
-      <Statement />
+      <Products />
+      <Pricing />
+      <Deployment />
       <Faq />
-      <ContactSection />
+      <ClosingCta />
     </>
   );
 }

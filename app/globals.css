@@ -340,7 +340,7 @@
   --secondary-foreground: var(--color-ink);
   --muted: color-mix(in oklab, var(--color-ink) 5%, var(--color-linen)); /* hover wash */
   --muted-foreground: var(--color-ash);
-  --quiet: var(--color-stone); /* second half of large headlines (24px+ only: 3:1) */
+  --quiet: color-mix(in oklab, var(--color-stone) 80%, var(--color-ash)); /* second half of large headlines (24px+ only): stone nudged toward ash to clear 3:1 on linen and paper */
   --accent: color-mix(in oklab, var(--color-ink) 5%, var(--color-linen));
   --accent-foreground: var(--color-ink);
   --highlight: var(--color-cobalt); /* the accent, as a fill */
@@ -700,5 +700,57 @@
       7.25rem,
       calc((min(100vw, var(--container-page)) - 2 * var(--spacing-gutter) - var(--hero-card) - var(--hero-gap)) / 7.35)
     );
+  }
+}
+
+/* Range slider (pricing, DESIGN-BRIEF §7.11): the filled part of the track is cobalt (a fill, never an
+   outline); the rest is the tone's border grey. Set --fill to the filled share, e.g. style="--fill: 30%". */
+@utility range-cobalt {
+  appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(to right, var(--color-cobalt) var(--fill, 0%), var(--border) var(--fill, 0%));
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--border);
+  }
+  &::-moz-range-progress {
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-cobalt);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -9px;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--foreground);
+    box-shadow: 0 0 0 4px var(--card), 0 2px 8px rgb(10 10 10 / 0.4);
+  }
+  &::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--foreground);
+    box-shadow: 0 0 0 4px var(--card), 0 2px 8px rgb(10 10 10 / 0.4);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+  &:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
   }
 }

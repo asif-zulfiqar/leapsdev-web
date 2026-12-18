@@ -31,11 +31,15 @@ export function HeroCall() {
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { once: true, amount: 0.4 });
   const reduced = usePrefersReducedMotion();
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [shown, setShown] = useState(0);
+  const [phaseState, setPhase] = useState<Phase>("idle");
+  const [shownState, setShown] = useState(0);
   const [guess, setGuess] = useState<Guess>(null);
   const timer = useRef<number | null>(null);
   const revealed = guess !== null;
+  // First view: autoplay once. Reduced motion: the whole transcript is simply there, without playing.
+  const firstView = inView && phaseState === "idle";
+  const phase: Phase = firstView ? (reduced ? "done" : "playing") : phaseState;
+  const shown = firstView && reduced ? spoken.length : shownState;
 
   const clear = () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -44,26 +48,18 @@ export function HeroCall() {
 
   // Advance one line at a time while playing.
   useEffect(() => {
-    if (phase !== "playing") return;
-    if (shown >= spoken.length) {
-      setPhase("done");
-      return;
-    }
-    const prev = spoken[shown - 1];
-    timer.current = window.setTimeout(() => setShown((n) => n + 1), shown === 0 ? 350 : lineDelay(prev?.text ?? ""));
+    if (phase !== "playing" || shownState >= spoken.length) return;
+    const prev = spoken[shownState - 1];
+    timer.current = window.setTimeout(
+      () => {
+        const next = shownState + 1;
+        setShown(next);
+        if (next >= spoken.length) setPhase("done");
+      },
+      shownState === 0 ? 350 : lineDelay(prev?.text ?? ""),
+    );
     return clear;
-  }, [phase, shown]);
-
-  // First view: autoplay once (or show everything when motion is reduced).
-  useEffect(() => {
-    if (!inView || phase !== "idle") return;
-    if (reduced) {
-      setShown(spoken.length);
-      setPhase("done");
-    } else {
-      setPhase("playing");
-    }
-  }, [inView, reduced, phase]);
+  }, [phase, shownState]);
 
   const toggle = useCallback(() => {
     if (phase === "playing") {

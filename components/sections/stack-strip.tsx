@@ -12,16 +12,16 @@ export function StackStrip() {
   return (
     <section data-tone="light" aria-labelledby="stack-strip-label" className="relative">
       <Container>
-        <div className="flex flex-col gap-6 border-t border-fog pt-8 pb-16 sm:pb-20 lg:flex-row lg:items-center lg:gap-12 lg:pt-10 lg:pb-24">
-          <p id="stack-strip-label" className="label-mono max-w-[16rem] shrink-0 leading-relaxed text-muted-foreground lg:w-[13rem]">
+        <div className="flex flex-col gap-6 border-t border-fog pt-8 pb-16 sm:pb-20 lg:pt-10 lg:pb-24 xl:flex-row xl:items-center xl:gap-12">
+          <p id="stack-strip-label" className="label-mono max-w-[16rem] shrink-0 leading-relaxed text-muted-foreground xl:w-[13rem]">
             {stackStrip.label}
           </p>
-          <ul className="grid flex-1 grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:flex lg:items-center lg:justify-between lg:gap-4">
+          <ul className="grid flex-1 grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 xl:flex xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-8 xl:gap-y-4">
             {stackStrip.items.map((item) => (
               <li key={item.label}>
                 <SmartLink
                   href={item.href}
-                  className="inline-flex rounded-sm font-display text-[1.1875rem] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-stone transition-colors duration-200 hover:text-ink sm:text-[1.375rem] lg:text-[1.5rem]"
+                  className="inline-flex rounded-sm font-display text-[1.5rem] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-quiet transition-colors duration-200 hover:text-ink"
                 >
                   {item.label}
                 </SmartLink>

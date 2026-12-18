@@ -47,7 +47,7 @@ export function OurStack() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="font-display text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.035em] text-foreground sm:text-[2.25rem]">
+                    <h3 className="font-display text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.035em] transition-colors duration-500 sm:text-[2.25rem]">
                       {layer.name}
                     </h3>
                     <p className="mt-3 max-w-[40ch] text-body text-muted-foreground">{layer.body}</p>
@@ -92,7 +92,7 @@ function Layer({
       aria-current={active ? "step" : undefined}
       className={cn(
         "border-t border-graphite py-10 transition-opacity duration-500 sm:py-12 lg:flex lg:min-h-[52svh] lg:items-center lg:py-16",
-        active ? "opacity-100" : "opacity-45",
+        active ? "[&_h3]:text-foreground" : "[&_h3]:text-muted-foreground",
       )}
     >
       {children}
