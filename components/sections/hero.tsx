@@ -14,7 +14,7 @@ const { hero } = home;
  */
 export function Hero() {
   return (
-    <section id="top" data-tone="light" aria-labelledby="hero-title" className="relative isolate">
+    <section id="top" data-tone="light" aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
       <Container className="grid grid-cols-1 items-center gap-14 pt-[8.5rem] pb-16 [--hero-card:24rem] [--hero-gap:3rem] sm:pt-40 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_var(--hero-card)] lg:gap-x-(--hero-gap) lg:pt-44 lg:pb-24 xl:[--hero-card:31rem] xl:[--hero-gap:5rem]">
         <div className="flex flex-col items-start">
           <a href={hero.eyebrow.href} className="rounded-full">

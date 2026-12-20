@@ -1,10 +1,12 @@
 import { barHeights } from "@/components/ui/voice-bars";
 import type { CallStep } from "@/content/landing";
+import { opsodeDashboard } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
 /*
  * One visual per step of the call story (DESIGN-BRIEF §7.6). Each shows what that layer actually handles,
- * built from the hero's sample call. Rows enter one after another (motion-safe only); with reduced motion
+ * built from the hero's sample call: the caller's sentence, its transcript, the tool calls, the reply, and
+ * the call's row in Opsode. Rows enter one after another (motion-safe only); with reduced motion
  * everything is simply there.
  */
 
@@ -12,65 +14,42 @@ const stagger = (i: number, base = 90) => ({ animationDelay: `${i * base}ms` });
 
 export function StepVisual({ step }: { step: CallStep }) {
   switch (step.kind) {
-    case "sip":
-      return <SipLog lines={step.log} />;
-    case "noise":
-      return <NoiseCompare before={step.before} after={step.after} />;
+    case "speak":
+      return <CallerSpeaks line={step.line} speaker={step.speaker} endLabel={step.latency.label} />;
     case "stt":
       return <Streaming partials={step.partials} partialLabel={step.partialLabel} finalLabel={step.finalLabel} />;
     case "llm":
       return <ToolCalls calls={step.calls} />;
     case "tts":
       return <VoiceReply reply={step.reply} label={step.chunksLabel} />;
+    case "log":
+      return <CallLogged />;
   }
 }
 
-/* A SIP exchange: the carrier's INVITE in, our answers back, then the media stream opens. */
-function SipLog({ lines }: { lines: string[] }) {
-  const last = lines.length - 1;
-  return (
-    <ol className="flex flex-col gap-2.5 font-mono text-[0.75rem] leading-relaxed sm:text-[0.8125rem]">
-      {lines.map((line, i) => {
-        const inbound = i === 0;
-        const response = /^\d{3}\s/.test(line);
-        return (
-          <li key={line} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-2 motion-safe:animate-line-in" style={stagger(i, 160)}>
-            <span aria-hidden className={cn(i === last ? "pt-[0.45em]" : "", "text-ash")}>
-              {i === last ? <span className="block size-1.5 rounded-full bg-cobalt" /> : inbound ? "→" : response ? "←" : ""}
-            </span>
-            <span className={cn("break-all", inbound || i === last ? "text-foreground" : "text-muted-foreground")}>{line}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+/* The caller's sentence as audio: a waveform, the words under it, and the end of turn the voice activity
+   detector marks when the caller stops. */
+const SPOKEN = barHeights(64, 13);
 
-/* The same second of audio before and after noise removal. */
-const NOISY = barHeights(72, 21);
-const SPEECH = [
-  [8, 22],
-  [27, 44],
-  [50, 63],
-];
-const CLEAN = barHeights(72, 5).map((h, i) => (SPEECH.some(([a, b]) => i >= a! && i <= b!) ? h : 0.05));
-
-function NoiseCompare({ before, after }: { before: string; after: string }) {
+function CallerSpeaks({ line, speaker, endLabel }: { line: string; speaker: string; endLabel: string }) {
   return (
-    <div className="flex flex-col gap-7">
-      {[
-        { label: before, bars: NOISY.map((h, i) => (SPEECH.some(([a, b]) => i >= a! && i <= b!) ? h : h * 0.7)), tone: "bg-ash" },
-        { label: after, bars: CLEAN, tone: "bg-foreground" },
-      ].map((row, r) => (
-        <div key={row.label} className="flex flex-col gap-3 motion-safe:animate-line-in" style={stagger(r, 220)}>
-          <span className="label-mono text-muted-foreground">{row.label}</span>
-          <div aria-hidden className="flex h-20 items-center justify-between">
-            {row.bars.map((h, i) => (
-              <span key={i} className={cn("w-[3px] rounded-full", row.tone)} style={{ height: `${Math.max(4, Math.round(h * 100))}%` }} />
-            ))}
-          </div>
+    <div className="flex flex-col gap-5">
+      <span className="label-mono text-muted-foreground">{speaker}</span>
+      {/* Speech, a short silence, then the end-of-turn mark right after it. Bars shrink to fit narrow panels. */}
+      <div aria-hidden className="flex h-20 items-stretch motion-safe:animate-line-in">
+        <div className="flex min-w-0 items-center gap-[2px] overflow-hidden sm:gap-[3px]">
+          {SPOKEN.map((h, i) => (
+            <span key={i} className="w-[3px] min-w-px rounded-full bg-foreground" style={{ height: `${Math.round(h * 100)}%` }} />
+          ))}
         </div>
-      ))}
+        <div className="ml-5 flex shrink-0 gap-2 sm:ml-8">
+          <span className="w-0.5 rounded-full bg-cobalt" />
+          <span className="font-mono text-[0.6875rem] leading-none whitespace-nowrap text-muted-foreground">{endLabel}</span>
+        </div>
+      </div>
+      <p className="text-[0.9375rem] leading-snug text-foreground motion-safe:animate-line-in sm:text-body" style={stagger(1, 220)}>
+        {line}
+      </p>
     </div>
   );
 }
@@ -84,7 +63,7 @@ function Streaming({ partials, partialLabel, finalLabel }: { partials: string[];
         const final = i === last;
         return (
           <li key={i} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3 motion-safe:animate-line-in" style={stagger(i, 380)}>
-            <span className={cn("label-mono", final ? "text-foreground" : "text-ash")}>{final ? finalLabel : partialLabel}</span>
+            <span className={cn("label-mono", final ? "text-foreground" : "text-muted-foreground")}>{final ? finalLabel : partialLabel}</span>
             <span className={cn("text-[0.9375rem] leading-snug sm:text-body", final ? "text-foreground" : "text-muted-foreground")}>
               {text}
               {!final && i === last - 1 ? (
@@ -109,11 +88,15 @@ function ToolCalls({ calls }: { calls: { tool: string; args: Record<string, stri
             {"\n  "}
             <span className="text-foreground">&quot;tool&quot;</span>: &quot;{c.tool}&quot;,
             {"\n  "}
-            <span className="text-foreground">&quot;args&quot;</span>: {"{ "}
-            {Object.entries(c.args)
-              .map(([k, v]) => `"${k}": "${v}"`)
-              .join(", ")}
-            {" }"}
+            <span className="text-foreground">&quot;args&quot;</span>:{" "}
+            {/* One argument stays inline; several go one per line, so the call fits a phone without scrolling */}
+            {Object.keys(c.args).length > 1
+              ? `{\n${Object.entries(c.args)
+                  .map(([k, v]) => `    "${k}": "${v}"`)
+                  .join(",\n")}\n  }`
+              : `{ ${Object.entries(c.args)
+                  .map(([k, v]) => `"${k}": "${v}"`)
+                  .join(", ")} }`}
             {"\n"}
             <span className="text-ash">{"}"}</span>
           </pre>
@@ -136,7 +119,7 @@ function VoiceReply({ reply, label }: { reply: string; label: string }) {
       <ol className="flex flex-col gap-4">
         {chunks.map((chunk, i) => (
           <li key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-3 motion-safe:animate-line-in" style={stagger(i, 420)}>
-            <span className="label-mono text-ash">{String(i + 1).padStart(2, "0")}</span>
+            <span className="label-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
             <div className="flex flex-col gap-2">
               <div aria-hidden className="flex h-7 items-center gap-[3px]">
                 {barHeights(18 + chunk.length / 2, 30 + i).map((h, j) => (
@@ -149,5 +132,33 @@ function VoiceReply({ reply, label }: { reply: string; label: string }) {
         ))}
       </ol>
     </div>
+  );
+}
+
+/* The call as it lands in Opsode: one row of the calls list, the same data as the dashboard below. */
+function CallLogged() {
+  const d = opsodeDashboard;
+  const fee = ((d.call.duration / 60) * d.fee.rate).toFixed(3);
+  const time = `${Math.floor(d.call.duration / 60)}:${String(d.call.duration % 60).padStart(2, "0")}`;
+  const rows: [string, string][] = [
+    [d.call.crumb, d.call.id],
+    [d.meta.direction, d.call.direction],
+    [d.fee.durationLabel, time],
+    [d.call.status, d.call.outcome],
+    [d.fee.title, `$${fee}`],
+  ];
+  return (
+    <dl className="flex flex-col font-mono text-[0.75rem] sm:text-[0.8125rem]">
+      {rows.map(([k, v], i) => (
+        <div
+          key={k}
+          className="flex items-baseline justify-between gap-6 border-t border-graphite py-2.5 first:border-t-0 motion-safe:animate-line-in"
+          style={stagger(i, 120)}
+        >
+          <dt className="text-muted-foreground">{k}</dt>
+          <dd className="text-right text-foreground">{v}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

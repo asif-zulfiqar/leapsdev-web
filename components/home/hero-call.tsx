@@ -25,7 +25,9 @@ const lineDelay = (text: string) => Math.min(2600, 900 + text.length * 26);
  * Hero call card (DESIGN-BRIEF §7.3). A transcript replay of the Opsode sample call: the second speaker
  * shows as "Who?" until the visitor guesses. The guess reveals the agent, and the actions it took in the
  * booking system, which were there all along. Plays once when it first comes into view; reduced motion
- * shows the whole transcript at once.
+ * shows the whole transcript at once. From lg the card's dark surface bleeds through the right gutter to the
+ * edge of the screen (--bleed), padded back so the transcript keeps its column; the ribbon fills that wider
+ * surface at 1.5x and runs off the edge.
  */
 export function HeroCall() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,18 +97,19 @@ export function HeroCall() {
     <div
       ref={rootRef}
       data-tone="dark"
-      className="relative isolate flex flex-col overflow-hidden rounded-frame shadow-frame ring-1 ring-ink"
+      className="relative isolate flex flex-col overflow-hidden rounded-frame shadow-frame ring-1 ring-ink lg:-mr-(--bleed) lg:rounded-r-none lg:pr-(--bleed) lg:[--bleed:calc(var(--spacing-gutter)+max(0px,(100vw-var(--container-page))/2))]"
     >
-      {/* The ribbon: a slow drift behind the transcript, fading out before the controls */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[15rem] [mask-image:linear-gradient(to_bottom,black_35%,transparent_92%)] sm:h-[13.5rem]">
+      {/* The ribbon: a slow drift behind the transcript, fading out before the controls. From lg its box runs
+          past the screen edge, so the ribbon's tail bleeds off the right of the page. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[22.5rem] [mask-image:linear-gradient(to_bottom,black_40%,transparent_94%)] sm:h-[20.25rem] lg:-right-[30%] lg:h-[22.5rem]">
         <Image
           src="/images/brand/voice-ribbon-dark.webp"
           alt=""
           fill
           priority
-          sizes="(min-width: 1024px) 34rem, 100vw"
+          sizes="(min-width: 1024px) 60rem, 100vw"
           className={cn(
-            "object-cover object-[50%_50%] opacity-80 transition-opacity duration-700 motion-safe:animate-ribbon-drift",
+            "object-cover object-[50%_42%] opacity-80 transition-opacity duration-700 motion-safe:animate-ribbon-drift",
             revealed && "opacity-40",
           )}
         />
@@ -185,7 +188,7 @@ export function HeroCall() {
       </div>
 
       {/* The question, then the answer */}
-      <div className="border-t border-graphite bg-carbon/80 px-5 py-5 backdrop-blur-sm sm:px-6">
+      <div className="border-t border-graphite bg-carbon/80 px-5 py-5 backdrop-blur-sm sm:px-6 lg:-mr-(--bleed) lg:pr-[calc(var(--bleed)+1.5rem)]">
         {revealed ? (
           <div role="status" className="flex flex-col gap-3 motion-safe:animate-line-in">
             <p className="font-display text-[1.25rem] leading-tight font-semibold tracking-[-0.025em] text-foreground">

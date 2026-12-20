@@ -38,8 +38,9 @@ export type HeroCall = {
 };
 
 export const heroCtas: { talk: Cta; build: Cta } = {
-  // No live agent endpoint yet: talking to one goes through the contact page. Swap when it exists.
-  talk: { label: "Talk to an agent", href: "/contact", variant: "primary" },
+  // No live agent endpoint yet: the hero offers a demo call through the contact page. When a live agent
+  // exists, switch this back to "Talk to an agent" and point it at the agent.
+  talk: { label: "Book a demo call", href: "/contact", variant: "primary" },
   build: startBuilding,
 };
 
@@ -60,14 +61,15 @@ export const heroCall: HeroCall = {
 
 /* --------------------------------------------------------------------- One call, step by step (§7.6) */
 
-type StepBase = { id: string; tab: string; title: string; body: string; link: Link };
+/** latency: how long the step took on the sample call, in Geist Mono beside the step (sample data). */
+type StepBase = { id: string; tab: string; title: string; body: string; link: Link; latency: { value: string; label: string } };
 
 export type CallStep =
-  | (StepBase & { kind: "sip"; log: string[] })
-  | (StepBase & { kind: "noise"; before: string; after: string })
+  | (StepBase & { kind: "speak"; line: string; speaker: string })
   | (StepBase & { kind: "stt"; partials: string[]; finalLabel: string; partialLabel: string })
   | (StepBase & { kind: "llm"; calls: { tool: string; args: Record<string, string>; result: string }[] })
-  | (StepBase & { kind: "tts"; reply: string; chunksLabel: string });
+  | (StepBase & { kind: "tts"; reply: string; chunksLabel: string })
+  | (StepBase & { kind: "log" });
 
 export type CallStory = {
   id: string;
@@ -89,30 +91,15 @@ export const callStory: CallStory = {
   note: "Illustrative: the sample call from the hero.",
   steps: [
     {
-      id: "sip",
-      kind: "sip",
-      tab: "The phone rings",
-      title: "Telephony and transport",
-      body: "The call reaches the agent over your SIP trunk, a WebRTC widget or WhatsApp. You keep your numbers, your dialer and your carrier.",
+      id: "speak",
+      kind: "speak",
+      tab: "The caller speaks",
+      title: "Telephony and voice activity",
+      body: "The call reaches the agent over your SIP trunk, a WebRTC widget or WhatsApp. Voice activity detection decides who is speaking.",
       link: { label: "SIP trunking", href: "/services/sip-trunking" },
-      log: [
-        "INVITE sip:+14155550142@trunk.example SIP/2.0",
-        "100 Trying",
-        "180 Ringing",
-        "200 OK",
-        "m=audio  opus/48000",
-        "stream open → audio layer",
-      ],
-    },
-    {
-      id: "noise",
-      kind: "noise",
-      tab: "Noise is removed",
-      title: "Voice activity and noise",
-      body: "Voice activity detection decides who is speaking. Noise cancellation removes the street, the TV and the hold music before a word is transcribed.",
-      link: { label: "Noise cancellation", href: "/services/noise-cancellation" },
-      before: "Before",
-      after: "After",
+      latency: { value: "120 ms", label: "end of turn" },
+      line: callerLine,
+      speaker: "Caller",
     },
     {
       id: "stt",
@@ -126,6 +113,7 @@ export const callStory: CallStory = {
         : [],
       partialLabel: "partial",
       finalLabel: "final",
+      latency: { value: "180 ms", label: "final transcript" },
     },
     {
       id: "llm",
@@ -135,6 +123,7 @@ export const callStory: CallStory = {
       body: "The model follows your rules and calls your tools. Here it checks the caller against your records, then looks for open slots.",
       link: { label: "LLM development", href: "/services/llm-development" },
       calls: [bookingTools.verify, bookingTools.slots],
+      latency: { value: "290 ms", label: "decision" },
     },
     {
       id: "tts",
@@ -145,6 +134,16 @@ export const callStory: CallStory = {
       link: { label: "TTS fine-tuning", href: "/services/tts-fine-tuning" },
       reply: slotsLine,
       chunksLabel: "audio chunks",
+      latency: { value: "210 ms", label: "first audio" },
+    },
+    {
+      id: "log",
+      kind: "log",
+      tab: "The call is logged",
+      title: "Opsode dashboard",
+      body: "Audio, transcript, tool calls and the fee land in Opsode, next to the provider keys that ran the call.",
+      link: { label: "See the call in Opsode", href: "#opsode-dashboard" },
+      latency: { value: "40 ms", label: "written to the call log" },
     },
   ],
 };
@@ -504,8 +503,8 @@ export const closingSection = {
   id: "ask",
   title: "Still not sure? Ask it yourself.",
   lede: "Ask about pricing, on-premises or your own call flows.",
-  // Same target as the hero's "Talk to an agent": the contact page, until a live agent endpoint exists.
-  talk: heroCtas.talk,
+  // The contact page, like the hero's "Book a demo call", until a live agent endpoint exists.
+  talk: { label: "Talk to an agent", href: "/contact", variant: "primary" } as Cta,
   build: startBuilding,
   demo: { label: "Book a demo", href: "/contact", variant: "secondary" } as Cta,
 };

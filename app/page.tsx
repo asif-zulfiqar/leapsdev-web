@@ -1,5 +1,6 @@
 import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
+import { CallStory } from "@/components/sections/call-story";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { Deployment } from "@/components/sections/deployment";
 import { DeveloperFirst } from "@/components/sections/developer-first";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 /**
  * Homepage (DESIGN-BRIEF §7): a sales landing page, top to bottom. Tones alternate so neighbours never
  * share a background, and no two sections in a row share a layout:
- * hero (light, split) · tech strip (paper, logo marquee) · our stack (dark, sticky scroll) · [§7.6 call story, light] ·
+ * hero (light, split) · tech strip (paper, logo marquee) · our stack (dark, sticky plates) · call story (paper, sticky step rail) ·
  * Opsode dashboard (dark, product screen) · developer first (light, split + steps) · industries (dark,
  * list + detail) · products (light, feature card + list) · pricing (dark, calculator) · deployment
  * (light, table) · FAQ (dark, sticky heading + accordion) · closing CTA (light, one dark block).
@@ -36,7 +37,7 @@ export default function Home() {
       <Hero />
       <TechStrip />
       <OurStack />
-      {/* §7.6 One call, step by step goes here (light), between the two dark sections */}
+      <CallStory />
       <OpsodeDashboard />
       <DeveloperFirst />
       <Industries />

@@ -706,14 +706,22 @@
 /* Range slider (pricing, DESIGN-BRIEF §7.11): the filled part of the track is cobalt (a fill, never an
    outline); the rest is the tone's border grey. Set --fill to the filled share, e.g. style="--fill: 30%". */
 @utility range-cobalt {
+  /* 44px hit area (WCAG 2.5.5) around a 24px disc: the thumb box is 44px and transparent, the disc and its
+     paper ring are painted by a radial gradient, so the visible control stays the same size. */
+  --thumb-ring: transparent;
   appearance: none;
-  height: 1.5rem;
+  height: 2.75rem;
   background: transparent;
   cursor: pointer;
   &::-webkit-slider-runnable-track {
     height: 6px;
     border-radius: 9999px;
-    background: linear-gradient(to right, var(--color-cobalt) var(--fill, 0%), var(--border) var(--fill, 0%));
+    /* --fill is 0..1; the thumb centre runs from 22px to 100% - 22px */
+    background: linear-gradient(
+      to right,
+      var(--color-cobalt) calc(22px + (100% - 44px) * var(--fill, 0)),
+      var(--border) calc(22px + (100% - 44px) * var(--fill, 0))
+    );
   }
   &::-moz-range-track {
     height: 6px;
@@ -727,30 +735,35 @@
   }
   &::-webkit-slider-thumb {
     appearance: none;
-    margin-top: -9px;
-    width: 24px;
-    height: 24px;
+    margin-top: -19px;
+    width: 44px;
+    height: 44px;
     border-radius: 9999px;
-    background: var(--foreground);
-    box-shadow: 0 0 0 4px var(--card), 0 2px 8px rgb(10 10 10 / 0.4);
+    background: radial-gradient(
+      circle closest-side,
+      var(--foreground) 0 12px,
+      var(--card) 12.5px 16px,
+      var(--thumb-ring) 16.5px 18px,
+      transparent 18.5px
+    );
+    filter: drop-shadow(0 2px 4px rgb(10 10 10 / 0.35));
   }
   &::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
+    width: 44px;
+    height: 44px;
     border: 0;
     border-radius: 9999px;
-    background: var(--foreground);
-    box-shadow: 0 0 0 4px var(--card), 0 2px 8px rgb(10 10 10 / 0.4);
+    background: radial-gradient(
+      circle closest-side,
+      var(--foreground) 0 12px,
+      var(--card) 12.5px 16px,
+      var(--thumb-ring) 16.5px 18px,
+      transparent 18.5px
+    );
+    filter: drop-shadow(0 2px 4px rgb(10 10 10 / 0.35));
   }
   &:focus-visible {
     outline: none;
-  }
-  &:focus-visible::-webkit-slider-thumb {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
-  }
-  &:focus-visible::-moz-range-thumb {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
+    --thumb-ring: var(--ring);
   }
 }

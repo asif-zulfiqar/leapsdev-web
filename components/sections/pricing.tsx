@@ -56,7 +56,7 @@ export function Pricing() {
               onChange={(e) => setMinutes(Number(e.target.value))}
               aria-valuetext={`${count.format(minutes)} minutes`}
               className="range-cobalt w-full"
-              style={{ "--fill": `${fill}%` } as React.CSSProperties}
+              style={{ "--fill": (fill / 100).toFixed(4) } as React.CSSProperties}
             />
             <div aria-hidden className="flex justify-between font-mono text-[0.75rem] text-muted-foreground tabular-nums">
               <span>{count.format(copy.min)}</span>
