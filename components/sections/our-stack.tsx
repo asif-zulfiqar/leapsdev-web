@@ -50,33 +50,23 @@ export function OurStack() {
                   aria-current={on ? "step" : undefined}
                   className="border-t border-graphite py-8 sm:py-10 lg:flex lg:min-h-[30svh] lg:items-center lg:py-10"
                 >
-                  <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[2.75rem_minmax(0,1fr)] sm:gap-x-5">
-                    <span
+                  <div>
+                    <h3
                       className={cn(
-                        "label-mono grid size-8 place-items-center rounded-[0.5rem] transition-colors duration-300 sm:size-9",
-                        on ? "bg-highlight text-highlight-foreground" : "bg-carbon text-muted-foreground",
+                        "font-display text-[1.75rem] leading-[1.05] font-medium tracking-[-0.025em] transition-colors duration-500 sm:text-[2.25rem]",
+                        on ? "text-foreground" : "text-foreground lg:text-muted-foreground",
                       )}
                     >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3
-                        className={cn(
-                          "font-display text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.035em] transition-colors duration-500 sm:text-[2.25rem]",
-                          on ? "text-foreground" : "text-foreground lg:text-muted-foreground",
-                        )}
-                      >
-                        {layer.name}
-                      </h3>
-                      <p className="mt-3 max-w-[40ch] text-body text-muted-foreground">{layer.body}</p>
-                      <ul aria-label={`${layer.name}: ${stack.columns.tech}`} className="mt-5 flex flex-wrap gap-1.5">
-                        {layer.tech.map((t) => (
-                          <li key={t}>
-                            <Chip className={cn("transition-colors duration-300", on && "text-foreground")}>{t}</Chip>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                      {layer.name}
+                    </h3>
+                    <p className="mt-3 max-w-[40ch] text-body text-muted-foreground">{layer.body}</p>
+                    <ul aria-label={`${layer.name}: ${stack.columns.tech}`} className="mt-5 flex flex-wrap gap-1.5">
+                      {layer.tech.map((t) => (
+                        <li key={t}>
+                          <Chip className={cn("transition-colors duration-300", on && "text-foreground")}>{t}</Chip>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               );
@@ -164,11 +154,11 @@ function Plates({ active }: { active: number | null }) {
     >
       {/* The stack, with the in/out labels centred over it */}
       <div className="relative grid h-full w-[calc(var(--plate)*1.45)] shrink-0 place-items-center">
-        <span className="label-mono absolute top-1 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-muted-foreground lg:top-[5%]">
+        <span className="absolute top-1 text-[0.8125rem] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-muted-foreground lg:top-[5%]">
           <ArrowDown className="size-3" />
           {stack.inLabel}
         </span>
-        <span className="label-mono absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-muted-foreground lg:bottom-[5%]">
+        <span className="absolute bottom-1 text-[0.8125rem] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-muted-foreground lg:bottom-[5%]">
           {stack.outLabel}
           <ArrowDown className="size-3" />
         </span>
@@ -230,7 +220,7 @@ function Plates({ active }: { active: number | null }) {
             <span
               key={stack.layers[i]!.id}
               className={cn(
-                "label-mono absolute flex h-5 -translate-y-1/2 items-center rounded-full px-2 whitespace-nowrap transition-colors duration-300",
+                "absolute flex h-5 -translate-y-1/2 items-center rounded-full px-2 text-[0.75rem] font-medium whitespace-nowrap transition-colors duration-300",
                 i === active ? "bg-highlight text-highlight-foreground" : "text-muted-foreground",
               )}
               style={{ left: l.lx, top: l.ly }}

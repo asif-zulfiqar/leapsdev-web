@@ -1,26 +1,23 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Mono label above a heading (DESIGN-BRIEF §4), stored in sentence case and uppercased with CSS so screen
- * readers read words, not letters. Use it only where the label adds information (a product, a step, a
- * state), not above every heading. A leading two-digit number ("01 Our stack") marks a real sequence:
- * the number in the tone's foreground, then the label in its muted grey.
+ * The one quiet label a section may carry above its heading (REDESIGN-V2 §2): Inter 14px, sentence case,
+ * the tone's muted grey (ash on light, stone on dark). No pill, no mono, no uppercase, no step numbers.
+ * Use it only where the label tells the reader something the heading doesn't.
  */
-export function Eyebrow({ className, children, as: Tag = "p" }: { className?: string; children: React.ReactNode; as?: "p" | "span" }) {
-  const match = typeof children === "string" ? /^(\d{2})\s+(.+)$/.exec(children) : null;
-  return (
-    <Tag className={cn("label-mono inline-flex items-center gap-3 text-muted-foreground", className)}>
-      {match ? (
-        <>
-          <span className="text-foreground">{match[1]}</span>
-          <span>{match[2]}</span>
-        </>
-      ) : (
-        children
-      )}
-    </Tag>
-  );
+export function Eyebrow({
+  className,
+  children,
+  as: Tag = "p",
+}: {
+  className?: string;
+  children: React.ReactNode;
+  as?: "p" | "span" | "h2" | "h3";
+}) {
+  // Legacy "01 Label" strings (numbered() below) render as the label alone: step numbers are decoration.
+  const label = typeof children === "string" ? children.replace(/^\d{2}\s+/, "") : children;
+  return <Tag className={cn("font-sans text-eyebrow font-normal text-muted-foreground", className)}>{label}</Tag>;
 }
 
-/** "01 Label": the eyebrow text for the nth section of a template (1-based). */
+/** Legacy: "01 Label" for the nth section of a template. Eyebrow drops the number when it renders. */
 export const numbered = (n: number, label: string) => `${String(n).padStart(2, "0")} ${label}`;

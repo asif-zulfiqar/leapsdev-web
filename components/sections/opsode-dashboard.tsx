@@ -19,8 +19,7 @@ export function OpsodeDashboard() {
           <OpsodeScreen />
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.8125rem] text-muted-foreground">{d.note}</p>
+        <div className="mt-5 flex sm:justify-end">
           <SmartLink
             href={d.link.href}
             className="w-fit text-small font-medium text-link underline decoration-current/30 underline-offset-[5px] transition-colors hover:decoration-current"

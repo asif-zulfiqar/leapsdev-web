@@ -41,7 +41,7 @@ export function Pricing() {
               </label>
               <output
                 htmlFor={sliderId}
-                className="font-display text-[clamp(2rem,3.6vw,2.75rem)] leading-none font-semibold tracking-[-0.04em] text-foreground tabular-nums"
+                className="font-display text-[clamp(2rem,3.6vw,2.75rem)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums"
               >
                 {count.format(minutes)}
               </output>
@@ -58,7 +58,7 @@ export function Pricing() {
               className="range-cobalt w-full"
               style={{ "--fill": (fill / 100).toFixed(4) } as React.CSSProperties}
             />
-            <div aria-hidden className="flex justify-between font-mono text-[0.75rem] text-muted-foreground tabular-nums">
+            <div aria-hidden className="flex justify-between text-[0.8125rem] text-muted-foreground tabular-nums">
               <span>{count.format(copy.min)}</span>
               <span>{count.format(copy.max)}</span>
             </div>
@@ -74,13 +74,13 @@ export function Pricing() {
                 <li key={row.name} className={cn("flex flex-col gap-4 py-6", i > 0 && "border-t border-graphite", i === 0 && "pt-0")}>
                   <div className="flex items-end justify-between gap-6">
                     <div className="flex min-w-0 flex-col gap-1">
-                      <span className="font-display text-[1.25rem] leading-tight font-semibold tracking-[-0.02em] text-foreground">{row.name}</span>
+                      <span className="font-display text-[1.25rem] leading-tight font-medium tracking-[-0.02em] text-foreground">{row.name}</span>
                       <span className="font-mono text-[0.75rem] text-muted-foreground">
                         {rate(row.rate)} {copy.perMinute} {row.basis}
                       </span>
                     </div>
                     <p className="shrink-0 text-right">
-                      <span className="block font-display text-[1.75rem] leading-none font-semibold tracking-[-0.035em] text-foreground tabular-nums sm:text-[2.125rem]">
+                      <span className="block font-display text-[1.75rem] leading-none font-medium tracking-[-0.035em] text-foreground tabular-nums sm:text-[2.125rem]">
                         {money.format(fee)}
                       </span>
                       <span className="mt-1.5 block text-[0.8125rem] text-muted-foreground">{copy.perMonth}</span>

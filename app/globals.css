@@ -14,7 +14,7 @@
 
   --color-ink: #0a0a0a; /* text on light, dark sections, primary buttons */
   --color-carbon: #141414; /* cards on dark */
-  --color-graphite: #232322; /* borders on dark */
+  --color-graphite: #1e1e20; /* hairlines on dark (REDESIGN-V2 §2) */
   --color-ash: #6b6963; /* small grey text on light (4.9:1 on linen) */
   --color-stone: #8e8c86; /* grey text on dark, large grey headline parts on light */
   --color-fog: #d5d3cc; /* borders on light */
@@ -42,51 +42,58 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Type scale: DESIGN-BRIEF §4. Display is Inter Tight 600, tracked tight and set solid. */
-  /* 116px at wide screens; on phones each hero line ("Every layer of it.") must still fit one line. */
-  --text-hero: min(clamp(3rem, 7.6vw, 7.25rem), calc((100vw - 2.5rem) / 7.4));
-  --text-hero--line-height: 0.94;
-  --text-hero--letter-spacing: -0.052em;
-  --text-hero--font-weight: 600;
-  --text-h1: clamp(2.75rem, 6.2vw, 5.75rem); /* inner-page H1: 44 → 92px */
-  --text-h1--line-height: 0.96;
-  --text-h1--letter-spacing: -0.05em;
-  --text-h1--font-weight: 600;
-  --text-h2: clamp(2.5rem, 5vw, 4.5rem); /* section headings: 40 → 72px */
-  --text-h2--line-height: 0.98;
-  --text-h2--letter-spacing: -0.045em;
-  --text-h2--font-weight: 600;
+  /* Type scale: REDESIGN-V2 §2. Display is Inter Tight 500: calm weight, shorter lines, more air.
+     Sizes run fluidly from the mobile value (390px) to the desktop value (1440px). */
+  /* Hero H1: 44 → 76px. On phones each hero line ("Every layer of it.") must still fit one line. */
+  --text-hero: min(clamp(2.75rem, 2rem + 3.05vw, 4.75rem), calc((100vw - 2.5rem) / 7.6));
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 500;
+  --text-h1: clamp(2.75rem, 2rem + 3.05vw, 4.75rem); /* inner-page H1: 44 → 76px */
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1--font-weight: 500;
+  --text-h2: clamp(2.125rem, 1.7rem + 1.72vw, 3.25rem); /* section headings: 34 → 52px */
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 500;
   --text-h3: 1.5rem; /* 24px card titles */
-  --text-h3--line-height: 1.15;
-  --text-h3--letter-spacing: -0.025em;
-  --text-h3--font-weight: 600;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 500;
   --text-lede: 1.1875rem; /* 19px section intros */
   --text-lede--line-height: 1.55;
   --text-body: 1.0625rem; /* 17px */
   --text-body--line-height: 1.6;
-  --text-small: 0.9375rem; /* 15px */
+  --text-small: 0.875rem; /* 14px */
   --text-small--line-height: 1.5;
-  --text-eyebrow: 0.6875rem; /* 11px Geist Mono label, small caps style */
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.11em;
+  /* Eyebrow: Inter 14px, sentence case, the tone's muted grey. No mono, no pill, no tracking. */
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0;
   --text-mock: 0.8125rem; /* 13px inside product screens */
   --text-mock--line-height: 1.45;
 
-  /* Layout: 1312px of content at 1440 (64px gutters), like the reference sites */
-  --container-page: 90rem;
+  /* Layout: a 1200px content column at every width above it; product shots may run to 1360px. */
+  --container-page: calc(75rem + 2 * var(--spacing-gutter));
+  --container-wide: calc(85rem + 2 * var(--spacing-gutter));
   --container-prose: 40rem; /* ~68 characters of body text */
-  --spacing-section: clamp(5.5rem, 11vw, 10rem); /* py-section: 88 → 160px */
+  --spacing-section: clamp(6rem, 4rem + 8vw, 10rem); /* py-section: 96 (phones) → 160px (desktop) */
   --spacing-gutter: clamp(1.25rem, 4.4vw, 4rem); /* px-gutter: 20 → 64px */
+  --spacing-head: 1.25rem; /* heading → body */
+  --spacing-visual: 4rem; /* body → visual */
 
-  /* Radius hierarchy: buttons and chips are full pills (rounded-full); fields, menu rows and tabs
-     use control; cards and frames get progressively softer. */
-  --radius-control: 0.625rem;
-  --radius-card: 1rem;
-  --radius-frame: 1.5rem;
+  /* Radius hierarchy: buttons and chips are full pills (rounded-full); cards are 20px and the
+     elements inside them 12px; raw product screens are framed at 16px. */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-frame: 1.25rem;
+  --radius-shot: 1rem;
 
-  /* Shadows tinted with ink, never grey */
-  --shadow-card: 0 1px 2px rgb(10 10 10 / 0.04), 0 12px 32px -20px rgb(10 10 10 / 0.18);
+  /* Light cards carry no shadow (hairlines only). Product shots get one large soft shadow. */
+  --shadow-card: none;
   --shadow-frame: 0 2px 4px rgb(10 10 10 / 0.04), 0 40px 80px -32px rgb(10 10 10 / 0.35);
+  --shadow-shot: 0 1px 2px rgb(10 10 10 / 0.06), 0 32px 64px -24px rgb(10 10 10 / 0.32), 0 80px 140px -60px rgb(10 10 10 / 0.28);
 
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -351,7 +358,7 @@
   --ring: var(--color-ink); /* focus ring stays neutral: cobalt is never an outline */
   --link: var(--color-ink);
   --dot: color-mix(in oklab, var(--color-ink) 10%, transparent);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 }
 
 [data-tone="paper"],
@@ -495,8 +502,8 @@
     @apply font-display;
     text-wrap: balance;
   }
-  :where(h1, h2) {
-    font-weight: 600;
+  :where(h1, h2, h3) {
+    font-weight: 500;
   }
   p {
     text-wrap: pretty;
@@ -541,15 +548,9 @@
   color: inherit;
 }
 
-/* Mono label (DESIGN-BRIEF §4): Geist Mono, small caps style, tracked. */
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  line-height: var(--text-eyebrow--line-height);
-  letter-spacing: var(--text-eyebrow--letter-spacing);
-  font-weight: 500;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
+/* Hairline: 1px in the tone's border colour (fog on light, #1E1E20 on dark). REDESIGN-V2 §2. */
+@utility hairline {
+  border: 1px solid var(--border);
 }
 
 /* Dot grid (light sections) */
@@ -576,8 +577,8 @@
 @utility text-statement {
   font-size: clamp(3.5rem, 10vw, 9rem);
   line-height: 0.95;
-  letter-spacing: -0.05em;
-  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -659,6 +660,18 @@
   --animate-ribbon-drift: ribbon-drift 22s ease-in-out infinite alternate;
   --animate-line-in: line-in 0.5s var(--ease-out-quart) both;
   --animate-caret: caret 1s steps(1, end) infinite;
+  /* REDESIGN-V2 §2: the one entrance. Fade up 12px over 600ms, ease-out; stagger once per group. */
+  --animate-fade-up: fade-up 0.6s var(--ease-out-quart) both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   @keyframes ribbon-drift {
     from {
       transform: translate3d(-3%, 1%, 0) scale(1.06);
@@ -688,7 +701,7 @@
   }
 }
 
-/* Hero H1 on desktop: sized to its column so "Voice AI you own." (7.06em wide) always holds one line.
+/* Hero H1 on desktop: sized to its column so "Voice AI you own." (~7.4em at -0.035em) always holds one line.
    The column is the container minus the call card and the gap (both set on the hero grid). */
 @utility text-hero-fit {
   font-size: var(--text-hero);
@@ -697,8 +710,8 @@
   font-weight: var(--text-hero--font-weight);
   @media (width >= 64rem) {
     font-size: min(
-      7.25rem,
-      calc((min(100vw, var(--container-page)) - 2 * var(--spacing-gutter) - var(--hero-card) - var(--hero-gap)) / 7.35)
+      4.75rem,
+      calc((min(100vw, var(--container-page)) - 2 * var(--spacing-gutter) - var(--hero-card) - var(--hero-gap)) / 7.6)
     );
   }
 }

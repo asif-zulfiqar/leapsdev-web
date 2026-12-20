@@ -7,8 +7,9 @@ import { opsodePage } from "./product-pages/opsode";
 /*
  * Copy for the redesigned homepage sections (DESIGN-BRIEF §7.3 to §7.14). The hero call is the
  * "Appointment booking" sample call from the Opsode page, so the same call runs through the hero, the
- * call story, the Opsode dashboard and the product page. Everything shown from that call is sample data,
- * labelled as such. The stack section itself keeps its copy in content/home.ts (home.stack).
+ * call story, the Opsode dashboard and the product page. Everything shown from that call is sample data:
+ * one footer line says so (footer.sampleNote), never a caption in the sections (REDESIGN-V2 §4).
+ * The stack section itself keeps its copy in content/home.ts (home.stack).
  */
 
 const booking = opsodePage.hear.calls.find((c) => c.id === "booking") as SampleCall;
@@ -26,7 +27,6 @@ const bookingTools = {
 
 export type HeroCall = {
   call: SampleCall;
-  label: string;
   replayLabel: string;
   controls: { play: string; pause: string; replay: string };
   speakers: { caller: string; unknown: string; agent: string };
@@ -46,7 +46,6 @@ export const heroCtas: { talk: Cta; build: Cta } = {
 
 export const heroCall: HeroCall = {
   call: booking,
-  label: "Sample call",
   replayLabel: "Transcript replay",
   controls: { play: "Play the transcript", pause: "Pause the transcript", replay: "Replay the transcript" },
   speakers: { caller: "Caller", unknown: "Who?", agent: "Agent" },
@@ -76,7 +75,6 @@ export type CallStory = {
   title: string;
   lede: string;
   tabsLabel: string;
-  note: string;
   steps: CallStep[];
 };
 
@@ -88,7 +86,6 @@ export const callStory: CallStory = {
   title: "One sentence, five systems.",
   lede: "The call from the top of the page, slowed down. Each step is a layer we build, and each one can run on your servers.",
   tabsLabel: "Steps of the call",
-  note: "Illustrative: the sample call from the hero.",
   steps: [
     {
       id: "speak",
@@ -165,7 +162,6 @@ export type OpsodeDashboard = {
   id: string;
   title: string;
   lede: string;
-  note: string;
   link: Link;
   /** Accessible name of the whole screen. */
   label: string;
@@ -206,13 +202,12 @@ export const opsodeDashboard: OpsodeDashboard = {
   id: "opsode-dashboard",
   title: "The same call, in Opsode.",
   lede: "Every call lands in Opsode with its audio, transcript, tool calls and fee, next to the provider keys that ran it.",
-  note: "Sample call and sample data. Real screens replace this view at launch.",
   link: { label: "Explore Opsode", href: "/products/opsode" },
-  label: "Sample Opsode screen: the call from the top of the page with its audio timeline, transcript, tool calls, provider keys and fee.",
+  label: "Opsode screen: the call from the top of the page with its audio timeline, transcript, tool calls, provider keys and fee.",
   address: "app.opsode.com/calls/call_8f21",
   product: "Opsode",
   workspace: "Clinic bookings",
-  navLabel: "Sample Opsode navigation",
+  navLabel: "Opsode navigation",
   plan: { name: standardPlan.name, price: `${standardPlan.price} ${standardPlan.unit}` },
   meta: { direction: "Direction", number: "Number", agent: "Agent", started: "Started" },
   nav: [
@@ -287,12 +282,10 @@ export type DeveloperFirst = {
     label: string;
     method: string;
     path: string;
-    illustrative: string;
     copy: string;
     copied: string;
     response: { label: string; status: string; body: string };
     samples: CodeSample[];
-    note: string;
   };
   linksLabel: string;
   /*
@@ -321,7 +314,6 @@ export const developerFirst: DeveloperFirst = {
     method: "POST",
     path: "/v1/calls",
     label: "Start an outbound call",
-    illustrative: "Illustrative",
     copy: "Copy code",
     copied: "Copied",
     response: {
@@ -382,7 +374,6 @@ res = requests.post(
 call = res.json()`,
       },
     ],
-    note: "Illustrative request. Endpoints and fields can change before general release.",
   },
   linksLabel: "Developer resources",
   links: [
@@ -400,7 +391,6 @@ export type IndustriesSection = {
   title: string;
   lede: string;
   listLabel: string;
-  sampleLabel: string;
   useCasesLabel: string;
   speakers: { caller: string; agent: string };
   /** Link to the selected industry's page. */
@@ -412,7 +402,6 @@ export const industriesSection: IndustriesSection = {
   title: "Built for the calls your industry takes.",
   lede: "Pick an industry to read a sample call on its line: what the agent says, checks and does in your systems.",
   listLabel: "Industries",
-  sampleLabel: "Sample call",
   useCasesLabel: "Where agents fit",
   speakers: { caller: "Caller", agent: "Agent" },
   pageLink: (name) => `Voice AI for ${name.charAt(0).toLowerCase()}${name.slice(1)}`,

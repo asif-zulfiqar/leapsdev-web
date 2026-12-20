@@ -279,7 +279,7 @@ export function ServicePage({ service: s }: { service: Service }) {
                 </ul>
               </div>
               <div>
-                <h2 className="font-mono text-eyebrow tracking-[0.14em] text-muted-foreground uppercase lg:mt-2">What you keep</h2>
+                <h2 className="text-eyebrow text-muted-foreground lg:mt-2">What you keep</h2>
                 <ul className="mt-6 flex flex-col border-t border-white/10">
                   {KEEP.map((k) => (
                     <li key={k.t} className="flex items-baseline justify-between gap-6 border-b border-white/10 py-5">
@@ -333,7 +333,7 @@ export function ServicePage({ service: s }: { service: Service }) {
           </div>
           {products.length > 0 ? (
             <div>
-              <h2 className="font-mono text-eyebrow tracking-[0.14em] text-muted-foreground uppercase">{copy.productsTitle}</h2>
+              <h2 className="text-eyebrow text-muted-foreground">{copy.productsTitle}</h2>
               <ul className="mt-5 flex flex-col gap-3">
                 {products.map((p) => (
                   <li key={p.slug}>

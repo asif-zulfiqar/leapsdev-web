@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { SmartLink } from "@/components/ui/smart-link";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { developers, footerDevelopers } from "@/content/chrome";
@@ -112,7 +113,11 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-20 flex flex-col gap-3 pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>{footer.copyright}</p>
+          <p className="flex flex-col gap-1">
+            <span>{footer.copyright}</span>
+            {/* The site's one note on product screens (REDESIGN-V2 §4): sections carry no "sample" captions. */}
+            <span>{footer.sampleNote}</span>
+          </p>
           {/* One short contact line (every number is on /contact) */}
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <SmartLink href={mailHref(site.email)} className="hover:text-foreground">
@@ -152,7 +157,7 @@ export function SiteFooter() {
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="label-mono text-muted-foreground">{title}</h2>
+      <Eyebrow as="h2">{title}</Eyebrow>
       <ul className="mt-5 flex flex-col gap-3">{children}</ul>
     </div>
   );

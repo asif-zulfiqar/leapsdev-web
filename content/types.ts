@@ -72,6 +72,8 @@ export type Footer = {
   hoursLabel: string;
   officesLabel: string;
   copyright: string;
+  /** The one honesty line for every product screen on the site (REDESIGN-V2 §4). */
+  sampleNote: string;
   legal: Link[];
 };
 

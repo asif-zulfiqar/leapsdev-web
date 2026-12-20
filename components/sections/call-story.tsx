@@ -4,18 +4,17 @@ import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { StepVisual } from "@/components/home/call-step-visuals";
 import { Container } from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
 import { useActiveRow } from "@/hooks/use-active-row";
 import { callStory as copy } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
-const pad = (i: number) => String(i + 1).padStart(2, "0");
-
 /**
  * One call, step by step (DESIGN-BRIEF §7.6): the hero's call followed through five steps, on paper so it
  * sits between the two dark sections. The step at the middle of the screen is active (scroll-driven): its
- * pill in the rail and its number fill cobalt. From lg, the five steps ride along as a sticky rail with
+ * pill in the rail fills cobalt. From lg, the five steps ride along as a sticky rail with
  * each step's latency in Geist Mono; each pill jumps to its step. Every step is always on the page, so
  * reduced motion simply shows all five (the visuals' entrance animations are motion-safe only).
  */
@@ -48,10 +47,7 @@ export function CallStory() {
                       on ? "bg-highlight text-highlight-foreground" : "bg-muted text-foreground hover:bg-fog/60",
                     )}
                   >
-                    <span className="flex items-baseline justify-between gap-3 font-mono text-[0.75rem]">
-                      <span className={on ? "text-on-cobalt" : "text-muted-foreground"}>{pad(i)}</span>
-                      <span className="tabular-nums">{step.latency.value}</span>
-                    </span>
+                    <span className="font-mono text-[0.75rem] tabular-nums">{step.latency.value}</span>
                     <span className="text-small leading-tight font-medium">{step.tab}</span>
                   </a>
                 </li>
@@ -71,18 +67,8 @@ export function CallStory() {
                 className="grid scroll-mt-44 grid-cols-1 gap-8 border-t border-border py-10 sm:py-12 lg:min-h-[46svh] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16 xl:gap-24"
               >
                 <div className="flex flex-col items-start">
-                  <p className="flex items-center gap-3">
-                    <span
-                      className={cn(
-                        "label-mono grid size-8 place-items-center rounded-[0.5rem] transition-colors duration-300",
-                        on ? "bg-highlight text-highlight-foreground" : "bg-muted text-muted-foreground",
-                      )}
-                    >
-                      {pad(i)}
-                    </span>
-                    <span className="label-mono text-muted-foreground">{step.tab}</span>
-                  </p>
-                  <h3 className="mt-5 font-display text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.03em] text-foreground sm:text-[2.25rem]">
+                  <Eyebrow>{step.tab}</Eyebrow>
+                  <h3 className="mt-3 font-display text-[1.75rem] leading-[1.05] font-medium tracking-[-0.025em] text-foreground sm:text-[2.25rem]">
                     {step.title}
                   </h3>
                   <p className="mt-4 max-w-[42ch] text-body text-muted-foreground">{step.body}</p>
@@ -90,7 +76,7 @@ export function CallStory() {
                     <span className="font-mono text-[1.75rem] leading-none font-medium tracking-[-0.02em] text-foreground tabular-nums">
                       {step.latency.value}
                     </span>
-                    <span className="font-mono text-[0.75rem] text-muted-foreground">{step.latency.label}</span>
+                    <span className="text-[0.8125rem] text-muted-foreground">{step.latency.label}</span>
                   </p>
                   <SmartLink
                     href={step.link.href}
@@ -109,8 +95,6 @@ export function CallStory() {
             );
           })}
         </ol>
-
-        <p className="border-t border-border pt-5 text-[0.8125rem] text-muted-foreground">{copy.note}</p>
       </Container>
     </section>
   );

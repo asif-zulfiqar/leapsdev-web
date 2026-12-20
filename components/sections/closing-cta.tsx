@@ -31,7 +31,7 @@ export function ClosingCta() {
           </div>
 
           <h2 id={titleId} className="text-h2 text-balance text-foreground">
-            <TwoPart text={copy.title} breakLine />
+            <TwoPart text={copy.title} breakLine payoffClassName="" />
           </h2>
           <p className="mt-6 max-w-[34rem] text-lede text-muted-foreground">{copy.lede}</p>
 

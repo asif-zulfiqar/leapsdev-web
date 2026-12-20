@@ -3,7 +3,7 @@
 import { ArrowDown, Check, Pause, Play, RotateCcw } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Chip } from "@/components/ui/chip";
+import { LiveDot } from "@/components/ui/chip";
 import { barHeights } from "@/components/ui/voice-bars";
 import { useInView } from "@/hooks/use-in-view";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -116,11 +116,9 @@ export function HeroCall() {
       </div>
 
       {/* Header */}
-      <div className="flex flex-col items-start gap-2.5 px-5 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:pt-6">
-        <Chip live={phase === "playing"} variant={phase === "playing" ? "solid" : "neutral"}>
-          {heroCall.label}
-        </Chip>
-        <span className="label-mono truncate text-muted-foreground">{call.context}</span>
+      <div className="flex items-center gap-2.5 px-5 pt-5 sm:px-6 sm:pt-6">
+        {phase === "playing" ? <LiveDot /> : null}
+        <span className="truncate text-[0.8125rem] text-muted-foreground">{call.context}</span>
       </div>
 
       {/* Transcript */}
@@ -131,13 +129,13 @@ export function HeroCall() {
               <span className="grid size-4 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
                 <Check className="size-2.5" strokeWidth={3} />
               </span>
-              <span className="font-mono text-[0.75rem] leading-snug text-foreground/80">{line.text}</span>
+              <span className="text-[0.8125rem] leading-snug text-foreground/80">{line.text}</span>
             </li>
           ) : (
             <li key={`l-${i}`} className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-3 motion-safe:animate-line-in">
               <span
                 className={cn(
-                  "label-mono transition-colors duration-500",
+                  "text-[0.8125rem] transition-colors duration-500",
                   line.who !== "caller" && revealed ? "text-foreground" : "text-muted-foreground",
                 )}
               >
@@ -182,7 +180,7 @@ export function HeroCall() {
             );
           })}
         </div>
-        <span className="label-mono shrink-0 text-muted-foreground tabular-nums">
+        <span className="shrink-0 text-[0.8125rem] text-muted-foreground tabular-nums">
           {String(Math.min(shown, spoken.length)).padStart(2, "0")}/{String(spoken.length).padStart(2, "0")}
         </span>
       </div>
@@ -191,7 +189,7 @@ export function HeroCall() {
       <div className="border-t border-graphite bg-carbon/80 px-5 py-5 backdrop-blur-sm sm:px-6 lg:-mr-(--bleed) lg:pr-[calc(var(--bleed)+1.5rem)]">
         {revealed ? (
           <div role="status" className="flex flex-col gap-3 motion-safe:animate-line-in">
-            <p className="font-display text-[1.25rem] leading-tight font-semibold tracking-[-0.025em] text-foreground">
+            <p className="font-display text-[1.25rem] leading-tight font-medium tracking-[-0.015em] text-foreground">
               {guess === "agent" ? heroCall.outcome.right : heroCall.outcome.wrong}
             </p>
             <p className="text-[0.875rem] text-muted-foreground">{heroCall.reveal}</p>
@@ -205,7 +203,7 @@ export function HeroCall() {
           </div>
         ) : (
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-[1.125rem] leading-tight font-semibold tracking-[-0.02em] text-balance text-foreground">{heroCall.question}</p>
+            <p className="font-display text-[1.125rem] leading-tight font-medium tracking-[-0.015em] text-balance text-foreground">{heroCall.question}</p>
             <div role="group" aria-label={heroCall.question} className="flex shrink-0 gap-2">
               {(["person", "agent"] as const).map((g) => (
                 <button

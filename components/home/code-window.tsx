@@ -8,7 +8,7 @@ import { developerFirst as dev } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
 /*
- * The developer code window (DESIGN-BRIEF §7.8): one illustrative request in cURL, Node.js and Python,
+ * The developer code window (DESIGN-BRIEF §7.8): one request in cURL, Node.js and Python,
  * the response it returns, and the developer links. Tabs follow the WAI-ARIA tabs pattern (arrow keys,
  * Home, End); the copy button copies the visible sample.
  */
@@ -50,7 +50,7 @@ export function CodeWindow() {
 
   return (
     <div data-tone="dark" className="relative isolate flex flex-col overflow-hidden rounded-frame bg-ink shadow-frame ring-1 ring-ink">
-      {/* Tabs, the illustrative label and copy */}
+      {/* Tabs and copy */}
       <div className="flex items-center gap-3 border-b border-graphite px-3 py-2.5 sm:px-4">
         <div role="tablist" aria-label={c.label} className="flex gap-1">
           {c.samples.map((s, i) => (
@@ -68,7 +68,7 @@ export function CodeWindow() {
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKey(e, i)}
               className={cn(
-                "h-8 rounded-control px-3 font-mono text-[0.75rem] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "h-8 rounded-control px-3 text-[0.8125rem] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 i === active ? "bg-highlight text-highlight-foreground" : "text-stone hover:bg-carbon hover:text-foreground",
               )}
             >
@@ -76,12 +76,11 @@ export function CodeWindow() {
             </button>
           ))}
         </div>
-        <span className="label-mono ml-auto hidden text-stone sm:inline">{c.illustrative}</span>
         <button
           type="button"
           onClick={copy}
           aria-label={copied ? c.copied : c.copy}
-          className="ml-auto grid size-8 place-items-center rounded-control text-stone transition-colors duration-150 hover:bg-carbon hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:ml-0"
+          className="ml-auto grid size-8 place-items-center rounded-control text-stone transition-colors duration-150 hover:bg-carbon hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
         </button>
@@ -95,7 +94,6 @@ export function CodeWindow() {
         <span className="rounded-[0.3rem] bg-foreground px-1.5 py-0.5 font-mono text-[0.6875rem] font-semibold text-background">{c.method}</span>
         <span className="font-mono text-[0.75rem] text-foreground">{c.path}</span>
         <span className="hidden truncate text-[0.75rem] text-stone sm:inline">{c.label}</span>
-        <span className="label-mono ml-auto shrink-0 text-stone sm:hidden">{c.illustrative}</span>
       </div>
 
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${sample.id}`} tabIndex={0} className="min-w-0 px-2 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-3">

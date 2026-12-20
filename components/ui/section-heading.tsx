@@ -5,9 +5,9 @@ import { TwoPart } from "./two-part";
 type SectionHeadingProps = {
   /** id for the H2, so the <section> can reference it with aria-labelledby. */
   id: string;
-  /** Optional mono label. Only where it adds information; "01 Label" renders as a step number. */
+  /** Optional quiet label (Eyebrow). Only where it adds information. */
   eyebrow?: string;
-  /** Short and specific. "Claim. Payoff." puts the payoff on its own line in the quiet grey. */
+  /** Short and specific. "Claim. Payoff." puts the payoff on its own line, same colour. */
   title: string;
   /** One benefit line, written to "you". */
   lede?: string;
@@ -22,19 +22,23 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** Section heading (DESIGN-BRIEF §4): Inter Tight 600, 40 → 72px, tracked tight; body in Inter. */
+/**
+ * Section heading (REDESIGN-V2 §2): Inter Tight 500, 34 → 52px; body in Inter. One colour: the grey
+ * second line belongs to heroes only, so a "Claim. Payoff." title keeps its line break but not the grey.
+ * Heading → body is 20px (gap-head).
+ */
 export function SectionHeading({ id, eyebrow, title, lede, layout, align, className }: SectionHeadingProps) {
   const mode = layout ?? (align === "center" ? "center" : "stack");
   const heading = (
     <h2 id={id} className="text-h2 text-foreground">
-      <TwoPart text={title} breakLine />
+      <TwoPart text={title} breakLine payoffClassName="" />
     </h2>
   );
 
   if (mode === "split") {
     return (
-      <div className={cn("grid gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-16", className)}>
-        <div className="flex flex-col gap-5">
+      <div className={cn("grid gap-head md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-16", className)}>
+        <div className="flex flex-col gap-head">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           {heading}
         </div>
@@ -44,7 +48,7 @@ export function SectionHeading({ id, eyebrow, title, lede, layout, align, classN
   }
 
   return (
-    <div className={cn("flex max-w-4xl flex-col gap-5", mode === "center" && "mx-auto items-center text-center", className)}>
+    <div className={cn("flex max-w-4xl flex-col gap-head", mode === "center" && "mx-auto items-center text-center", className)}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       {heading}
       {lede ? <p className="max-w-[36rem] text-lede text-muted-foreground">{lede}</p> : null}

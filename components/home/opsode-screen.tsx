@@ -123,7 +123,7 @@ function Sidebar() {
   return (
     <nav aria-label={d.navLabel} className="flex items-center gap-4 border-b border-graphite px-4 py-3 lg:flex-col lg:items-stretch lg:gap-0 lg:border-b-0 lg:px-3 lg:py-4">
       <div className="flex shrink-0 flex-col lg:px-2 lg:pb-5">
-        <span className="font-display text-[1.0625rem] leading-none font-semibold tracking-[-0.03em] text-foreground">{d.product}</span>
+        <span className="font-display text-[1.0625rem] leading-none font-medium tracking-[-0.03em] text-foreground">{d.product}</span>
         <span className="mt-1.5 hidden text-[0.75rem] text-stone lg:block">{d.workspace}</span>
       </div>
       <ul className="flex min-w-0 flex-1 justify-end gap-0.5 overflow-x-auto lg:flex-1 lg:flex-col lg:justify-start">
@@ -157,8 +157,8 @@ function CallHeader() {
   return (
     <div className="flex flex-col gap-4 px-4 pt-5 sm:px-6 sm:pt-6">
       <div className="flex items-center justify-between gap-4">
-        <p className="font-mono text-[0.75rem] text-stone">
-          {c.crumb} <span aria-hidden>/</span> <span className="text-foreground">{c.id}</span>
+        <p className="text-[0.8125rem] text-stone">
+          {c.crumb} <span aria-hidden>/</span> <span className="font-mono text-[0.75rem] text-foreground">{c.id}</span>
         </p>
         <span aria-hidden className="flex items-center gap-1 text-stone">
           <span className="grid size-7 place-items-center rounded-control">
@@ -171,7 +171,7 @@ function CallHeader() {
       </div>
 
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <h3 className="font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.025em] text-foreground sm:text-[1.625rem]">
+        <h3 className="font-display text-[1.375rem] leading-tight font-medium tracking-[-0.025em] text-foreground sm:text-[1.625rem]">
           {c.title}
         </h3>
         <div className="flex flex-wrap gap-1.5">
@@ -507,14 +507,14 @@ function Fee() {
   return (
     <section aria-label={f.title} className="flex flex-col gap-4 border-graphite px-4 py-5 max-sm:border-t sm:border-l sm:px-6 sm:py-6 xl:border-t xl:border-l-0 xl:px-5">
       <h4 className="text-[0.8125rem] font-medium text-foreground">{f.title}</h4>
-      <p className="font-display text-[2.75rem] leading-none font-semibold tracking-[-0.04em] text-foreground tabular-nums">
+      <p className="font-display text-[2.75rem] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">
         ${fee.toFixed(3)}
       </p>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 font-mono text-[0.75rem]">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1.5 text-[0.8125rem]">
         <dt className="text-stone">{f.durationLabel}</dt>
-        <dd className="text-right text-foreground tabular-nums">{clock(DURATION)}</dd>
+        <dd className="text-right font-mono text-[0.75rem] text-foreground tabular-nums">{clock(DURATION)}</dd>
         <dt className="text-stone">{f.rateTitle}</dt>
-        <dd className="text-right text-foreground tabular-nums">
+        <dd className="text-right font-mono text-[0.75rem] text-foreground tabular-nums">
           ${f.rate.toFixed(2)} {f.rateLabel}
         </dd>
       </dl>

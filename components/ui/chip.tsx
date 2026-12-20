@@ -2,14 +2,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Chips (DESIGN-BRIEF §3, §4): small Geist Mono labels for tech, states and prices.
+ * Chips (REDESIGN-V2 §2): small Inter labels for tech and states, sentence case (never mono).
  * - neutral: hairline in the tone's border grey. The default, for tech chips and quiet states.
  * - solid: cobalt fill, white text. Primary highlights and live states only (cobalt is never a border).
  * - ink: the tone's foreground as a fill. Selected states that are not the accent.
  * `live` adds the live dot: cobalt on neutral chips, white on cobalt ones.
  */
 const chipVariants = cva(
-  "label-mono inline-flex shrink-0 items-center gap-1.5 rounded-full whitespace-nowrap [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center gap-1.5 rounded-full text-[0.8125rem] leading-none font-medium whitespace-nowrap [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

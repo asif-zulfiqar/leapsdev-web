@@ -79,6 +79,7 @@ export const footer: Footer = {
   hoursLabel: "Hours",
   officesLabel: "Offices",
   copyright: "© 2026 LeapsDev.com (Pvt) Ltd.",
+  sampleNote: "Product screens show sample data.",
   legal: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },

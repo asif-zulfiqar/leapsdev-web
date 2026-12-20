@@ -11,7 +11,7 @@ export function StackLayers({ active, label, className }: { active: StackLayerId
   const layers = [...home.stack.layers].reverse(); // telephony on top, transport at the bottom, like a call arriving
   return (
     <figure className={cn("rounded-[2rem] border border-ink-950/10 bg-white p-5 sm:p-8", className)}>
-      <figcaption className="font-mono text-eyebrow tracking-[0.12em] text-muted-foreground uppercase">{label}</figcaption>
+      <figcaption className="text-eyebrow text-muted-foreground">{label}</figcaption>
       <div className="mt-6 flex gap-4 sm:gap-5">
         <ol className="flex flex-1 flex-col gap-2">
           {layers.map((l, i) => {

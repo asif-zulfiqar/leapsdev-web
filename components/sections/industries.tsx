@@ -2,8 +2,8 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import { useId, useRef, useState } from "react";
-import { Chip } from "@/components/ui/chip";
 import { Container } from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 /**
  * Industries (DESIGN-BRIEF §7.9): all industries from content/industries as a selectable list (vertical
  * tabs; a scrolling row of chips on phones) and one detail panel: the industry's summary, where agents
- * fit, its sample call and a link to its page. Dark section; the selected industry is the cobalt fill.
+ * fit, a call on its line and a link to its page. Dark section; the selected industry is the cobalt fill.
  */
 export function Industries() {
   const [active, setActive] = useState(0);
@@ -97,7 +97,7 @@ export function Industries() {
                 <span className="grid size-10 place-items-center rounded-control bg-ink text-foreground">
                   <Icon name={ind.icon} className="size-5" />
                 </span>
-                <h3 className="font-display text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.03em] text-foreground sm:text-[2rem]">
+                <h3 className="font-display text-[1.75rem] leading-[1.05] font-medium tracking-[-0.03em] text-foreground sm:text-[2rem]">
                   {ind.name}
                 </h3>
                 <p className="max-w-[44ch] text-body text-muted-foreground">{ind.summary}</p>
@@ -105,7 +105,7 @@ export function Industries() {
 
               {ind.useCases.length > 0 ? (
                 <div className="motion-safe:animate-line-in [animation-delay:80ms]">
-                  <p className="label-mono text-muted-foreground">{copy.useCasesLabel}</p>
+                  <Eyebrow>{copy.useCasesLabel}</Eyebrow>
                   <ul className="mt-3 border-t border-graphite">
                     {ind.useCases.map((u) => (
                       <li key={u.title} className="border-b border-graphite py-3">
@@ -126,13 +126,10 @@ export function Industries() {
               </SmartLink>
             </div>
 
-            {/* The sample call */}
+            {/* The call */}
             <div className="flex flex-col border-t border-graphite bg-ink/40 p-6 sm:p-8 xl:border-t-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Chip size="sm">{copy.sampleLabel}</Chip>
-                <span className="label-mono text-muted-foreground">{ind.sampleCall.context}</span>
-              </div>
-              <ol key={`call-${ind.slug}`} aria-label={`${copy.sampleLabel}: ${ind.sampleCall.context}`} className="mt-6 flex flex-col gap-3.5">
+              <p className="text-[0.8125rem] text-muted-foreground">{ind.sampleCall.context}</p>
+              <ol key={`call-${ind.slug}`} aria-label={ind.sampleCall.context} className="mt-6 flex flex-col gap-3.5">
                 {ind.sampleCall.lines.map((line, i) =>
                   line.who === "action" ? (
                     <li
@@ -143,7 +140,7 @@ export function Industries() {
                       <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
                         <Check className="size-2.5" strokeWidth={3} />
                       </span>
-                      <span className="font-mono text-[0.75rem] leading-snug text-foreground/85">{line.text}</span>
+                      <span className="text-[0.8125rem] leading-snug text-foreground/85">{line.text}</span>
                     </li>
                   ) : (
                     <li
@@ -151,7 +148,7 @@ export function Industries() {
                       className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-3 motion-safe:animate-line-in sm:grid-cols-[4rem_minmax(0,1fr)]"
                       style={{ animationDelay: `${i * 45}ms` }}
                     >
-                      <span className={cn("label-mono", line.who === "agent" ? "text-foreground" : "text-muted-foreground")}>
+                      <span className={cn("text-[0.8125rem]", line.who === "agent" ? "text-foreground" : "text-muted-foreground")}>
                         {copy.speakers[line.who]}
                       </span>
                       <span

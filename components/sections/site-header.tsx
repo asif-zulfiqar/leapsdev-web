@@ -82,7 +82,7 @@ const navLinkClass = cn(
 );
 const panelClass = "mt-5! rounded-card! border border-fog bg-paper! p-2 shadow-frame! ring-0!";
 const rowClass = "rounded-control px-3 py-2.5 hover:bg-linen focus:bg-linen";
-const groupLabel = "label-mono px-3 pt-2 pb-1.5 text-muted-foreground";
+const groupLabel = "px-3 pt-2 pb-1.5 text-[0.8125rem] text-muted-foreground";
 const allLinkClass =
   "w-fit rounded-control px-3 py-2 text-mock font-medium text-foreground underline decoration-current/30 underline-offset-4 hover:bg-transparent hover:decoration-current";
 
@@ -232,7 +232,7 @@ function DesktopNav() {
 
 /* ------------------------------------------------------------------------- */
 
-const sheetLabel = "label-mono text-muted-foreground";
+const sheetLabel = "text-[0.8125rem] text-muted-foreground";
 const sheetRow = "-mx-2 flex items-center gap-3 rounded-control px-2 py-2 text-small text-foreground hover:bg-muted";
 
 function MobileNav() {

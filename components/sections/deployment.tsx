@@ -28,7 +28,7 @@ export function Deployment() {
               aria-labelledby={`deploy-${o.id}`}
               className={cn("flex flex-col border-b border-border py-8 md:border-b-0 md:px-6 md:py-10 lg:px-8", i === 0 ? "md:pl-0" : "md:border-l", i === copy.options.length - 1 && "md:pr-0")}
             >
-              <h3 id={`deploy-${o.id}`} className="flex items-center gap-3 font-display text-[1.625rem] leading-tight font-semibold tracking-[-0.03em] text-foreground">
+              <h3 id={`deploy-${o.id}`} className="flex items-center gap-3 font-display text-[1.625rem] leading-tight font-medium tracking-[-0.03em] text-foreground">
                 <Icon name={o.icon} className="size-5 text-muted-foreground" />
                 {o.name}
               </h3>
@@ -41,7 +41,7 @@ export function Deployment() {
                   o.yours ? "border-foreground bg-card" : "border-dashed border-ash/70",
                 )}
               >
-                <figcaption className="flex items-center gap-1.5 font-mono text-[0.75rem] text-muted-foreground">
+                <figcaption className="flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
                   {o.yours ? <Lock aria-hidden className="size-3" /> : null}
                   {o.boundary}
                 </figcaption>
@@ -50,7 +50,7 @@ export function Deployment() {
                     <li
                       key={p}
                       className={cn(
-                        "grid h-9 place-items-center rounded-[0.5rem] font-mono text-[0.6875rem] font-medium tracking-[0.06em]",
+                        "grid h-9 place-items-center rounded-[0.5rem] text-[0.75rem] font-medium",
                         o.yours ? "bg-foreground text-background" : "bg-muted text-foreground",
                       )}
                     >
@@ -63,7 +63,7 @@ export function Deployment() {
               <dl className="mt-8 flex flex-col">
                 {o.facts.map((f, j) => (
                   <div key={f.label} className={cn("flex flex-col gap-1 py-3.5", j > 0 && "border-t border-border")}>
-                    <dt className="label-mono text-muted-foreground">{labels[j] ?? f.label}</dt>
+                    <dt className="text-small text-muted-foreground">{labels[j] ?? f.label}</dt>
                     <dd className="text-body text-foreground">{f.value}</dd>
                   </div>
                 ))}

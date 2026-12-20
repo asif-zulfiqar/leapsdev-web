@@ -31,7 +31,7 @@ export function ContactSection() {
           </h2>
           {contact.lede ? <p className="mt-5 max-w-prose text-lede text-muted-foreground">{contact.lede}</p> : null}
 
-          <h3 className="mt-12 font-mono text-eyebrow tracking-[0.14em] text-muted-foreground uppercase">{contact.detailsTitle}</h3>
+          <h3 className="mt-12 text-eyebrow text-muted-foreground">{contact.detailsTitle}</h3>
           <ul className="mt-3 flex flex-col border-t border-border">
             {channels.map((c) => (
               <li key={c.href} className="border-b border-border">

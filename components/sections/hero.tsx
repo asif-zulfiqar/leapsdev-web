@@ -1,5 +1,5 @@
 import { HeroCall } from "@/components/home/hero-call";
-import { Chip } from "@/components/ui/chip";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
 import { VoiceBars } from "@/components/ui/voice-bars";
@@ -17,9 +17,11 @@ export function Hero() {
     <section id="top" data-tone="light" aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
       <Container className="grid grid-cols-1 items-center gap-14 pt-[8.5rem] pb-16 [--hero-card:24rem] [--hero-gap:3rem] sm:pt-40 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_var(--hero-card)] lg:gap-x-(--hero-gap) lg:pt-44 lg:pb-24 xl:[--hero-card:31rem] xl:[--hero-gap:5rem]">
         <div className="flex flex-col items-start">
-          <a href={hero.eyebrow.href} className="rounded-full">
-            <Chip className="transition-colors duration-200 hover:text-foreground">{hero.eyebrow.label}</Chip>
-          </a>
+          <Eyebrow>
+            <a href={hero.eyebrow.href} className="transition-colors duration-200 hover:text-foreground">
+              {hero.eyebrow.label}
+            </a>
+          </Eyebrow>
 
           <h1 id="hero-title" className="mt-7 text-hero-fit text-foreground sm:mt-8">
             <span className="block whitespace-nowrap">{hero.title[0]}</span>

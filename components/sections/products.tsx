@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Chip } from "@/components/ui/chip";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
@@ -40,7 +41,7 @@ export function Products() {
             </Chip>
 
             <div className="mt-auto pt-40 sm:pt-48">
-              <h3 id="product-live-name" className="font-display text-[clamp(3rem,6vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-foreground">
+              <h3 id="product-live-name" className="font-display text-[clamp(3rem,6vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.045em] text-foreground">
                 {live.name}
               </h3>
               <p className="mt-4 max-w-[34ch] text-lede text-muted-foreground">{live.line}</p>
@@ -58,7 +59,7 @@ export function Products() {
 
               <div className="mt-10 flex flex-col gap-6 border-t border-graphite pt-6 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start xl:flex-row xl:items-end">
                 <p className="flex flex-col gap-2">
-                  <span className="font-display text-[2.75rem] leading-none font-semibold tracking-[-0.04em] text-foreground tabular-nums">
+                  <span className="font-display text-[2.75rem] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">
                     {copy.live.price}
                   </span>
                   <span className="text-[0.8125rem] whitespace-nowrap text-muted-foreground">
@@ -76,7 +77,7 @@ export function Products() {
           {/* Coming next */}
           {soon.length > 0 ? (
             <div className="flex flex-col">
-              <h3 className="label-mono text-muted-foreground">{copy.soonLabel}</h3>
+              <Eyebrow as="h3">{copy.soonLabel}</Eyebrow>
               <ul className="mt-5 border-t border-border">
                 {soon.map((p) => (
                   <li key={p.slug} className="border-b border-border">
@@ -89,7 +90,7 @@ export function Products() {
                       </span>
                       <span className="flex min-w-0 flex-col gap-1.5">
                         <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                          <span className="font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.025em] text-foreground">{p.name}</span>
+                          <span className="font-display text-[1.375rem] leading-tight font-medium tracking-[-0.025em] text-foreground">{p.name}</span>
                           <Chip size="sm">{productsCopy.statusLabel[p.status]}</Chip>
                         </span>
                         <span className="max-w-[44ch] text-small text-muted-foreground">{p.line}</span>
