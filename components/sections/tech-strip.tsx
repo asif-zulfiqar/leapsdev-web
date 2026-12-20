@@ -10,15 +10,16 @@ const ICONS: Record<string, SimpleIcon> = { siWebrtc, siLivekit, siAsterisk };
 /**
  * Thin band of the open technologies we build on: monochrome logos (simple-icons) where the project
  * publishes one, a plain wordmark otherwise. No vendor logos (BRIEF §1: no implied partnerships).
- * Restyled to the monochrome tokens (DESIGN-BRIEF §3): paper band between fog hairlines, one quiet eyebrow,
- * logos and names in ink at 70% (100% on hover), no cobalt. Under reduced motion the marquee stops.
+ * Paper band directly under the hero: its top is padded by --spacing-overlap, where the hero's product shot
+ * comes down over it. One quiet eyebrow, a fade mask on both edges,
+ * logos and names in ink at 60% (100% on hover), no cobalt. Under reduced motion the marquee stops.
  */
 export function TechStrip() {
   if (techStrip.items.length === 0) return null;
 
   return (
-    <section aria-label={techStrip.label} data-tone="paper" className="relative border-y border-fog bg-paper">
-      <Container className="flex flex-col gap-3 py-5 md:flex-row md:items-center md:gap-10">
+    <section aria-label={techStrip.label} data-tone="paper" className="relative border-b border-fog bg-paper pt-overlap">
+      <Container className="flex flex-col gap-5 py-12 md:flex-row md:items-center md:gap-12 md:py-16">
         <Eyebrow className="shrink-0">{techStrip.label}</Eyebrow>
         <Marquee
           pauseOnHover
@@ -28,7 +29,7 @@ export function TechStrip() {
           {techStrip.items.map((item) => {
             const icon = item.icon ? ICONS[item.icon] : undefined;
             return (
-              <span key={item.name} className="flex items-center gap-2.5 text-ink/70 transition-colors hover:text-ink">
+              <span key={item.name} className="flex items-center gap-2.5 text-ink/60 transition-colors duration-200 hover:text-ink">
                 {icon ? (
                   <svg role="img" aria-label={item.name} viewBox="0 0 24 24" className="size-6 fill-current">
                     <path d={icon.path} />

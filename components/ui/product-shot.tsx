@@ -18,13 +18,18 @@ type ProductShotProps = {
   sizes?: string;
   /** Only for a shot that is the page's LCP: everything else lazy-loads. */
   priority?: boolean;
+  /** Load at once without the LCP fetch priority: for a shot that peeks above the fold. */
+  eager?: boolean;
   /** Total vertical drift in px while the shot crosses the viewport (0–40). Off under reduced motion. */
   parallax?: number;
   /**
    * frame (default): the raw screen in a 16px frame with a 1px #1E1E20 hairline and one soft shadow.
-   * Pass false for the composed *-shot images, which carry their own background.
+   * Pass false for the composed *-shot images, which carry their own background: they keep the 20px card
+   * radius and the soft shadow, without the hairline.
    */
   frame?: boolean;
+  /** Below sm, show the left part of the screen larger (5:4 crop at 190%) instead of the whole thing tiny. */
+  crop?: boolean;
   className?: string;
 };
 
@@ -37,10 +42,12 @@ export function ProductShot({
   alt,
   width,
   height,
-  sizes = "(min-width: 1488px) 1360px, calc(100vw - 2 * var(--spacing-gutter))",
+  sizes = "(min-width: 1488px) 1360px, 100vw",
   priority = false,
+  eager = false,
   parallax = 0,
   frame = true,
+  crop = false,
   className,
 }: ProductShotProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -85,15 +92,17 @@ export function ProductShot({
   return (
     <div ref={root} className={cn("relative", className)}>
       <div ref={layer} className="will-change-transform">
-        <div className={cn(frame && "overflow-hidden rounded-shot border border-graphite bg-ink shadow-shot")}>
+        <div className={cn("overflow-hidden shadow-shot", frame ? "rounded-shot border border-graphite bg-ink" : "rounded-card", crop && "max-sm:aspect-[5/4]")}>
           <Image
             src={src}
             alt={alt}
             width={width}
             height={height}
             sizes={sizes}
-            priority={priority}
-            className="block h-auto w-full"
+            preload={priority}
+            fetchPriority={priority ? "high" : undefined}
+            loading={priority || eager ? "eager" : "lazy"}
+            className={cn("block h-auto w-full", crop && "max-sm:w-[190%] max-sm:max-w-none")}
           />
         </div>
       </div>

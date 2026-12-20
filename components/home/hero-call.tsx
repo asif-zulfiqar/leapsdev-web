@@ -1,11 +1,9 @@
 "use client";
 
-import { ArrowDown, Check, Pause, Play, RotateCcw } from "lucide-react";
-import Image from "next/image";
+import { ArrowDown, Check, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LiveDot } from "@/components/ui/chip";
 import { barHeights } from "@/components/ui/voice-bars";
-import { useInView } from "@/hooks/use-in-view";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { heroCall } from "@/content/landing";
 import { cn } from "@/lib/utils";
@@ -22,24 +20,22 @@ type Guess = "person" | "agent" | null;
 const lineDelay = (text: string) => Math.min(2600, 900 + text.length * 26);
 
 /**
- * Hero call card (DESIGN-BRIEF §7.3). A transcript replay of the Opsode sample call: the second speaker
+ * Hero call panel (REDESIGN-V2 hero). A transcript replay of the Opsode sample call: the second speaker
  * shows as "Who?" until the visitor guesses. The guess reveals the agent, and the actions it took in the
- * booking system, which were there all along. Plays once when it first comes into view; reduced motion
- * shows the whole transcript at once. From lg the card's dark surface bleeds through the right gutter to the
- * edge of the screen (--bleed), padded back so the transcript keeps its column; the ribbon fills that wider
- * surface at 1.5x and runs off the edge.
+ * booking system, which were there all along. It mounts only when the visitor opens it from the hero's pill,
+ * so it starts playing straight away; reduced motion shows the whole transcript at once. A glass panel
+ * (carbon at 80%, blurred) that stays inside its grid cell. Escape or the close button closes it.
  */
-export function HeroCall() {
+export function HeroCall({ id, onClose }: { id?: string; onClose: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(rootRef, { once: true, amount: 0.4 });
   const reduced = usePrefersReducedMotion();
   const [phaseState, setPhase] = useState<Phase>("idle");
   const [shownState, setShown] = useState(0);
   const [guess, setGuess] = useState<Guess>(null);
   const timer = useRef<number | null>(null);
   const revealed = guess !== null;
-  // First view: autoplay once. Reduced motion: the whole transcript is simply there, without playing.
-  const firstView = inView && phaseState === "idle";
+  // Opened by the visitor: play at once. Reduced motion: the whole transcript is simply there, without playing.
+  const firstView = phaseState === "idle";
   const phase: Phase = firstView ? (reduced ? "done" : "playing") : phaseState;
   const shown = firstView && reduced ? spoken.length : shownState;
 
@@ -96,33 +92,31 @@ export function HeroCall() {
   return (
     <div
       ref={rootRef}
+      id={id}
+      role="region"
+      aria-label={call.context}
       data-tone="dark"
-      className="relative isolate flex flex-col overflow-hidden rounded-frame shadow-frame ring-1 ring-ink lg:-mr-(--bleed) lg:rounded-r-none lg:pr-(--bleed) lg:[--bleed:calc(var(--spacing-gutter)+max(0px,(100vw-var(--container-page))/2))]"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onClose();
+      }}
+      className="relative isolate flex w-full flex-col overflow-hidden rounded-card border border-graphite bg-carbon/80 shadow-frame backdrop-blur-xl motion-safe:animate-fade-up"
     >
-      {/* The ribbon: a slow drift behind the transcript, fading out before the controls. From lg its box runs
-          past the screen edge, so the ribbon's tail bleeds off the right of the page. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[22.5rem] [mask-image:linear-gradient(to_bottom,black_40%,transparent_94%)] sm:h-[20.25rem] lg:-right-[30%] lg:h-[22.5rem]">
-        <Image
-          src="/images/brand/voice-ribbon-dark.webp"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 60rem, 100vw"
-          className={cn(
-            "object-cover object-[50%_42%] opacity-80 transition-opacity duration-700 motion-safe:animate-ribbon-drift",
-            revealed && "opacity-40",
-          )}
-        />
-      </div>
-
       {/* Header */}
-      <div className="flex items-center gap-2.5 px-5 pt-5 sm:px-6 sm:pt-6">
+      <div className="flex items-center gap-2.5 py-3 pr-3 pl-5 sm:pl-6">
         {phase === "playing" ? <LiveDot /> : null}
         <span className="truncate text-[0.8125rem] text-muted-foreground">{call.context}</span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={heroCall.close}
+          className="ml-auto grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-200 hover:bg-white/8 hover:text-foreground"
+        >
+          <X className="size-4" />
+        </button>
       </div>
 
       {/* Transcript */}
-      <ol aria-live="polite" aria-label={call.context} className="flex min-h-[19.5rem] flex-col justify-end gap-3 px-5 pt-10 pb-6 sm:min-h-[21rem] sm:px-6">
+      <ol aria-live="polite" aria-label={call.context} className="flex min-h-[18rem] flex-col justify-end gap-3 px-5 pt-2 pb-6 sm:min-h-[16.5rem] sm:px-6">
         {lines.map((line, i) =>
           line.who === "action" ? (
             <li key={`a-${i}`} className="flex items-center gap-2.5 pl-[4.75rem] motion-safe:animate-line-in">
@@ -186,7 +180,7 @@ export function HeroCall() {
       </div>
 
       {/* The question, then the answer */}
-      <div className="border-t border-graphite bg-carbon/80 px-5 py-5 backdrop-blur-sm sm:px-6 lg:-mr-(--bleed) lg:pr-[calc(var(--bleed)+1.5rem)]">
+      <div className="border-t border-graphite px-5 py-5 sm:px-6">
         {revealed ? (
           <div role="status" className="flex flex-col gap-3 motion-safe:animate-line-in">
             <p className="font-display text-[1.25rem] leading-tight font-medium tracking-[-0.015em] text-foreground">

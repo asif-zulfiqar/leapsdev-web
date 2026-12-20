@@ -82,6 +82,7 @@
   --spacing-gutter: clamp(1.25rem, 4.4vw, 4rem); /* px-gutter: 20 → 64px */
   --spacing-head: 1.25rem; /* heading → body */
   --spacing-visual: 4rem; /* body → visual */
+  --spacing-overlap: clamp(3rem, 1.2rem + 7.1vw, 7.5rem); /* hero product shot over the next section: 48 → 120px */
 
   /* Radius hierarchy: buttons and chips are full pills (rounded-full); cards are 20px and the
      elements inside them 12px; raw product screens are framed at 16px. */
@@ -662,6 +663,18 @@
   --animate-caret: caret 1s steps(1, end) infinite;
   /* REDESIGN-V2 §2: the one entrance. Fade up 12px over 600ms, ease-out; stagger once per group. */
   --animate-fade-up: fade-up 0.6s var(--ease-out-quart) both;
+  /* The hero's product shot rising out of the fold, once, on load. */
+  --animate-rise: rise 1.1s var(--ease-out-quart) 0.25s both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(56px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   @keyframes fade-up {
     from {
       opacity: 0;
@@ -701,8 +714,8 @@
   }
 }
 
-/* Hero H1 on desktop: sized to its column so "Voice AI you own." (~7.4em at -0.035em) always holds one line.
-   The column is the container minus the call card and the gap (both set on the hero grid). */
+/* Hero H1 on desktop: sized to its text column (--hero-col, set on the hero grid) so "Voice AI you own."
+   (~7.4em at -0.035em) always holds one line.  */
 @utility text-hero-fit {
   font-size: var(--text-hero);
   line-height: var(--text-hero--line-height);
@@ -711,7 +724,7 @@
   @media (width >= 64rem) {
     font-size: min(
       4.75rem,
-      calc((min(100vw, var(--container-page)) - 2 * var(--spacing-gutter) - var(--hero-card) - var(--hero-gap)) / 7.6)
+      calc(var(--hero-col, 100vw) / 7.6)
     );
   }
 }

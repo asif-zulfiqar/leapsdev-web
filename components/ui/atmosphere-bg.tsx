@@ -52,7 +52,9 @@ export function AtmosphereBg({
         width={width}
         height={height}
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        fetchPriority={priority ? "high" : undefined}
+        loading={priority ? "eager" : "lazy"}
         className="size-full object-cover"
         style={{ objectPosition: position }}
       />

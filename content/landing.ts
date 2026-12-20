@@ -27,6 +27,10 @@ const bookingTools = {
 
 export type HeroCall = {
   call: SampleCall;
+  /** The pill under the hero buttons that opens the call panel. */
+  hook: string;
+  /** Accessible name of the panel's close button. */
+  close: string;
   replayLabel: string;
   controls: { play: string; pause: string; replay: string };
   speakers: { caller: string; unknown: string; agent: string };
@@ -46,6 +50,8 @@ export const heroCtas: { talk: Cta; build: Cta } = {
 
 export const heroCall: HeroCall = {
   call: booking,
+  hook: "Hear a 27-second call. Person or agent?",
+  close: "Close the call",
   replayLabel: "Transcript replay",
   controls: { play: "Play the transcript", pause: "Pause the transcript", replay: "Replay the transcript" },
   speakers: { caller: "Caller", unknown: "Who?", agent: "Agent" },
@@ -54,6 +60,14 @@ export const heroCall: HeroCall = {
   outcome: { right: "Right. An agent answered.", wrong: "It was an agent." },
   reveal: "The new rows above are what it did in the booking system while it talked.",
   follow: { label: "Follow this call through the stack", href: "#call-story" },
+};
+
+/** The Opsode screen that rises out of the bottom of the hero (REDESIGN-V2 §3: a composed *-shot, used as is). */
+export const heroShot = {
+  src: "/images/product/opsode-calls-shot.webp",
+  width: 3200,
+  height: 1500,
+  alt: "Opsode's calls screen: the list of today's calls, and the appointment call from this page with its waveform, transcript, tool calls, latency per turn, providers and fee.",
 };
 
 /* The strip under the hero (§7.4) is the logo marquee: its copy is home.techStrip in content/home.ts. */
