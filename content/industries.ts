@@ -49,12 +49,13 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Overflow and after-hours", body: "Calls answered when every advisor is busy or the floor is closed." },
-      { title: "First-line triage", body: "The agent finds out why someone is calling and routes them to the right queue." },
-      { title: "Outbound campaigns", body: "Reminders and follow-ups run by agents inside your dialer." },
+      { icon: "headset", title: "Overflow and after-hours", body: "Calls answered when every advisor is busy or the floor is closed.", href: "/use-cases/customer-service" },
+      { icon: "ivr", title: "First-line triage", body: "The agent finds out why someone is calling and routes them to the right queue.", href: "/use-cases/ivr-replacement" },
+      { icon: "outbound", title: "Outbound campaigns", body: "Reminders and follow-ups run by agents inside your dialer.", href: "/use-cases/outbound-campaigns" },
     ],
     deployment:
       "Runs next to your current contact center platform, in our cloud, your private cloud or on your own servers.",
+    runsOn: ["cloud", "private-cloud", "on-prem"],
     faq: [
       { q: "Do voice agents replace our advisors?", a: "No. They take overflow, after-hours and first-line calls, and hand callers to an advisor with the context already captured." },
       { q: "Will it work with our current contact center platform?", a: "Yes. Agents run next to the platform and dialer you already have. We connect them over SIP and your platform's APIs." },
@@ -94,11 +95,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Card services", body: "Lost and stolen cards blocked, replacements ordered, all after verification." },
-      { title: "Balance and transaction enquiries", body: "Answered on the call, once the caller is verified." },
-      { title: "Payment reminders", body: "Outbound reminders that confirm the right person before they say anything." },
+      { icon: "lock", title: "Card services", body: "Lost and stolen cards blocked, replacements ordered, all after verification.", href: "/use-cases/customer-service" },
+      { icon: "bank", title: "Balance and transaction enquiries", body: "Answered on the call, once the caller is verified." },
+      { icon: "collections", title: "Payment reminders", body: "Outbound reminders that confirm the right person before they say anything.", href: "/use-cases/collections" },
     ],
     deployment: "On-premises or in your private cloud, so audio and transcripts never leave the bank's infrastructure.",
+    runsOn: ["private-cloud", "on-prem"],
     faq: [
       { q: "How are callers verified?", a: "Verification is a step in every flow. The agent runs your bank's own checks before it shares anything." },
       { q: "Does call data leave the bank?", a: "Not if you don't want it to. We deploy on-premises or in your private cloud, so audio and transcripts stay in your infrastructure." },
@@ -137,11 +139,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "First notice of loss", body: "The agent takes the details of a new claim and opens it in your system." },
-      { title: "Policy questions", body: "Cover, documents and status answered from your policy data." },
-      { title: "Renewals", body: "Outbound reminders before a policy lapses." },
+      { icon: "insurance", title: "First notice of loss", body: "The agent takes the details of a new claim and opens it in your system.", href: "/use-cases/claims-intake" },
+      { icon: "book", title: "Policy questions", body: "Cover, documents and status answered from your policy data.", href: "/use-cases/customer-service" },
+      { icon: "renew", title: "Renewals", body: "Outbound reminders before a policy lapses.", href: "/use-cases/renewals" },
     ],
     deployment: "In your private cloud or on-premises, with the LLM tuned on your own policies.",
+    runsOn: ["private-cloud", "on-prem"],
     faq: [
       { q: "Can the agent open a claim?", a: "Yes. It takes the details of a new claim on the call and opens it in your claims system." },
       { q: "Will it answer from our own policies?", a: "Yes. The agent answers from your policy data, and the LLM can be tuned on your own documents." },
@@ -178,11 +181,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Appointment scheduling", body: "Bookings, changes and cancellations straight into your calendar system." },
-      { title: "Reminders", body: "Outbound reminders before appointments." },
-      { title: "Patient enquiries", body: "Opening hours, directions and routine questions answered on the first call." },
+      { icon: "calendar", title: "Appointment scheduling", body: "Bookings, changes and cancellations straight into your calendar system.", href: "/use-cases/appointment-scheduling" },
+      { icon: "outbound", title: "Reminders", body: "Outbound reminders before appointments.", href: "/use-cases/outbound-campaigns" },
+      { icon: "greeting", title: "Patient enquiries", body: "Opening hours, directions and routine questions answered on the first call.", href: "/use-cases/customer-service" },
     ],
     deployment: "On-premises or in your private cloud, so patient audio and records stay in your infrastructure.",
+    runsOn: ["private-cloud", "on-prem"],
     faq: [
       { q: "Can it book into our scheduling system?", a: "Yes. Bookings, changes and cancellations go straight into your calendar or scheduling system through its API." },
       { q: "Where is patient data kept?", a: "Where you decide. We deploy on-premises or in your private cloud, so patient audio and records stay in your infrastructure." },
@@ -220,11 +224,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Agents for your clients", body: "Set up voice agents for each client without building the stack yourself." },
-      { title: "Your brand", body: "Clients deal with your agency from first call to renewal." },
-      { title: "More clients, same stack", body: "Add clients and agents as you sell them." },
+      { icon: "agents", title: "Agents for your clients", body: "Set up voice agents for each client without building the stack yourself." },
+      { icon: "agency", title: "Your brand", body: "Clients deal with your agency from first call to renewal." },
+      { icon: "models", title: "More clients, same stack", body: "Add clients and agents as you sell them." },
     ],
     deployment: "On our cloud by default, or in a private cloud when a client needs it.",
+    runsOn: ["cloud", "private-cloud"],
     faq: [
       { q: "Can we sell it under our own brand?", a: `That's the plan for ${productName("white-label")}, which is coming soon. Today we build and run client agents for agencies as a service.` },
       { q: "Do we need engineers on our side?", a: "No. We handle the stack; your team owns the client relationship." },
@@ -264,12 +269,13 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Early-stage reminders", body: "Polite calls before an account falls further behind, inside the hours you allow." },
-      { title: "Inbound callbacks", body: "Returned calls answered and verified at any hour, not left in a voicemail box." },
-      { title: "Payment plans", body: "Promises and plans set up within your policy, and saved to the account." },
+      { icon: "outbound", title: "Early-stage reminders", body: "Polite calls before an account falls further behind, inside the hours you allow.", href: "/use-cases/collections" },
+      { icon: "telephony", title: "Inbound callbacks", body: "Returned calls answered and verified at any hour, not left in a voicemail box." },
+      { icon: "collections", title: "Payment plans", body: "Promises and plans set up within your policy, and saved to the account." },
     ],
     deployment:
       "Runs next to your dialer and collections system, in our cloud, your private cloud or on your own servers.",
+    runsOn: ["cloud", "private-cloud", "on-prem"],
     faq: [
       { q: "Will it follow our scripts and rules?", a: "Yes. It uses the scripts, disclosures and calling hours your compliance team approves." },
       { q: "How does it treat vulnerable customers?", a: "It listens for the signs you define, such as hardship or illness. Then it stops collecting and passes the call to your team." },
@@ -307,11 +313,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Where's my delivery?", body: "Tracking answers straight from your system, at any hour." },
-      { title: "Rebooking", body: "Missed or awkward slots moved on the call, and the route updated." },
-      { title: "Delay calls", body: "Outbound calls to customers when a delivery is running late." },
+      { icon: "logistics", title: "Where's my delivery?", body: "Tracking answers straight from your system, at any hour.", href: "/use-cases/customer-service" },
+      { icon: "calendar", title: "Rebooking", body: "Missed or awkward slots moved on the call, and the route updated." },
+      { icon: "outbound", title: "Delay calls", body: "Outbound calls to customers when a delivery is running late.", href: "/use-cases/outbound-campaigns" },
     ],
     deployment: "Connects to your tracking, routing and order systems, in our cloud or your private cloud.",
+    runsOn: ["cloud", "private-cloud"],
     faq: [
       { q: "Which systems can it connect to?", a: "Tracking, routing and order systems with an API. We look at yours on the discovery call." },
       { q: "Can drivers use it too?", a: "Yes. A driver line can take issue reports and give instructions, without tying up dispatch." },
@@ -350,11 +357,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Admissions enquiries", body: "Entry requirements, deadlines and application status, answered at any hour." },
-      { title: "Enquiry follow-up", body: "Applicants called back and booked onto open days." },
-      { title: "Student services", body: "Fees, timetables and IT questions answered, the rest passed on." },
+      { icon: "education", title: "Admissions enquiries", body: "Entry requirements, deadlines and application status, answered at any hour.", href: "/use-cases/customer-service" },
+      { icon: "qualify", title: "Enquiry follow-up", body: "Applicants called back and booked onto open days.", href: "/use-cases/lead-qualification" },
+      { icon: "support", title: "Student services", body: "Fees, timetables and IT questions answered, the rest passed on." },
     ],
     deployment: "Runs in our cloud or yours, connected to your student and admissions systems.",
+    runsOn: ["cloud", "private-cloud"],
     faq: [
       { q: "Can it handle deadline peaks?", a: "Yes. It answers many calls at once, so queues don't build up around deadlines." },
       { q: "Can it speak several languages?", a: "Yes, for international applicants. See multilingual voice agents." },
@@ -392,11 +400,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Reservations and changes", body: "Bookings taken, dates changed and nights added on the call." },
-      { title: "Guest questions", body: "Parking, breakfast times and directions, answered straight away." },
-      { title: "Multilingual lines", body: "Guests helped in their own language." },
+      { icon: "calendar", title: "Reservations and changes", body: "Bookings taken, dates changed and nights added on the call.", href: "/use-cases/appointment-scheduling" },
+      { icon: "greeting", title: "Guest questions", body: "Parking, breakfast times and directions, answered straight away.", href: "/use-cases/customer-service" },
+      { icon: "travel", title: "Multilingual lines", body: "Guests helped in their own language.", href: "/services/multilingual-agents" },
     ],
     deployment: "Connects to your booking or property management system, in our cloud or yours.",
+    runsOn: ["cloud", "private-cloud"],
     faq: [
       { q: "Which booking systems does it work with?", a: "Most systems with an API. We check yours on the discovery call." },
       { q: "Can it speak to guests in their language?", a: "Yes. See multilingual voice agents." },
@@ -434,11 +443,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Order status", body: "Where an order is, answered from your order system." },
-      { title: "Returns and exchanges", body: "Started on the call, with the label sent straight away." },
-      { title: "Store questions", body: "Opening hours, stock checks and click-and-collect." },
+      { icon: "retail", title: "Order status", body: "Where an order is, answered from your order system.", href: "/use-cases/customer-service" },
+      { icon: "renew", title: "Returns and exchanges", body: "Started on the call, with the label sent straight away." },
+      { icon: "greeting", title: "Store questions", body: "Opening hours, stock checks and click-and-collect." },
     ],
     deployment: "Connects to your order, inventory and helpdesk systems, in our cloud or yours.",
+    runsOn: ["cloud", "private-cloud"],
     faq: [
       { q: "Which systems can it connect to?", a: "Order, inventory and helpdesk systems with an API. We look at yours on the discovery call." },
       { q: "Can it handle seasonal peaks?", a: "Yes. It takes many calls at once, so peaks don't mean longer queues." },
@@ -477,11 +487,12 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "Billing and plan changes", body: "Bills explained and plans changed after verification." },
-      { title: "First-line faults", body: "Line tests and resets before an engineer is booked." },
-      { title: "Renewals and upgrades", body: "The offers your rules allow, at the right time." },
+      { icon: "brief", title: "Billing and plan changes", body: "Bills explained and plans changed after verification.", href: "/use-cases/customer-service" },
+      { icon: "telecom", title: "First-line faults", body: "Line tests and resets before an engineer is booked." },
+      { icon: "renew", title: "Renewals and upgrades", body: "The offers your rules allow, at the right time.", href: "/use-cases/renewals" },
     ],
     deployment: "On-premises, in your private cloud or ours, connected to your contact center over SIP.",
+    runsOn: ["cloud", "private-cloud", "on-prem"],
     faq: [
       { q: "Can it run line tests?", a: "If your systems expose them through an API, yes." },
       { q: "Can it run inside our network?", a: "Yes. It can be deployed on-premises, on your own servers." },

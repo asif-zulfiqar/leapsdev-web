@@ -240,6 +240,8 @@ export type ServicesCopy = {
 /* ---------------------------------------------------------------------------
    Industries (content/industries.ts)
    ------------------------------------------------------------------------ */
+export type DeploymentId = "cloud" | "private-cloud" | "on-prem";
+
 export type Industry = {
   slug: string;
   name: string;
@@ -250,8 +252,11 @@ export type Industry = {
   summary: string;
   /** A fictional call on this industry's line, shown as a transcript labelled "Sample call". */
   sampleCall: SampleCall;
-  useCases: { title: string; body: string }[];
+  /** Three cards; `href` where a page covers that kind of call in full. */
+  useCases: { icon: IconKey; title: string; body: string; href?: string }[];
   deployment: string;
+  /** The deployment options (content/home.ts, onPrem.options) that `deployment` names. */
+  runsOn: DeploymentId[];
   /** Three to four questions (accordion + FAQPage JSON-LD). */
   faq: { q: string; a: string }[];
   services: string[]; // Service slugs
@@ -278,16 +283,16 @@ export type UseCase = {
   slug: string;
   name: string;
   icon: IconKey;
-  /** Hero visual (the same animated visuals as the service pages). */
-  visual: ServiceVisualKey;
+  /** The photo on its card and in its hero: people who take these calls. */
+  image: Photo;
   /** One line for menus and lists. */
   line: string;
   /** Hero sentence, written to "you". */
   summary: string;
-  /** A fictional call, shown as a transcript labelled "Sample call". */
+  /** A fictional call, played through the steps of `flow`. */
   sampleCall: SampleCall;
-  /** How the call flows: 4–6 nodes, drawn as the service flow diagram. */
-  flow: { title: string; body: string; nodes: { label: string; detail: string }[] };
+  /** How the call runs: five steps on a timeline. `lines` is how many lines of the sample call each step covers. */
+  flow: { title: string; body: string; nodes: { label: string; detail: string; lines: number }[] };
   /** What the agent does on these calls. */
   tasks: { title: string; body: string }[];
   /** The systems it needs to reach, named generically (never a vendor). */

@@ -197,7 +197,7 @@ export const opsodeDashboard: OpsodeDashboard = {
       id: "calls",
       tab: "Calls",
       src: "/images/product/opsode-calls.webp",
-      alt: "Opsode's calls screen: the call list, and the appointment call from this page with its waveform, transcript, tool calls, latency per turn, providers and fee.",
+      alt: "Opsode's calls screen: the call list, and an appointment call with its waveform, transcript, tool calls, latency per turn, providers and fee.",
       crop: { x: 51.2, zoom: 205 },
     },
     {

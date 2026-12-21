@@ -1,29 +1,27 @@
-import { ArrowRight } from "lucide-react";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Container } from "@/components/ui/container";
+import { CallTranscript } from "@/components/home/call-lines";
+import { FaqSplit } from "@/components/sections/faq-split";
+import { PageHero } from "@/components/sections/page-hero";
+import { Related } from "@/components/sections/related";
+import { ClosingCta } from "@/components/templates/service-page";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
+import { BentoCard } from "@/components/ui/bento-card";
 import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow, numbered } from "@/components/ui/eyebrow";
-import { FaqList } from "@/components/ui/faq-list";
 import { Icon } from "@/components/ui/icon";
-import { Photo } from "@/components/ui/photo";
+import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SmartLink } from "@/components/ui/smart-link";
-import { Transcript } from "@/components/products/transcript";
+import { home } from "@/content/home";
 import { industriesCopy as copy } from "@/content/industries";
 import { productBySlug, productsCopy } from "@/content/products";
-import { groupById, serviceBySlug } from "@/content/services";
-import type { Industry, Product, Service } from "@/content/types";
-import { ClosingCta } from "./service-page";
+import { serviceBySlug } from "@/content/services";
+import type { DeploymentId, Industry, Product, Service } from "@/content/types";
 
 /**
- * /industries/[slug]. Seven sections:
- *  1 photo hero (dark): full-bleed photo under an ink gradient, breadcrumb, H1, CTAs
- *  2 sample call (tint): the industry's transcript, the same component as the product pages
- *  3 use cases (light): editorial ruled rows
- *  4 deployment (dark): the deployment note as one large statement
- *  5 related services (white cards) and products (ink cards) (light)
- *  6 FAQ (dark) + FAQPage JSON-LD
- *  7 closing CTA (teal band)
+ * /industries/[slug] (REDESIGN-V2):
+ *  1 hero: the industry's photo, full-bleed, dissolving into ink where the copy sits
+ *  2 sample call: the whole transcript on one wide aura-ink card
+ *  3 use cases: a bento of three, the first with a product screen
+ *  4 deployment: a plain list of where it may run, who holds the keys and who operates it
+ *  5 related services and products → FAQ → closing
  */
 export function IndustryPage({ industry: x }: { industry: Industry }) {
   const services = x.services.map(serviceBySlug).filter((s): s is Service => Boolean(s));
@@ -33,142 +31,105 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
 
   return (
     <>
-      {/* 1 · Photo hero */}
-      <section data-tone="dark" aria-labelledby={id("title")} className="relative isolate overflow-hidden">
-        <Photo image={x.image} sizes="100vw" priority className="absolute inset-0 -z-20 size-full" />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-ink-950)_0%,color-mix(in_oklab,var(--color-ink-950)_86%,transparent)_45%,color-mix(in_oklab,var(--color-ink-950)_40%,transparent)_100%)]"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-ink-950/80 via-transparent to-ink-950" />
-        <Container className="flex min-h-[38rem] flex-col justify-end pt-36 pb-16 sm:min-h-[42rem] lg:min-h-[46rem] lg:pb-24">
-          <Breadcrumb
-            items={[
-              { label: copy.breadcrumb, href: "/#industries" },
-              { label: x.name, href: `/industries/${x.slug}` },
-            ]}
-          />
-          <h1 id={id("title")} className="mt-6 max-w-4xl text-[clamp(2.6rem,6vw,5rem)] leading-[1] font-bold tracking-[-0.035em] text-foreground">
-            {x.name}
-          </h1>
-          <p className="mt-5 max-w-[38rem] text-lede text-foreground/80">{x.summary}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CtaLink cta={primary} size="lg" className="w-full rounded-full sm:w-auto" />
-            <CtaLink cta={secondary} size="lg" className="w-full rounded-full border-white/20 bg-ink-950/40 backdrop-blur-sm sm:w-auto" />
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        id={id("title")}
+        layout="photo"
+        photo={x.image}
+        crumbs={[
+          { label: copy.breadcrumb, href: "/#industries" },
+          { label: x.name, href: `/industries/${x.slug}` },
+        ]}
+        title={x.name}
+        lede={x.summary}
+        actions={
+          <>
+            <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
+            <CtaLink cta={secondary} size="lg" className="w-full border-white/25 backdrop-blur-sm sm:w-auto dark:bg-ink/50" />
+          </>
+        }
+      />
 
-      {/* 2 · Sample call */}
-      <section data-tone="tint" aria-labelledby={id("call")} className="cv-auto relative">
-        <Container className="grid grid-cols-1 items-start gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <SectionHeading
-            id={id("call")}
-            eyebrow={numbered(1, copy.labels.sampleCall)}
-            title={copy.titles.sampleCall}
-            lede={copy.sampleLede}
-            className="lg:sticky lg:top-32"
-          />
-          <Transcript call={x.sampleCall} label={productsCopy.sampleLabel} speakers={productsCopy.speakers} />
-        </Container>
-      </section>
+      <Section tone="linen" aria-labelledby={id("call")}>
+        <SectionHeading id={id("call")} title={copy.titles.sampleCall} lede={copy.sampleLede} layout="split" />
+        <div data-tone="dark" className="relative isolate mt-visual overflow-hidden rounded-panel p-6 sm:p-10 lg:p-14">
+          <AtmosphereBg image="aura-ink" fade="none" sizes="(min-width: 1280px) 1200px, 100vw" />
+          <CallTranscript call={x.sampleCall} speakers={productsCopy.speakers} />
+        </div>
+      </Section>
 
-      {/* 3 · Use cases */}
       {x.useCases.length > 0 ? (
-        <section data-tone="paper" aria-labelledby={id("uses")} className="cv-auto relative">
-          <Container className="py-section">
-            <SectionHeading id={id("uses")} eyebrow={numbered(2, copy.labels.useCases)} title={copy.titles.useCases} />
-            <ul className="mt-12 border-b border-border sm:mt-14">
-              {x.useCases.map((u) => (
-                <li key={u.title} className="grid grid-cols-1 gap-2 border-t border-border py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 md:py-9">
-                  <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-tight font-semibold tracking-[-0.02em] text-foreground">{u.title}</h3>
-                  <p className="text-lede text-muted-foreground md:pt-1">{u.body}</p>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
+        <Section tone="ink" aria-labelledby={id("uses")} className="cv-auto">
+          <SectionHeading id={id("uses")} title={copy.titles.useCases} />
+          <ul className="mt-visual grid grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[17rem] lg:grid-cols-3 lg:gap-5">
+            {x.useCases.map((u, i) => (
+              <BentoCard
+                key={u.title}
+                icon={u.icon}
+                title={u.title}
+                body={u.body}
+                href={u.href}
+                lead={i === 0}
+                atmos={i === 0 ? "aura-cobalt" : i === 2 ? "aura-ink" : undefined}
+                screen={i === 0 ? "analytics" : undefined}
+                className={i === 0 ? "sm:col-span-2 lg:row-span-2" : undefined}
+              />
+            ))}
+          </ul>
+        </Section>
       ) : null}
 
-      {/* 4 · Deployment */}
-      <section data-tone="dark" aria-labelledby={id("deploy")} className="cv-auto relative isolate overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:85%_50%]" />
-        <Container className="py-section">
-          <h2 id={id("deploy")}>
-            <Eyebrow as="span">{numbered(3, copy.labels.deployment)}</Eyebrow>
-          </h2>
-          <p className="mt-8 max-w-5xl border-l-2 border-brand-300 pl-6 font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-foreground sm:pl-8">
-            {x.deployment}
-          </p>
-          <CtaLink cta={copy.deploymentLink} size="lg" className="mt-10 rounded-full border-white/15 bg-white/5" />
-        </Container>
-      </section>
+      <Deployment id={id("deploy")} text={x.deployment} runsOn={x.runsOn} />
 
-      {/* 5 · Related services and products */}
-      {services.length + products.length > 0 ? (
-        <section data-tone="paper" aria-labelledby={id("services")} className="cv-auto relative">
-          <Container className="py-section">
-            <SectionHeading id={id("services")} eyebrow={numbered(4, copy.labels.services)} title={copy.titles.services} />
-            <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-3">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <SmartLink
-                    href={`/services/${s.slug}`}
-                    className="group flex h-full flex-col gap-6 rounded-[1.25rem] border border-border bg-white p-6 transition-colors hover:border-brand-600/40 sm:p-7"
-                  >
-                    <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
-                      <Icon name={groupById(s.group)?.icon ?? "agents"} className="size-5" />
-                    </span>
-                    <span className="flex-1">
-                      <span className="block text-h3 text-foreground group-hover:text-link">{s.name}</span>
-                      <span className="mt-2 block text-small text-muted-foreground">{s.line}</span>
-                    </span>
-                    <ArrowRight aria-hidden className="size-5 text-link transition-transform group-hover:translate-x-1" />
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
+      <Related id={id("services")} title={copy.titles.services} services={services} products={products} productsTitle={copy.productsTitle} />
 
-            {products.length > 0 ? (
-              <>
-                <h3 className="mt-14 text-h3 text-foreground">{copy.productsTitle}</h3>
-                <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {products.map((p) => (
-                    <li key={p.slug} data-tone="dark" className="rounded-[1.25rem] bg-ink-950">
-                      <SmartLink href={`/products/${p.slug}`} className="group flex items-start gap-4 p-6 sm:p-7">
-                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-600/20 text-brand-300">
-                          <Icon name={p.icon} className="size-5" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <span className="font-display text-body font-semibold text-foreground group-hover:text-brand-300">{p.name}</span>
-                            <span className="text-[12px] font-semibold text-brand-300">{productsCopy.statusLabel[p.status]}</span>
-                          </span>
-                          <span className="mt-1 block text-small text-muted-foreground">{p.line}</span>
-                        </span>
-                        <ArrowRight aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-brand-300" />
-                      </SmartLink>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-          </Container>
-        </section>
-      ) : null}
+      <FaqSplit id={id("faq")} title={copy.titles.faq} items={x.faq} />
 
-      {/* 6 · FAQ */}
-      {x.faq.length > 0 ? (
-        <section data-tone="dark" aria-labelledby={id("faq")} className="cv-auto relative isolate">
-          <Container className="grid grid-cols-1 gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <SectionHeading id={id("faq")} eyebrow={numbered(5, copy.labels.faq)} title={copy.titles.faq} />
-            <FaqList items={x.faq} />
-          </Container>
-        </section>
-      ) : null}
-
-      {/* 7 · Closing CTA */}
-      <ClosingCta eyebrow={null} />
+      <ClosingCta />
     </>
+  );
+}
+
+/** Where the industry's calls may run, from the homepage's deployment options, then what that means for the
+ * data. The data points hold only where on-premises is on offer. */
+function Deployment({ id, text, runsOn }: { id: string; text: string; runsOn: DeploymentId[] }) {
+  const { options, points } = home.onPrem;
+  const offered = options.filter((o) => runsOn.some((r) => r === o.id));
+  const rules = runsOn.includes("on-prem") ? points : [];
+
+  return (
+    <Section tone="paper" aria-labelledby={id} className="cv-auto" containerClassName="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 xl:gap-24">
+      <div className="flex flex-col items-start gap-9 lg:sticky lg:top-28 lg:self-start">
+        <SectionHeading id={id} title={copy.labels.deployment} lede={text} />
+        <CtaLink cta={copy.deploymentLink} size="lg" className="w-full sm:w-auto" />
+      </div>
+
+      <ul className="border-b border-border">
+        {offered.map((o) => (
+          <li key={o.id} className="grid grid-cols-[2.75rem_minmax(0,1fr)] border-t border-border py-7">
+            <Icon name={o.icon} className="mt-1 size-5.5 text-foreground" />
+            <div>
+              <h3 className="text-h3 text-foreground">{o.name}</h3>
+              <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3">
+                {o.facts.map((f) => (
+                  <div key={f.label} className="flex justify-between gap-4 sm:flex-col sm:gap-1">
+                    <dt className="text-small text-muted-foreground">{f.label}</dt>
+                    <dd className="text-[0.9375rem] text-foreground">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </li>
+        ))}
+        {rules.map((p) => (
+          <li key={p.title} className="grid grid-cols-[2.75rem_minmax(0,1fr)] border-t border-border py-7">
+            <Icon name={p.icon} className="mt-1 size-5.5 text-foreground" />
+            <div>
+              <h3 className="text-h3 text-foreground">{p.title}</h3>
+              <p className="mt-1.5 text-body text-muted-foreground">{p.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

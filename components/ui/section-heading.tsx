@@ -51,7 +51,7 @@ export function SectionHeading({ id, eyebrow, title, lede, layout, align, classN
     <div className={cn("flex max-w-4xl flex-col gap-head", mode === "center" && "mx-auto items-center text-center", className)}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       {heading}
-      {lede ? <p className="max-w-[36rem] text-lede text-muted-foreground">{lede}</p> : null}
+      {lede ? <p className={cn("max-w-[36rem] text-lede text-muted-foreground", mode === "center" && "text-balance")}>{lede}</p> : null}
     </div>
   );
 }

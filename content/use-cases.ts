@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import type { UseCase, UseCasesCopy } from "./types";
 
 /* Use cases: one page per kind of call, at /use-cases/[slug]. Sample calls are fictional and labelled
@@ -17,7 +18,7 @@ export const useCasesCopy: UseCasesCopy = {
   },
   labels: {
     sampleCall: "Sample call",
-    flow: "How the call flows",
+    flow: "How the call runs",
     tasks: "What the agent does",
     integrations: "Integrations needed",
     industries: "Industries",
@@ -48,7 +49,7 @@ export const useCases: UseCase[] = [
     slug: "collections",
     name: "Collections",
     icon: "collections",
-    visual: "bubbles",
+    image: photos["debt-collection"],
     line: "Payment reminders and promises to pay, with the right checks first.",
     summary:
       "You get agents that remind customers, take promises to pay and set up plans, after confirming they're speaking to the right person.",
@@ -73,11 +74,11 @@ export const useCases: UseCase[] = [
       title: "A reminder that ends in a plan.",
       body: "You can follow an outbound collections call from dial to logged outcome.",
       nodes: [
-        { label: "Dial", detail: "From your list" },
-        { label: "Right party", detail: "Identity confirmed" },
-        { label: "Balance", detail: "Read from your system" },
-        { label: "Arrangement", detail: "Promise or plan" },
-        { label: "Outcome", detail: "Logged and confirmed" },
+        { label: "Dial", detail: "From your list", lines: 1 },
+        { label: "Right party", detail: "Identity confirmed", lines: 4 },
+        { label: "Balance", detail: "Read from your system", lines: 1 },
+        { label: "Arrangement", detail: "Promise or plan", lines: 3 },
+        { label: "Outcome", detail: "Logged and confirmed", lines: 1 },
       ],
     },
     tasks: [
@@ -113,7 +114,7 @@ export const useCases: UseCase[] = [
     slug: "customer-service",
     name: "Customer service",
     icon: "headset",
-    visual: "bubbles",
+    image: photos["call-centers"],
     line: "Answers, account changes and fixes on the first call, with hand-off when needed.",
     summary:
       "You get agents that answer common questions, change accounts and fix simple problems, then pass the rest to your team with notes.",
@@ -138,11 +139,11 @@ export const useCases: UseCase[] = [
       title: "From question to fixed. On one call.",
       body: "You can follow an inbound support call from greeting to resolution or hand-off.",
       nodes: [
-        { label: "Answer", detail: "Greets and listens" },
-        { label: "Identify", detail: "Finds the account" },
-        { label: "Look up", detail: "Your systems" },
-        { label: "Resolve", detail: "Answers or acts" },
-        { label: "Close or hand off", detail: "With notes" },
+        { label: "Answer", detail: "Greets and listens", lines: 2 },
+        { label: "Identify", detail: "Finds the account", lines: 2 },
+        { label: "Look up", detail: "Your systems", lines: 2 },
+        { label: "Resolve", detail: "Answers or acts", lines: 3 },
+        { label: "Close or hand off", detail: "With notes", lines: 1 },
       ],
     },
     tasks: [
@@ -178,7 +179,7 @@ export const useCases: UseCase[] = [
     slug: "lead-qualification",
     name: "Lead qualification",
     icon: "qualify",
-    visual: "bubbles",
+    image: photos["agencies"],
     line: "New leads called back, asked the right questions and booked with sales.",
     summary:
       "You get agents that call new leads quickly, ask your qualifying questions and book the right ones with your sales team.",
@@ -203,11 +204,11 @@ export const useCases: UseCase[] = [
       title: "From form fill to booked meeting.",
       body: "You can follow a new lead from the moment it arrives to a meeting in your calendar.",
       nodes: [
-        { label: "New lead", detail: "Form or list" },
-        { label: "Call", detail: "Within your hours" },
-        { label: "Qualify", detail: "Your questions" },
-        { label: "Score", detail: "Your rules" },
-        { label: "Book or nurture", detail: "Calendar or CRM" },
+        { label: "New lead", detail: "Form or list", lines: 0 },
+        { label: "Call", detail: "Within your hours", lines: 2 },
+        { label: "Qualify", detail: "Your questions", lines: 4 },
+        { label: "Score", detail: "Your rules", lines: 1 },
+        { label: "Book or nurture", detail: "Calendar or CRM", lines: 3 },
       ],
     },
     tasks: [
@@ -243,7 +244,7 @@ export const useCases: UseCase[] = [
     slug: "claims-intake",
     name: "Claims intake",
     icon: "insurance",
-    visual: "bubbles",
+    image: photos["insurance"],
     line: "First notice of loss taken on the phone, complete and filed.",
     summary:
       "You get agents that take a claim report step by step, check the policy and file it, so adjusters start with complete details.",
@@ -269,11 +270,11 @@ export const useCases: UseCase[] = [
       title: "From first call to filed claim.",
       body: "You can follow a first notice of loss from the first question to an adjuster's queue.",
       nodes: [
-        { label: "Caller", detail: "Claims line" },
-        { label: "Policy check", detail: "Cover confirmed" },
-        { label: "Questions", detail: "Your intake script" },
-        { label: "Evidence", detail: "Photos and documents" },
-        { label: "Claim filed", detail: "Assigned to an adjuster" },
+        { label: "Caller", detail: "Claims line", lines: 2 },
+        { label: "Policy check", detail: "Cover confirmed", lines: 3 },
+        { label: "Questions", detail: "Your intake script", lines: 2 },
+        { label: "Evidence", detail: "Photos and documents", lines: 2 },
+        { label: "Claim filed", detail: "Assigned to an adjuster", lines: 2 },
       ],
     },
     tasks: [
@@ -309,7 +310,7 @@ export const useCases: UseCase[] = [
     slug: "appointment-scheduling",
     name: "Appointment scheduling",
     icon: "calendar",
-    visual: "bubbles",
+    image: photos["healthcare"],
     line: "Bookings, changes and cancellations made on the call, straight into your calendar.",
     summary: "You get agents that book, move and cancel appointments in your real calendar, and send the confirmation.",
     sampleCall: {
@@ -332,11 +333,11 @@ export const useCases: UseCase[] = [
       title: "From 'can I book?' to confirmed.",
       body: "You can follow a booking call from the first question to the confirmation text.",
       nodes: [
-        { label: "Caller", detail: "Your booking line" },
-        { label: "Identify", detail: "Verified first" },
-        { label: "Availability", detail: "Live calendar" },
-        { label: "Book or change", detail: "In your system" },
-        { label: "Confirm", detail: "Text or email" },
+        { label: "Caller", detail: "Your booking line", lines: 2 },
+        { label: "Identify", detail: "Verified first", lines: 3 },
+        { label: "Availability", detail: "Live calendar", lines: 1 },
+        { label: "Book or change", detail: "In your system", lines: 2 },
+        { label: "Confirm", detail: "Text or email", lines: 1 },
       ],
     },
     tasks: [
@@ -372,7 +373,7 @@ export const useCases: UseCase[] = [
     slug: "renewals",
     name: "Renewals",
     icon: "renew",
-    visual: "bubbles",
+    image: photos["banking"],
     line: "Renewal calls that keep customers before they lapse.",
     summary:
       "You get agents that call before a policy, plan or contract ends, answer questions and renew on the call, or book a follow-up.",
@@ -397,11 +398,11 @@ export const useCases: UseCase[] = [
       title: "Before it lapses. Not after.",
       body: "You can follow a renewal call from your due list to updated records.",
       nodes: [
-        { label: "Due list", detail: "From your system" },
-        { label: "Call", detail: "Before the end date" },
-        { label: "Explain", detail: "Price and cover" },
-        { label: "Renew or follow up", detail: "On the call" },
-        { label: "Update", detail: "Records and documents" },
+        { label: "Due list", detail: "From your system", lines: 0 },
+        { label: "Call", detail: "Before the end date", lines: 2 },
+        { label: "Explain", detail: "Price and cover", lines: 5 },
+        { label: "Renew or follow up", detail: "On the call", lines: 2 },
+        { label: "Update", detail: "Records and documents", lines: 1 },
       ],
     },
     tasks: [
@@ -437,7 +438,7 @@ export const useCases: UseCase[] = [
     slug: "ivr-replacement",
     name: "IVR replacement",
     icon: "ivr",
-    visual: "callflow",
+    image: photos["telecom"],
     line: "Press-one menus replaced by callers saying what they need.",
     summary:
       "You get a phone line where callers say what they need in their own words, and get answered or routed straight away.",
@@ -462,11 +463,11 @@ export const useCases: UseCase[] = [
       title: "Say it. Don't press it.",
       body: "You can follow a call on a line where menus have been replaced by a question.",
       nodes: [
-        { label: "Call in", detail: "Your main number" },
-        { label: "Ask", detail: "In their own words" },
-        { label: "Understand", detail: "Reason and details" },
-        { label: "Self-serve or route", detail: "Done or queued" },
-        { label: "Hand-off", detail: "Right team, with context" },
+        { label: "Call in", detail: "Your main number", lines: 0 },
+        { label: "Ask", detail: "In their own words", lines: 2 },
+        { label: "Understand", detail: "Reason and details", lines: 4 },
+        { label: "Self-serve or route", detail: "Done or queued", lines: 3 },
+        { label: "Hand-off", detail: "Right team, with context", lines: 1 },
       ],
     },
     tasks: [
@@ -502,7 +503,7 @@ export const useCases: UseCase[] = [
     slug: "outbound-campaigns",
     name: "Outbound campaigns",
     icon: "outbound",
-    visual: "callflow",
+    image: photos["logistics"],
     line: "Reminders, confirmations and follow-ups, called at volume by your rules.",
     summary: "You get outbound campaigns where agents call your list, hold a real conversation and log every outcome.",
     sampleCall: {
@@ -525,11 +526,11 @@ export const useCases: UseCase[] = [
       title: "Your list in. Outcomes out.",
       body: "You can follow one contact in an outbound campaign, from dial to outcome.",
       nodes: [
-        { label: "Campaign list", detail: "From your CRM" },
-        { label: "Dial", detail: "Hours and pacing" },
-        { label: "Conversation", detail: "Real replies" },
-        { label: "Action", detail: "Book, update, confirm" },
-        { label: "Outcome", detail: "Logged per contact" },
+        { label: "Campaign list", detail: "From your CRM", lines: 0 },
+        { label: "Dial", detail: "Hours and pacing", lines: 2 },
+        { label: "Conversation", detail: "Real replies", lines: 4 },
+        { label: "Action", detail: "Book, update, confirm", lines: 2 },
+        { label: "Outcome", detail: "Logged per contact", lines: 1 },
       ],
     },
     tasks: [

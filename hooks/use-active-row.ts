@@ -5,9 +5,10 @@ import { useEffect, useState, type RefObject } from "react";
 /**
  * Scroll-driven step: the index of the list row at the middle of the screen (the last direct child whose
  * top has passed `line`, a share of the viewport height). Once the list's end is on screen, the last row,
- * so a final step lights up without empty space after it. Used by the stack and the call story.
+ * so a final step lights up without empty space after it; `endEarly: false` turns that off for short rows, where
+ * the last two fit on one screen. Used by the stack and the call timeline.
  */
-export function useActiveRow(listRef: RefObject<HTMLElement | null>, line = 0.5) {
+export function useActiveRow(listRef: RefObject<HTMLElement | null>, line = 0.5, endEarly = true) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const list = listRef.current;
@@ -21,7 +22,7 @@ export function useActiveRow(listRef: RefObject<HTMLElement | null>, line = 0.5)
       rows.forEach((row, i) => {
         if (row.getBoundingClientRect().top <= y) next = i;
       });
-      if (list.getBoundingClientRect().bottom <= window.innerHeight * 0.92) next = rows.length - 1;
+      if (endEarly && list.getBoundingClientRect().bottom <= window.innerHeight * 0.92) next = rows.length - 1;
       setActive(next);
     };
     const onScroll = () => {
@@ -35,6 +36,6 @@ export function useActiveRow(listRef: RefObject<HTMLElement | null>, line = 0.5)
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [listRef, line]);
+  }, [listRef, line, endEarly]);
   return active;
 }

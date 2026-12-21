@@ -1,53 +1,58 @@
-import { ArrowRight } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { Icon } from "@/components/ui/icon";
-import { SmartLink } from "@/components/ui/smart-link";
-import { TwoPart } from "@/components/ui/two-part";
+import { lastExchange } from "@/components/home/call-excerpt";
+import { PageHero } from "@/components/sections/page-hero";
+import { ClosingCta } from "@/components/templates/service-page";
+import { CtaLink } from "@/components/ui/cta-link";
+import { PhotoCard } from "@/components/ui/photo-card";
+import { Section } from "@/components/ui/section";
+import { productsCopy } from "@/content/products";
+import { servicesCopy } from "@/content/services";
 import { useCases, useCasesCopy as copy } from "@/content/use-cases";
-import { ClosingCta } from "./service-page";
+import { cn } from "@/lib/utils";
 
-/** /use-cases: the H1, then every use case as a large ruled row linking to its page. */
+/**
+ * /use-cases (REDESIGN-V2: image cards). The hero on the light field, then every use case as a photo card that
+ * opens the end of its call on hover. Three columns; the first card is twice as wide and already open, so eight
+ * cards close three full rows and the first shows what the others do.
+ */
 export function UseCasesOverview() {
+  const [primary, secondary] = servicesCopy.closing.ctas;
   return (
     <>
-      <section data-tone="dark" aria-labelledby="use-cases-title" className="relative isolate overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:30%_40%]" />
-        <Container className="pt-36 pb-16 sm:pt-40 lg:pb-20">
-          <Eyebrow>{copy.index.eyebrow}</Eyebrow>
-          <h1 id="use-cases-title" className="mt-5 max-w-4xl text-[clamp(2.5rem,5.6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.035em] text-foreground">
-            <TwoPart text={copy.index.title} />
-          </h1>
-          <p className="mt-6 max-w-[38rem] text-lede text-muted-foreground">{copy.index.lede}</p>
-        </Container>
-      </section>
+      <PageHero
+        id="use-cases-title"
+        eyebrow={copy.index.eyebrow}
+        title={copy.index.title}
+        lede={copy.index.lede}
+        actions={
+          <>
+            <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
+            <CtaLink cta={secondary} size="lg" className="w-full border-white/20 sm:w-auto dark:bg-ink/40" />
+          </>
+        }
+      />
 
-      <section data-tone="paper" aria-label={copy.index.eyebrow} className="relative">
-        <Container className="py-section">
-          <ul className="border-b border-border">
-            {useCases.map((u) => (
-              <li key={u.slug} className="border-t border-border">
-                <SmartLink
-                  href={`/use-cases/${u.slug}`}
-                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-5 py-7 sm:gap-8 md:grid-cols-[auto_minmax(0,0.9fr)_minmax(0,1.1fr)_auto] md:py-9"
-                >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
-                    <Icon name={u.icon} className="size-6" />
-                  </span>
-                  <span className="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-tight font-bold tracking-[-0.025em] text-foreground group-hover:text-link">
-                    {u.name}
-                    <span className="mt-1 block font-sans text-small font-normal tracking-normal text-muted-foreground md:hidden">{u.line}</span>
-                  </span>
-                  <span className="hidden text-body text-muted-foreground md:block">{u.line}</span>
-                  <ArrowRight aria-hidden className="size-5 text-link transition-transform group-hover:translate-x-1" />
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <Section tone="linen" aria-label={copy.index.eyebrow}>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {useCases.map((u, i) => (
+            <li key={u.slug} className={cn("min-h-[28rem] lg:h-[29rem]", i === 0 && "lg:col-span-2")}>
+              <PhotoCard
+                heading="h2"
+                href={`/use-cases/${u.slug}`}
+                photo={u.image}
+                icon={u.icon}
+                title={u.name}
+                line={u.line}
+                lines={lastExchange(u.sampleCall).slice(-2)}
+                speakers={productsCopy.speakers}
+                open={i === 0}
+                sizes={i === 0 ? "(min-width: 1024px) 800px, (min-width: 640px) 50vw, 100vw" : undefined}
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <ClosingCta eyebrow={null} />
+      <ClosingCta />
     </>
   );
 }

@@ -3,23 +3,21 @@ import { lookFor, serviceKind } from "@/components/services/looks";
 import { StackLayers } from "@/components/services/stack-layers";
 import { FaqSplit } from "@/components/sections/faq-split";
 import { PageHero } from "@/components/sections/page-hero";
+import { Related } from "@/components/sections/related";
 import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { Icon } from "@/components/ui/icon";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LeadForm } from "@/components/ui/lead-form";
 import { Photo } from "@/components/ui/photo";
 import { ScreenCrop, ScreenPanel, screenPart } from "@/components/ui/screen-panel";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SmartLink } from "@/components/ui/smart-link";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { StepsRow } from "@/components/ui/steps-row";
 import { TwoPart } from "@/components/ui/two-part";
 import { forms } from "@/content/forms";
-import { productBySlug, productsCopy } from "@/content/products";
+import { productBySlug } from "@/content/products";
 import { screenById, type ScreenId } from "@/content/screens";
 import { groupById, serviceBySlug, servicesCopy as copy } from "@/content/services";
 import { kindTitles, quotePoints, teamKeep, teamSkills } from "@/content/services/variants";
@@ -222,56 +220,7 @@ export function ServicePage({ service: s }: { service: Service }) {
 
       <UseCases title={title("useCases")} items={s.useCases} photo={look.uses} />
 
-      {/* Related services and products */}
-      <Section tone="ink" aria-labelledby="service-related" className="cv-auto">
-        <SectionHeading id="service-related" title={title("related")} />
-        <div className="mt-visual grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
-          <ul className="flex flex-col self-start border-b border-border">
-            {related.map((r) => (
-              <li key={r.slug} className="border-t border-border">
-                <SmartLink
-                  href={`/services/${r.slug}`}
-                  className="group flex items-center justify-between gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  <span>
-                    <span className="block font-display text-h3 text-foreground">{r.name}</span>
-                    <span className="mt-1.5 block text-body text-muted-foreground">{r.line}</span>
-                  </span>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-carbon text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
-                    <ArrowRight aria-hidden className="size-5" />
-                  </span>
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
-          {products.length > 0 ? (
-            <div>
-              <h3 className="text-body text-muted-foreground">{copy.productsTitle}</h3>
-              <ul className="mt-5 flex flex-col gap-4">
-                {products.map((p) => (
-                  <li key={p.slug}>
-                    <SmartLink
-                      href={`/products/${p.slug}`}
-                      className="group flex flex-col gap-8 rounded-card border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                      <span className="flex items-center justify-between gap-4">
-                        <span className="grid size-11 place-items-center rounded-control bg-foreground/10 text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
-                          <Icon name={p.icon} />
-                        </span>
-                        <StatusBadge status={productsCopy.statusLabel[p.status]} />
-                      </span>
-                      <span>
-                        <span className="block font-display text-h3 text-foreground">{p.name}</span>
-                        <span className="mt-1.5 block text-body text-muted-foreground">{p.line}</span>
-                      </span>
-                    </SmartLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-      </Section>
+      <Related id="service-related" title={title("related")} services={related} products={products} productsTitle={copy.productsTitle} />
 
       <FaqSplit id="service-faq" title={title("faq")} items={s.faq} />
 

@@ -2,7 +2,9 @@ import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Photo } from "@/components/ui/photo";
 import { TwoPart } from "@/components/ui/two-part";
+import type { Photo as PhotoData } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 /** Top padding for a section that follows a "rise" hero: the usual section padding plus the overlap. */
@@ -15,6 +17,7 @@ export const RISE_PAD = "pt-[calc(var(--spacing-section)+var(--spacing-overlap))
  *   --spacing-overlap, so that section has to pad for it (NameStrip does; others use RISE_PAD).
  * - split: the visual stands on the hero's bottom edge, right of the copy.
  * - plain: copy only.
+ * - photo: `photo` fills the whole hero and dissolves into ink where the copy sits, at the bottom left.
  * The headline is claim + payoff ("Claim. Payoff."), the one place the grey second line is allowed.
  */
 export function PageHero({
@@ -27,6 +30,7 @@ export function PageHero({
   actions,
   note,
   layout = "plain",
+  photo,
   children,
 }: {
   id: string;
@@ -38,7 +42,9 @@ export function PageHero({
   lede: string;
   actions: React.ReactNode;
   note?: string;
-  layout?: "rise" | "split" | "plain";
+  layout?: "rise" | "split" | "plain" | "photo";
+  /** For layout="photo". It is the page's LCP image, so it loads eagerly. */
+  photo?: PhotoData;
   children?: React.ReactNode;
 }) {
   const split = layout === "split";
@@ -61,6 +67,20 @@ export function PageHero({
       {note ? <p className="mt-5 text-small text-foreground/70">{note}</p> : null}
     </>
   );
+
+  if (layout === "photo" && photo) {
+    return (
+      <section data-tone="dark" aria-labelledby={id} className="relative isolate overflow-hidden">
+        {/* Phones: the photo stands above the copy. From lg it covers the hero. */}
+        <div className="absolute inset-x-0 top-0 -z-10 h-[30rem] lg:h-full">
+          <Photo image={photo} sizes="100vw" priority className="size-full" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-ink)_2%,color-mix(in_oklab,var(--color-ink)_58%,transparent)_30%,transparent_62%)]" />
+          <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-ink)_80%,transparent),color-mix(in_oklab,var(--color-ink)_46%,transparent)_38%,transparent_64%)] lg:block" />
+        </div>
+        <Container className="flex min-h-[min(100svh,54rem)] [&_nav_ol]:text-foreground/85 flex-col items-start justify-end pt-72 pb-16 lg:pt-40 lg:pb-20">{copy}</Container>
+      </section>
+    );
+  }
 
   return (
     // flow-root: the visual's negative bottom margin must not collapse through the section.
