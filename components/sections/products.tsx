@@ -1,18 +1,18 @@
-import { ArrowUpRight, Check } from "lucide-react";
 import Image from "next/image";
-import { Chip } from "@/components/ui/chip";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
 import { productsSection as copy } from "@/content/landing";
 import { productBySlug, products, productsCopy } from "@/content/products";
+import { cn } from "@/lib/utils";
 
 /**
- * Products (DESIGN-BRIEF §7.10): Opsode, the live one, as the large ink card with its price; the products
- * coming soon as a ruled list beside it. Light section with one dark object. The live chip is the cobalt.
+ * Products (REDESIGN-V2: bento). Three columns on a six-track grid: Opsode takes two columns and two rows,
+ * two coming-soon products stack beside it and the last two share the row below, so the grid closes without
+ * a hole. Light section on paper, so the plain cards are linen fills and need no border.
  */
 export function Products() {
   const live = productBySlug(copy.live.slug);
@@ -21,90 +21,78 @@ export function Products() {
   const titleId = `${copy.id}-title`;
 
   return (
-    <section id={copy.id} data-tone="light" aria-labelledby={titleId} className="cv-auto relative isolate">
+    <section id={copy.id} data-tone="paper" aria-labelledby={titleId} className="cv-auto relative isolate">
       <Container className="py-section">
         <SectionHeading id={titleId} title={copy.title} lede={copy.lede} />
 
-        <div className="mt-12 grid grid-cols-1 gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 xl:gap-20">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-6 sm:max-lg:grid-rows-[38rem] lg:grid-rows-[19rem_19rem_auto]">
           {/* The live product */}
           <article
             data-tone="dark"
             aria-labelledby="product-live-name"
-            className="relative isolate flex min-h-[34rem] flex-col overflow-hidden rounded-frame bg-ink p-6 shadow-frame sm:p-10"
+            className="relative isolate flex flex-col overflow-hidden rounded-card sm:col-span-2 lg:col-span-4 lg:row-span-2"
           >
-            <div aria-hidden className="pointer-events-none absolute -top-[18%] -right-[22%] -z-10 aspect-square w-[85%] opacity-80 mix-blend-screen sm:-right-[12%] sm:w-[68%]">
-              <Image src="/images/brand/voice-orb.webp" alt="" fill sizes="(min-width: 1024px) 28rem, 70vw" className="object-contain" />
+            {/* Oversized and pulled up, so the glow breaks above the screen and not behind it */}
+            <AtmosphereBg
+              image="aura-dawn"
+              fade="none"
+              className="inset-auto -top-[55%] -left-[35%] h-[160%] w-[170%]"
+              sizes="(min-width: 1024px) 1360px, 200vw"
+            />
+            <div className="flex flex-col gap-6 p-6 sm:p-10 sm:pb-0">
+              <div className="flex flex-col gap-x-8 gap-y-3 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 id="product-live-name" className="text-[3rem] leading-none tracking-[-0.035em] text-foreground sm:text-[3.5rem]">
+                  {live.name}
+                </h3>
+                <p className="font-display text-h3 text-foreground tabular-nums">{copy.live.price}</p>
+              </div>
+              <p className="text-body text-foreground/80">{live.line}</p>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
+                <CtaLink cta={copy.live.primary} className="max-sm:px-3.5" />
+                <CtaLink cta={copy.live.secondary} className="border-white/20 max-sm:px-3.5 dark:bg-ink/35 dark:hover:bg-ink/55" />
+              </div>
             </div>
 
-            <Chip variant="solid" live className="w-fit">
-              {productsCopy.statusLabel[live.status]}
-            </Chip>
-
-            <div className="mt-auto pt-40 sm:pt-48">
-              <h3 id="product-live-name" className="font-display text-[clamp(3rem,6vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.045em] text-foreground">
-                {live.name}
-              </h3>
-              <p className="mt-4 max-w-[34ch] text-lede text-muted-foreground">{live.line}</p>
-
-              {live.capabilities && live.capabilities.length > 0 ? (
-                <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {live.capabilities.map((c) => (
-                    <li key={c.title} className="flex items-center gap-2.5 text-small text-foreground">
-                      <Check aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-                      {c.title}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-
-              <div className="mt-10 flex flex-col gap-6 border-t border-graphite pt-6 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start xl:flex-row xl:items-end">
-                <p className="flex flex-col gap-2">
-                  <span className="font-display text-[2.75rem] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">
-                    {copy.live.price}
-                  </span>
-                  <span className="text-[0.8125rem] whitespace-nowrap text-muted-foreground">
-                    {copy.live.unit}, {copy.live.plan}
-                  </span>
-                </p>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:flex-nowrap">
-                  <CtaLink cta={copy.live.primary} />
-                  <CtaLink cta={copy.live.secondary} className="text-small" />
-                </div>
+            {/* The composed shot, enlarged so the UI reads, and cropped out of its own backdrop so it sits on the
+                card's: the builder starts 19.45% in and 7.18% (of the width) down. Runs off the right and bottom. */}
+            <div className="mt-9 min-h-0 flex-1 pl-6 [--shot:330%] max-sm:h-80 max-sm:flex-none sm:pl-10 sm:[--shot:172%] md:max-lg:[--shot:153%] xl:[--shot:153%]">
+              <div className="h-full overflow-hidden rounded-tl-shot border-t border-l border-white/15 shadow-shot">
+                <Image
+                  src={copy.live.shot.src}
+                  alt={copy.live.shot.alt}
+                  width={copy.live.shot.width}
+                  height={copy.live.shot.height}
+                  sizes="(min-width: 1024px) 1210px, 320vw"
+                  loading="lazy"
+                  className="mt-[calc(var(--shot)*-0.0718)] ml-[calc(var(--shot)*-0.1945)] h-auto w-(--shot) max-w-none"
+                />
               </div>
             </div>
           </article>
 
           {/* Coming next */}
-          {soon.length > 0 ? (
-            <div className="flex flex-col">
-              <Eyebrow as="h3">{copy.soonLabel}</Eyebrow>
-              <ul className="mt-5 border-t border-border">
-                {soon.map((p) => (
-                  <li key={p.slug} className="border-b border-border">
-                    <SmartLink
-                      href={`/products/${p.slug}`}
-                      className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-4 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:py-7"
-                    >
-                      <span className="grid size-10 place-items-center rounded-control border border-border bg-card text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
-                        <Icon name={p.icon} className="size-[1.125rem]" />
-                      </span>
-                      <span className="flex min-w-0 flex-col gap-1.5">
-                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                          <span className="font-display text-[1.375rem] leading-tight font-medium tracking-[-0.025em] text-foreground">{p.name}</span>
-                          <Chip size="sm">{productsCopy.statusLabel[p.status]}</Chip>
-                        </span>
-                        <span className="max-w-[44ch] text-small text-muted-foreground">{p.line}</span>
-                      </span>
-                      <ArrowUpRight
-                        aria-hidden
-                        className="mt-1 size-5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
-                      />
-                    </SmartLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          {soon.map((p, i) => (
+            <SmartLink
+              key={p.slug}
+              href={`/products/${p.slug}`}
+              className={cn(
+                "group relative isolate flex min-h-52 flex-col justify-between gap-10 overflow-hidden rounded-card bg-linen p-6 sm:p-7",
+                i < 2 ? "lg:col-span-2" : "lg:col-span-3",
+              )}
+            >
+              {i % 3 === 0 ? <AtmosphereBg image="aura-paper" fade="none" className="opacity-80" sizes="(min-width: 1024px) 600px, 100vw" /> : null}
+              <span className="flex items-center justify-between gap-4">
+                <span className="grid size-11 place-items-center rounded-control bg-paper text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
+                  <Icon name={p.icon} className="size-5" />
+                </span>
+                <span className="text-small text-foreground/70">{productsCopy.statusLabel[p.status]}</span>
+              </span>
+              <span className="flex flex-col gap-2">
+                <h3 className="text-h3 text-foreground">{p.name}</h3>
+                <span className="max-w-[40ch] text-[0.9375rem] leading-normal text-foreground/70">{p.line}</span>
+              </span>
+            </SmartLink>
+          ))}
         </div>
       </Container>
     </section>

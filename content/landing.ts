@@ -342,7 +342,6 @@ export type IndustriesSection = {
   title: string;
   lede: string;
   listLabel: string;
-  useCasesLabel: string;
   speakers: { caller: string; agent: string };
   /** Link to the selected industry's page. */
   pageLink: (name: string) => string;
@@ -353,7 +352,6 @@ export const industriesSection: IndustriesSection = {
   title: "Built for the calls your industry takes.",
   lede: "Pick an industry to read a sample call on its line: what the agent says, checks and does in your systems.",
   listLabel: "Industries",
-  useCasesLabel: "Where agents fit",
   speakers: { caller: "Caller", agent: "Agent" },
   pageLink: (name) => `Voice AI for ${name.charAt(0).toLowerCase()}${name.slice(1)}`,
 };
@@ -368,13 +366,16 @@ export const productsSection = {
   lede: `Start with ${productName("opsode")} today. The rest open one by one, each with its own waitlist.`,
   live: {
     slug: "opsode",
-    price: opsodePlan.price,
-    unit: opsodePlan.unit,
-    plan: opsodePlan.name,
+    price: `${opsodePlan.price} / min`,
+    shot: {
+      src: "/images/product/opsode-agent-builder-shot.webp",
+      alt: "Opsode agent builder: a system prompt, the provider stack and a test call",
+      width: 3200,
+      height: 1500,
+    },
     primary: { label: productsCopy.earlyAccess.title, href: "/products/opsode#early-access", variant: "primary" } as Cta,
-    secondary: { label: productsCopy.viewLabel, href: "/products/opsode", variant: "link" } as Cta,
+    secondary: { label: productsCopy.viewLabel, href: "/products/opsode", variant: "secondary" } as Cta,
   },
-  soonLabel: "Coming next",
 };
 
 /* --------------------------------------------------------------------- Pricing (§7.11) */

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
  * share a background, and no two sections in a row share a layout:
  * hero (light, split) · tech strip (paper, logo marquee) · our stack (dark, sticky plates) · call story (paper, sticky step rail) ·
  * Opsode (light, tabs over one cobalt panel) · developer first (dark, split + numbered steps) · industries (dark,
- * list + detail) · products (light, feature card + list) · pricing (dark, calculator) · deployment
+ * list + photo card) · products (paper, bento) · pricing (dark, calculator) · deployment
  * (light, table) · FAQ (dark, sticky heading + accordion) · closing CTA (light, one dark block).
  */
 export default function Home() {
