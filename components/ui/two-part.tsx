@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { KeepHyphenated } from "./keep-hyphenated";
 
 /**
@@ -10,14 +11,28 @@ export function TwoPart({
   text,
   payoffClassName = "text-quiet",
   breakLine = false,
+  balance = false,
 }: {
   text: string;
   payoffClassName?: string;
   /** Put the payoff on its own line (SectionHeading does). */
   breakLine?: boolean;
+  /** Balance the lines of each part on its own. Implies breakLine. */
+  balance?: boolean;
 }) {
   const m = /^(.+?[.!?])\s+(.+)$/.exec(text);
   if (!m) return <KeepHyphenated text={text} />;
+  if (balance)
+    return (
+      <>
+        <span className="block text-balance">
+          <KeepHyphenated text={m[1]!} />
+        </span>{" "}
+        <span className={cn("block text-balance", payoffClassName)}>
+          <KeepHyphenated text={m[2]!} />
+        </span>
+      </>
+    );
   return (
     <>
       <KeepHyphenated text={m[1]!} />

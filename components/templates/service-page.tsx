@@ -1,91 +1,49 @@
-import { ArrowRight } from "lucide-react";
-import { FlowDiagram } from "@/components/services/flow-diagram";
-import { ProcessTimeline } from "@/components/services/process-timeline";
-import { ServiceHeroVisual, serviceKind, type ServiceKind } from "@/components/services/hero-visuals";
+import { ArrowRight, Check } from "lucide-react";
+import { lookFor, serviceKind } from "@/components/services/looks";
 import { StackLayers } from "@/components/services/stack-layers";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { FaqSplit } from "@/components/sections/faq-split";
+import { PageHero } from "@/components/sections/page-hero";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow, numbered } from "@/components/ui/eyebrow";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
-import { FaqList } from "@/components/ui/faq-list";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LeadForm } from "@/components/ui/lead-form";
+import { Photo } from "@/components/ui/photo";
+import { ScreenCrop, ScreenPanel, screenPart } from "@/components/ui/screen-panel";
+import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SmartLink } from "@/components/ui/smart-link";
-import { TwoPart } from "@/components/ui/two-part";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { StepsRow } from "@/components/ui/steps-row";
+import { TwoPart } from "@/components/ui/two-part";
 import { forms } from "@/content/forms";
 import { productBySlug, productsCopy } from "@/content/products";
-import { site } from "@/content/site";
+import { screenById, type ScreenId } from "@/content/screens";
 import { groupById, serviceBySlug, servicesCopy as copy } from "@/content/services";
-import type { Service } from "@/content/types";
-import type { IconKey } from "@/lib/icons";
-import { cn } from "@/lib/utils";
+import { kindTitles, quotePoints, teamKeep, teamSkills } from "@/content/services/variants";
+import { site } from "@/content/site";
+import type { Photo as PhotoData, Service } from "@/content/types";
 
-/**
- * /services/[slug]. Three variants chosen by the service's group (see serviceKind):
- *  build    – engineering services: large group visual, capabilities bento, stack cross-section,
- *             delivery timeline, the service's own flow, use cases.
- *  advisory – reviews and studies: sample report, deliverables as documents, scope checklist, phases.
- *  team     – people and operations: team roster, engagement options, weekly rhythm, skills, what you keep.
- * Every page: hero with a large visual → quote band (form right under the hero) → variant sections
- * → related → FAQ (+ FAQPage JSON-LD) → closing CTA.
- */
 type TitleKey = "intro" | "capabilities" | "process" | "useCases" | "faq" | "related";
 
-const KIND_TITLES: Record<ServiceKind, Partial<Record<TitleKey, string>>> = {
-  build: { related: "Often built together." },
-  advisory: {
-    intro: "What we look at. Line by line.",
-    capabilities: "What you get. In writing.",
-    process: "How the review runs.",
-    useCases: "When teams ask for it.",
-    faq: "Before you book a review.",
-    related: "Where a review usually leads.",
-  },
-  team: {
-    capabilities: "Ways to work with us.",
-    process: "How we work with your team.",
-    useCases: "When teams bring us in.",
-    faq: "Working with our engineers.",
-    related: "Pairs well with.",
-  },
-};
-
-const QUOTE_POINTS: Record<ServiceKind, string[]> = {
-  build: ["An engineer replies, not a sales script", "A free discovery call on your real calls", "A plan for your stack and where it runs"],
-  advisory: ["A clear scope before any work starts", "Findings you can act on, in writing", "No commitment to build with us afterwards"],
-  team: ["Engineers matched to the gap you describe", "You meet them before they start", "Start small and scale up or down"],
-};
-
-const SKILLS = [
-  { t: "Voice AI agents", d: "Prompts, tools, guardrails, hand-off rules" },
-  { t: "Speech models", d: "STT and TTS tuning on your audio" },
-  { t: "Real-time media", d: "WebRTC, LiveKit, media servers" },
-  { t: "Telephony", d: "SIP, PBX, dialers, VICIdial" },
-  { t: "Backend and data", d: "CRM, APIs, call analytics" },
-  { t: "DevOps", d: "Deploys, monitoring, on-call" },
-];
-
-const KEEP = [
-  { t: "The code", d: "In your repositories from day one." },
-  { t: "The documentation", d: "Runbooks and decisions written down as we go." },
-  { t: "The access", d: "Your accounts, your keys, your infrastructure." },
-  { t: "The knowledge", d: "Your team learns the stack while we build it." },
-];
-
+/**
+ * /services/[slug] (REDESIGN-V2). Every page: hero with a product screen or a photo standing on its bottom
+ * edge → the quote card → the sections of its kind → use cases on a photo → related → FAQ → closing.
+ * The kind comes from the service's group (components/services/looks.ts, with the group's pictures):
+ *  build    – capabilities bento, the layers it covers, delivery list, the call's path on the light field.
+ *  advisory – deliverables bento, what is reviewed as a checklist, phases.
+ *  team     – ways to work, steps, skills beside what you keep.
+ */
 export function ServicePage({ service: s }: { service: Service }) {
   const group = groupById(s.group);
   const kind = serviceKind(s.group);
+  const look = lookFor(s.group);
   const related = s.related.map(serviceBySlug).filter((x): x is Service => Boolean(x));
   const products = (group?.products ?? []).map(productBySlug).filter((p) => p !== undefined);
   const [primary, secondary] = copy.heroCtas;
-  const title = (k: TitleKey) =>
-    (k !== "related" ? s.titles?.[k] : undefined) ?? KIND_TITLES[kind][k] ?? (k === "related" ? copy.titles.related : copy.titles[k]);
-  const L = copy.labels;
-  let n = 0;
-  const num = (label: string) => numbered(++n, label);
+  const title = (k: TitleKey) => (k !== "related" ? s.titles?.[k] : undefined) ?? kindTitles[kind][k] ?? copy.titles[k];
 
   return (
     <>
@@ -101,255 +59,210 @@ export function ServicePage({ service: s }: { service: Service }) {
           provider: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
         }}
       />
-      {/* Hero: copy left, large group visual right */}
-      <section data-tone="dark" aria-labelledby="service-title" className="relative isolate overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:75%_45%]" />
-        <Container className="grid grid-cols-1 items-center gap-12 pt-32 pb-16 sm:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-40 lg:pb-24">
-          <div>
-            <Breadcrumb
-              items={[
-                { label: copy.breadcrumb, href: "/services" },
-                ...(group ? [{ label: group.name, href: `/services#${group.id}` }] : []),
-                { label: s.name, href: `/services/${s.slug}` },
-              ]}
-            />
-            <h1 id="service-title" className="mt-6 text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[1.02] font-bold tracking-[-0.035em] text-foreground">
-              {s.name}
-            </h1>
-            <p className="mt-5 max-w-[36rem] text-lede text-muted-foreground">{s.summary}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CtaLink cta={primary} size="lg" className="w-full rounded-full sm:w-auto" />
-              <CtaLink cta={secondary} size="lg" className="w-full rounded-full border-white/15 bg-white/5 sm:w-auto" />
-            </div>
-          </div>
-          <ServiceHeroVisual group={s.group} className="mx-auto w-full max-w-[34rem] lg:max-w-none" />
-        </Container>
-      </section>
 
-      {/* Quote band, right under the hero */}
-      <section data-tone="white" aria-labelledby="quote-title" className="relative border-b border-border">
-        <Container className="grid grid-cols-1 gap-10 py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16 lg:py-20">
-          <div>
-            <h2 id="quote-title" className="text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.05] font-bold tracking-[-0.03em] text-foreground">
-              {copy.quote.title}
-            </h2>
-            <p className="mt-4 max-w-prose text-lede text-muted-foreground">{copy.quote.body}</p>
-            <ul className="mt-7 flex flex-col gap-3">
-              {QUOTE_POINTS[kind].map((q) => (
-                <li key={q} className="flex items-center gap-3 text-body text-foreground/85">
-                  <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand-600 text-[11px] text-white">✓</span>
+      <PageHero
+        id="service-title"
+        layout="split"
+        crumbs={[
+          { label: copy.breadcrumb, href: "/services" },
+          ...(group ? [{ label: group.name, href: `/services#${group.id}` }] : []),
+          { label: s.name, href: `/services/${s.slug}` },
+        ]}
+        title={s.name}
+        lede={s.summary}
+        actions={
+          <>
+            <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
+            <CtaLink cta={secondary} size="lg" className="w-full border-white/20 sm:w-auto dark:bg-ink/40" />
+          </>
+        }
+      >
+        {"screen" in look.hero ? (
+          <ScreenPanel screen={look.hero.screen} part={{ zoom: 230 }} eager className="h-[22rem] rounded-b-none sm:h-[30rem] lg:h-[34rem]" />
+        ) : (
+          <Photo image={look.hero.photo} priority sizes="(min-width: 1024px) 620px, 100vw" className="h-[22rem] w-full rounded-t-panel sm:h-[30rem] lg:h-[34rem]" />
+        )}
+      </PageHero>
+
+      {/* Quote: one card, the promise on cobalt and the form on white */}
+      <Section tone="linen" padding="none" aria-labelledby="quote-title" className="py-16 lg:py-28">
+        <div id="quote" className="grid scroll-mt-28 grid-cols-1 overflow-hidden rounded-panel border border-border bg-white lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div data-tone="dark" className="relative isolate flex flex-col justify-between gap-12 p-7 sm:p-10 lg:p-12">
+            <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 520px, 100vw" />
+            <div>
+              <h2 id="quote-title" className="text-h2 text-foreground">
+                {copy.quote.title}
+              </h2>
+              <p className="mt-head max-w-[30rem] text-lede text-foreground/85">{copy.quote.body}</p>
+            </div>
+            <ul className="flex flex-col">
+              {quotePoints[kind].map((q) => (
+                <li key={q} className="flex items-start gap-3 border-t border-white/25 py-4 text-body text-foreground last:pb-0">
+                  <Check aria-hidden className="mt-1 size-4.5 shrink-0" />
                   {q}
                 </li>
               ))}
             </ul>
           </div>
-          <div id="quote" className="scroll-mt-28 rounded-[1.5rem] border border-border bg-paper p-6 shadow-[0_30px_60px_-40px_rgb(10_26_22/0.35)] sm:p-8">
+          <div data-tone="paper" className="p-6 sm:p-10 lg:p-12">
             <LeadForm copy={forms.quote} initial={{ service: s.name }} />
           </div>
-        </Container>
-      </section>
+        </div>
+      </Section>
 
       {kind === "build" ? (
         <>
-          <section data-tone="dark" aria-labelledby="service-capabilities" className="cv-auto relative isolate">
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:80%_30%]" />
-            <Container className="py-section">
-              <SectionHeading id="service-capabilities" eyebrow={num(L.capabilities)} title={title("capabilities")} />
-              <Bento items={s.capabilities} icon={group?.icon ?? "agents"} />
-            </Container>
-          </section>
-          <section data-tone="paper" aria-labelledby="service-intro" className="cv-auto relative">
-            <Container className="grid grid-cols-1 items-center gap-12 py-section lg:grid-cols-2 lg:gap-20">
-              <div>
-                <SectionHeading id="service-intro" eyebrow={num(L.intro)} title={title("intro")} />
-                <div className="mt-6 flex max-w-prose flex-col gap-5 text-lede text-muted-foreground">
-                  {s.intro.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
-                </div>
-              </div>
-              <StackLayers active={s.layers} label={copy.layersLabel} />
-            </Container>
-          </section>
-          <section data-tone="dark" aria-labelledby="service-process" className="relative isolate">
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:15%_50%]" />
-            <Container className="py-section">
-              <ProcessTimeline id="service-process" eyebrow={num(L.process)} title={title("process")} steps={s.process} cta={copy.processCta} />
-            </Container>
-          </section>
-          <section data-tone="paper" aria-labelledby="service-flow" className="cv-auto relative">
-            <Container className="py-section">
-              <SectionHeading id="service-flow" eyebrow={num(L.flow)} title={s.flow.title} lede={s.flow.body} />
-              <FlowDiagram nodes={s.flow.nodes} className="mt-12 sm:mt-14" />
-            </Container>
-          </section>
+          <Section tone="ink" aria-labelledby="service-capabilities" className="cv-auto">
+            <SectionHeading id="service-capabilities" title={title("capabilities")} />
+            <Capabilities items={s.capabilities} screen={look.lead} />
+          </Section>
+
+          <Section tone="paper" aria-labelledby="service-intro" className="cv-auto" containerClassName="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+            <Intro id="service-intro" title={title("intro")} body={s.intro} />
+            <StackLayers active={s.layers} label={copy.layersLabel} />
+          </Section>
+
+          <Section
+            tone="linen"
+            aria-labelledby="service-process"
+            className="cv-auto"
+            containerClassName="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 xl:gap-24"
+          >
+            <div className="flex flex-col items-start gap-9 lg:sticky lg:top-28 lg:self-start">
+              <SectionHeading id="service-process" title={title("process")} />
+              <CtaLink cta={copy.processCta} size="lg" className="w-full sm:w-auto" />
+            </div>
+            <ol className="flex flex-col border-b border-border">
+              {s.process.map((step, i) => (
+                <li key={step.title} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline border-t border-border py-7 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+                  <span aria-hidden className="font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em] text-quiet tabular-nums sm:text-[3.5rem]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-h3 text-foreground">{step.title}</h3>
+                    <p className="mt-2 max-w-[52ch] text-body text-muted-foreground">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
+          <CallPath flow={s.flow} />
         </>
       ) : null}
 
       {kind === "advisory" ? (
         <>
-          <section data-tone="dark" aria-labelledby="service-capabilities" className="cv-auto relative isolate">
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:20%_30%]" />
-            <Container className="py-section">
-              <SectionHeading id="service-capabilities" eyebrow={num("Deliverables")} title={title("capabilities")} />
-              <ul className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
-                {s.capabilities.map((c, i) => (
-                  <li key={c.title} className="relative flex min-h-[15rem] flex-col rounded-[1.1rem] border border-white/10 bg-white/[0.03] p-6 [clip-path:polygon(0_0,calc(100%-2.2rem)_0,100%_2.2rem,100%_100%,0_100%)]">
-                    <span aria-hidden className="absolute top-0 right-0 size-[2.2rem] rounded-bl-[0.6rem] bg-white/10" />
-                    <span className="font-mono text-[11px] tracking-[0.12em] text-brand-300 uppercase">Document {String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-6 text-h3 text-foreground">{c.title}</h3>
-                    <p className="mt-2 text-small text-muted-foreground">{c.body}</p>
-                    <span aria-hidden className="mt-auto flex flex-col gap-1.5 pt-6">
-                      <span className="h-1 w-4/5 rounded-full bg-white/8" />
-                      <span className="h-1 w-3/5 rounded-full bg-white/8" />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </section>
-          <section data-tone="paper" aria-labelledby="service-intro" className="cv-auto relative">
-            <Container className="grid grid-cols-1 gap-12 py-section lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
-              <div>
-                <SectionHeading id="service-intro" eyebrow={num("Scope")} title={title("intro")} />
-                <div className="mt-6 flex max-w-prose flex-col gap-5 text-lede text-muted-foreground">
-                  {s.intro.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
-                </div>
-              </div>
-              <ul className="flex flex-col divide-y divide-border rounded-[1.25rem] border border-border bg-white">
-                {s.flow.nodes.map((node) => (
-                  <li key={node.label} className="flex gap-4 p-5 sm:p-6">
-                    <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 border-brand-600 text-[12px] font-bold text-brand-700">✓</span>
-                    <span>
-                      <span className="block text-body font-semibold text-foreground">{node.label}</span>
-                      <span className="mt-1 block text-small text-muted-foreground">{node.detail}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </section>
-          <section data-tone="dark" aria-labelledby="service-process" className="cv-auto relative isolate">
-            <Container className="py-section">
-              <SectionHeading id="service-process" eyebrow={num("Phases")} title={title("process")} />
-              <Phases steps={s.process} />
-            </Container>
-          </section>
+          <Section tone="ink" aria-labelledby="service-capabilities" className="cv-auto">
+            <SectionHeading id="service-capabilities" title={title("capabilities")} />
+            <Capabilities items={s.capabilities} screen={look.lead} />
+          </Section>
+
+          <Section tone="paper" aria-labelledby="service-intro" className="cv-auto" containerClassName="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+            <Intro id="service-intro" title={title("intro")} body={s.intro} />
+            <ul className="flex flex-col border-b border-border">
+              {s.flow.nodes.map((node) => (
+                <li key={node.label} className="grid grid-cols-[2.75rem_minmax(0,1fr)] border-t border-border py-6">
+                  <Check aria-hidden className="mt-1 size-5 text-foreground" />
+                  <div>
+                    <h3 className="text-h3 text-foreground">{node.label}</h3>
+                    <p className="mt-1.5 text-body text-muted-foreground">{node.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section tone="ink" aria-labelledby="service-process" className="cv-auto">
+            <SectionHeading id="service-process" title={title("process")} />
+            <StepsRow items={s.process} className="mt-visual" />
+          </Section>
         </>
       ) : null}
 
       {kind === "team" ? (
         <>
-          <section data-tone="dark" aria-labelledby="service-capabilities" className="cv-auto relative isolate">
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow [--glow-at:70%_20%]" />
-            <Container className="py-section">
-              <SectionHeading id="service-capabilities" eyebrow={num("Engagement")} title={title("capabilities")} />
-              <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[1.4rem] border border-white/10 bg-white/10 sm:mt-14 md:grid-cols-2">
-                {s.capabilities.map((c, i) => (
-                  <li key={c.title} className={cn("flex gap-6 bg-ink-950 p-7 sm:p-9", i === 0 && "md:col-span-2")}>
-                    <span className="font-display text-[2.6rem] leading-none font-bold text-brand-300/35">{String(i + 1).padStart(2, "0")}</span>
-                    <span>
-                      <h3 className="text-h3 text-foreground">{c.title}</h3>
-                      <p className="mt-2 max-w-[52ch] text-body text-muted-foreground">{c.body}</p>
-                    </span>
+          <Section tone="ink" aria-labelledby="service-capabilities" className="cv-auto">
+            <SectionHeading id="service-capabilities" title={title("capabilities")} />
+            <Capabilities items={s.capabilities} screen={look.lead} />
+          </Section>
+
+          <Section tone="linen" aria-labelledby="service-process" className="cv-auto">
+            <SectionHeading id="service-process" title={title("process")} lede={s.intro[0]} />
+            <StepsRow items={s.process} className="mt-visual" />
+          </Section>
+
+          <Section tone="ink" aria-labelledby="service-skills" className="cv-auto" containerClassName="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="flex flex-col justify-between gap-12">
+              <SectionHeading id="service-skills" title={teamSkills.title} />
+              <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+                {teamSkills.items.map((k) => (
+                  <li key={k.title} className="border-t border-border py-6">
+                    <h3 className="text-h3 text-foreground">{k.title}</h3>
+                    <p className="mt-1.5 text-body text-muted-foreground">{k.body}</p>
                   </li>
                 ))}
               </ul>
-            </Container>
-          </section>
-          <section data-tone="paper" aria-labelledby="service-process" className="cv-auto relative">
-            <Container className="py-section">
-              <SectionHeading id="service-process" eyebrow={num("How we work")} title={title("process")} lede={s.intro[0]} />
-              <Phases steps={s.process} light />
-            </Container>
-          </section>
-          <section data-tone="dark" aria-labelledby="service-skills" className="cv-auto relative isolate">
-            <Container className="grid grid-cols-1 gap-14 py-section lg:grid-cols-2 lg:gap-20">
-              <div>
-                <SectionHeading id="service-skills" eyebrow={num("Skills")} title="Skills on the team." />
-                <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {SKILLS.map((k) => (
-                    <li key={k.t} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                      <span className="block text-body font-semibold text-foreground">{k.t}</span>
-                      <span className="mt-1 block text-small text-muted-foreground">{k.d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2 className="text-eyebrow text-muted-foreground lg:mt-2">What you keep</h2>
-                <ul className="mt-6 flex flex-col border-t border-white/10">
-                  {KEEP.map((k) => (
-                    <li key={k.t} className="flex items-baseline justify-between gap-6 border-b border-white/10 py-5">
-                      <span className="font-display text-[1.5rem] font-semibold tracking-[-0.02em] text-foreground">{k.t}</span>
-                      <span className="max-w-[24ch] text-right text-small text-muted-foreground">{k.d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Container>
-          </section>
+            </div>
+            <div className="relative isolate flex flex-col justify-between gap-14 overflow-hidden rounded-panel p-7 sm:p-10">
+              <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 540px, 100vw" />
+              <h3 className="text-[2rem] leading-[1.08] text-foreground sm:text-[2.5rem]">{teamKeep.title}</h3>
+              <ul className="flex flex-col">
+                {teamKeep.items.map((k) => (
+                  <li key={k.title} className="border-t border-white/25 py-5 last:pb-0">
+                    <h4 className="text-h3 text-foreground">{k.title}</h4>
+                    <p className="mt-1 text-body text-foreground">{k.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Section>
         </>
       ) : null}
 
-      {/* Use cases */}
-      <section data-tone="tint" aria-labelledby="service-uses" className="cv-auto relative">
-        <Container className="py-section">
-          <SectionHeading id="service-uses" eyebrow={num(L.useCases)} title={title("useCases")} />
-          <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2">
-            {s.useCases.map((u, i) => (
-              <li key={u.title} className="flex flex-col gap-3 rounded-[1.25rem] border border-border bg-white p-7 sm:p-8">
-                <span className="font-mono text-[11px] tracking-[0.12em] text-brand-700 uppercase">Case {String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display text-[clamp(1.35rem,2vw,1.7rem)] leading-tight font-bold tracking-[-0.02em] text-foreground">{u.title}</h3>
-                <p className="max-w-[46ch] text-body text-muted-foreground">{u.body}</p>
+      <UseCases title={title("useCases")} items={s.useCases} photo={look.uses} />
+
+      {/* Related services and products */}
+      <Section tone="ink" aria-labelledby="service-related" className="cv-auto">
+        <SectionHeading id="service-related" title={title("related")} />
+        <div className="mt-visual grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+          <ul className="flex flex-col self-start border-b border-border">
+            {related.map((r) => (
+              <li key={r.slug} className="border-t border-border">
+                <SmartLink
+                  href={`/services/${r.slug}`}
+                  className="group flex items-center justify-between gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <span>
+                    <span className="block font-display text-h3 text-foreground">{r.name}</span>
+                    <span className="mt-1.5 block text-body text-muted-foreground">{r.line}</span>
+                  </span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-carbon text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
+                    <ArrowRight aria-hidden className="size-5" />
+                  </span>
+                </SmartLink>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      {/* Related services and products */}
-      <section data-tone="dark" aria-labelledby="service-related" className="cv-auto relative isolate">
-        <Container className="grid grid-cols-1 gap-12 py-section lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-14">
-          <div>
-            <SectionHeading id="service-related" eyebrow={num(L.related)} title={title("related")} />
-            <ul className="mt-10 border-b border-white/10">
-              {related.map((r) => (
-                <li key={r.slug} className="border-t border-white/10">
-                  <SmartLink href={`/services/${r.slug}`} className="group flex items-center justify-between gap-6 py-6">
-                    <span>
-                      <span className="block font-display text-[1.5rem] leading-tight font-semibold tracking-[-0.02em] text-foreground group-hover:text-brand-300">
-                        {r.name}
-                      </span>
-                      <span className="mt-1 block text-small text-muted-foreground">{r.line}</span>
-                    </span>
-                    <ArrowRight aria-hidden className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-brand-300" />
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
-          </div>
           {products.length > 0 ? (
             <div>
-              <h2 className="text-eyebrow text-muted-foreground">{copy.productsTitle}</h2>
-              <ul className="mt-5 flex flex-col gap-3">
+              <h3 className="text-body text-muted-foreground">{copy.productsTitle}</h3>
+              <ul className="mt-5 flex flex-col gap-4">
                 {products.map((p) => (
                   <li key={p.slug}>
                     <SmartLink
                       href={`/products/${p.slug}`}
-                      className="flex items-start gap-4 rounded-[1.1rem] border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-brand-300/40"
+                      className="group flex flex-col gap-8 rounded-card border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-600/15 text-brand-300">
-                        <Icon name={p.icon} className="size-5" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="flex flex-wrap items-center gap-2">
-                          <span className="font-display text-body font-semibold text-foreground">{p.name}</span>
-                          <StatusBadge status={productsCopy.statusLabel[p.status]} />
+                      <span className="flex items-center justify-between gap-4">
+                        <span className="grid size-11 place-items-center rounded-control bg-foreground/10 text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
+                          <Icon name={p.icon} />
                         </span>
-                        <span className="mt-1 block text-small text-muted-foreground">{p.line}</span>
+                        <StatusBadge status={productsCopy.statusLabel[p.status]} />
+                      </span>
+                      <span>
+                        <span className="block font-display text-h3 text-foreground">{p.name}</span>
+                        <span className="mt-1.5 block text-body text-muted-foreground">{p.line}</span>
                       </span>
                     </SmartLink>
                   </li>
@@ -357,98 +270,124 @@ export function ServicePage({ service: s }: { service: Service }) {
               </ul>
             </div>
           ) : null}
-        </Container>
-      </section>
+        </div>
+      </Section>
 
-      {/* FAQ (+ FAQPage structured data) */}
-      <section data-tone="paper" aria-labelledby="service-faq" className="cv-auto relative">
-        <Container className="grid grid-cols-1 gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <SectionHeading id="service-faq" eyebrow={num(L.faq)} title={title("faq")} />
-          <FaqList items={s.faq} />
-        </Container>
-      </section>
+      <FaqSplit id="service-faq" title={title("faq")} items={s.faq} />
 
       <ClosingCta />
     </>
   );
 }
 
-/** Process steps as a horizontal phase strip (advisory phases, team weekly rhythm). */
-function Phases({ steps, light }: { steps: Service["process"]; light?: boolean }) {
+function Intro({ id, title, body }: { id: string; title: string; body: string[] }) {
   return (
-    <ol className="relative mt-12 grid grid-cols-1 gap-8 sm:mt-14 md:grid-cols-5 md:gap-5">
-      <span aria-hidden className={cn("absolute top-5 right-[10%] left-[10%] hidden h-px md:block", light ? "bg-border" : "bg-white/12")} />
-      {steps.map((st, i) => (
-        <li key={st.title} className="relative flex gap-4 md:flex-col md:gap-0">
-          <span
-            className={cn(
-              "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border font-mono text-[12px]",
-              light ? "border-brand-600 bg-white text-brand-700" : "border-brand-300/50 bg-ink-950 text-brand-300",
-            )}
-          >
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="md:mt-5">
-            <span className="block text-body font-semibold text-foreground">{st.title}</span>
-            <span className="mt-1.5 block text-small text-muted-foreground">{st.body}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div className="flex flex-col gap-8">
+      <SectionHeading id={id} title={title} />
+      <div className="flex max-w-[36rem] flex-col gap-5 text-lede text-muted-foreground">
+        {body.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
+        ))}
+      </div>
+    </div>
   );
 }
 
-/**
- * Five capabilities as a bento: one large lead card, two compact cards beside it, and a wide pair
- * below, each with its own treatment (tinted, glass, dashed, solid) so no two cards read the same.
- */
-function Bento({ items, icon }: { items: Service["capabilities"]; icon: IconKey }) {
+/** Five capabilities: the first beside a product screen on one wide card, four compact cards under it. */
+function Capabilities({ items, screen }: { items: Service["capabilities"]; screen: ScreenId }) {
   const [lead, ...rest] = items;
   if (!lead) return null;
-  const styles = [
-    "lg:col-span-2 rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6 sm:p-7",
-    "lg:col-span-2 rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6 sm:p-7",
-    "lg:col-span-3 rounded-[1.25rem] border border-dashed border-white/20 p-6 sm:p-7",
-    "lg:col-span-3 rounded-[1.25rem] bg-ink-800 p-6 sm:p-7",
-  ];
+  const { src, alt } = screenById(screen);
   return (
-    <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-      <li className="flex min-h-[19rem] flex-col justify-between gap-10 rounded-[1.75rem] border border-brand-300/25 bg-[linear-gradient(150deg,color-mix(in_oklab,var(--color-brand-600)_30%,transparent),transparent_72%)] p-7 sm:p-10 md:col-span-2 lg:col-span-4 lg:row-span-2">
-        <span className="grid size-14 place-items-center rounded-2xl bg-brand-300 text-ink-950">
-          <Icon name={icon} className="size-7" />
-        </span>
-        <span>
-          <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-foreground">{lead.title}</h3>
-          <p className="mt-4 max-w-[44ch] text-lede text-muted-foreground">{lead.body}</p>
-        </span>
+    <ul className="mt-visual grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      <li className="relative isolate grid grid-cols-1 overflow-hidden rounded-panel sm:col-span-2 lg:col-span-4 lg:h-[32rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+        <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1280px) 1200px, 100vw" className="-scale-x-100" />
+        <div className="flex flex-col gap-4 p-7 sm:p-10 lg:justify-end lg:p-12">
+          <h3 className="text-[2rem] leading-[1.08] text-balance text-foreground sm:text-[2.5rem]">{lead.title}</h3>
+          <p className="max-w-[40ch] text-body text-foreground">{lead.body}</p>
+        </div>
+        <div className="h-72 pl-7 sm:h-96 sm:pl-10 lg:h-auto lg:min-h-0 lg:pt-12 lg:pl-0">
+          <ScreenCrop src={src} alt={alt} {...screenPart(screen)} sizes="(min-width: 1024px) 1300px, 250vw" />
+        </div>
       </li>
-      {rest.map((c, i) => (
-        <li key={c.title} className={cn("flex flex-col", styles[i])}>
-          <span aria-hidden className={cn("mb-5 block h-1 w-8 rounded-full", i === 3 ? "bg-brand-300" : "bg-brand-300/60")} />
+      {rest.map((c) => (
+        <li key={c.title} className="flex flex-col gap-2 rounded-card border border-border bg-card p-6 sm:p-7">
           <h3 className="text-h3 text-foreground">{c.title}</h3>
-          <p className="mt-2 text-small text-muted-foreground">{c.body}</p>
+          <p className="text-[0.9375rem] leading-normal text-muted-foreground">{c.body}</p>
         </li>
       ))}
     </ul>
   );
 }
 
-/** Teal band with the closing question and both CTAs (also /services, industries, about). Pass eyebrow={null} to drop the label. */
-export function ClosingCta({ eyebrow = copy.eyebrow }: { eyebrow?: string | null }) {
+/** The service's own flow: the light field, and the call's path across it as one glass strip. */
+function CallPath({ flow }: { flow: Service["flow"] }) {
+  return (
+    <section data-tone="dark" aria-labelledby="service-flow" className="cv-auto relative isolate overflow-hidden">
+      <AtmosphereBg image="hero-field-dark" fade="both" position="60% 50%" className="top-[20%] -scale-x-100" />
+      <Container className="py-section">
+        <SectionHeading id="service-flow" title={flow.title} lede={flow.body} layout="center" className="[&_p]:text-foreground/80" />
+        <ol className="mt-visual grid grid-cols-1 overflow-hidden rounded-large border border-white/12 bg-ink/65 backdrop-blur-xl lg:grid-cols-5">
+          {flow.nodes.map((node, i) => (
+            <li key={node.label} className="relative flex flex-col gap-2 border-white/12 p-6 not-first:border-t sm:p-7 lg:min-h-60 lg:justify-end lg:not-first:border-t-0 lg:not-first:border-l">
+              {/* The hand-over to the next step */}
+              {i > 0 ? (
+                <span aria-hidden className="absolute top-0 left-7 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-foreground text-background lg:top-10 lg:left-0 lg:-translate-x-1/2 lg:translate-y-0">
+                  <ArrowRight className="size-4 max-lg:rotate-90" />
+                </span>
+              ) : null}
+              <h3 className="text-h3 text-foreground">{node.label}</h3>
+              <p className="text-[0.9375rem] leading-normal text-foreground/80">{node.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}
+
+/** Four use cases beside a photo of the people who make these calls. */
+function UseCases({ title, items, photo }: { title: string; items: Service["useCases"]; photo: PhotoData }) {
+  return (
+    <Section tone="linen" aria-labelledby="service-uses" className="cv-auto">
+      <SectionHeading id="service-uses" title={title} />
+      <div className="mt-visual grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+        <Photo image={photo} sizes="(min-width: 1024px) 560px, 100vw" className="h-80 w-full rounded-large sm:h-[28rem] lg:h-full lg:min-h-[34rem]" />
+        <ul className="flex flex-col justify-between border-b border-border">
+          {items.map((u) => (
+            <li key={u.title} className="border-t border-border py-6 lg:py-7">
+              <h3 className="text-h3 text-foreground">{u.title}</h3>
+              <p className="mt-2 max-w-[52ch] text-body text-muted-foreground">{u.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  );
+}
+
+/**
+ * The closing question on the light field with both CTAs, like the homepage's (also /services, industries,
+ * use cases, about). `eyebrow` adds a quiet label.
+ */
+export function ClosingCta({ eyebrow = null }: { eyebrow?: string | null }) {
   const [primary, secondary] = copy.closing.ctas;
   return (
-    <section aria-labelledby="closing-cta" className="cv-auto relative bg-brand-600 text-ink-950">
-      <Container className="flex flex-col items-start gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
-          {eyebrow ? <Eyebrow className="mb-4 text-ink-950/70 [&>span:first-child]:bg-ink-950 [&>span:last-child]:text-current">{eyebrow}</Eyebrow> : null}
-          <h2 id="closing-cta" className="text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.03em]">
-            <TwoPart text={copy.closing.title} payoffClassName="text-ink-950/60" />
-          </h2>
-          <p className="mt-4 max-w-prose text-lede text-ink-950/80">{copy.closing.body}</p>
-        </div>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <CtaLink cta={primary} size="lg" className="w-full rounded-full bg-ink-950 text-white hover:bg-ink-800 sm:w-auto" />
-          <CtaLink cta={secondary} size="lg" className="w-full rounded-full border-ink-950/30 bg-transparent text-ink-950 hover:bg-ink-950/10 sm:w-auto" />
+    <section data-tone="dark" aria-labelledby="closing-cta" className="relative isolate flex min-h-[max(70svh,34rem)] flex-col justify-center overflow-hidden">
+      <AtmosphereBg image="hero-field-dark" fade="none" position="72% 50%" className="inset-auto top-[14%] left-0 h-[125%] w-full -scale-x-100 max-sm:top-[30%]" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(38rem_16rem_at_50%_46%,color-mix(in_oklab,var(--color-ink)_74%,transparent)_30%,transparent)]"
+      />
+      <Container className="flex flex-col items-center py-24 text-center">
+        {eyebrow ? <Eyebrow className="mb-5">{eyebrow}</Eyebrow> : null}
+        <h2 id="closing-cta" className="text-h1 text-foreground">
+          <TwoPart text={copy.closing.title} balance payoffClassName="" />
+        </h2>
+        <p className="mt-6 max-w-[34rem] text-lede text-balance text-foreground/85">{copy.closing.body}</p>
+        <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
+          <CtaLink cta={secondary} size="lg" className="w-full border-white/20 sm:w-auto dark:bg-ink/50 dark:hover:bg-ink/80" />
         </div>
       </Container>
     </section>

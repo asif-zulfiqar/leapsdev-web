@@ -1,162 +1,142 @@
-import { ChapterDrawing } from "@/components/products/on-prem/drawings";
-import { IsoHero } from "@/components/products/on-prem/iso-stack";
 import { StackSwitcher } from "@/components/products/on-prem/stack-switcher";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { ComingSoonHero } from "@/components/sections/coming-soon-hero";
+import { FaqSplit } from "@/components/sections/faq-split";
+import { FormClosing } from "@/components/sections/form-closing";
+import { RISE_PAD } from "@/components/sections/page-hero";
+import { BentoCard } from "@/components/ui/bento-card";
 import { Container } from "@/components/ui/container";
-import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { FaqList } from "@/components/ui/faq-list";
-import { LeadForm } from "@/components/ui/lead-form";
-import { TwoPart } from "@/components/ui/two-part";
+import { Photo } from "@/components/ui/photo";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { StepsRow } from "@/components/ui/steps-row";
 import { forms } from "@/content/forms";
+import { photos } from "@/content/photos";
 import { onPremPage as c } from "@/content/product-pages/on-prem";
-import { productsCopy } from "@/content/products";
 import type { Product } from "@/content/types";
-import { cn } from "@/lib/utils";
 
-/** Chapters whose drawing needs the full width sit under their text instead of beside it. */
-const WIDE = new Set(["contact-center", "topologies"]);
+const chapter = (drawing: string) => {
+  const ch = c.chapters.find((x) => x.drawing === drawing);
+  if (!ch) throw new Error(`On-Prem page: no "${drawing}" chapter in content`);
+  return ch;
+};
+
+/** One photo per regulated team, in content order: banks, insurers, BPOs, healthcare. */
+const TEAM_PHOTOS = [photos.banking, photos.insurance, photos["call-centers"], photos.healthcare];
 
 /**
- * /products/on-prem: the "editorial / technical" page (docs/PRODUCT-DESIGN.md), the only light product
- * page. Hero over the building drawing, the stack switcher, five numbered chapters with technical
- * drawings, the delivery line, the FAQ and a quiet waitlist panel. Sections are split by hairlines.
+ * /products/on-prem (REDESIGN-V2): the layers you pick, the promise over a full-bleed server room, models and
+ * contact center as a bento, three ways to run it, the teams it is for as photo cards, then delivery steps.
  */
 export function OnPremPage({ product: p }: { product: Product }) {
+  const data = chapter("perimeter");
+  const models = chapter("rack");
+  const center = chapter("contact-center");
+  const ways = chapter("topologies");
+  const teams = chapter("regulated");
+  // labels: three groups of [name, where it runs, who operates it], then the two row headings
+  const places = [0, 3, 6].map((i) => ways.labels.slice(i, i + 3));
+  const [whereLabel, whoLabel] = ways.labels.slice(9);
+
   return (
-    <div data-tone="paper" className="bg-paper text-foreground">
-      {/* Hero */}
-      <section aria-labelledby="product-title" className="relative">
-        <Container className="pt-32 sm:pt-36 lg:pt-40">
-          <Breadcrumb
-            items={[
-              { label: productsCopy.breadcrumb, href: "/#products" },
-              { label: p.name, href: `/products/${p.slug}` },
-            ]}
-          />
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-            <div>
-              <p className="flex flex-wrap items-center gap-3">
-                <span className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-brand-700">{p.name}</span>
-                <span className="rounded-full border border-ink-950/15 px-2.5 py-0.5 text-[12px] font-semibold text-muted-foreground">{productsCopy.statusLabel[p.status]}</span>
-              </p>
-              <h1 id="product-title" className="mt-5 text-[clamp(2.75rem,6.2vw,5.75rem)] leading-[0.95] font-bold tracking-[-0.045em] text-foreground">
-                <TwoPart text={p.headline} payoffClassName="text-brand-700" />
-              </h1>
-            </div>
-            <div className="lg:pb-3">
-              <p className="text-lede text-muted-foreground">{p.summary}</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                {productsCopy.comingSoonCtas.map((cta) => (
-                  <CtaLink key={cta.label} cta={cta} size="lg" className={cn("w-full rounded-full sm:w-auto", cta.variant === "secondary" && "border-ink-950/20 bg-transparent")} />
-                ))}
-              </div>
-            </div>
-          </div>
-        </Container>
-        <Container className="mt-14 pb-16 sm:mt-16 sm:pb-20">
-          <IsoHero {...c.hero} />
+    <>
+      <ComingSoonHero product={p} />
+
+      <Section tone="linen" padding="bottom" aria-labelledby="onprem-stack" containerClassName={RISE_PAD}>
+        <SectionHeading id="onprem-stack" title={c.stack.title} lede={c.stack.lede} layout="split" />
+        <StackSwitcher s={c.stack} />
+      </Section>
+
+      {/* Data never leaves: one statement over the room it stays in */}
+      <section data-tone="dark" aria-labelledby="onprem-data" className="cv-auto relative isolate flex min-h-[max(80svh,38rem)] flex-col justify-end overflow-hidden">
+        <Photo image={photos["server-room"]} className="absolute inset-0 -z-10 size-full" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/60 to-ink/20" />
+        <Container className="grid grid-cols-1 gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <h2 id="onprem-data" className="text-h1 text-foreground">
+            {data.title}
+          </h2>
+          <Lines body={data.body} className="text-lede text-foreground/90 lg:pb-2" />
         </Container>
       </section>
 
-      {/* The stack you bring */}
-      <section data-tone="white" aria-labelledby="onprem-stack" className="cv-auto border-y border-border">
-        <Container className="py-section">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-            <div className="flex flex-col gap-5">
-              {c.stack.eyebrow ? <Eyebrow>{c.stack.eyebrow}</Eyebrow> : null}
-              <h2 id="onprem-stack" className="text-h2 text-foreground">
-                {c.stack.title}
-              </h2>
-            </div>
-            <p className="max-w-[34rem] text-lede text-muted-foreground lg:self-end">{c.stack.lede}</p>
-          </div>
-          <StackSwitcher s={c.stack} />
-        </Container>
-      </section>
+      {/* Models and contact center */}
+      <Section tone="paper" aria-label={`${models.title} ${center.title}`} className="cv-auto">
+        <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+          <BentoCard heading="h2" lead atmos="aura-ink" title={models.title} body={models.body.join(" ")} icon="llm" className="*:min-h-[34rem]">
+            <Names items={[...new Set(models.labels.slice(0, 5))]} />
+          </BentoCard>
+          <BentoCard heading="h2" lead photo={photos["debt-collection"]} title={center.title} body={center.body.join(" ")} icon="telephony" className="*:min-h-[34rem]" />
+        </ul>
+      </Section>
 
-      {/* Numbered chapters */}
-      {c.chapters.map((ch, i) => {
-        const wide = WIDE.has(ch.drawing);
-        const flip = i % 2 === 1;
-        const id = `onprem-ch-${ch.n}`;
-        return (
-          <section key={ch.n} aria-labelledby={id} className="cv-auto border-b border-border">
-            <Container className={cn("grid grid-cols-1 gap-10 py-20 sm:py-24 lg:gap-x-16", wide ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : "lg:grid-cols-2 lg:items-center")}>
-              <div className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-5 sm:gap-x-8", !wide && flip && "lg:order-2")}>
-                <span aria-hidden className="font-display text-[clamp(4rem,10vw,8.5rem)] leading-[0.8] font-bold tracking-[-0.06em] text-brand-600 tabular-nums">
-                  {ch.n}
-                </span>
-                <h2 id={id} className="pt-1 text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] font-bold tracking-[-0.035em] text-foreground">
-                  <span className="sr-only">{ch.n}. </span>
-                  {ch.title}
-                </h2>
-                <div className="col-span-2 mt-5 flex max-w-[34rem] flex-col gap-1 text-body text-muted-foreground sm:col-span-1 sm:col-start-2 sm:mt-4">
-                  {ch.body.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
+      {/* Three ways to run it, as one table */}
+      <Section tone="ink" aria-labelledby="onprem-ways" className="cv-auto">
+        <SectionHeading id="onprem-ways" title={ways.title} lede={ways.body.join(" ")} layout="center" />
+        <ul className="mt-visual grid grid-cols-1 border-y border-border md:grid-cols-3">
+          {places.map(([name, where, who]) => (
+            <li key={name} className="flex flex-col gap-10 border-border py-9 not-first:border-t md:px-9 md:not-first:border-t-0 md:not-first:border-l md:first:pl-0 lg:gap-16 lg:py-12">
+              <h3 className="font-display text-[2rem] leading-tight font-medium tracking-[-0.025em] text-foreground">{name}</h3>
+              <dl className="flex flex-col gap-5">
+                <div>
+                  <dt className="text-small text-muted-foreground">{whereLabel}</dt>
+                  <dd className="mt-1 text-lede text-foreground">{where}</dd>
                 </div>
-              </div>
-              <div className={cn(wide ? "lg:col-span-2" : "mx-auto w-full max-w-[30rem]", !wide && flip && "lg:order-1")}>
-                <ChapterDrawing chapter={ch} />
-              </div>
-            </Container>
-          </section>
-        );
-      })}
+                <div>
+                  <dt className="text-small text-muted-foreground">{whoLabel}</dt>
+                  <dd className="mt-1 text-lede text-foreground">{who}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* Delivery: a thin line with four milestones (no dates) */}
-      <section aria-labelledby="onprem-delivery" className="cv-auto border-b border-border">
-        <Container className="py-section">
-          <div className="flex max-w-3xl flex-col gap-5">
-            {c.delivery.eyebrow ? <Eyebrow>{c.delivery.eyebrow}</Eyebrow> : null}
-            <h2 id="onprem-delivery" className="text-h2 text-foreground">
-              {c.delivery.title}
-            </h2>
-            {c.delivery.lede ? <p className="max-w-[40rem] text-lede text-muted-foreground">{c.delivery.lede}</p> : null}
-          </div>
-          <ol className="relative mt-14 grid grid-cols-1 gap-8 border-l border-ink-950/25 pl-6 sm:mt-16 md:grid-cols-4 md:gap-6 md:border-t md:border-l-0 md:pt-8 md:pl-0">
-            {c.delivery.items.map((d, i) => (
-              <li key={d.title} className="relative">
-                <span aria-hidden className="absolute top-1.5 -left-[1.8rem] size-2.5 rounded-full bg-brand-600 md:-top-[2.3rem] md:left-0" />
-                <span className="font-mono text-[12px] text-brand-700">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-[1.5rem] leading-tight font-bold tracking-[-0.02em] text-foreground">{d.title}</h3>
-                <p className="mt-2 max-w-[17rem] text-small text-muted-foreground">{d.body}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      {/* Regulated teams */}
+      <Section tone="linen" aria-labelledby="onprem-teams" className="cv-auto">
+        <SectionHeading id="onprem-teams" title={teams.title} lede={teams.body.join(" ")} layout="split" />
+        <ul className="mt-visual grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {(teams.rows ?? []).map((row, i) => (
+            <BentoCard
+              key={row.name}
+              title={row.name}
+              body={row.detail}
+              photo={TEAM_PHOTOS[i]}
+              sizes="(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw"
+              className="*:min-h-80 lg:*:min-h-[28rem]"
+            />
+          ))}
+        </ul>
+      </Section>
 
-      {/* FAQ */}
-      {p.faq.length > 0 ? (
-        <section data-tone="white" aria-labelledby="onprem-faq" className="cv-auto border-b border-border">
-          <Container className="grid grid-cols-1 gap-10 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div className="flex flex-col gap-5">
-              <h2 id="onprem-faq" className="text-h2 text-foreground">
-                {c.faq.title}
-              </h2>
-              <p className="max-w-[28rem] text-lede text-muted-foreground">{c.faq.lede}</p>
-            </div>
-            <FaqList items={p.faq} />
-          </Container>
-        </section>
-      ) : null}
+      <Section tone="ink" aria-labelledby="onprem-delivery" className="cv-auto">
+        <SectionHeading id="onprem-delivery" title={c.delivery.title} lede={c.delivery.lede} />
+        <StepsRow items={c.delivery.items} className="mt-visual" />
+      </Section>
 
-      {/* Waitlist: a quiet bordered panel */}
-      <section id="waitlist" aria-labelledby="onprem-waitlist" className="cv-auto scroll-mt-20">
-        <Container className="py-section">
-          <div className="grid grid-cols-1 gap-10 rounded-[1.25rem] border border-ink-950/20 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:p-14">
-            <div>
-              <h2 id="onprem-waitlist" className="text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] font-bold tracking-[-0.035em] text-foreground">
-                {c.waitlist.title}
-              </h2>
-              <p className="mt-4 max-w-[28rem] text-body text-muted-foreground">{c.waitlist.lede}</p>
-            </div>
-            <LeadForm copy={forms.waitlist} product={p.name} />
-          </div>
-        </Container>
-      </section>
+      <FaqSplit id="onprem-faq" title={c.faq.title} lede={c.faq.lede} items={p.faq} />
+      <FormClosing id="waitlist" title={c.waitlist.title} lede={c.waitlist.lede} form={forms.waitlist} product={p.name} />
+    </>
+  );
+}
+
+function Lines({ body, className }: { body: string[]; className?: string }) {
+  return (
+    <div className={className}>
+      {body.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
     </div>
+  );
+}
+
+/** What runs on the machine, as a plain list of large names. */
+function Names({ items }: { items: string[] }) {
+  return (
+    <span className="flex flex-col">
+      {items.map((x) => (
+        <span key={x} className="border-t border-white/15 py-3.5 text-h3 text-foreground last:border-b">
+          {x}
+        </span>
+      ))}
+    </span>
   );
 }

@@ -2,6 +2,8 @@
 
 import { Pause, Play, RotateCcw, Zap } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
+import { barHeights } from "@/components/ui/voice-bars";
 import { useInView } from "@/hooks/use-in-view";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import type { OpsodePage } from "@/content/product-pages/types";
@@ -11,7 +13,7 @@ import { cn } from "@/lib/utils";
 type Copy = OpsodePage["hear"];
 
 /* A simulated call: each line takes time in proportion to its words, so the transcript "plays".
-   No audio: the cards look like players and the transcript types along with the timer. */
+   No audio: the transcript lights up along with the timer. */
 const lineMs = (l: SampleCall["lines"][number]) => (l.who === "action" ? 1400 : Math.max(1800, l.text.split(" ").length * 330));
 const timeline = (call: SampleCall) => {
   let t = 0;
@@ -26,14 +28,21 @@ const clock = (ms: number) => {
   const s = Math.round(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
-/** A fixed waveform per call (deterministic, so server and client agree). */
-const wave = (seed: string, n = 44) =>
-  Array.from({ length: n }, (_, i) => {
-    const c = seed.charCodeAt(i % seed.length);
-    return 0.25 + (((c * (i + 3) * 37) % 100) / 100) * 0.75;
-  });
+const BARS = 36;
 
-export function CallPlayer({ copy, label, speakers }: { copy: Copy; label: string; speakers: { caller: string; agent: string } }) {
+/**
+ * Three calls to pick on the left, under the section's heading (`children`), and the picked call's transcript
+ * on a quiet atmosphere panel on the right. The heights are fixed, so a playing call never moves the page.
+ */
+export function CallPlayer({
+  copy,
+  speakers,
+  children,
+}: {
+  copy: Copy;
+  speakers: { caller: string; agent: string };
+  children: React.ReactNode;
+}) {
   const reduced = usePrefersReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const inView = useInView(root, { amount: 0.35 });
@@ -93,101 +102,82 @@ export function CallPlayer({ copy, label, speakers }: { copy: Copy; label: strin
   const shown = reduced ? length : elapsed;
 
   return (
-    <div ref={root} className="mt-14 sm:mt-16">
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
-        {copy.calls.map((c, i) => {
-          const isActive = i === active;
-          const progress = isActive ? Math.min(1, shown / length) : 0;
-          const bars = wave(c.id);
-          const runningHere = isActive && playing;
-          return (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => select(i)}
-                aria-pressed={isActive}
-                aria-label={`${runningHere ? copy.pause : isActive && done ? copy.replay : copy.play}: ${c.label}, ${c.context}`}
-                className={cn(
-                  "group flex w-full flex-col gap-4 rounded-2xl border p-4 text-left transition-colors sm:p-5",
-                  isActive ? "border-brand-300/60 bg-ink-800" : "border-white/10 bg-white/[0.03] hover:border-white/25",
-                )}
-              >
-                <span className="flex items-center gap-3.5">
+    <div ref={root} className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+      <div className="flex flex-col justify-between gap-12">
+        {children}
+        <ul className="flex flex-col border-b border-border">
+          {copy.calls.map((c, i) => {
+            const isActive = i === active;
+            const progress = isActive ? Math.min(1, shown / length) : 0;
+            const runningHere = isActive && playing;
+            return (
+              <li key={c.id} className="border-t border-border">
+                <button
+                  type="button"
+                  onClick={() => select(i)}
+                  aria-pressed={isActive}
+                  aria-label={`${runningHere ? copy.pause : isActive && done ? copy.replay : copy.play}: ${c.label}, ${c.context}`}
+                  className="group flex w-full items-center gap-4 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
                   <span
                     aria-hidden
                     className={cn(
-                      "grid size-11 shrink-0 place-items-center rounded-full transition-colors",
-                      isActive ? "bg-brand-300 text-ink-950" : "bg-white/10 text-white group-hover:bg-white/15",
+                      "grid size-12 shrink-0 place-items-center rounded-full transition-colors duration-200",
+                      isActive ? "bg-highlight text-highlight-foreground" : "bg-foreground/10 text-foreground group-hover:bg-foreground/20",
                     )}
                   >
                     {runningHere ? <Pause className="size-4" fill="currentColor" /> : isActive && done && !reduced ? <RotateCcw className="size-4" /> : <Play className="ml-0.5 size-4" fill="currentColor" />}
                   </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-[1.125rem] leading-tight font-bold text-white">{c.label}</span>
-                    <span className="mt-0.5 block truncate text-[13px] text-white/55">{c.context}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-h3 text-foreground">{c.label}</span>
+                    <span className="mt-0.5 block truncate text-small text-muted-foreground">{c.context}</span>
                   </span>
-                </span>
-                <span aria-hidden className="flex h-9 items-center gap-[3px]">
-                  {bars.map((h, b) => (
-                    <span
-                      key={b}
-                      style={{ height: `${h * 100}%` }}
-                      className={cn("w-full rounded-full transition-colors duration-200", b / bars.length < progress ? "bg-brand-300" : "bg-white/15")}
-                    />
-                  ))}
-                </span>
-                <span aria-hidden className="flex justify-between font-mono text-[11px] text-white/45 tabular-nums">
-                  <span>{clock(isActive ? shown : 0)}</span>
-                  <span>{clock(total(c))}</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+                  {/* The picked call: its waveform fills as it plays */}
+                  <span aria-hidden className={cn("hidden h-8 w-32 items-center gap-[2px] sm:flex", !isActive && "opacity-60")}>
+                    {barHeights(BARS, i + 4).map((h, b) => (
+                      <span
+                        key={b}
+                        style={{ height: `${h * 100}%` }}
+                        className={cn("flex-1 rounded-full", isActive && b / BARS < progress ? "bg-foreground" : "bg-foreground/25")}
+                      />
+                    ))}
+                  </span>
+                  <span aria-hidden className="w-10 text-right font-mono text-[0.8125rem] text-muted-foreground tabular-nums">
+                    {clock(total(c))}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
-      {/* Transcript: typed along with the timer. Screen readers get the full transcript instead. */}
-      <figure data-tone="dark" className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-ink-950">
-        <figcaption className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3 sm:px-6">
-          <span className="font-mono text-[12px] text-brand-300 uppercase">{label}</span>
-          <span className="truncate text-[13px] text-white/55">{call.context}</span>
-        </figcaption>
+      {/* Transcript: lights up line by line with the timer. Screen readers get plain text instead. */}
+      <figure aria-label={`${call.label}, ${call.context}`} className="relative isolate flex flex-col overflow-hidden rounded-panel border border-border">
+        <AtmosphereBg image="aura-ink" fade="none" sizes="(min-width: 1024px) 700px, 100vw" />
         <ol className="sr-only">
           {call.lines.map((l, i) => (
-            <li key={i}>
-              {l.who === "action" ? l.text : `${l.who === "agent" ? speakers.agent : speakers.caller}: ${l.text}`}
-            </li>
+            <li key={i}>{l.who === "action" ? l.text : `${l.who === "agent" ? speakers.agent : speakers.caller}: ${l.text}`}</li>
           ))}
         </ol>
-        <ol aria-hidden className="flex min-h-[26rem] flex-col gap-3 p-5 sm:min-h-[24rem] sm:p-6 lg:px-10">
+        <ol aria-hidden className="flex min-h-[36rem] flex-col justify-center gap-4 p-6 sm:min-h-[38rem] sm:p-10">
           {call.lines.map((l, i) => {
-            const t = times[i]!;
-            if (shown < t.start) return null;
-            const typing = shown < t.end;
-            const chars = typing ? Math.ceil(l.text.length * Math.min(1, (shown - t.start) / ((t.end - t.start) * 0.75))) : l.text.length;
-            const text = l.text.slice(0, chars);
-            const stamp = <span className="w-10 shrink-0 pt-0.5 font-mono text-[11px] text-white/35 tabular-nums">{clock(t.start)}</span>;
+            // Lines still to come are dimmed, so the whole call has its place from the start
+            const fade = cn("transition-opacity duration-500", shown < times[i]!.start && "opacity-50");
             if (l.who === "action") {
               return (
-                <li key={i} className="flex items-center gap-3 motion-safe:animate-in motion-safe:fade-in">
-                  {stamp}
-                  <span className="flex items-center gap-2 rounded-lg border border-dashed border-brand-300/40 px-3 py-1.5 font-mono text-[12px] text-brand-300">
-                    <Zap className="size-3.5" />
-                    {text}
-                  </span>
+                <li key={i} className={cn("flex w-fit items-center gap-2.5 self-center rounded-full bg-foreground/10 px-4 py-2 text-small text-foreground/80", fade)}>
+                  <Zap className="size-3.5 shrink-0" />
+                  {l.text}
                 </li>
               );
             }
             const agent = l.who === "agent";
             return (
-              <li key={i} className="flex items-start gap-3">
-                {stamp}
-                <span className={cn("w-16 shrink-0 pt-0.5 text-[12px] font-semibold sm:w-20", agent ? "text-brand-300" : "text-white/55")}>
-                  {agent ? speakers.agent : speakers.caller}
-                </span>
-                <span className={cn("min-w-0 text-[15px] leading-relaxed sm:text-body", agent ? "text-white" : "text-white/75")}>
-                  {text}
-                  {typing && playing ? <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] bg-brand-300 motion-safe:animate-pulse" /> : null}
+              <li key={i} className={cn("flex max-w-[86%] flex-col gap-1.5 sm:max-w-[76%]", agent ? "items-end self-end" : "items-start self-start", fade)}>
+                <span className="text-[0.8125rem] text-foreground/70">{agent ? speakers.agent : speakers.caller}</span>
+                <span className={cn("rounded-card px-4 py-2.5 text-[0.9375rem] leading-normal sm:text-body", agent ? "rounded-br-md bg-highlight text-highlight-foreground" : "rounded-bl-md bg-foreground/12 text-foreground")}>
+                  {l.text}
                 </span>
               </li>
             );

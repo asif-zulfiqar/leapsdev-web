@@ -123,7 +123,7 @@ export function LeadForm({
         tabIndex={-1}
         className={cn("flex min-h-64 flex-col items-center justify-center gap-4 py-10 text-center outline-none", className)}
       >
-        <span className="grid size-14 place-items-center rounded-full bg-brand-600/20 text-brand-300 shadow-[0_0_40px_-8px_var(--color-brand-600)]">
+        <span className="grid size-14 place-items-center rounded-full bg-highlight text-highlight-foreground">
           <CircleCheck aria-hidden className="size-7" strokeWidth={1.75} />
         </span>
         <p className="max-w-md font-display text-h3 text-foreground">

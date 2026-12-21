@@ -1,28 +1,45 @@
-import { Check, PhoneIncoming, PhoneOutgoing } from "lucide-react";
 import { CallPlayer } from "@/components/products/opsode/call-player";
-import { OpsodeBento } from "@/components/products/opsode/bento";
 import { OpsodePricing } from "@/components/products/opsode/pricing";
-import { OpsodeSteps } from "@/components/products/opsode/steps";
-import { TiltFrame } from "@/components/products/opsode/tilt-frame";
-import { Workspace } from "@/components/products/opsode/workspace";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { FaqSplit } from "@/components/sections/faq-split";
+import { FormClosing } from "@/components/sections/form-closing";
+import { NameStrip } from "@/components/sections/name-strip";
+import { PageHero } from "@/components/sections/page-hero";
+import { ScreenTabs } from "@/components/sections/screen-tabs";
+import { BentoCard } from "@/components/ui/bento-card";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { FaqJsonLd } from "@/components/ui/faq-list";
-import { LeadForm } from "@/components/ui/lead-form";
+import { Photo } from "@/components/ui/photo";
+import { ProductShot } from "@/components/ui/product-shot";
+import { ScreenPanel } from "@/components/ui/screen-panel";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { TwoPart } from "@/components/ui/two-part";
 import { forms } from "@/content/forms";
+import { heroShot, opsodeDashboard } from "@/content/landing";
+import { photos } from "@/content/photos";
 import { opsodePage as c } from "@/content/product-pages/opsode";
 import { productsCopy } from "@/content/products";
-import type { Cta, Product } from "@/content/types";
-import { cn } from "@/lib/utils";
+import { screenById } from "@/content/screens";
+import type { Cta, Photo as PhotoData, Product } from "@/content/types";
+import type { IconKey } from "@/lib/icons";
+
+/** How each use case looks in the grid, in content order. A photo card is two columns wide. */
+const USES: { icon?: IconKey; photo?: PhotoData }[] = [
+  { photo: photos["debt-collection"] },
+  { icon: "calendar" },
+  { icon: "checklist" },
+  { icon: "headset" },
+  { icon: "bank" },
+  { photo: photos.education },
+];
+
+/** Building first: the hero already shows the calls screen. */
+const TABS = (["agent-builder", "analytics", "providers", "calls"] as const).map(screenById);
 
 /**
- * /products/opsode: the "platform" page (docs/PRODUCT-DESIGN.md). A centred hero over the full-width
- * workspace, a teal band with the keys you bring, sample calls that play, the platform bento, four
- * steps, use cases, pricing with a calculator, enterprise, a two-column FAQ and the early-access close.
+ * /products/opsode, in the homepage's language (REDESIGN-V2): the calls screen rising out of the hero, calls
+ * you can play, the app behind tabs, four steps beside the provider keys, use cases as a photo bento, pricing
+ * with a calculator, enterprise on a photo, FAQ and the early-access form on the light field.
  */
 export function OpsodePage({ product: p }: { product: Product }) {
   const early: Cta = { label: productsCopy.earlyAccess.title, href: "#early-access", variant: "primary" };
@@ -30,188 +47,157 @@ export function OpsodePage({ product: p }: { product: Product }) {
 
   return (
     <>
-      {/* Hero: centred, the workspace under it on a teal floor */}
-      <section data-tone="dark" aria-labelledby="product-title" className="relative isolate overflow-hidden">
-        <Container className="flex flex-col items-center pt-32 text-center sm:pt-36 lg:pt-40">
-          <Breadcrumb
-            items={[
-              { label: productsCopy.breadcrumb, href: "/#products" },
-              { label: p.name, href: `/products/${p.slug}` },
-            ]}
-          />
-          <p className="mt-8 flex items-center gap-3">
-            <span className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-white">{p.name}</span>
-            <StatusBadge status={productsCopy.statusLabel[p.status]} className="px-2.5 py-1 text-[12px]" />
-          </p>
-          <h1 id="product-title" className="mt-5 max-w-[17ch] text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.96] font-bold tracking-[-0.045em] text-white">
-            <TwoPart text={p.headline} />
-          </h1>
-          <p className="mt-6 max-w-[40rem] text-lede text-white/70">{p.summary}</p>
-          <div className="mt-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-            <CtaLink cta={early} size="lg" className="w-full rounded-full sm:w-auto" />
-            {demo ? <CtaLink cta={demo} size="lg" className="w-full rounded-full border-white/15 bg-white/5 sm:w-auto" /> : null}
-          </div>
-          <p className="mt-4 text-[13px] text-white/50">{c.hero.reassurance}</p>
-        </Container>
+      <PageHero
+        id="product-title"
+        layout="rise"
+        crumbs={[
+          { label: productsCopy.breadcrumb, href: "/#products" },
+          { label: p.name, href: `/products/${p.slug}` },
+        ]}
+        status={<StatusBadge status={productsCopy.statusLabel[p.status]} />}
+        title={p.headline}
+        lede={p.summary}
+        note={c.hero.reassurance}
+        actions={
+          <>
+            <CtaLink cta={early} accent size="lg" className="w-full sm:w-auto" />
+            {demo ? <CtaLink cta={demo} size="lg" className="w-full border-white/20 sm:w-auto" /> : null}
+          </>
+        }
+      >
+        <ProductShot
+          src={heroShot.src}
+          alt={heroShot.alt}
+          width={heroShot.width}
+          height={heroShot.height}
+          frame={false}
+          crop={heroShot.crop}
+          eager
+          parallax={32}
+        />
+      </PageHero>
 
-        <div className="relative mt-14 sm:mt-16">
-          <div aria-hidden className="absolute inset-x-0 top-[42%] bottom-0 -z-10 bg-brand-700" />
-          <div className="mx-auto max-w-[75rem] px-3 sm:px-5 md:px-8">
-            <TiltFrame>
-              <Workspace w={c.hero.workspace} />
-            </TiltFrame>
-          </div>
-          {/* Keys you bring: provider types, never vendor logos */}
-          <Container className="flex flex-col items-center gap-4 py-10 sm:flex-row sm:justify-center sm:gap-6 sm:py-12">
-            <p className="text-small font-semibold text-white">{c.keys.label}</p>
-            <ul className="flex flex-wrap justify-center gap-2">
-              {c.keys.items.map((k) => (
-                <li key={k} className="rounded-full border border-white/35 px-3.5 py-1.5 text-[13px] font-medium text-white">
-                  {k}
+      <NameStrip label={c.keys.label} items={c.keys.items} />
+
+      {/* Calls you can play */}
+      <Section tone="ink" aria-labelledby="opsode-hear" className="cv-auto">
+        <CallPlayer copy={c.hear} speakers={productsCopy.speakers}>
+          <SectionHeading id="opsode-hear" title={c.hear.title} lede={c.hear.lede} />
+        </CallPlayer>
+      </Section>
+
+      {/* The app, behind tabs */}
+      <Section tone="linen" width="full" aria-labelledby="opsode-platform" className="cv-auto">
+        <Container>
+          <SectionHeading id="opsode-platform" title={c.bento.title} lede={c.bento.lede} layout="split" />
+        </Container>
+        <Container className="max-w-wide">
+          <ScreenTabs screens={TABS} label={opsodeDashboard.tabsLabel} />
+        </Container>
+        {p.capabilities ? (
+          <Container>
+            <ul className="mt-14 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+              {p.capabilities.map((x) => (
+                <li key={x.title}>
+                  <h3 className="text-body font-medium text-foreground">{x.title}</h3>
+                  <p className="mt-1.5 text-body text-muted-foreground">{x.body}</p>
                 </li>
               ))}
             </ul>
           </Container>
-        </div>
-      </section>
+        ) : null}
+      </Section>
 
-      {/* Hear it: three sample calls */}
-      <section data-tone="dark" aria-labelledby="opsode-hear" className="cv-auto relative">
-        <Container className="py-section">
-          <Head id="opsode-hear" eyebrow={c.hear.eyebrow} title={c.hear.title} lede={c.hear.lede} />
-          <CallPlayer copy={c.hear} label={productsCopy.sampleLabel} speakers={productsCopy.speakers} />
-        </Container>
-      </section>
-
-      {/* Platform bento */}
-      <section data-tone="paper" aria-labelledby="opsode-platform" className="cv-auto relative">
-        <Container className="py-section">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <Head id="opsode-platform" eyebrow={c.bento.eyebrow} title={c.bento.title} lede={c.bento.lede} />
-            <p className="shrink-0 text-[13px] text-muted-foreground">{c.bento.note}</p>
-          </div>
-          <OpsodeBento b={c.bento} />
-        </Container>
-      </section>
-
-      {/* Four steps */}
-      <section data-tone="dark" aria-labelledby="opsode-steps" className="cv-auto relative">
-        <Container className="py-section">
-          <Head id="opsode-steps" title={c.steps.title} lede={c.steps.lede} />
-          <OpsodeSteps s={c.steps} />
-        </Container>
-      </section>
-
-      {/* Use cases on a light band */}
-      <section data-tone="tint" aria-labelledby="opsode-uses" className="cv-auto relative">
-        <Container className="py-20 sm:py-24">
-          <Head id="opsode-uses" title={c.useCases.title} lede={c.useCases.lede} align="center" />
-          <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
-            {c.useCases.items.map((u) => {
-              const out = u.direction === "Outbound";
-              const Dir = out ? PhoneOutgoing : PhoneIncoming;
-              return (
-                <li key={u.title} className="flex flex-col rounded-[1.25rem] bg-white p-6 sm:p-7">
-                  <span className="flex items-center gap-2 text-[12px] font-medium text-brand-700">
-                    <Dir aria-hidden className="size-3.5" />
-                    {u.direction}
-                  </span>
-                  <h3 className="mt-8 text-[1.625rem] leading-tight font-bold tracking-[-0.025em] text-foreground sm:mt-10">{u.title}</h3>
-                  <p className="mt-2 text-small text-muted-foreground">{u.scenario}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
-
-      {/* Pricing: the one other two-tone heading on this page */}
-      <section data-tone="dark" aria-labelledby="opsode-pricing" className="cv-auto relative">
-        <Container className="py-section">
-          <div className="flex max-w-4xl flex-col gap-5">
-            {c.pricing.eyebrow ? <Eyebrow>{c.pricing.eyebrow}</Eyebrow> : null}
-            <h2 id="opsode-pricing" className="text-h2 text-white">
-              <TwoPart text={c.pricing.title} payoffClassName="text-white/45" />
-            </h2>
-            <p className="max-w-[40rem] text-lede text-white/70">{c.pricing.lede}</p>
-          </div>
-          <OpsodePricing p={c.pricing} />
-          <p className="mt-6 text-[13px] text-white/50">{c.pricing.note}</p>
-        </Container>
-      </section>
-
-      {/* Enterprise: split */}
-      <section data-tone="paper" aria-labelledby="opsode-enterprise" className="cv-auto relative">
-        <Container className="grid grid-cols-1 gap-10 py-section lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
-          <div className="flex flex-col items-start gap-6">
-            <Head id="opsode-enterprise" eyebrow={c.enterprise.eyebrow} title={c.enterprise.title} lede={c.enterprise.lede} />
-            <CtaLink cta={c.enterprise.cta} className="px-0 text-small font-semibold" />
-          </div>
-          <ul className="flex flex-col border-t border-border">
-            {c.enterprise.items.map((item) => (
-              <li key={item.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 border-b border-border py-5">
-                <span className="mt-0.5 grid size-6 place-items-center rounded-full bg-brand-700 text-white">
-                  <Check aria-hidden className="size-3.5" strokeWidth={3} />
+      {/* Four steps, beside the first of them */}
+      <Section
+        tone="ink"
+        aria-labelledby="opsode-steps"
+        className="cv-auto"
+        containerClassName="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16"
+      >
+        <ScreenPanel screen="providers" part={{ zoom: 270 }} className="h-[24rem] max-lg:order-last sm:h-[34rem] lg:h-[40rem] lg:self-center" />
+        <div className="flex flex-col gap-12 lg:py-10">
+          <SectionHeading id="opsode-steps" title={c.steps.title} lede={c.steps.lede} />
+          <ol className="flex flex-col">
+            {c.steps.items.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline border-t border-border py-6">
+                <span aria-hidden className="font-display text-[2.5rem] leading-none font-medium tracking-[-0.04em] text-stone tabular-nums">
+                  {i + 1}
                 </span>
-                <span>
-                  <span className="block font-display text-[1.125rem] font-bold text-foreground">{item.title}</span>
-                  <span className="mt-1 block text-small text-muted-foreground">{item.body}</span>
-                </span>
+                <div>
+                  <h3 className="text-h3 text-foreground">{s.title}</h3>
+                  <p className="mt-1.5 text-body text-muted-foreground">{s.body}</p>
+                </div>
               </li>
             ))}
-          </ul>
-        </Container>
-      </section>
+          </ol>
+        </div>
+      </Section>
 
-      {/* FAQ: two columns, every answer open */}
-      {p.faq.length > 0 ? (
-        <section data-tone="dark" aria-labelledby="opsode-faq" className="cv-auto relative">
-          <FaqJsonLd items={p.faq} />
-          <Container className="py-section">
-            <Head id="opsode-faq" title={c.faq.title} lede={c.faq.lede} />
-            <dl className="mt-12 grid grid-cols-1 gap-x-16 sm:mt-14 md:grid-cols-2">
-              {p.faq.map((f) => (
-                <div key={f.q} className="border-t border-white/12 py-6">
-                  <dt className="font-display text-[1.1875rem] leading-snug font-bold text-white">{f.q}</dt>
-                  <dd className="mt-2 text-body text-white/65">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </Container>
-        </section>
-      ) : null}
+      {/* Use cases: a zigzag bento, photos on opposite corners */}
+      <Section tone="linen" aria-labelledby="opsode-uses" className="cv-auto">
+        <SectionHeading id="opsode-uses" title={c.useCases.title} lede={c.useCases.lede} />
+        <ul className="mt-visual grid grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[20rem] lg:grid-cols-4 lg:gap-5">
+          {c.useCases.items.map((u, i) => {
+            const look = USES[i] ?? {};
+            return (
+              <BentoCard
+                key={u.title}
+                title={u.title}
+                body={u.scenario}
+                icon={look.icon}
+                photo={look.photo}
+                aside={u.direction}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className={look.photo ? "min-h-72 sm:col-span-2 *:h-full" : undefined}
+              />
+            );
+          })}
+        </ul>
+      </Section>
 
-      {/* Close: a big centred line, both buttons, and the early-access form */}
-      <section aria-labelledby="opsode-close" className="cv-auto relative bg-brand-600 text-ink-950">
-        <Container className="flex flex-col items-center py-20 text-center sm:py-28">
-          <h2 id="opsode-close" className="max-w-[16ch] text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.04em]">
-            {c.closing.title}
-          </h2>
-          <p className="mt-5 max-w-prose text-lede text-ink-950/75">{c.closing.lede}</p>
-          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <CtaLink cta={early} size="lg" className="w-full rounded-full bg-ink-950 text-white hover:bg-ink-800 sm:w-auto" />
-            {demo ? <CtaLink cta={demo} size="lg" className="w-full rounded-full border-ink-950/30 bg-transparent text-ink-950 hover:bg-ink-950/10 sm:w-auto" /> : null}
-          </div>
-          <div id="early-access" data-tone="white" className="mt-14 w-full max-w-2xl scroll-mt-28 rounded-[1.5rem] bg-white p-6 text-left sm:mt-16 sm:p-9">
-            <h3 className="font-display text-h3 text-foreground">{c.closing.form.title}</h3>
-            <p className="mt-2 text-small text-muted-foreground">{c.closing.form.body}</p>
-            <LeadForm copy={forms.earlyAccess} product={p.name} className="mt-6" />
-          </div>
-        </Container>
-      </section>
+      {/* Pricing */}
+      <Section tone="ink" aria-labelledby="opsode-pricing" className="cv-auto">
+        <SectionHeading id="opsode-pricing" title={c.pricing.title} lede={c.pricing.lede} layout="center" />
+        <OpsodePricing p={c.pricing} />
+        <p className="mt-6 text-small text-muted-foreground">{c.pricing.note}</p>
+      </Section>
+
+      {/* Enterprise: a server room, and what you decide */}
+      <Section
+        tone="paper"
+        aria-labelledby="opsode-enterprise"
+        className="cv-auto"
+        containerClassName="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20"
+      >
+        <div data-tone="dark" className="relative isolate flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-large p-7 sm:p-10">
+          <Photo image={photos["server-room"]} sizes="(min-width: 1024px) 600px, 100vw" className="absolute inset-0 -z-10 size-full" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/55 to-ink/10" />
+          <SectionHeading id="opsode-enterprise" title={c.enterprise.title} lede={c.enterprise.lede} className="[&_p]:text-foreground/85" />
+          <CtaLink cta={{ ...c.enterprise.cta, variant: "primary" }} size="lg" className="mt-8 w-full sm:w-fit" />
+        </div>
+        <ul className="flex flex-col justify-between border-b border-border">
+          {c.enterprise.items.map((item) => (
+            <li key={item.title} className="border-t border-border py-6">
+              <h3 className="text-h3 text-foreground">{item.title}</h3>
+              <p className="mt-1.5 text-body text-muted-foreground">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <FaqSplit id="opsode-faq" title={c.faq.title} lede={c.faq.lede} items={p.faq} />
+
+      <FormClosing
+        id="early-access"
+        title={c.closing.title}
+        lede={c.closing.lede}
+        actions={demo ? <CtaLink cta={demo} size="lg" className="border-white/20 dark:bg-ink/50" /> : null}
+        form={forms.earlyAccess}
+        product={p.name}
+        formTitle={c.closing.form.title}
+        formBody={c.closing.form.body}
+      />
     </>
-  );
-}
-
-/** A one-colour section heading (this page keeps the two-tone style for the hero and pricing only). */
-function Head({ id, eyebrow, title, lede, align = "left" }: { id: string; eyebrow?: string; title: string; lede?: string; align?: "left" | "center" }) {
-  return (
-    <div className={cn("flex max-w-3xl flex-col gap-5", align === "center" && "mx-auto items-center text-center")}>
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className="text-h2 text-foreground">
-        {title}
-      </h2>
-      {lede ? <p className="max-w-[40rem] text-lede text-muted-foreground">{lede}</p> : null}
-    </div>
   );
 }

@@ -9,11 +9,11 @@ import { Code, CodeLine } from "./code";
 type Hero = InferencePage["hero"];
 
 /**
- * The hero's two overlapping cards: a request in three languages (tabs) and the response it streams,
- * one JSON event per line. The stream plays once in view and again when the language changes; under
- * reduced motion every event shows at once. The cards are described for screen readers by the caption.
+ * One code window, like the homepage's: a request in three languages (tabs) and, under it, the response it
+ * streams, one JSON event per line. The stream plays once in view and again when the language changes; under
+ * reduced motion every event shows at once. The caption describes both for screen readers.
  */
-export function CodePanel({ h, note }: { h: Hero; note: string }) {
+export function CodePanel({ h }: { h: Hero }) {
   const [tab, setTab] = useState(0);
   const [run, setRun] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -27,60 +27,52 @@ export function CodePanel({ h, note }: { h: Hero; note: string }) {
   };
 
   return (
-    <figure ref={ref} className="relative">
+    <figure ref={ref} data-tone="dark" className="overflow-hidden rounded-shot border border-graphite bg-ink shadow-shot">
       <figcaption className="sr-only">{h.label}</figcaption>
-
-      {/* Request */}
-      <div className="overflow-hidden rounded-[14px] border border-white/12 bg-ink-950 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)] lg:mr-14">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 pr-4">
-          <div role="tablist" aria-label={h.tabsLabel} className="flex">
-            {h.tabs.map((t, i) => (
-              <button
-                key={t.id}
-                ref={(el) => {
-                  tabs.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`inf-tab-${t.id}`}
-                aria-selected={i === tab}
-                aria-controls="inf-tabpanel"
-                tabIndex={i === tab ? 0 : -1}
-                onClick={() => select(i)}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight") select(i + 1, true);
-                  else if (e.key === "ArrowLeft") select(i - 1, true);
-                  else if (e.key === "Home") select(0, true);
-                  else if (e.key === "End") select(h.tabs.length - 1, true);
-                  else return;
-                  e.preventDefault();
-                }}
-                className={cn(
-                  "relative px-4 py-3 font-mono text-[12px] transition-colors sm:px-5",
-                  i === tab ? "text-white" : "text-white/45 hover:text-white/80",
-                )}
-              >
-                {t.label}
-                {i === tab ? <span aria-hidden className="absolute inset-x-3 -bottom-px h-px bg-brand-300" /> : null}
-              </button>
-            ))}
-          </div>
-          <span aria-hidden className="hidden gap-1.5 sm:flex">
-            <span className="size-2 rounded-full bg-white/15" />
-            <span className="size-2 rounded-full bg-white/15" />
-            <span className="size-2 rounded-full bg-white/15" />
-          </span>
-        </div>
-        <div id="inf-tabpanel" role="tabpanel" aria-labelledby={`inf-tab-${h.tabs[tab]!.id}`} tabIndex={0} className="min-h-[15rem] px-3 sm:min-h-[20rem] py-4 sm:px-4 sm:py-5">
-          <Code lines={h.tabs[tab]!.code} numbered />
-        </div>
+      <div role="tablist" aria-label={h.tabsLabel} className="flex gap-1 border-b border-graphite px-3 py-2.5 sm:px-4">
+        {h.tabs.map((t, i) => (
+          <button
+            key={t.id}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`inf-tab-${t.id}`}
+            aria-selected={i === tab}
+            aria-controls="inf-tabpanel"
+            tabIndex={i === tab ? 0 : -1}
+            onClick={() => select(i)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") select(i + 1, true);
+              else if (e.key === "ArrowLeft") select(i - 1, true);
+              else if (e.key === "Home") select(0, true);
+              else if (e.key === "End") select(h.tabs.length - 1, true);
+              else return;
+              e.preventDefault();
+            }}
+            className={cn(
+              "h-9 rounded-control px-3.5 text-[0.8125rem] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              i === tab ? "bg-highlight text-highlight-foreground" : "text-stone hover:bg-carbon hover:text-foreground",
+            )}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
-
-      {/* Response, overlapping the request's lower edge */}
-      <div aria-hidden className="relative z-10 -mt-8 ml-4 overflow-hidden rounded-[14px] border border-brand-500/30 bg-ink-800 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)] sm:ml-10 lg:-mt-16 lg:ml-20">
+      {/* As tall as the longest sample, so switching languages never moves the page */}
+      <div
+        id="inf-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`inf-tab-${h.tabs[tab]!.id}`}
+        tabIndex={0}
+        className="min-h-[17.5rem] px-3 py-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:min-h-[20rem] sm:px-5"
+      >
+        <Code lines={h.tabs[tab]!.code} numbered />
+      </div>
+      <div aria-hidden className="border-t border-graphite bg-carbon px-4 py-4 sm:px-6 sm:py-5">
         <Stream key={run} h={h.response} play={play} reduced={reduced} />
       </div>
-      <p className="mt-4 text-right font-mono text-[11px] text-white/40">{note}</p>
     </figure>
   );
 }
@@ -90,21 +82,15 @@ function Stream({ h, play, reduced }: { h: Hero["response"]; play: boolean; redu
   const done = n >= h.events.length;
   return (
     <>
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-        <span className="font-mono text-[12px] text-white/80">{h.title}</span>
-        <span className="flex items-center gap-2 font-mono text-[11px] text-white/55">
-          <span className={cn("size-1.5 rounded-full", done ? "bg-white/40" : "bg-brand-300 motion-safe:animate-op-blink")} />
-          {done ? h.done : h.live}
-        </span>
-      </div>
-      <ol className="grid px-4 py-3.5 font-mono text-[11px] leading-[1.7] text-white/55 sm:text-[11.5px]">
+      <p className="flex items-center gap-2.5 text-[0.8125rem]">
+        <span className="text-foreground">{h.title}</span>
+        <span className={cn("size-1.5 rounded-full", done ? "bg-stone" : "bg-cobalt motion-safe:animate-op-blink")} />
+        <span className="text-muted-foreground">{done ? h.done : h.live}</span>
+      </p>
+      <ol className="mt-3 grid font-mono text-[0.75rem] leading-[1.75] text-muted-foreground sm:text-[0.8125rem]">
         {h.events.map((e, i) => (
-          <li key={i} className={cn("flex gap-3 transition-opacity duration-300", i < n ? "opacity-100" : "opacity-0")}>
-            <span className="w-4 shrink-0 text-right text-white/20">{i + 1}</span>
-            <span className="min-w-0 truncate sm:overflow-visible sm:break-words sm:whitespace-pre-wrap">
-              <CodeLine line={e} />
-              {i === n - 1 && !done ? <span className="ml-1 inline-block h-3 w-1.5 translate-y-0.5 bg-brand-300 motion-safe:animate-op-blink" /> : null}
-            </span>
+          <li key={i} className={cn("truncate transition-opacity duration-300", i < n ? "opacity-100" : "opacity-0")}>
+            <CodeLine line={e} />
           </li>
         ))}
       </ol>

@@ -1,15 +1,15 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import type { OnPremPage } from "@/content/product-pages/types";
 import { cn } from "@/lib/utils";
-import { IsoMini } from "./iso-stack";
 
 type Stack = OnPremPage["stack"];
 
 /**
- * "The stack you bring": a row per layer (WAI-ARIA tabs, arrow keys move). The selected layer lights
- * up in the drawing and its options appear beside it.
+ * "The stack you bring": a row per layer (WAI-ARIA tabs, arrow keys move), top of the stack first, and the
+ * picked layer's options on a cobalt panel beside it.
  */
 export function StackSwitcher({ s }: { s: Stack }) {
   const [active, setActive] = useState(3); // speech-to-text first: the layer most teams ask about
@@ -32,8 +32,8 @@ export function StackSwitcher({ s }: { s: Stack }) {
   };
 
   return (
-    <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-      <div role="tablist" aria-orientation="vertical" onKeyDown={onKey} className="flex flex-col border-t border-ink-950">
+    <div className="mt-visual grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6">
+      <div role="tablist" aria-label={s.title} aria-orientation="vertical" onKeyDown={onKey} className="flex flex-col gap-1.5">
         {s.layers.map((l, i) => {
           const on = i === active;
           return (
@@ -50,39 +50,36 @@ export function StackSwitcher({ s }: { s: Stack }) {
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "group flex items-center gap-5 border-b border-border py-4 text-left transition-colors sm:py-5",
-                on ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                "flex flex-1 items-center rounded-card border px-6 py-4 text-left font-display text-h3 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:py-5",
+                on ? "border-ink bg-ink text-linen" : "border-border bg-card text-foreground hover:border-foreground/40",
               )}
             >
-              <span className={cn("w-7 font-mono text-[12px]", on ? "text-brand-700" : "text-muted-foreground")}>L{s.layers.length - i}</span>
-              <span className={cn("flex-1 font-display text-[1.375rem] leading-tight font-bold tracking-[-0.02em] sm:text-[1.625rem]", !on && "font-medium")}>{l.name}</span>
-              <span aria-hidden className={cn("h-px w-8 transition-all", on ? "w-12 bg-brand-600" : "bg-border group-hover:bg-ink-500")} />
+              {l.name}
             </button>
           );
         })}
       </div>
 
-      <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${active}`} className="grid grid-cols-1 items-center gap-8 rounded-[1.25rem] border border-border bg-white p-6 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] sm:p-8">
-        <div className="flex justify-center">
-          <IsoMini layers={s.layers.map((l) => l.name)} active={active} />
-        </div>
+      <div
+        id={`${base}-panel`}
+        role="tabpanel"
+        aria-labelledby={`${base}-tab-${active}`}
+        data-tone="dark"
+        className="relative isolate flex min-h-[30rem] flex-col justify-between gap-14 overflow-hidden rounded-panel p-7 sm:p-10"
+      >
+        <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 650px, 100vw" />
         <div>
-          <p className="text-[13px] font-medium text-muted-foreground">{s.pick}</p>
-          <h3 className="mt-1 text-[1.75rem] leading-tight font-bold tracking-[-0.025em] text-foreground">{layer.name}</h3>
-          <ul className="mt-5 flex flex-col gap-3">
-            {layer.options.map((o, i) => (
-              <li key={o.name} className="flex gap-3.5 rounded-xl border border-border p-4">
-                <span aria-hidden className={cn("mt-1 grid size-4 shrink-0 place-items-center rounded-full border", i === 0 ? "border-brand-600" : "border-ink-500/40")}>
-                  {i === 0 ? <span className="size-2 rounded-full bg-brand-600" /> : null}
-                </span>
-                <span>
-                  <span className="block text-small font-semibold text-foreground">{o.name}</span>
-                  <span className="mt-0.5 block text-[14px] text-muted-foreground">{o.body}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <p className="text-body text-foreground">{s.pick}</p>
+          <h3 className="mt-2 text-h2 text-foreground">{layer.name}</h3>
         </div>
+        <ul className="flex flex-col">
+          {layer.options.map((o) => (
+            <li key={o.name} className="border-t border-white/25 py-5 last:pb-0">
+              <h4 className="text-h3 text-foreground">{o.name}</h4>
+              <p className="mt-1 text-body text-foreground">{o.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 type C = InferencePage["catalog"];
 
 /**
- * The planned model catalog as a table you can narrow: by layer (chips), streaming only (a toggle) and
- * where it runs (a segmented choice). The row count is announced as it changes.
+ * The planned model catalog as a hairline table you can narrow: by layer (chips), streaming only (a switch)
+ * and where it runs (a segmented choice). The row count is announced as it changes.
  */
 export function Catalog({ c, labelledBy }: { c: C; labelledBy: string }) {
   const layers = useMemo(() => [...new Set(c.rows.map((r) => r.layer))], [c.rows]);
@@ -20,10 +20,10 @@ export function Catalog({ c, labelledBy }: { c: C; labelledBy: string }) {
   const rows = c.rows.filter((r) => (!layer || r.layer === layer) && (!streaming || r.streaming) && (!deploy || r.deploy.includes(deploy)));
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Filters */}
-      <div className="flex flex-col gap-4">
-        <div role="group" aria-label={c.layerLabel} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
+    <div className="mt-visual">
+      {/* Filters: the layers on one row, the two narrower choices under them */}
+      <div className="flex flex-col gap-5">
+        <div role="group" aria-label={c.layerLabel} className="-mx-gutter flex gap-1.5 overflow-x-auto px-gutter py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
           <Chip on={layer === null} onClick={() => setLayer(null)}>
             {c.layerAll}
           </Chip>
@@ -33,26 +33,29 @@ export function Catalog({ c, labelledBy }: { c: C; labelledBy: string }) {
             </Chip>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 sm:flex-row-reverse sm:justify-end">
           <button
             type="button"
             aria-pressed={streaming}
             onClick={() => setStreaming((s) => !s)}
-            className="flex items-center gap-2.5 rounded-full py-1.5 pr-1 font-mono text-[12px] text-white/75 hover:text-white"
+            className="flex h-11 items-center gap-3 text-small font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            <span aria-hidden className={cn("relative h-4 w-7 rounded-full border transition-colors", streaming ? "border-brand-300 bg-brand-600" : "border-white/25 bg-white/5")}>
-              <span className={cn("absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-white transition-[left] duration-200", streaming ? "left-[14px]" : "left-[2px]")} />
+            <span aria-hidden className={cn("relative h-6 w-10 rounded-full transition-colors duration-200", streaming ? "bg-highlight" : "bg-foreground/20")}>
+              <span className={cn("absolute top-1 size-4 rounded-full bg-white transition-[left] duration-200", streaming ? "left-5" : "left-1")} />
             </span>
             {c.streamingOnly}
           </button>
-          <div role="group" aria-label={c.deployLabel} className="flex items-center rounded-full border border-white/12 p-0.5">
+          <div role="group" aria-label={c.deployLabel} className="flex items-center rounded-full bg-carbon p-1">
             {[null, ...c.deployOptions].map((d) => (
               <button
                 key={d ?? "all"}
                 type="button"
                 aria-pressed={deploy === d}
                 onClick={() => setDeploy(d)}
-                className={cn("rounded-full px-3 py-1 font-mono text-[12px] transition-colors", deploy === d ? "bg-white text-ink-950" : "text-white/60 hover:text-white")}
+                className={cn(
+                  "h-9 rounded-full px-4 text-small font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  deploy === d ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
+                )}
               >
                 {d ?? c.deployAll}
               </button>
@@ -61,85 +64,57 @@ export function Catalog({ c, labelledBy }: { c: C; labelledBy: string }) {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-[12px] border border-white/12">
-        <table aria-labelledby={labelledBy} className="w-full text-left">
-          <thead className="bg-white/[0.03] font-mono text-[11px] text-white/45">
-            <tr>
-              <th scope="col" className="hidden px-5 py-3 font-normal sm:table-cell">
-                {c.columns[0]}
-              </th>
-              <th scope="col" className="px-4 py-3 font-normal sm:px-5">
-                {c.columns[1]}
-              </th>
-              <th scope="col" className="px-3 py-3 font-normal sm:px-5">
-                {c.columns[2]}
-              </th>
-              <th scope="col" className="hidden px-5 py-3 font-normal sm:table-cell">
-                {c.columns[3]}
-              </th>
+      {/* Table: the model type is the row's title */}
+      <table aria-labelledby={labelledBy} className="mt-10 w-full border-b border-border text-left">
+        <thead className="text-small text-muted-foreground">
+          <tr>
+            <th scope="col" className="pb-4 font-normal">
+              {c.columns[1]}
+            </th>
+            <th scope="col" className="hidden pb-4 font-normal sm:table-cell">
+              {c.columns[0]}
+            </th>
+            <th scope="col" className="pb-4 font-normal">
+              {c.columns[2]}
+            </th>
+            <th scope="col" className="hidden pb-4 font-normal sm:table-cell">
+              {c.columns[3]}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.layer + r.type} className="border-t border-border">
+              <td className="py-4 pr-4 font-display text-[1.25rem] leading-snug font-medium tracking-[-0.015em] text-foreground">
+                {r.type}
+                <span className="mt-1 block font-sans text-small font-normal tracking-normal text-muted-foreground sm:hidden">
+                  {r.layer}, <span className="inline-block whitespace-nowrap">{r.deploy.join(" / ")}</span>
+                </span>
+              </td>
+              <td className="hidden py-4 pr-4 text-body text-muted-foreground sm:table-cell">{r.layer}</td>
+              <td className="w-28 py-4 pr-4 text-body sm:w-40">
+                <span className={cn("inline-flex items-center gap-2", r.streaming ? "text-foreground" : "text-muted-foreground")}>
+                  {r.streaming ? <Check aria-hidden className="size-4" /> : <Minus aria-hidden className="size-4" />}
+                  {r.streaming ? c.yes : c.no}
+                </span>
+              </td>
+              <td className="hidden w-52 py-4 text-body text-foreground sm:table-cell">{r.deploy.join(" / ")}</td>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.layer + r.type} className="border-t border-white/[0.08] motion-safe:animate-in motion-safe:fade-in">
-                <td className="hidden px-5 py-3.5 font-mono text-[12.5px] text-white/50 sm:table-cell">{r.layer}</td>
-                <td className="px-4 py-3.5 sm:px-5">
-                  <span className="block font-mono text-[11px] text-white/45 sm:hidden">{r.layer}</span>
-                  <span className="block text-[14px] font-medium text-white sm:text-[15px]">{r.type}</span>
-                  <Runs on={r.deploy} all={c.deployOptions} className="mt-2 sm:hidden" />
-                </td>
-                <td className="px-3 py-3.5 sm:px-5">
-                  {r.streaming ? (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-brand-300">
-                      <Check aria-hidden className="size-3.5" />
-                      {c.yes}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-white/40">
-                      <Minus aria-hidden className="size-3.5" />
-                      {c.no}
-                    </span>
-                  )}
-                </td>
-                <td className="hidden px-5 py-3.5 sm:table-cell">
-                  <Runs on={r.deploy} all={c.deployOptions} />
-                </td>
-              </tr>
-            ))}
-            {rows.length === 0 ? (
-              <tr className="border-t border-white/[0.08]">
-                <td colSpan={4} className="px-5 py-8 text-center text-small text-white/55">
-                  {c.empty}
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
-      </div>
-      <div className="flex flex-col gap-1 font-mono text-[12px] text-white/45 sm:flex-row sm:justify-between">
+          ))}
+          {rows.length === 0 ? (
+            <tr className="border-t border-border">
+              <td colSpan={4} className="py-14 text-center text-body text-muted-foreground">
+                {c.empty}
+              </td>
+            </tr>
+          ) : null}
+        </tbody>
+      </table>
+      <div className="mt-6 flex flex-col gap-1 text-small text-muted-foreground sm:flex-row sm:justify-between">
         <p aria-live="polite">{c.count.replace("{n}", String(rows.length))}</p>
         <p>{c.note}</p>
       </div>
     </div>
-  );
-}
-
-function Runs({ on, all, className }: { on: string[]; all: string[]; className?: string }) {
-  return (
-    <span className={cn("flex flex-wrap gap-1.5", className)}>
-      {all.map((d) => (
-        <span
-          key={d}
-          className={cn(
-            "rounded-[5px] border px-1.5 py-0.5 font-mono text-[11px]",
-            on.includes(d) ? "border-white/20 text-white/80" : "border-dashed border-white/10 text-white/20 line-through",
-          )}
-        >
-          {d}
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -150,8 +125,8 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-colors",
-        on ? "border-brand-300 bg-brand-300 text-ink-950" : "border-white/15 text-white/70 hover:border-white/35 hover:text-white",
+        "h-10 shrink-0 rounded-full px-4 text-small font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        on ? "bg-highlight text-highlight-foreground" : "bg-carbon text-foreground/80 hover:text-foreground",
       )}
     >
       {children}

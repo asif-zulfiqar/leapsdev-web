@@ -1,217 +1,200 @@
-import { Dashboard } from "@/components/products/observe/dashboard";
-import { AlertRule, Comply, FailedCall, Scorecard, Waterfall } from "@/components/products/observe/panels";
-import { SaveTest } from "@/components/products/observe/save-test";
-import { TestRun } from "@/components/products/observe/test-run";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Container } from "@/components/ui/container";
-import { CtaLink } from "@/components/ui/cta-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { FaqList } from "@/components/ui/faq-list";
-import { LeadForm } from "@/components/ui/lead-form";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { TwoPart } from "@/components/ui/two-part";
+import { Check } from "lucide-react";
+import { ComingSoonHero } from "@/components/sections/coming-soon-hero";
+import { FaqSplit } from "@/components/sections/faq-split";
+import { FormClosing } from "@/components/sections/form-closing";
+import { NameStrip } from "@/components/sections/name-strip";
+import { BentoCard } from "@/components/ui/bento-card";
+import { Photo } from "@/components/ui/photo";
+import { ScreenPanel, ScreenStage } from "@/components/ui/screen-panel";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { VoiceBars } from "@/components/ui/voice-bars";
 import { forms } from "@/content/forms";
+import { photos } from "@/content/photos";
 import { observePage as c } from "@/content/product-pages/observe";
-import { productsCopy } from "@/content/products";
 import type { Product } from "@/content/types";
-import { cn } from "@/lib/utils";
 
 /**
- * /products/observability: the "dashboard" page (docs/PRODUCT-DESIGN.md). A split hero with the live
- * dashboard, a works-with strip, then one product screen per job: simulate (a test run), evaluate (a
- * scorecard), monitor (latency waterfall and an alert rule), comply, and debug (a failed call). Light
- * stretches are split by dotted rules rather than alternating backgrounds.
+ * /products/observability (REDESIGN-V2): simulated callers as a bento, scoring beside a call's transcript, the
+ * analytics screen at full width for monitoring, compliance as photo and paper cards, and one misheard number,
+ * set large, for debugging.
  */
 export function ObservePage({ product: p }: { product: Product }) {
+  const [lead, ...points] = c.simulate.points;
+  const { heard, heardLabel, said, saidLabel, title: failedAt } = c.debug.timeline.failure;
+
   return (
     <>
-      {/* Hero: split, the dashboard takes 60% */}
-      <section data-tone="dark" aria-labelledby="product-title" className="relative isolate overflow-hidden">
-        <Container className="grid grid-cols-1 items-center gap-12 pt-32 pb-16 sm:pt-36 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14 lg:pt-36 lg:pb-24">
-          <div>
-            <Breadcrumb
-              items={[
-                { label: productsCopy.breadcrumb, href: "/#products" },
-                { label: p.name, href: `/products/${p.slug}` },
-              ]}
-            />
-            <p className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-brand-300">{p.name}</span>
-              <StatusBadge status={productsCopy.statusLabel[p.status]} className="px-2.5 py-1 text-[12px]" />
-            </p>
-            <h1 id="product-title" className="mt-4 text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[0.98] font-bold tracking-[-0.04em] text-white">
-              <TwoPart text={p.headline} payoffClassName="text-white/45" />
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-lede text-white/70">{p.summary}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {productsCopy.comingSoonCtas.map((cta) => (
-                <CtaLink key={cta.label} cta={cta} size="lg" className={cn("w-full rounded-full sm:w-auto", cta.variant === "secondary" && "border-white/15 bg-white/5")} />
-              ))}
-            </div>
-          </div>
-          <Dashboard h={c.hero} sampleNote={c.sampleNote} />
-        </Container>
-      </section>
+      <ComingSoonHero product={p} />
+      <NameStrip label={c.worksWith.label} items={c.worksWith.items} />
 
-      {/* Works with: plain wordmarks, set as text */}
-      <section data-tone="dark" aria-label={c.worksWith.label} className="border-y border-white/10">
-        <Container className="flex flex-col items-start gap-4 py-7 sm:flex-row sm:items-center sm:gap-10">
-          <p className="shrink-0 font-mono text-[12px] text-white/50 uppercase">{c.worksWith.label}</p>
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
-            {c.worksWith.items.map((w) => (
-              <li key={w} className="font-display text-[1.375rem] font-bold tracking-[-0.02em] text-white/75">
-                {w}
+      {/* Simulate: the callers on a cobalt card, two plain ones beside it */}
+      <Section tone="ink" aria-labelledby="observe-simulate" className="cv-auto">
+        <SectionHeading id="observe-simulate" title={c.simulate.title} lede={c.simulate.lede} layout="split" />
+        <ul className="mt-visual grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:grid-rows-2 lg:gap-5">
+          {lead ? (
+            <BentoCard title={lead.title} body={lead.body} atmos="aura-cobalt" lead className="lg:row-span-2">
+              <span className="flex flex-col">
+                {c.simulate.run.callers.map((caller, i) => (
+                  <span key={caller.name} className="flex items-center gap-5 border-t border-white/20 py-3.5 first:border-t-0 first:pt-0">
+                    <VoiceBars count={22} seed={i + 2} className="h-6 shrink-0 gap-[3px] text-foreground" />
+                    <span className="min-w-0 flex-1 truncate text-body font-medium text-foreground">{caller.name}</span>
+                    <span className="hidden text-small text-foreground sm:block">{caller.accent}</span>
+                  </span>
+                ))}
+              </span>
+            </BentoCard>
+          ) : null}
+          {points.map((pt, i) => (
+            <BentoCard key={pt.title} title={pt.title} body={pt.body} icon={i === 0 ? "noise" : "renew"} />
+          ))}
+        </ul>
+      </Section>
+
+      {/* Evaluate: beside a call and its transcript */}
+      <Section
+        tone="linen"
+        aria-labelledby="observe-evaluate"
+        className="cv-auto"
+        containerClassName="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16"
+      >
+        <div className="flex flex-col justify-between gap-12 lg:py-6">
+          <SectionHeading id="observe-evaluate" title={c.evaluate.title} lede={c.evaluate.lede} />
+          <dl className="flex flex-col">
+            {c.evaluate.points.map((pt) => (
+              <div key={pt.title} className="border-t border-border py-5 last:pb-0">
+                <dt className="text-h3 text-foreground">{pt.title}</dt>
+                <dd className="mt-1.5 text-body text-muted-foreground">{pt.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <ScreenPanel screen="calls" part={{ zoom: 235 }} className="h-[26rem] sm:h-[34rem] lg:h-[42rem]" />
+      </Section>
+
+      {/* Monitor: the analytics screen, as wide as the page allows */}
+      <Section tone="ink" width="wide" aria-labelledby="observe-monitor" className="cv-auto">
+        <SectionHeading id="observe-monitor" title={c.monitor.title} lede={c.monitor.lede} layout="center" />
+        <ScreenStage screen="analytics" className="mt-visual" />
+        <div className="mx-auto mt-12 flex max-w-page flex-col gap-4 lg:flex-row lg:items-baseline lg:gap-14 lg:px-gutter">
+          <h3 className="shrink-0 text-body text-muted-foreground">{c.monitor.signalsLabel}</h3>
+          <ul className="flex flex-1 flex-wrap gap-x-8 gap-y-2 lg:justify-between">
+            {c.monitor.signals.map((s) => (
+              <li key={s} className="font-display text-[1.25rem] font-medium tracking-[-0.02em] text-foreground">
+                {s}
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
+        </div>
+      </Section>
 
-      {/* Simulate: the run table wide, three ruled columns under it */}
-      <section data-tone="paper" aria-labelledby="observe-simulate" className="cv-auto">
-        <Container className="py-section">
-          <Head id="observe-simulate" eyebrow={c.simulate.eyebrow} title={c.simulate.title} lede={c.simulate.lede} />
-          <div className="mt-12 sm:mt-14">
-            <TestRun run={c.simulate.run} />
-          </div>
-          <Points items={c.simulate.points} />
-        </Container>
-      </section>
-
-      {/* Evaluate: text beside the scorecard */}
-      <section data-tone="paper" aria-labelledby="observe-evaluate" className="cv-auto">
-        <Container className="border-t border-dashed border-ink-950/20 py-section">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-            <div>
-              <Head id="observe-evaluate" eyebrow={c.evaluate.eyebrow} title={c.evaluate.title} lede={c.evaluate.lede} />
-              <dl className="mt-10 flex flex-col">
-                {c.evaluate.points.map((pt) => (
-                  <div key={pt.title} className="grid grid-cols-1 gap-1 border-t border-border py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
-                    <dt className="font-semibold text-foreground">{pt.title}</dt>
-                    <dd className="text-small text-muted-foreground">{pt.body}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <Scorecard c={c.evaluate.card} />
-          </div>
-        </Container>
-      </section>
-
-      {/* Monitor: waterfall and alert rule */}
-      <section data-tone="dark" aria-labelledby="observe-monitor" className="cv-auto">
-        <Container className="py-section">
-          <Head id="observe-monitor" eyebrow={c.monitor.eyebrow} title={c.monitor.title} lede={c.monitor.lede} />
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-5">
-            <Waterfall w={c.monitor.waterfall} />
-            <AlertRule r={c.monitor.rule} />
-          </div>
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="mr-2 text-small text-white/60">{c.monitor.signalsLabel}</span>
-            {c.monitor.signals.map((s) => (
-              <span key={s} className="rounded-full border border-white/15 px-3 py-1 text-[13px] text-white/85">
-                {s}
-              </span>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Comply */}
-      <section data-tone="dark" aria-labelledby="observe-comply" className="cv-auto">
-        <Container className="border-t border-white/10 pt-20 pb-section sm:pt-24">
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <h2 id="observe-comply" className="text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-white">
-              {c.comply.title}
-            </h2>
-            <p className="max-w-[34rem] text-lede text-white/65">{c.comply.lede}</p>
-          </div>
-          <div className="mt-10 sm:mt-12">
-            <Comply c={c.comply} />
-          </div>
-        </Container>
-      </section>
-
-      {/* Debug: the failed call, the save chip, and what's extracted after every call */}
-      <section data-tone="paper" aria-labelledby="observe-debug" className="cv-auto">
-        <Container className="py-section">
-          <Head id="observe-debug" eyebrow={c.debug.eyebrow} title={c.debug.title} lede={c.debug.lede} />
-          <div className="mt-12 grid grid-cols-1 items-start gap-5 sm:mt-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <div className="flex flex-col items-start gap-4">
-              <div className="w-full">
-                <FailedCall t={c.debug.timeline} />
-              </div>
-              <SaveTest idle={c.debug.save.idle} done={c.debug.save.done} />
-            </div>
-            <div aria-hidden className="rounded-[1.25rem] border border-border bg-white p-5 shadow-card sm:p-6">
-              <p className="text-[14px] font-semibold text-foreground">{c.debug.analysis.title}</p>
-              <dl className="mt-4 flex flex-col">
-                {c.debug.analysis.fields.map((f) => (
-                  <div key={f.label} className="flex items-baseline justify-between gap-4 border-t border-border py-3">
-                    <dt className="text-[12px] text-muted-foreground">{f.label}</dt>
-                    <dd className="text-right font-mono text-[12px] text-foreground">{f.value}</dd>
-                  </div>
-                ))}
+      {/* Comply: what is said, on a photo; what is checked and kept, on paper */}
+      <Section tone="paper" aria-labelledby="observe-comply" className="cv-auto">
+        <SectionHeading id="observe-comply" title={c.comply.title} lede={c.comply.lede} />
+        <div className="mt-visual grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-5">
+          <div data-tone="dark" className="relative isolate flex min-h-[32rem] flex-col justify-end overflow-hidden rounded-large p-4 sm:p-6">
+            <Photo image={photos.banking} sizes="(min-width: 1024px) 700px, 100vw" className="absolute inset-0 -z-10 size-full" />
+            <div className="rounded-card border border-white/12 bg-ink/75 p-6 backdrop-blur-xl sm:p-7">
+              <h3 className="text-small text-foreground/80">{c.comply.redactedTitle}</h3>
+              <dl className="mt-4 flex flex-col gap-3">
+                {c.comply.redacted.map((line) => {
+                  const [before, after] = line.text.split("{redacted}");
+                  return (
+                    <div key={line.text} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3 text-body">
+                      <dt className="text-foreground/75">{line.who}</dt>
+                      <dd className="text-foreground">
+                        {before}
+                        {after !== undefined ? (
+                          <>
+                            <span className="rounded-md bg-foreground px-2 py-0.5 text-small font-medium text-background">{c.comply.redactedMark}</span>
+                            {after}
+                          </>
+                        ) : null}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             </div>
           </div>
-          <p className="mt-6 text-[13px] text-muted-foreground">{c.sampleNote}</p>
-        </Container>
-      </section>
-
-      {/* FAQ: heading on the left, held while the questions scroll */}
-      {p.faq.length > 0 ? (
-        <section data-tone="paper" aria-labelledby="observe-faq" className="cv-auto">
-          <Container className="grid grid-cols-1 gap-10 border-t border-dashed border-ink-950/20 py-section lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div className="flex flex-col gap-4 lg:sticky lg:top-32 lg:self-start">
-              <h2 id="observe-faq" className="text-h2 text-foreground">
-                {c.faq.title}
-              </h2>
-              <p className="max-w-[28rem] text-body text-muted-foreground">{c.faq.lede}</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
+            <div className="flex flex-col justify-between gap-8 rounded-large border border-border bg-white p-6 sm:p-7">
+              <h3 className="text-h3 text-foreground">{c.comply.checksTitle}</h3>
+              <ul className="flex flex-col gap-3">
+                {c.comply.checks.map((x) => (
+                  <li key={x.label} className="flex items-start gap-3 text-body text-foreground">
+                    <Check aria-hidden className="mt-1 size-4.5 shrink-0" />
+                    {x.label}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <FaqList items={p.faq} />
-          </Container>
-        </section>
-      ) : null}
-
-      {/* Waitlist */}
-      <section id="waitlist" data-tone="dark" aria-labelledby="observe-waitlist" className="cv-auto scroll-mt-20">
-        <Container className="flex flex-col items-center py-section text-center">
-          <h2 id="observe-waitlist" className="max-w-[18ch] text-h2 text-white">
-            {c.waitlist.title}
-          </h2>
-          <p className="mt-5 max-w-[34rem] text-lede text-white/65">{c.waitlist.lede}</p>
-          <div className="mt-10 w-full max-w-2xl rounded-[1.25rem] border border-white/12 bg-ink-800/50 p-6 text-left sm:p-9">
-            <LeadForm copy={forms.waitlist} product={p.name} />
+            <div className="flex flex-col justify-between gap-8 rounded-large border border-border bg-white p-6 sm:p-7">
+              <h3 className="text-h3 text-foreground">{c.comply.auditTitle}</h3>
+              <ol className="flex flex-col gap-3">
+                {c.comply.audit.map((a) => (
+                  <li key={a.time} className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-3 text-body text-foreground">
+                    <span className="font-mono text-small text-muted-foreground tabular-nums">{a.time}</span>
+                    {a.text}
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Section>
+
+      {/* Debug: the digit that went missing */}
+      <Section tone="ink" aria-labelledby="observe-debug" className="cv-auto">
+        <SectionHeading id="observe-debug" title={c.debug.title} lede={c.debug.lede} />
+        <div className="mt-visual grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-20">
+          <figure className="flex flex-col">
+            <figcaption className="text-body text-muted-foreground">{failedAt}</figcaption>
+            <Digits label={saidLabel} text={said} missing={heard} mark className="mt-8" />
+            <Digits label={heardLabel} text={heard} className="mt-10 border-t border-border pt-10" />
+          </figure>
+          <div>
+            <h3 className="text-h3 text-foreground">{c.debug.analysis.title}</h3>
+            <dl className="mt-6 flex flex-col border-b border-border">
+              {c.debug.analysis.fields.map((f) => (
+                <div key={f.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border py-4 text-body">
+                  <dt className="text-muted-foreground">{f.label}</dt>
+                  <dd className="text-foreground sm:text-right">{f.value.replaceAll("_", " ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </Section>
+
+      <FaqSplit id="observe-faq" title={c.faq.title} lede={c.faq.lede} items={p.faq} />
+      <FormClosing id="waitlist" title={c.waitlist.title} lede={c.waitlist.lede} form={forms.waitlist} product={p.name} />
     </>
   );
 }
 
-function Head({ id, eyebrow, title, lede }: { id: string; eyebrow?: string; title: string; lede?: string }) {
+/** "Account number 4 8 2 1" with the digits set as the visual. With `mark`, a digit absent from `missing` is filled. */
+function Digits({ label, text, missing = "", mark = false, className }: { label: string; text: string; missing?: string; mark?: boolean; className?: string }) {
+  const first = text.search(/\d/);
+  const words = text.slice(0, first).trim();
+  const digits = text.slice(first).split(" ");
+  const kept: string[] = missing.match(/\d/g) ?? [];
   return (
-    <div className="flex max-w-3xl flex-col gap-5">
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02] font-bold tracking-[-0.035em] text-foreground">
-        {title}
-      </h2>
-      {lede ? <p className="max-w-[40rem] text-lede text-muted-foreground">{lede}</p> : null}
+    <div className={className}>
+      <p className="text-body text-muted-foreground">{label}</p>
+      <p className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span className="text-h3 text-foreground max-sm:basis-full">{words}</span>
+        <span className="flex gap-2 font-display text-[clamp(3.5rem,8vw,6.5rem)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums sm:gap-3">
+          {digits.map((d, i) => (
+            <span
+              key={i}
+              className={mark && !kept.includes(d) ? "rounded-control bg-highlight px-3 text-highlight-foreground sm:px-4" : "px-1"}
+            >
+              {d}
+            </span>
+          ))}
+        </span>
+      </p>
     </div>
-  );
-}
-
-/** Three ruled columns of short feature text (under a wide product screen). */
-function Points({ items }: { items: { title: string; body: string }[] }) {
-  return (
-    <ul className="mt-10 grid grid-cols-1 border-t border-border sm:mt-12 md:grid-cols-3">
-      {items.map((pt) => (
-        <li key={pt.title} className="border-b border-border py-6 md:border-b-0 md:border-l md:px-7 md:py-8 md:first:border-l-0 md:first:pl-0">
-          <h3 className="text-[1.25rem] font-bold tracking-[-0.015em] text-foreground">{pt.title}</h3>
-          <p className="mt-2 text-small text-muted-foreground">{pt.body}</p>
-        </li>
-      ))}
-    </ul>
   );
 }

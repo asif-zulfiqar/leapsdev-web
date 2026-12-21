@@ -1,17 +1,20 @@
 "use client";
 
 import { useId, useState } from "react";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import type { WhiteLabelPage } from "@/content/product-pages/types";
-import { cn } from "@/lib/utils";
 
 type Pricing = WhiteLabelPage["pricing"];
 type Key = Pricing["editor"]["fields"][number]["key"];
 
 const usd = (n: number, digits = 0) => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits });
 
+const input =
+  "h-12 w-full min-w-0 rounded-control border border-input bg-foreground/5 px-4 text-body text-foreground tabular-nums transition-colors hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
 /**
  * The plan editor (price, included minutes, overage) and the margin it leaves on one client:
- * what the client pays you, minus the platform cost per minute (an example the visitor sets).
+ * what the client pays you, minus the platform cost per minute (which the visitor sets).
  */
 export function MarginCalculator({ p }: { p: Pricing }) {
   const [plan, setPlan] = useState(p.editor.initial);
@@ -23,86 +26,93 @@ export function MarginCalculator({ p }: { p: Pricing }) {
   const revenue = plan.price + overage;
   const platform = used * cost;
   const margin = revenue - platform;
+  const range = p.margin.usageRange;
   const set = (key: Key, value: string) => setPlan((v) => ({ ...v, [key]: Math.max(0, Number(value) || 0) }));
 
-  const input = "w-full rounded-lg border border-input bg-white/[0.04] px-3 py-2.5 font-mono text-[15px] text-white tabular-nums outline-none focus:border-brand-300";
-
   return (
-    <div className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 lg:grid-cols-2">
-      {/* Plan editor */}
-      <div className="rounded-[1.25rem] border border-white/12 bg-ink-800/50 p-6 sm:p-7">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-[1.25rem] font-bold text-white">{p.editor.title}</h3>
-          <p className="truncate font-mono text-[12px] text-white/50">{p.editor.client}</p>
-        </div>
-        <div className="mt-6 flex flex-col gap-4">
-          {p.editor.fields.map((f) => (
-            <div key={f.key}>
-              <label htmlFor={`${id}-${f.key}`} className="text-small text-white/65">
-                {f.label}
-              </label>
-              <div className="mt-1.5 flex items-center gap-2">
-                {f.prefix ? <span className="font-mono text-white/50">{f.prefix}</span> : null}
-                <input
-                  id={`${id}-${f.key}`}
-                  type="number"
-                  inputMode="decimal"
-                  min={0}
-                  step={f.key === "overage" ? 0.01 : f.key === "minutes" ? 100 : 1}
-                  value={plan[f.key]}
-                  onChange={(e) => set(f.key, e.target.value)}
-                  className={input}
-                />
-                <span className="w-16 shrink-0 text-[13px] text-white/50">{f.suffix}</span>
-              </div>
-            </div>
+    <div className="mt-visual grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+      {/* What you set */}
+      <div className="flex flex-col gap-8 rounded-large border border-border bg-card p-6 sm:p-9">
+        <h3 className="text-h3 text-foreground">{p.editor.title}</h3>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {p.editor.fields.map((f, i) => (
+            <Field key={f.key} id={`${id}-${f.key}`} label={f.label} prefix={f.prefix} suffix={f.suffix} className={i === 0 ? "sm:col-span-2" : undefined}>
+              <input
+                id={`${id}-${f.key}`}
+                type="number"
+                inputMode="decimal"
+                min={0}
+                step={f.key === "overage" ? 0.01 : f.key === "minutes" ? 100 : 1}
+                value={plan[f.key]}
+                onChange={(e) => set(f.key, e.target.value)}
+                className={input}
+              />
+            </Field>
           ))}
         </div>
-        <p className="mt-5 text-[13px] text-white/45">{p.editor.note}</p>
+        <div className="border-t border-border pt-8">
+          <Field id={`${id}-cost`} label={p.margin.cost} prefix="$">
+            <input id={`${id}-cost`} type="number" inputMode="decimal" min={0} step={0.01} value={cost} onChange={(e) => setCost(Math.max(0, Number(e.target.value) || 0))} className={input} />
+          </Field>
+          <p className="mt-3 text-small text-muted-foreground">{p.margin.costHint}</p>
+        </div>
       </div>
 
-      {/* Margin */}
-      <div className="flex flex-col rounded-[1.25rem] border border-brand-300/40 bg-brand-700/15 p-6 sm:p-7">
-        <h3 className="text-[1.25rem] font-bold text-white">{p.margin.title}</h3>
-        <label htmlFor={`${id}-used`} className="mt-6 flex items-baseline justify-between text-small text-white/65">
-          {p.margin.usage}
-          <output htmlFor={`${id}-used`} className="font-mono text-white tabular-nums">
-            {used.toLocaleString("en-US")}
-          </output>
-        </label>
-        <input
-          id={`${id}-used`}
-          type="range"
-          min={p.margin.usageRange.min}
-          max={p.margin.usageRange.max}
-          step={p.margin.usageRange.step}
-          value={used}
-          onChange={(e) => setUsed(Number(e.target.value))}
-          className="mt-3 h-2 w-full cursor-pointer accent-brand-300"
-        />
-        <label htmlFor={`${id}-cost`} className="mt-5 text-small text-white/65">
-          {p.margin.cost}
-        </label>
-        <div className="mt-1.5 flex items-center gap-2">
-          <span className="font-mono text-white/50">$</span>
-          <input id={`${id}-cost`} type="number" inputMode="decimal" min={0} step={0.01} value={cost} onChange={(e) => setCost(Math.max(0, Number(e.target.value) || 0))} className={input} />
+      {/* What it leaves you */}
+      <div className="relative isolate flex flex-col gap-8 overflow-hidden rounded-large p-6 sm:p-9">
+        <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 600px, 100vw" />
+        <div className="flex flex-col">
+          <h3 className="text-h3 text-foreground">{p.margin.title}</h3>
+          <p aria-live="polite" className="mt-6 font-display text-[clamp(4rem,8vw,7rem)] leading-[0.85] font-medium tracking-[-0.05em] text-foreground tabular-nums">
+            {usd(margin)}
+          </p>
         </div>
-        <p className="mt-1.5 text-[12px] text-white/45">{p.margin.costHint}</p>
-
-        <dl className="mt-auto flex flex-col pt-6" aria-live="polite">
-          <div className="flex justify-between border-t border-white/10 py-2.5 text-small">
-            <dt className="text-white/65">{p.margin.rows.revenue}</dt>
-            <dd className="font-mono text-white tabular-nums">{usd(revenue, 2)}</dd>
-          </div>
-          <div className="flex justify-between border-t border-white/10 py-2.5 text-small">
-            <dt className="text-white/65">{p.margin.rows.platform}</dt>
-            <dd className="font-mono text-white tabular-nums">−{usd(platform, 2)}</dd>
-          </div>
-          <div className="flex items-baseline justify-between border-t border-white/25 pt-4">
-            <dt className="font-semibold text-white">{p.margin.rows.margin}</dt>
-            <dd className={cn("font-display text-[2.25rem] leading-none font-bold tracking-[-0.03em] tabular-nums", margin < 0 ? "text-danger" : "text-brand-300")}>{usd(margin)}</dd>
-          </div>
+        <div className="mt-auto">
+          <label htmlFor={`${id}-used`} className="flex items-baseline justify-between gap-4 text-body text-foreground">
+            {p.margin.usage}
+            <output htmlFor={`${id}-used`} className="text-foreground tabular-nums">
+              {used.toLocaleString("en-US")}
+            </output>
+          </label>
+          <input
+            id={`${id}-used`}
+            type="range"
+            min={range.min}
+            max={range.max}
+            step={range.step}
+            value={used}
+            onChange={(e) => setUsed(Number(e.target.value))}
+            // White on the cobalt panel, where a cobalt fill would not show
+            className="range-cobalt mt-2 w-full [--border:color-mix(in_oklab,var(--color-white)_35%,transparent)] [--card:transparent] [--color-cobalt:var(--color-white)]"
+            style={{ "--fill": ((used - range.min) / (range.max - range.min)).toFixed(4) } as React.CSSProperties}
+          />
+        </div>
+        <dl className="flex flex-col text-body">
+          {[
+            [p.margin.rows.revenue, usd(revenue, 2)],
+            [p.margin.rows.platform, `−${usd(platform, 2)}`],
+          ].map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-4 border-t border-white/25 py-3.5 last:pb-0">
+              <dt className="text-foreground">{label}</dt>
+              <dd className="text-foreground tabular-nums">{value}</dd>
+            </div>
+          ))}
         </dl>
+      </div>
+    </div>
+  );
+}
+
+function Field({ id, label, prefix, suffix, className, children }: { id: string; label: string; prefix?: string; suffix?: string; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="text-body text-muted-foreground">
+        {label}
+      </label>
+      <div className="mt-2 flex items-center gap-2.5 text-body text-muted-foreground">
+        {prefix ? <span>{prefix}</span> : null}
+        {children}
+        {suffix ? <span className="shrink-0">{suffix}</span> : null}
       </div>
     </div>
   );

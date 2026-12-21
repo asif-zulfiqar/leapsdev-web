@@ -1,219 +1,140 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import { Catalog } from "@/components/products/inference/catalog";
 import { Code } from "@/components/products/inference/code";
 import { CodePanel } from "@/components/products/inference/code-panel";
-import { FrameSection, InfHead } from "@/components/products/inference/frame";
-import { Pipeline } from "@/components/products/inference/pipeline";
 import { Router } from "@/components/products/inference/router";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { ComingSoonHero } from "@/components/sections/coming-soon-hero";
+import { FaqSplit } from "@/components/sections/faq-split";
+import { FormClosing } from "@/components/sections/form-closing";
+import { RISE_PAD } from "@/components/sections/page-hero";
+import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
+import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
-import { FaqJsonLd } from "@/components/ui/faq-list";
-import { LeadForm } from "@/components/ui/lead-form";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { TwoPart } from "@/components/ui/two-part";
+import { Photo } from "@/components/ui/photo";
+import { ScreenStage } from "@/components/ui/screen-panel";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { StepsRow } from "@/components/ui/steps-row";
 import { forms } from "@/content/forms";
+import { photos } from "@/content/photos";
 import { inferencePage as c } from "@/content/product-pages/inference";
-import { productsCopy } from "@/content/products";
 import type { Product } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 /**
- * /products/inference: the "developer" page (docs/PRODUCT-DESIGN.md). The darkest page on the site,
- * held between two hairlines that run its full length, with mono labels and code in place of
- * illustrations: a request and its streamed response, the pipeline, a filterable catalog, a failover
- * run, keys, SDK snippets, deployment, then the questions and the waitlist.
+ * /products/inference (REDESIGN-V2), the developer page: the request in a code window and the six layers behind
+ * it, a filterable catalog as one big table, a failover you can replay, your keys beside the provider screen,
+ * four ways in with their code, and deployment over the server room.
  */
 export function InferencePage({ product: p }: { product: Product }) {
   return (
     <>
-      {/* Hero: text left, the request and its response as two overlapping cards on the right */}
-      <FrameSection first aria-labelledby="product-title" innerClassName="pt-32 pb-16 sm:pt-36 lg:pb-24">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-          <div className="lg:pt-6">
-            <Breadcrumb
-              items={[
-                { label: productsCopy.breadcrumb, href: "/#products" },
-                { label: p.name, href: `/products/${p.slug}` },
-              ]}
-            />
-            <p className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[14px] text-brand-300">{p.name}</span>
-              <StatusBadge status={productsCopy.statusLabel[p.status]} className="px-2.5 py-1 text-[12px]" />
-            </p>
-            <h1 id="product-title" className="mt-5 text-[clamp(2.5rem,4.8vw,4.5rem)] leading-[0.96] font-bold tracking-[-0.045em] text-white">
-              <TwoPart text={p.headline} payoffClassName="text-white/35" />
-            </h1>
-            <p className="mt-6 max-w-[32rem] text-lede text-white/65">{p.summary}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {productsCopy.comingSoonCtas.map((cta) => (
-                <CtaLink key={cta.label} cta={cta} size="lg" className={cn("w-full rounded-full sm:w-auto", cta.variant === "secondary" && "border-white/15 bg-white/5")} />
-              ))}
-            </div>
-          </div>
-          <CodePanel h={c.hero} note={c.codeNote} />
-        </div>
-      </FrameSection>
+      <ComingSoonHero product={p} />
 
-      {/* Pipeline */}
-      <FrameSection aria-labelledby="inf-pipeline" className="cv-auto" innerClassName="py-section">
-        <InfHead id="inf-pipeline" eyebrow={c.pipeline.eyebrow} title={c.pipeline.title} lede={c.pipeline.lede} />
-        <div className="mt-12 sm:mt-14">
-          <Pipeline p={c.pipeline} />
+      {/* One call, and the six layers it runs, in order */}
+      <Section tone="linen" padding="bottom" aria-labelledby="inf-pipeline" containerClassName={RISE_PAD}>
+        <div className="grid grid-cols-1 gap-12 xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-center xl:gap-16">
+          <SectionHeading id="inf-pipeline" title={c.pipeline.title} lede={c.pipeline.lede} />
+          <div className="relative isolate min-w-0 overflow-hidden px-gutter py-10 max-sm:-mx-gutter sm:rounded-panel sm:p-12">
+            <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1280px) 790px, 100vw" />
+            <CodePanel h={c.hero} />
+          </div>
         </div>
-      </FrameSection>
+        <StepsRow items={c.pipeline.layers.map((l) => ({ title: l.name, body: l.body }))} className="mt-16 lg:mt-24" />
+      </Section>
 
       {/* Model catalog */}
-      <FrameSection aria-labelledby="inf-catalog" className="cv-auto" innerClassName="py-section">
-        <InfHead id="inf-catalog" eyebrow={c.catalog.eyebrow} title={c.catalog.title} lede={c.catalog.lede} />
-        <div className="mt-10 sm:mt-12">
-          <Catalog c={c.catalog} labelledBy="inf-catalog" />
-        </div>
-      </FrameSection>
+      <Section tone="ink" aria-labelledby="inf-catalog" className="cv-auto">
+        <SectionHeading id="inf-catalog" title={c.catalog.title} lede={c.catalog.lede} />
+        <Catalog c={c.catalog} labelledBy="inf-catalog" />
+      </Section>
 
-      {/* Routing and failover: heading and the two rules side by side, the run underneath */}
-      <FrameSection aria-labelledby="inf-routing" className="cv-auto" innerClassName="py-section">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16">
-          <InfHead id="inf-routing" eyebrow={c.routing.eyebrow} title={<TwoPart text={c.routing.title} payoffClassName="text-white/35" />} lede={c.routing.lede} />
+      {/* Routing and failover */}
+      <Section
+        tone="paper"
+        aria-labelledby="inf-routing"
+        className="cv-auto"
+        containerClassName="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16"
+      >
+        <div className="flex flex-col justify-between gap-12 lg:py-6">
+          <SectionHeading id="inf-routing" title={c.routing.title} lede={c.routing.lede} />
           <dl className="flex flex-col">
             {c.routing.points.map((pt) => (
-              <div key={pt.title} className="border-t border-white/10 py-4">
-                <dt className="font-semibold text-white">{pt.title}</dt>
-                <dd className="mt-1 text-small text-white/60">{pt.body}</dd>
+              <div key={pt.title} className="border-t border-border py-5 last:pb-0">
+                <dt className="text-h3 text-foreground">{pt.title}</dt>
+                <dd className="mt-1.5 text-body text-muted-foreground">{pt.body}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="mt-12 sm:mt-14">
-          <Router r={c.routing} />
-        </div>
-      </FrameSection>
+        <Router r={c.routing} className="min-h-[28rem] lg:min-h-[38rem]" />
+      </Section>
 
-      {/* Keys: two cells split by an "or" */}
-      <FrameSection aria-labelledby="inf-keys" className="cv-auto" innerClassName="px-0 md:px-0">
-        <div className="px-5 pt-20 pb-12 text-center sm:pt-24 md:px-8">
-          <h2 id="inf-keys" className="mx-auto max-w-[20ch] text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-white">
-            {c.keys.title}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[34rem] text-lede text-white/65">{c.keys.lede}</p>
-        </div>
-        <div className="relative grid grid-cols-1 border-t border-white/[0.08] md:grid-cols-2">
-          {c.keys.options.map((o, i) => (
-            <div key={o.title} className={cn("flex flex-col gap-5 px-5 py-10 sm:px-10 sm:py-12", i === 1 && "border-t border-white/[0.08] md:border-t-0 md:border-l")}>
+      {/* Keys: yours or ours, over the screen where you connect them */}
+      <Section tone="ink" aria-labelledby="inf-keys" className="cv-auto">
+        <SectionHeading id="inf-keys" title={c.keys.title} lede={c.keys.lede} layout="center" />
+        <ul className="mt-visual grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+          {c.keys.options.map((o) => (
+            <li key={o.title} className="flex flex-col justify-between gap-10 rounded-card border border-border bg-card p-6 sm:p-8">
               <div>
-                <h3 className="text-[1.5rem] font-bold tracking-[-0.02em] text-white">{o.title}</h3>
-                <p className="mt-2 max-w-[26rem] text-body text-white/60">{o.body}</p>
+                <h3 className="text-h3 text-foreground">{o.title}</h3>
+                <p className="mt-2 max-w-[40ch] text-body text-muted-foreground">{o.body}</p>
               </div>
-              <div className="rounded-[10px] border border-white/10 bg-ink-950 px-4 py-3.5">
-                <Code lines={o.code} />
-              </div>
-            </div>
+              <Code lines={o.code} />
+            </li>
           ))}
-          <span
-            aria-hidden
-            className="absolute top-1/2 left-1/2 hidden size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-ink-950 font-mono text-[12px] text-white/60 md:grid"
-          >
-            {c.keys.or}
-          </span>
-        </div>
-      </FrameSection>
+        </ul>
+        <ScreenStage screen="providers" className="mt-4 lg:mt-5" />
+      </Section>
 
-      {/* SDKs: four cells sharing their rules, snippets in each */}
-      <FrameSection aria-labelledby="inf-sdks" className="cv-auto" innerClassName="px-0 md:px-0">
-        <div className="flex flex-col gap-8 px-5 py-20 sm:py-24 md:px-8 lg:flex-row lg:items-end lg:justify-between">
-          <InfHead id="inf-sdks" eyebrow={c.sdks.eyebrow} title={c.sdks.title} lede={c.sdks.lede} />
-          <p className="flex flex-wrap items-center gap-2 text-small text-white/60">
-            {c.sdks.guidesLabel}
-            {c.sdks.guides.map((g) => (
-              <span key={g} className="rounded-full border border-white/15 px-3 py-1 font-display text-[14px] font-bold text-white/85">
-                {g}
-              </span>
-            ))}
-          </p>
-        </div>
-        <ul className="grid grid-cols-1 border-t border-white/[0.08] md:grid-cols-2">
+      {/* SDKs: a zigzag of wide and narrow cards */}
+      <Section tone="linen" aria-labelledby="inf-sdks" className="cv-auto">
+        <SectionHeading id="inf-sdks" title={c.sdks.title} lede={c.sdks.lede} layout="split" />
+        <ul className="mt-visual grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-5">
           {c.sdks.items.map((s, i) => (
             <li
               key={s.title}
-              className={cn(
-                "flex flex-col gap-4 border-white/[0.08] px-5 py-8 sm:px-8 sm:py-10",
-                i > 0 && "border-t md:border-t-0",
-                i % 2 === 1 && "md:border-l",
-                i >= 2 && "md:border-t",
-              )}
+              className={cn("flex min-w-0 flex-col justify-between gap-10 rounded-card border border-border bg-card p-6 sm:p-8", i % 3 === 0 ? "lg:col-span-2" : "lg:col-span-3")}
             >
-              <p className="flex items-baseline justify-between gap-3">
-                <span className="text-[1.25rem] font-bold tracking-[-0.015em] text-white">{s.title}</span>
-              </p>
-              <p className="-mt-2 text-small text-white/60">{s.body}</p>
-              <div className="rounded-[10px] border border-white/10 bg-ink-950 px-4 py-3.5">
+              <div>
+                <h3 className="text-h3 text-foreground">{s.title}</h3>
+                <p className="mt-2 text-body text-muted-foreground">{s.body}</p>
+              </div>
+              <div data-tone="dark" className="rounded-control bg-ink px-4 py-4 sm:px-5">
                 <Code lines={s.code} />
               </div>
             </li>
           ))}
         </ul>
-        <p className="border-t border-white/[0.08] px-5 py-4 font-mono text-[11px] text-white/40 md:px-8">{c.codeNote}</p>
-      </FrameSection>
-
-      {/* Deploy: a tinted band, title and the two places in columns */}
-      <FrameSection aria-labelledby="inf-deploy" className="cv-auto bg-ink-800/60" innerClassName="px-0 md:px-0">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="px-5 py-12 sm:py-14 md:px-8">
-            <h2 id="inf-deploy" className="text-[clamp(1.875rem,3vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.03em] text-white">
-              {c.deploy.title}
-            </h2>
-            <p className="mt-4 max-w-[26rem] text-body text-white/65">{c.deploy.lede}</p>
-          </div>
-          {c.deploy.items.map((d) => (
-            <div key={d.title} className="flex flex-col gap-3 border-t border-white/[0.08] px-5 py-10 sm:py-14 md:px-8 lg:border-t-0 lg:border-l">
-              <h3 className="font-mono text-[14px] text-brand-300">{d.title}</h3>
-              <p className="text-body text-white/80">{d.body}</p>
-              {d.link ? (
-                <Link href={d.link.href} className="mt-auto inline-flex w-fit items-center gap-1 pt-2 text-small font-semibold text-white underline-offset-4 hover:underline">
-                  {d.link.label}
-                  <ArrowUpRight aria-hidden className="size-4" />
-                </Link>
-              ) : null}
-            </div>
+        <p className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-body text-muted-foreground">
+          <span className="w-full sm:w-auto">{c.sdks.guidesLabel}</span>
+          {c.sdks.guides.map((g) => (
+            <span key={g} className="font-display text-h3 text-foreground">
+              {g}
+            </span>
           ))}
-        </div>
-      </FrameSection>
+        </p>
+      </Section>
 
-      {/* FAQ: every answer open, question and answer side by side on a ruled grid */}
-      {p.faq.length > 0 ? (
-        <FrameSection aria-labelledby="inf-faq" className="cv-auto" innerClassName="py-section">
-          <FaqJsonLd items={p.faq} />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-            <h2 id="inf-faq" className="text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] font-bold tracking-[-0.035em] text-white">
-              {c.faq.title}
-            </h2>
-            <p className="max-w-[34rem] text-body text-white/60 lg:pt-3">{c.faq.lede}</p>
-          </div>
-          <dl className="mt-12 border-b border-white/10">
-            {p.faq.map((f) => (
-              <div key={f.q} className="grid grid-cols-1 gap-2 border-t border-white/10 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-                <dt className="text-[1.0625rem] font-semibold text-white">{f.q}</dt>
-                <dd className="text-body text-white/65">{f.a}</dd>
-              </div>
+      {/* Deploy: the two places, on glass over the server room */}
+      <section data-tone="dark" aria-labelledby="inf-deploy" className="cv-auto relative isolate overflow-hidden">
+        <Photo image={photos["server-room"]} className="absolute inset-0 -z-10 size-full" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-ink/80 via-ink/40 to-ink/70" />
+        <Container className="flex min-h-[max(90svh,44rem)] flex-col justify-between gap-16 py-24">
+          <SectionHeading id="inf-deploy" title={c.deploy.title} lede={c.deploy.lede} className="[&_p]:text-foreground/90" />
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+            {c.deploy.items.map((d) => (
+              <li key={d.title} className="flex flex-col gap-3 rounded-card border border-white/12 bg-ink/70 p-6 backdrop-blur-xl sm:p-8">
+                <h3 className="text-h3 text-foreground">{d.title}</h3>
+                <p className="text-body text-foreground/85">{d.body}</p>
+                {d.link ? <CtaLink cta={{ ...d.link, variant: "link" }} className="mt-3 w-fit" /> : null}
+              </li>
             ))}
-          </dl>
-        </FrameSection>
-      ) : null}
+          </ul>
+        </Container>
+      </section>
 
-      {/* Waitlist: heading left, the form right of a rule */}
-      <FrameSection id="waitlist" aria-labelledby="inf-waitlist" className="cv-auto scroll-mt-20" innerClassName="px-0 md:px-0">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="px-5 pt-20 pb-10 sm:pt-24 md:px-8 lg:pb-24">
-            <h2 id="inf-waitlist" className="max-w-[14ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1] font-bold tracking-[-0.04em] text-white">
-              {c.waitlist.title}
-            </h2>
-            <p className="mt-5 max-w-[28rem] text-lede text-white/65">{c.waitlist.lede}</p>
-          </div>
-          <div className="border-t border-white/[0.08] px-5 pt-10 pb-20 sm:pb-24 md:px-8 lg:border-t-0 lg:border-l lg:pt-24 lg:pl-12">
-            <LeadForm copy={forms.waitlist} product={p.name} />
-          </div>
-        </div>
-      </FrameSection>
+      <FaqSplit id="inf-faq" title={c.faq.title} lede={c.faq.lede} items={p.faq} />
+      <FormClosing id="waitlist" title={c.waitlist.title} lede={c.waitlist.lede} form={forms.waitlist} product={p.name} />
     </>
   );
 }

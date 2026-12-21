@@ -30,8 +30,8 @@ type SectionHeadingProps = {
 export function SectionHeading({ id, eyebrow, title, lede, layout, align, className }: SectionHeadingProps) {
   const mode = layout ?? (align === "center" ? "center" : "stack");
   const heading = (
-    <h2 id={id} className="text-h2 text-foreground">
-      <TwoPart text={title} breakLine payoffClassName="" />
+    <h2 id={id} className="text-h2 text-balance text-foreground">
+      <TwoPart text={title} balance payoffClassName="" />
     </h2>
   );
 
