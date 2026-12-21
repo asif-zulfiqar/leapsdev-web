@@ -109,7 +109,7 @@ export function IndustryPicker({
       </div>
 
       {/* Every panel shares one cell; the photos and the glass cards crossfade together. */}
-      <div className="relative isolate grid aspect-[4/3] overflow-hidden rounded-photo bg-carbon">
+      <div className="relative isolate grid aspect-[4/3] overflow-hidden rounded-large bg-carbon">
         {items.map((item, i) => {
           const on = i === shown;
           return (

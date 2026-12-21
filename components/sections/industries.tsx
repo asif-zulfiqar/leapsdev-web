@@ -35,7 +35,7 @@ export function Industries() {
         >
           {industries.map((ind, i) => (
             <li key={ind.slug} className="flex w-[84vw] max-w-[26rem] shrink-0 snap-start flex-col">
-              <div className="relative isolate aspect-[4/3] overflow-hidden rounded-photo bg-carbon">
+              <div className="relative isolate aspect-[4/3] overflow-hidden rounded-large bg-carbon">
                 <Photo image={ind.image} sizes="(min-width: 500px) 416px, 84vw" className="absolute inset-0 size-full" />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink/85 to-transparent" />
                 <h3 className="absolute inset-x-5 bottom-4 text-h3 text-foreground">{ind.name}</h3>

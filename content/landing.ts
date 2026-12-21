@@ -1,6 +1,7 @@
 import type { Cta, Link, SampleCall } from "./types";
 import { developers, startBuilding } from "./chrome";
 import { home } from "./home";
+import { photos } from "./photos";
 import { productBySlug, productName, productsCopy } from "./products";
 import { opsodePage } from "./product-pages/opsode";
 
@@ -392,6 +393,8 @@ export type PricingSection = {
   step: number;
   initial: number;
   rows: { name: string; rate: number; basis: string; ours?: boolean }[];
+  /** The two plan prices under the comparison, from the Opsode page. */
+  plans: { name: string; price: string; unit: string; featured?: boolean }[];
   note: string;
   link: Link;
 };
@@ -412,6 +415,7 @@ export const pricingSection: PricingSection = {
     { name: "Vapi", rate: 0.05, basis: "hosting" },
     { name: "Retell AI", rate: 0.055, basis: "voice infrastructure" },
   ],
+  plans: opsodePage.pricing.plans.map(({ name, price, unit, featured }) => ({ name, price, unit, featured })),
   note: "Platform fee only. Rates as published December 2026.",
   link: { label: `${productName("opsode")} pricing`, href: "/products/opsode#opsode-pricing" },
 };
@@ -422,6 +426,7 @@ export const deploymentSection = {
   id: "deployment",
   title: "Run it where your calls are allowed to go.",
   lede: "The same stack runs in our cloud, in your cloud account or in your own data center.",
+  photo: photos["server-room"],
   options: home.onPrem.options,
   parts: home.onPrem.parts,
   partsLabel: "What runs there",

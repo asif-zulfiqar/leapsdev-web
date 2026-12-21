@@ -90,7 +90,7 @@
   --radius-card: 1.25rem;
   --radius-frame: 1.25rem;
   --radius-shot: 1rem;
-  --radius-photo: 1.5rem; /* large photo cards (industries) */
+  --radius-large: 1.5rem; /* large cards: industry photos, the pricing card */
   --radius-panel: 1.75rem; /* large atmosphere panels that hold a product screen */
 
   /* Light cards carry no shadow (hairlines only). Product shots get one large soft shadow. */
