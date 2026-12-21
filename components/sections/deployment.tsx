@@ -16,7 +16,7 @@ export function Deployment() {
   const titleId = `${copy.id}-title`;
 
   return (
-    <section id={copy.id} data-tone="dark" aria-labelledby={titleId} className="cv-auto relative isolate border-b border-graphite py-section">
+    <section id={copy.id} data-tone="dark" aria-labelledby={titleId} className="cv-auto relative isolate py-section">
       <AtmosphereBg image="aura-ink" className="opacity-60" />
       <Container>
         <SectionHeading id={titleId} title={copy.title} lede={copy.lede} layout="split" />

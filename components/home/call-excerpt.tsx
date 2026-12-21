@@ -10,7 +10,7 @@ export function lastExchange(call: SampleCall): ExcerptLine[] {
   return spoken.slice(Math.max(0, last - 1), last + 2).map(({ who, text }) => ({ who, text }));
 }
 
-/** Two or three spoken lines of a sample call. The agent reads brighter than the caller. Dark surfaces only. */
+/** Two or three spoken lines of a sample call. The agent reads stronger than the caller. */
 export function CallExcerpt({ lines, speakers }: { lines: ExcerptLine[]; speakers: { caller: string; agent: string } }) {
   return (
     <ol className="flex flex-col gap-3">

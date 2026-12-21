@@ -8,12 +8,12 @@ import { developerFirst as dev } from "@/content/landing";
 /**
  * Developer first (DESIGN-BRIEF §7.8, REDESIGN-V2 §2): dark. The heading beside one large code window on an
  * atmosphere panel, a soft cobalt glow behind it, then the three steps from API key to first call as one
- * numbered row. A hairline closes it, because the section after it is dark too. The steps are a real sequence, so the list is ordered and the numbers are the visual.
+ * numbered row. The steps are a real sequence, so the list is ordered and the numbers are the visual.
  */
 export function DeveloperFirst() {
   const titleId = `${dev.id}-title`;
   return (
-    <section id={dev.id} data-tone="dark" aria-labelledby={titleId} className="cv-auto relative isolate border-b border-graphite">
+    <section id={dev.id} data-tone="dark" aria-labelledby={titleId} className="cv-auto relative isolate">
       <Container className="py-section">
         <div className="grid grid-cols-1 gap-12 xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-center xl:gap-16">
           <div className="flex flex-col items-start">

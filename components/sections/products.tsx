@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /**
  * Products (REDESIGN-V2: bento). Three columns on a six-track grid: Opsode takes two columns and two rows,
  * two coming-soon products stack beside it and the last two share the row below, so the grid closes without
- * a hole. Light section on paper, so the plain cards are linen fills and need no border.
+ * a hole. Dark section: the cobalt card is the one light source, the coming-soon cards stay carbon around it.
  */
 export function Products() {
   const live = productBySlug(copy.live.slug);
@@ -21,7 +21,7 @@ export function Products() {
   const titleId = `${copy.id}-title`;
 
   return (
-    <section id={copy.id} data-tone="paper" aria-labelledby={titleId} className="cv-auto relative isolate">
+    <section id={copy.id} data-tone="dark" aria-labelledby={titleId} className="cv-auto relative isolate">
       <Container className="py-section">
         <SectionHeading id={titleId} title={copy.title} lede={copy.lede} />
 
@@ -76,20 +76,20 @@ export function Products() {
               key={p.slug}
               href={`/products/${p.slug}`}
               className={cn(
-                "group relative isolate flex min-h-52 flex-col justify-between gap-10 overflow-hidden rounded-card bg-linen p-6 sm:p-7",
+                "group relative isolate flex min-h-52 flex-col justify-between gap-10 overflow-hidden rounded-card border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground/25 sm:p-7",
                 i < 2 ? "lg:col-span-2" : "lg:col-span-3",
               )}
             >
-              {i % 3 === 0 ? <AtmosphereBg image="aura-paper" fade="none" className="opacity-80" sizes="(min-width: 1024px) 600px, 100vw" /> : null}
+              {i % 3 === 0 ? <AtmosphereBg image="aura-ink" fade="none" sizes="(min-width: 1024px) 600px, 100vw" /> : null}
               <span className="flex items-center justify-between gap-4">
-                <span className="grid size-11 place-items-center rounded-control bg-paper text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
+                <span className="grid size-11 place-items-center rounded-control bg-foreground/9 text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">
                   <Icon name={p.icon} className="size-5" />
                 </span>
-                <span className="text-small text-foreground/70">{productsCopy.statusLabel[p.status]}</span>
+                <span className="text-small text-muted-foreground">{productsCopy.statusLabel[p.status]}</span>
               </span>
               <span className="flex flex-col gap-2">
                 <h3 className="text-h3 text-foreground">{p.name}</h3>
-                <span className="max-w-[40ch] text-[0.9375rem] leading-normal text-foreground/70">{p.line}</span>
+                <span className="max-w-[40ch] text-[0.9375rem] leading-normal text-muted-foreground">{p.line}</span>
               </span>
             </SmartLink>
           ))}

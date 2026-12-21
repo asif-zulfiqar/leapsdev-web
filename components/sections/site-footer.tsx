@@ -16,13 +16,13 @@ const iconClass =
   "grid size-9 place-items-center rounded-full border border-graphite text-muted-foreground transition-colors duration-200 hover:bg-carbon hover:text-foreground";
 
 /**
- * Ink footer (DESIGN-BRIEF §7.15): the brand line and contact, the same columns as the nav, one meta
- * row, then the "LeapsDev." wordmark across the full width, cut off by the bottom of the page.
+ * Ink footer (DESIGN-BRIEF §7.15): the brand line and contact, the same columns as the nav, the "LeapsDev." wordmark
+ * and one meta row that ends the page.
  */
 export function SiteFooter() {
   return (
-    <footer data-tone="dark" className="relative isolate overflow-hidden">
-      <Container className="pt-20 sm:pt-28">
+    <footer data-tone="dark" className="relative isolate">
+      <Container className="pt-20 pb-10 sm:pt-28">
         <div className="flex flex-col gap-16 lg:gap-20">
           <div className="flex flex-col items-start gap-6 border-b border-graphite pb-12 sm:flex-row sm:items-end sm:justify-between lg:pb-16">
             <p className="max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.035em] text-foreground">
@@ -112,7 +112,16 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-20 flex flex-col gap-3 pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        {/* The wordmark, whole: sized to stay inside the container at every width */}
+        <p
+          aria-hidden
+          className="pointer-events-none mt-20 -ml-[0.05em] font-display text-[clamp(4.25rem,13.5vw,12rem)] leading-[1.1] font-medium tracking-[-0.055em] whitespace-nowrap text-linen select-none lg:mt-28"
+        >
+          {site.name}
+          <span className="text-cobalt">.</span>
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-graphite pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-col gap-1">
             <span>{footer.copyright}</span>
             {/* The site's one note on product screens (REDESIGN-V2 §4): sections carry no "sample" captions. */}
@@ -138,16 +147,6 @@ export function SiteFooter() {
               ))}
             </ul>
           ) : null}
-        </div>
-      </Container>
-
-      {/* The wordmark spans the container and is cropped by the page edge just above its baseline. */}
-      <Container aria-hidden className="pointer-events-none mt-12 select-none sm:mt-16">
-        <div className="footer-wordmark overflow-hidden">
-          <p className="font-display leading-[0.8] font-semibold whitespace-nowrap text-linen">
-            {site.name}
-            <span className="text-cobalt">.</span>
-          </p>
         </div>
       </Container>
     </footer>

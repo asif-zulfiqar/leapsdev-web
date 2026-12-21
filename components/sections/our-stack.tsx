@@ -81,7 +81,7 @@ function Layer({
       ref={ref}
       aria-current={active ? "step" : undefined}
       className={cn(
-        "border-t border-graphite py-10 transition-opacity duration-500 sm:py-12 last:pb-0 sm:last:pb-0 lg:flex lg:min-h-[52svh] lg:flex-col lg:justify-center lg:py-16 lg:last:min-h-[40svh] lg:last:py-12",
+        "border-t border-graphite py-10 transition-opacity duration-500 sm:py-12 last:pb-0 sm:last:pb-0 lg:flex lg:min-h-[40svh] lg:flex-col lg:justify-center lg:py-16 lg:last:min-h-[34svh] lg:last:py-12",
         active ? "[&_h3]:text-foreground" : "[&_h3]:text-muted-foreground",
       )}
     >
@@ -92,7 +92,7 @@ function Layer({
 
 /**
  * Six plates in an isometric view, transport on top, spread along Z. The active plate fills cobalt and
- * lifts; the others stay carbon with a graphite edge. Only the active plate carries its name: the plates
+ * lifts; the others stay dark glass with a lit edge. Only the active plate carries its name: the plates
  * sit closer together than a line of text, so more names would cut into each other. Audio enters at the top and leaves as work in your
  * systems at the bottom (the content's in/out labels).
  */
@@ -127,8 +127,8 @@ function Plates({ active }: { active: number }) {
                 on
                   ? "bg-highlight shadow-[0_30px_60px_-20px_color-mix(in_oklab,var(--color-cobalt)_55%,transparent)]"
                   : above
-                    ? "bg-carbon/55 shadow-[inset_0_0_0_1px_var(--color-graphite)]"
-                    : "bg-carbon shadow-[inset_0_0_0_1px_var(--color-graphite)]",
+                    ? "bg-[color-mix(in_oklab,var(--color-linen)_5%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-linen)_20%,transparent)]"
+                    : "bg-[color-mix(in_oklab,var(--color-linen)_9%,var(--color-ink))] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-linen)_24%,transparent)]",
               )}
               style={{ transform: `translateZ(calc(${k} * var(--gap) + ${shift} - ${recenter}))` }}
             >
@@ -136,7 +136,7 @@ function Plates({ active }: { active: number }) {
               <div
                 className={cn(
                   "absolute inset-[8%] rounded-[0.6rem] bg-[linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] bg-[size:20px_20px] transition-opacity duration-500",
-                  on ? "text-on-cobalt opacity-[0.14]" : "text-linen opacity-[0.05]",
+                  on ? "text-on-cobalt opacity-[0.14]" : "text-linen opacity-[0.08]",
                 )}
               />
               <span

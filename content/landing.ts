@@ -66,6 +66,8 @@ export const heroShot = {
   src: "/images/product/opsode-calls-shot.webp",
   width: 3200,
   height: 1500,
+  /** Phones show the call list, large enough to read (the Opsode section shows the open call). */
+  crop: { x: 19, zoom: 306 },
   alt: "Opsode's calls screen: the list of today's calls, and the appointment call from this page with its waveform, transcript, tool calls, latency per turn, providers and fee.",
 };
 

@@ -16,7 +16,7 @@ const rate = (r: number) => `$${r.toFixed(Math.round(r * 1000) % 10 === 0 ? 2 : 
  * over its slider. Right: each platform's fee at that volume in one white card, with a bar on one linear
  * scale (the highest fee at the slider's maximum), so all three grow as you drag. Opsode's bar is the cobalt
  * fill and its number the only one in ink. Under it, Opsode's two plan prices. Platform fee only, rates as
- * published; the note says so. Light section, with a hairline where it meets the light section above.
+ * published; the note says so. Light section on paper.
  */
 export function Pricing() {
   const [minutes, setMinutes] = useState(copy.initial);
@@ -27,7 +27,7 @@ export function Pricing() {
   const fill = ((minutes - copy.min) / (copy.max - copy.min)) * 100;
 
   return (
-    <section id={copy.id} data-tone="paper" aria-labelledby={titleId} className="cv-auto relative isolate border-t border-border">
+    <section id={copy.id} data-tone="paper" aria-labelledby={titleId} className="cv-auto relative isolate">
       <Container className="grid grid-cols-1 gap-12 py-section lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 xl:gap-24">
         <div className="flex flex-col justify-between gap-12">
           <div className="flex flex-col gap-head">

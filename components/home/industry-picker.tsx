@@ -89,7 +89,7 @@ export function IndustryPicker({
               onPointerEnter={() => request(i)}
               onKeyDown={(e) => onKey(e, i)}
               className={cn(
-                "flex flex-1 items-center justify-between gap-3 text-left font-display text-[1.1875rem] font-medium tracking-[-0.015em] transition-colors duration-200 not-first:border-t not-first:border-graphite",
+                "flex flex-1 items-center justify-between gap-3 text-left font-display text-[1.1875rem] font-medium tracking-[-0.015em] transition-colors duration-200 not-first:border-t not-first:border-border",
                 on ? "text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -148,7 +148,9 @@ export function IndustryPicker({
                   on ? "opacity-100 duration-500" : "opacity-0 delay-500 duration-0",
                 )}
               />
+              {/* Glass over a photo: dark in either tone */}
               <div
+                data-tone="dark"
                 className={cn(
                   "relative w-full max-w-[30rem] rounded-card border border-white/20 bg-ink/40 p-6 backdrop-blur-lg backdrop-brightness-60 backdrop-saturate-150 transition-opacity",
                   on ? "opacity-100 delay-150 duration-400" : "opacity-0 duration-150",

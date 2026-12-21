@@ -12,7 +12,8 @@ const { hero } = home;
 
 /**
  * Hero (REDESIGN-V2 §1.8, §2). Full-bleed ink with the cobalt light field behind it: dark on the left where
- * the copy sits, streaks glowing on the right. The copy is left-aligned in a 640px column, centred in ~88vh.
+ * the copy sits, streaks glowing on the right. The copy is left-aligned in a 640px column, short enough that the
+ * product screen itself (not only its backdrop) is inside the first viewport.
  * The sample call waits behind one pill and opens as a contained glass panel. Then Opsode's calls screen
  * rises out of the bottom of the hero and overlaps the logo strip by --spacing-overlap (the strip pads for
  * it); the section sits above the strip (z-10) so the shot paints over it.
@@ -29,7 +30,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-x-0 top-[24rem] h-[44rem] sm:top-[22rem] lg:top-0 lg:h-[min(100svh,62rem)]">
           <AtmosphereBg image="hero-field-dark" priority fade="both" position="72% 50%" />
-          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-[linear-gradient(to_right,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_82%,transparent)_45%,transparent)] lg:block" />
+          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-[linear-gradient(to_right,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_88%,transparent)_52%,transparent)] lg:block" />
         </div>
       </div>
 
@@ -66,7 +67,7 @@ export function Hero() {
             width={heroShot.width}
             height={heroShot.height}
             frame={false}
-            crop
+            crop={heroShot.crop}
             eager
             parallax={32}
           />

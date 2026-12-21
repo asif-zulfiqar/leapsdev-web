@@ -23,7 +23,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="grid min-h-0 grid-cols-1 items-center gap-y-10 lg:min-h-[max(40rem,calc(88svh-6.25rem))] lg:grid-cols-2 lg:gap-x-12 lg:[--hero-col:calc((min(100vw,var(--container-page))-2*var(--spacing-gutter)-3rem)/2)] xl:grid-cols-[40rem_minmax(0,1fr)] xl:gap-x-16 xl:[--hero-col:40rem]">
+    <div className="grid min-h-0 grid-cols-1 items-center gap-y-10 lg:min-h-[max(34rem,calc(72svh-6.25rem))] lg:grid-cols-2 lg:gap-x-12 lg:[--hero-col:calc((min(100vw,var(--container-page))-2*var(--spacing-gutter)-3rem)/2)] xl:grid-cols-[40rem_minmax(0,1fr)] xl:gap-x-16 xl:[--hero-col:40rem]">
       <div className="flex flex-col items-start">
         {children}
 
