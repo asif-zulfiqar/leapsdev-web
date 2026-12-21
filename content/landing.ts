@@ -1,7 +1,7 @@
 import type { Cta, Link, SampleCall } from "./types";
 import { developers, startBuilding } from "./chrome";
 import { home } from "./home";
-import { productName, productsCopy } from "./products";
+import { productBySlug, productName, productsCopy } from "./products";
 import { opsodePage } from "./product-pages/opsode";
 
 /*
@@ -14,13 +14,11 @@ import { opsodePage } from "./product-pages/opsode";
 
 const booking = opsodePage.hear.calls.find((c) => c.id === "booking") as SampleCall;
 
-/** The tools the agent calls during the booking call: shared by the call story and the dashboard. */
+/** The tools the agent calls during the booking call, for the call story. */
 type ToolCall = { tool: string; args: Record<string, string>; result: string };
 const bookingTools = {
   verify: { tool: "verify_caller", args: { name: "Sam Rivera", date_of_birth: "03-04" }, result: "verified" },
   slots: { tool: "find_slots", args: { after: "friday" }, result: "monday_am, tuesday_pm" },
-  move: { tool: "move_appointment", args: { from: "fri_0930", to: "tue_1430" }, result: "moved" },
-  sms: { tool: "send_sms", args: { to: "+1•••0142", template: "appointment_moved" }, result: "queued" },
 } satisfies Record<string, ToolCall>;
 
 /* --------------------------------------------------------------------- Hero (§7.3) */
@@ -161,125 +159,77 @@ export const callStory: CallStory = {
 
 /* --------------------------------------------------------------------- Opsode dashboard (§7.7) */
 
-/**
- * One event on the call's timeline, in seconds from pickup. Speech events carry the transcript line;
- * tool events carry the call the model made, what came back and how long it took.
- */
-export type DashEvent =
-  | { kind: "caller" | "agent"; start: number; end: number; text: string }
-  | { kind: "tool"; start: number; end: number; call: ToolCall; ms: number };
-
-/** The layer working at a moment of the call: lights the matching provider row. */
-export type DashLayer = "sip" | "stt" | "llm" | "tts";
+/** One raw app screen (REDESIGN-V2 §3), shown behind its tab. */
+export type OpsodeScreen = {
+  id: string;
+  tab: string;
+  src: string;
+  alt: string;
+  /** Phones show one readable part of the screen: how much is hidden on the left (%), and the zoom (%). */
+  crop: { x: number; zoom: number };
+};
 
 export type OpsodeDashboard = {
   id: string;
   title: string;
   lede: string;
   link: Link;
-  /** Accessible name of the whole screen. */
-  label: string;
-  address: string;
-  product: string;
-  workspace: string;
-  navLabel: string;
-  /** The workspace plan, shown at the foot of the sidebar. */
-  plan: { name: string; price: string };
-  nav: { label: string; icon: "agents" | "sip" | "telephony" | "observe" | "key"; current?: boolean }[];
-  meta: { direction: string; number: string; agent: string; started: string };
-  call: {
-    id: string;
-    crumb: string;
-    title: string;
-    status: string;
-    direction: string;
-    number: string;
-    agent: string;
-    started: string;
-    /** Seconds. */
-    duration: number;
-    outcome: string;
-  };
-  player: { play: string; pause: string; seek: string; lanes: { caller: string; agent: string; tool: string } };
-  transcript: { title: string; speakers: { caller: string; agent: string; tool: string } };
-  events: DashEvent[];
-  providers: { title: string; rows: { layer: DashLayer; name: string; key: string; owner: string }[]; vault: string };
-  fee: { title: string; rate: number; rateTitle: string; rateLabel: string; durationLabel: string; note: string };
+  tabsLabel: string;
+  screens: OpsodeScreen[];
+  points: { title: string; body: string }[];
+  /** The hero's sample call as the call log stores it: the last step of the call story. */
+  meta: { direction: string };
+  call: { id: string; crumb: string; status: string; direction: string; /** Seconds. */ duration: number; outcome: string };
+  fee: { title: string; rate: number; durationLabel: string };
 };
-
-/* The hero call with times: the spoken lines in the order the call has them, tools where the agent acted. */
-const spoken = booking.lines.filter((l) => l.who !== "action").map((l) => l.text);
-const say = (i: number) => spoken[i] ?? "";
-const standardPlan = opsodePage.pricing.plans[0]!;
 
 export const opsodeDashboard: OpsodeDashboard = {
   id: "opsode-dashboard",
   title: "The same call, in Opsode.",
   lede: "Every call lands in Opsode with its audio, transcript, tool calls and fee, next to the provider keys that ran it.",
   link: { label: "Explore Opsode", href: "/products/opsode" },
-  label: "Opsode screen: the call from the top of the page with its audio timeline, transcript, tool calls, provider keys and fee.",
-  address: "app.opsode.com/calls/call_8f21",
-  product: "Opsode",
-  workspace: "Clinic bookings",
-  navLabel: "Opsode navigation",
-  plan: { name: standardPlan.name, price: `${standardPlan.price} ${standardPlan.unit}` },
-  meta: { direction: "Direction", number: "Number", agent: "Agent", started: "Started" },
-  nav: [
-    { label: "Agents", icon: "agents" },
-    { label: "Numbers", icon: "sip" },
-    { label: "Calls", icon: "telephony", current: true },
-    { label: "Analytics", icon: "observe" },
-    { label: "Keys", icon: "key" },
+  tabsLabel: "Opsode screens",
+  screens: [
+    {
+      id: "calls",
+      tab: "Calls",
+      src: "/images/product/opsode-calls.webp",
+      alt: "Opsode's calls screen: the call list, and the appointment call from this page with its waveform, transcript, tool calls, latency per turn, providers and fee.",
+      crop: { x: 51.2, zoom: 205 },
+    },
+    {
+      id: "agent-builder",
+      tab: "Agent builder",
+      src: "/images/product/opsode-agent-builder.webp",
+      alt: "Opsode's agent builder: the booking agent's system prompt, its tools, the provider for each layer and a test call.",
+      crop: { x: 14.6, zoom: 190 },
+    },
+    {
+      id: "analytics",
+      tab: "Analytics",
+      src: "/images/product/opsode-analytics.webp",
+      alt: "Opsode's analytics: calls, resolution, response time and fee, call volume over a month, why calls ended and latency by layer.",
+      crop: { x: 14.6, zoom: 185 },
+    },
+    {
+      id: "providers",
+      tab: "Providers",
+      src: "/images/product/opsode-providers.webp",
+      alt: "Opsode's providers screen: the connected speech, language, telephony and storage accounts, the key vault and the routing rules.",
+      crop: { x: 14.6, zoom: 185 },
+    },
   ],
+  points: (productBySlug("opsode")?.capabilities ?? []).slice(0, 3),
+  meta: { direction: "Direction" },
   call: {
     id: "call_8f21",
     crumb: "Calls",
-    title: booking.context,
     status: "Completed",
     direction: "Inbound",
-    number: "+1 (415) 555-0142",
-    agent: "Bookings",
-    started: "Today, 10:42",
     duration: 27,
     outcome: "Appointment moved",
   },
-  player: {
-    play: "Play the call",
-    pause: "Pause the call",
-    seek: "Call position",
-    lanes: { caller: "Caller", agent: "Agent", tool: "Tools" },
-  },
-  transcript: { title: "Transcript", speakers: { caller: "Caller", agent: "Agent", tool: "Tool" } },
-  events: [
-    { kind: "caller", start: 0.8, end: 3.4, text: say(0) },
-    { kind: "agent", start: 4.1, end: 7.9, text: say(1) },
-    { kind: "caller", start: 8.7, end: 11.2, text: say(2) },
-    { kind: "tool", start: 11.5, end: 11.9, call: bookingTools.verify, ms: 380 },
-    { kind: "tool", start: 12.0, end: 12.6, call: bookingTools.slots, ms: 540 },
-    { kind: "agent", start: 13.1, end: 16.9, text: say(3) },
-    { kind: "caller", start: 18.0, end: 19.6, text: say(4) },
-    { kind: "tool", start: 19.9, end: 20.6, call: bookingTools.move, ms: 690 },
-    { kind: "agent", start: 21.1, end: 24.5, text: say(5) },
-    { kind: "tool", start: 21.3, end: 21.7, call: bookingTools.sms, ms: 410 },
-  ],
-  providers: {
-    title: "Providers on this call",
-    rows: [
-      { layer: "sip", name: "SIP trunk", key: "••••7a50", owner: "Your account" },
-      { layer: "stt", name: "Speech-to-text", key: "••••41f2", owner: "Your account" },
-      { layer: "llm", name: "LLM", key: "••••9c07", owner: "Your account" },
-      { layer: "tts", name: "Text-to-speech", key: "••••e3a8", owner: "Your account" },
-    ],
-    vault: "Keys stored in the vault",
-  },
-  fee: {
-    title: "Opsode fee",
-    rate: 0.04,
-    rateTitle: "Rate",
-    rateLabel: "per minute",
-    durationLabel: "Duration",
-    note: "STT, LLM, TTS and SIP usage is billed by your own providers.",
-  },
+  fee: { title: "Opsode fee", rate: 0.04, durationLabel: "Duration" },
 };
 
 /* --------------------------------------------------------------------- Developer first (§7.8) */
@@ -301,12 +251,6 @@ export type DeveloperFirst = {
     response: { label: string; status: string; body: string };
     samples: CodeSample[];
   };
-  linksLabel: string;
-  /*
-   * There is no public docs site, API reference, changelog or status page yet: these point at Opsode's
-   * page and its early-access form. Swap the hrefs here when they go live.
-   */
-  links: Link[];
 };
 
 const callBody = { agent: "clinic-bookings", from: "sip-trunk-01", to: "+14155550142" };
@@ -320,7 +264,7 @@ export const developerFirst: DeveloperFirst = {
     { title: "Connect your providers", body: "Add your STT, LLM, TTS, storage and SIP keys to the vault." },
     {
       title: "Place a call",
-      body: "Map a SIP trunk or Twilio number to an agent, then take inbound calls or start outbound ones with one request.",
+      body: "Map a SIP trunk or Twilio number to an agent, then take inbound calls or start outbound ones.",
     },
   ],
   cta: startBuilding,
@@ -389,13 +333,6 @@ call = res.json()`,
       },
     ],
   },
-  linksLabel: "Developer resources",
-  links: [
-    { label: "Docs", href: "/products/opsode#opsode-steps" },
-    { label: "API reference", href: "/products/opsode#opsode-platform" },
-    { label: "Changelog", href: "/products/opsode#early-access" },
-    { label: "Status", href: "/products/opsode#early-access" },
-  ],
 };
 
 /* --------------------------------------------------------------------- Industries (§7.9) */

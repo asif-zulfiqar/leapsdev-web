@@ -90,6 +90,7 @@
   --radius-card: 1.25rem;
   --radius-frame: 1.25rem;
   --radius-shot: 1rem;
+  --radius-panel: 1.75rem; /* large atmosphere panels that hold a product screen */
 
   /* Light cards carry no shadow (hairlines only). Product shots get one large soft shadow. */
   --shadow-card: none;

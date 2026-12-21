@@ -10,7 +10,7 @@ export const cn = createCn({
   extend: {
     theme: {
       text: ["hero", "h1", "h2", "h3", "lede", "body", "small", "eyebrow", "mock"],
-      radius: ["control", "card", "frame", "shot"],
+      radius: ["control", "card", "frame", "shot", "panel"],
       shadow: ["card", "frame", "shot"],
       container: ["page", "wide", "prose"],
     },

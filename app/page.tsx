@@ -26,7 +26,7 @@ export const metadata: Metadata = {
  * Homepage (DESIGN-BRIEF §7): a sales landing page, top to bottom. Tones alternate so neighbours never
  * share a background, and no two sections in a row share a layout:
  * hero (light, split) · tech strip (paper, logo marquee) · our stack (dark, sticky plates) · call story (paper, sticky step rail) ·
- * Opsode dashboard (dark, product screen) · developer first (light, split + steps) · industries (dark,
+ * Opsode (light, tabs over one cobalt panel) · developer first (dark, split + numbered steps) · industries (dark,
  * list + detail) · products (light, feature card + list) · pricing (dark, calculator) · deployment
  * (light, table) · FAQ (dark, sticky heading + accordion) · closing CTA (light, one dark block).
  */

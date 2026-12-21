@@ -1,19 +1,16 @@
 "use client";
 
-import { Activity, BookOpen, Braces, Check, Copy, History, type LucideIcon } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { SmartLink } from "@/components/ui/smart-link";
 import type { CodeSample } from "@/content/landing";
 import { developerFirst as dev } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
 /*
  * The developer code window (DESIGN-BRIEF §7.8): one request in cURL, Node.js and Python,
- * the response it returns, and the developer links. Tabs follow the WAI-ARIA tabs pattern (arrow keys,
+ * and the response it returns. Tabs follow the WAI-ARIA tabs pattern (arrow keys,
  * Home, End); the copy button copies the visible sample.
  */
-
-const LINK_ICONS: LucideIcon[] = [BookOpen, Braces, History, Activity];
 
 export function CodeWindow() {
   const c = dev.code;
@@ -49,7 +46,7 @@ export function CodeWindow() {
   };
 
   return (
-    <div data-tone="dark" className="relative isolate flex flex-col overflow-hidden rounded-frame bg-ink shadow-frame ring-1 ring-ink">
+    <div data-tone="dark" className="relative isolate flex flex-col overflow-hidden rounded-shot border border-graphite bg-ink shadow-shot">
       {/* Tabs and copy */}
       <div className="flex items-center gap-3 border-b border-graphite px-3 py-2.5 sm:px-4">
         <div role="tablist" aria-label={c.label} className="flex gap-1">
@@ -90,50 +87,29 @@ export function CodeWindow() {
       </div>
 
       {/* The request */}
-      <div className="flex items-center gap-2.5 px-4 pt-4 sm:px-5">
+      <div className="flex items-center gap-2.5 px-4 pt-5 sm:px-6">
         <span className="rounded-[0.3rem] bg-foreground px-1.5 py-0.5 font-mono text-[0.6875rem] font-semibold text-background">{c.method}</span>
         <span className="font-mono text-[0.75rem] text-foreground">{c.path}</span>
         <span className="hidden truncate text-[0.75rem] text-stone sm:inline">{c.label}</span>
       </div>
 
-      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${sample.id}`} tabIndex={0} className="min-w-0 px-2 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-3">
+      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${sample.id}`} tabIndex={0} className="min-w-0 px-2 pt-4 pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-4">
         <Code code={source} lang={sample.lang} />
       </div>
 
       {/* The response */}
-      <div className="border-t border-graphite bg-carbon px-4 py-4 sm:px-5">
+      <div className="border-t border-graphite bg-carbon px-4 py-4 sm:px-6 sm:py-5">
         <p className="flex items-center gap-2 font-mono text-[0.75rem]">
           <span className="text-stone">{c.response.label}</span>
           <span aria-hidden className="size-1.5 rounded-full bg-cobalt" />
           <span className="text-foreground">{c.response.status}</span>
         </p>
-        <pre className="mt-2 font-mono text-[0.75rem] leading-relaxed break-words whitespace-pre-wrap sm:text-[0.8125rem]">
+        <pre className="mt-2 font-mono text-[0.75rem] leading-relaxed break-words whitespace-pre-wrap sm:text-small">
           <code>
             <Tokens tokens={tokenize(c.response.body, "js")} />
           </code>
         </pre>
       </div>
-
-      {/* Developer links */}
-      <nav aria-label={dev.linksLabel} className="border-t border-graphite">
-        <ul className="grid grid-cols-2 sm:grid-cols-4">
-          {dev.links.map((l, i) => {
-            const Icon = LINK_ICONS[i] ?? BookOpen;
-            return (
-              <li key={l.label} className="border-graphite not-last:border-r max-sm:nth-[2]:border-r-0 max-sm:nth-[-n+2]:border-b">
-                <SmartLink
-                  href={l.href}
-                  external={l.external}
-                  className="flex h-12 items-center gap-2 px-4 text-[0.8125rem] font-medium text-stone transition-colors duration-150 hover:bg-carbon hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-5"
-                >
-                  <Icon aria-hidden className="size-3.5" />
-                  {l.label}
-                </SmartLink>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
     </div>
   );
 }
@@ -198,7 +174,7 @@ function Code({ code, lang }: { code: string; lang: CodeSample["lang"] }) {
     });
   }
   return (
-    <pre className="overflow-x-auto font-mono text-[0.75rem] leading-[1.8] sm:text-[0.8125rem]">
+    <pre className="overflow-x-auto font-mono text-[0.75rem] leading-[1.8] sm:text-small sm:leading-[1.75]">
       <code className="grid min-w-max grid-cols-[2rem_auto]">
         {lines.map((line, i) => (
           <span key={i} className="contents">

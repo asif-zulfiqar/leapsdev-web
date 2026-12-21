@@ -28,8 +28,12 @@ type ProductShotProps = {
    * radius and the soft shadow, without the hairline.
    */
   frame?: boolean;
-  /** Below sm, show the left part of the screen larger (5:4 crop at 190%) instead of the whole thing tiny. */
-  crop?: boolean;
+  /**
+   * Below sm, show part of the screen larger instead of the whole thing tiny. true: the left part at 190%,
+   * in a 5:4 window. Or pick the part, in a square window: x is the share of the screen hidden on the left
+   * (%), zoom its width (%; from 182 a raw screen fills the square).
+   */
+  crop?: boolean | { x: number; zoom: number };
   className?: string;
 };
 
@@ -53,6 +57,7 @@ export function ProductShot({
   const root = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
+  const part = typeof crop === "object" ? crop : { x: 0, zoom: 190 };
   const travel = Math.max(0, Math.min(MAX_PARALLAX, parallax));
 
   useEffect(() => {
@@ -92,7 +97,7 @@ export function ProductShot({
   return (
     <div ref={root} className={cn("relative", className)}>
       <div ref={layer} className="will-change-transform">
-        <div className={cn("overflow-hidden shadow-shot", frame ? "rounded-shot border border-graphite bg-ink" : "rounded-card", crop && "max-sm:aspect-[5/4]")}>
+        <div className={cn("overflow-hidden shadow-shot", frame ? "rounded-shot border border-graphite bg-ink" : "rounded-card", crop && (typeof crop === "object" ? "max-sm:aspect-square" : "max-sm:aspect-[5/4]"))}>
           <Image
             src={src}
             alt={alt}
@@ -102,7 +107,8 @@ export function ProductShot({
             preload={priority}
             fetchPriority={priority ? "high" : undefined}
             loading={priority || eager ? "eager" : "lazy"}
-            className={cn("block h-auto w-full", crop && "max-sm:w-[190%] max-sm:max-w-none")}
+            className={cn("block h-auto w-full", crop && "max-sm:ml-(--crop-x) max-sm:w-(--crop-zoom) max-sm:max-w-none")}
+            style={crop ? ({ "--crop-x": `${(-part.x * part.zoom) / 100}%`, "--crop-zoom": `${part.zoom}%` } as React.CSSProperties) : undefined}
           />
         </div>
       </div>
