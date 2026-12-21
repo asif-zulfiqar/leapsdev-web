@@ -4,11 +4,14 @@ import { opsodeDashboard } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
 /*
- * One visual per step of the call story (DESIGN-BRIEF §7.6). Each shows what that layer actually handles,
+ * One visual per step of the call story (DESIGN-BRIEF §7.6), on a dark panel. Each shows what that layer actually handles,
  * built from the hero's sample call: the caller's sentence, its transcript, the tool calls, the reply, and
  * the call's row in Opsode. Rows enter one after another (motion-safe only); with reduced motion
  * everything is simply there.
  */
+
+/** What is said on the call, set as speech: larger than the interface text around it. */
+const SENTENCE = "font-display text-[1.125rem] leading-snug tracking-[-0.01em] sm:text-[1.375rem]";
 
 const stagger = (i: number, base = 90) => ({ animationDelay: `${i * base}ms` });
 
@@ -33,43 +36,45 @@ const SPOKEN = barHeights(64, 13);
 
 function CallerSpeaks({ line, speaker, endLabel }: { line: string; speaker: string; endLabel: string }) {
   return (
-    <div className="flex flex-col gap-5">
-      <span className="text-[0.8125rem] text-muted-foreground">{speaker}</span>
-      {/* Speech, a short silence, then the end-of-turn mark right after it. Bars shrink to fit narrow panels. */}
-      <div aria-hidden className="flex h-20 items-stretch motion-safe:animate-line-in">
-        <div className="flex min-w-0 items-center gap-[2px] overflow-hidden sm:gap-[3px]">
+    <div className="flex flex-col gap-8">
+      {/* Speech, a short silence, then the end-of-turn mark right after it. Phones show every other bar. */}
+      <div aria-hidden className="flex h-24 items-stretch motion-safe:animate-line-in sm:h-32">
+        <div className="flex min-w-0 flex-1 items-center justify-between overflow-hidden">
           {SPOKEN.map((h, i) => (
-            <span key={i} className="w-[3px] min-w-px rounded-full bg-foreground" style={{ height: `${Math.round(h * 100)}%` }} />
+            <span key={i} className="w-[3px] rounded-full bg-foreground max-sm:even:hidden" style={{ height: `${Math.round(h * 100)}%` }} />
           ))}
         </div>
-        <div className="ml-5 flex shrink-0 gap-2 sm:ml-8">
+        <div className="ml-5 flex shrink-0 gap-2.5 sm:ml-8">
           <span className="w-0.5 rounded-full bg-cobalt" />
-          <span className="text-[0.75rem] leading-none whitespace-nowrap text-muted-foreground">{endLabel}</span>
+          <span className="text-[0.8125rem] leading-none whitespace-nowrap text-muted-foreground">{endLabel}</span>
         </div>
       </div>
-      <p className="text-[0.9375rem] leading-snug text-foreground motion-safe:animate-line-in sm:text-body" style={stagger(1, 220)}>
+      <p className={cn(SENTENCE, "text-foreground motion-safe:animate-line-in")} style={stagger(1, 220)}>
+        <span className="sr-only">{speaker}: </span>
         {line}
       </p>
     </div>
   );
 }
 
-/* Streaming transcription: partial hypotheses firm up into the final line. */
+/* Streaming transcription: partial hypotheses firm up into the final line. Grey is partial, white is final. */
 function Streaming({ partials, partialLabel, finalLabel }: { partials: string[]; partialLabel: string; finalLabel: string }) {
   const last = partials.length - 1;
   return (
-    <ol className="flex flex-col gap-3">
+    <ol className="flex flex-col gap-4 sm:gap-5">
       {partials.map((text, i) => {
         const final = i === last;
         return (
-          <li key={i} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3 motion-safe:animate-line-in" style={stagger(i, 380)}>
-            <span className={cn("text-[0.8125rem]", final ? "text-foreground" : "text-muted-foreground")}>{final ? finalLabel : partialLabel}</span>
-            <span className={cn("text-[0.9375rem] leading-snug sm:text-body", final ? "text-foreground" : "text-muted-foreground")}>
-              {text}
-              {!final && i === last - 1 ? (
-                <span aria-hidden className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[0.15em] bg-muted-foreground motion-safe:animate-caret" />
-              ) : null}
-            </span>
+          <li
+            key={i}
+            className={cn(SENTENCE, "motion-safe:animate-line-in", final ? "text-foreground" : "text-muted-foreground")}
+            style={stagger(i, 280)}
+          >
+            <span className="sr-only">{final ? finalLabel : partialLabel}: </span>
+            {text}
+            {final ? (
+              <span aria-hidden className="ml-1 inline-block h-[1em] w-[2px] translate-y-[0.15em] bg-foreground motion-safe:animate-caret" />
+            ) : null}
           </li>
         );
       })}
@@ -80,11 +85,11 @@ function Streaming({ partials, partialLabel, finalLabel }: { partials: string[];
 /* Tool calls the model made, as the JSON it sent and what came back. */
 function ToolCalls({ calls }: { calls: { tool: string; args: Record<string, string>; result: string }[] }) {
   return (
-    <div className="flex flex-col gap-4 font-mono text-[0.75rem] leading-[1.75] sm:text-[0.8125rem]">
+    <div className="flex flex-col gap-4 font-mono text-[0.75rem] leading-[1.7] sm:text-small sm:leading-[1.65]">
       {calls.map((c, i) => (
         <div key={c.tool} className="motion-safe:animate-line-in" style={stagger(i, 260)}>
           <pre className="overflow-x-auto whitespace-pre text-muted-foreground">
-            <span className="text-ash">{"{"}</span>
+            <span>{"{"}</span>
             {"\n  "}
             <span className="text-foreground">&quot;tool&quot;</span>: &quot;{c.tool}&quot;,
             {"\n  "}
@@ -98,7 +103,7 @@ function ToolCalls({ calls }: { calls: { tool: string; args: Record<string, stri
                   .map(([k, v]) => `"${k}": "${v}"`)
                   .join(", ")} }`}
             {"\n"}
-            <span className="text-ash">{"}"}</span>
+            <span>{"}"}</span>
           </pre>
           <p className="mt-1 flex items-center gap-2 text-foreground">
             <span aria-hidden className="size-1.5 rounded-full bg-cobalt" />
@@ -110,27 +115,22 @@ function ToolCalls({ calls }: { calls: { tool: string; args: Record<string, stri
   );
 }
 
-/* The reply, streamed back as audio chunks while the sentence is still being spoken. */
+/* The reply, streamed back sentence by sentence as audio. */
 function VoiceReply({ reply, label }: { reply: string; label: string }) {
-  const chunks = reply.match(/[^,.]+[,.]?/g)?.map((s) => s.trim()).filter(Boolean) ?? [reply];
+  const chunks = reply.match(/[^.!?]+[.!?]?/g)?.map((s) => s.trim()).filter(Boolean) ?? [reply];
   return (
-    <div className="flex flex-col gap-6">
-      <span className="text-[0.8125rem] text-muted-foreground">{label}</span>
-      <ol className="flex flex-col gap-4">
-        {chunks.map((chunk, i) => (
-          <li key={i} className="motion-safe:animate-line-in" style={stagger(i, 420)}>
-            <div className="flex flex-col gap-2">
-              <div aria-hidden className="flex h-7 items-center gap-[3px]">
-                {barHeights(18 + chunk.length / 2, 30 + i).map((h, j) => (
-                  <span key={j} className="w-[3px] rounded-full bg-foreground" style={{ height: `${Math.round(h * 100)}%` }} />
-                ))}
-              </div>
-              <span className="text-[0.9375rem] leading-snug text-foreground sm:text-body">{chunk}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol aria-label={label} className="flex flex-col gap-8 sm:gap-10">
+      {chunks.map((chunk, i) => (
+        <li key={i} className="flex flex-col gap-4 motion-safe:animate-line-in" style={stagger(i, 420)}>
+          <div aria-hidden className="flex h-12 items-center gap-[3px] overflow-hidden sm:h-16 sm:gap-1">
+            {barHeights(Math.round(chunk.length * 1.4), 30 + i).map((h, j) => (
+              <span key={j} className="w-[3px] min-w-px rounded-full bg-foreground" style={{ height: `${Math.round(h * 100)}%` }} />
+            ))}
+          </div>
+          <span className={cn(SENTENCE, "text-foreground")}>{chunk}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -148,15 +148,15 @@ function CallLogged() {
     [d.fee.title, `$${fee}`, true],
   ];
   return (
-    <dl className="flex flex-col text-[0.8125rem] sm:text-small">
+    <dl className="flex flex-col text-small sm:text-[0.9375rem]">
       {rows.map(([k, v, mono], i) => (
         <div
           key={k}
-          className="flex items-baseline justify-between gap-6 border-t border-graphite py-2.5 first:border-t-0 motion-safe:animate-line-in"
+          className="flex items-baseline justify-between gap-6 border-t border-graphite py-3.5 first:border-t-0 first:pt-0 last:pb-0 motion-safe:animate-line-in"
           style={stagger(i, 120)}
         >
           <dt className="text-muted-foreground">{k}</dt>
-          <dd className={cn("text-right text-foreground", mono && "font-mono text-[0.75rem] tabular-nums sm:text-[0.8125rem]")}>{v}</dd>
+          <dd className={cn("text-right text-foreground", mono && "font-mono text-[0.8125rem] tabular-nums sm:text-small")}>{v}</dd>
         </div>
       ))}
     </dl>
