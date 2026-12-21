@@ -21,8 +21,8 @@ export function ComingSoonHero({ product: p }: { product: Product }) {
       status={<StatusBadge status={productsCopy.statusLabel[p.status]} />}
       title={p.headline}
       lede={p.summary}
-      actions={productsCopy.comingSoonCtas.map((cta, i) => (
-        <CtaLink key={cta.label} cta={cta} accent={i === 0} size="lg" className={i === 0 ? "w-full sm:w-auto" : "w-full border-white/20 sm:w-auto"} />
+      actions={productsCopy.comingSoonCtas.map((cta) => (
+        <CtaLink key={cta.label} cta={cta} size="lg" className="w-full sm:w-auto" />
       ))}
     >
       <IconPanel icon={p.icon} />

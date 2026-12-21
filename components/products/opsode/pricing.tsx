@@ -50,7 +50,7 @@ export function OpsodePricing({ p }: { p: Pricing }) {
                 </li>
               ))}
             </ul>
-            <CtaLink cta={plan.cta} size="lg" className="w-full border-white/20 sm:w-fit" />
+            <CtaLink cta={plan.cta} size="lg" className="w-full sm:w-fit" />
           </li>
         ))}
       </ul>

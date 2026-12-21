@@ -3,6 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { CodeSample } from "@/content/landing";
+import { Button } from "@/components/ui/button";
 import { developerFirst as dev } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
@@ -73,14 +74,9 @@ export function CodeWindow() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={copy}
-          aria-label={copied ? c.copied : c.copy}
-          className="ml-auto grid size-8 place-items-center rounded-control text-stone transition-colors duration-150 hover:bg-carbon hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
+        <Button type="button" variant="ghost" size="sm" icon onClick={copy} aria-label={copied ? c.copied : c.copy} className="ml-auto">
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        </button>
+        </Button>
         <span role="status" className="sr-only">
           {copied ? c.copied : ""}
         </span>

@@ -70,8 +70,8 @@ export function ServicePage({ service: s }: { service: Service }) {
         lede={s.summary}
         actions={
           <>
-            <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
-            <CtaLink cta={secondary} size="lg" className="w-full border-white/20 sm:w-auto dark:bg-ink/40" />
+            <CtaLink cta={primary} size="lg" className="w-full sm:w-auto" />
+            <CtaLink cta={secondary} size="lg" className="w-full sm:w-auto" />
           </>
         }
       >
@@ -335,8 +335,8 @@ export function ClosingCta({ eyebrow = null }: { eyebrow?: string | null }) {
         </h2>
         <p className="mt-6 max-w-[34rem] text-lede text-balance text-foreground/85">{copy.closing.body}</p>
         <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
-          <CtaLink cta={secondary} size="lg" className="w-full border-white/20 sm:w-auto dark:bg-ink/50 dark:hover:bg-ink/80" />
+          <CtaLink cta={primary} size="lg" className="w-full sm:w-auto" />
+          <CtaLink cta={secondary} size="lg" className="w-full sm:w-auto" />
         </div>
       </Container>
     </section>

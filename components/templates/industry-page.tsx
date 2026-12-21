@@ -43,8 +43,8 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
         lede={x.summary}
         actions={
           <>
-            <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
-            <CtaLink cta={secondary} size="lg" className="w-full border-white/25 backdrop-blur-sm sm:w-auto dark:bg-ink/50" />
+            <CtaLink cta={primary} size="lg" className="w-full sm:w-auto" />
+            <CtaLink cta={secondary} size="lg" className="w-full sm:w-auto" />
           </>
         }
       />

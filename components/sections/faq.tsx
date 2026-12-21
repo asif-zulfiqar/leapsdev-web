@@ -38,7 +38,7 @@ function Help({ className }: { className?: string }) {
     <div className={cn("max-w-[24rem] rounded-card border border-border bg-card p-6", className)}>
       <h3 className="text-body font-medium text-foreground">{faq.help.title}</h3>
       <p className="mt-1.5 text-[0.9375rem] leading-normal text-muted-foreground">{faq.help.body}</p>
-      <CtaLink cta={{ ...faq.help.cta, variant: "primary" }} className="mt-6" />
+      <CtaLink cta={faq.help.cta} className="mt-6" />
     </div>
   );
 }

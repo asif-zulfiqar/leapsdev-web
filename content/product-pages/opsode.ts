@@ -223,7 +223,7 @@ export const opsodePage: OpsodePage = {
         unit: "per minute",
         body: "For teams running agents on their own provider accounts.",
         items: ["All bring-your-own providers", "Unlimited concurrent calls", "Standard support"],
-        cta: { label: "Request early access", href: "#early-access", variant: "secondary" },
+        cta: { label: "Request early access", href: "#early-access", variant: "primary" },
       },
       {
         name: "Enterprise",
@@ -232,7 +232,7 @@ export const opsodePage: OpsodePage = {
         unit: "per minute",
         body: "For teams that need their own servers or dedicated infrastructure.",
         items: ["Everything in Standard", "On-premises deployment", "Dedicated infrastructure", "Custom development"],
-        cta: { label: "Talk to our team", href: "/contact", variant: "primary" },
+        cta: { label: "Talk to our team", href: "/contact", variant: "secondary" },
         featured: true,
       },
     ],
@@ -260,7 +260,7 @@ export const opsodePage: OpsodePage = {
       { title: "Your provider contracts", body: "Your keys stay yours, and so do your terms with each provider." },
       { title: "Custom development", body: "Our engineers build what your call flows need." },
     ],
-    cta: { label: "Talk to our team", href: "/contact", variant: "link" },
+    cta: { label: "Talk to our team", href: "/contact", variant: "secondary" },
   },
 
   faq: {

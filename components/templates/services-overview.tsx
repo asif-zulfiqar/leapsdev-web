@@ -42,8 +42,8 @@ export function ServicesOverview() {
         lede={copy.lede}
         actions={
           <>
-            <CtaLink cta={primary} accent size="lg" className="w-full sm:w-auto" />
-            <CtaLink cta={secondary} size="lg" className="w-full border-white/20 sm:w-auto dark:bg-ink/40" />
+            <CtaLink cta={primary} size="lg" className="w-full sm:w-auto" />
+            <CtaLink cta={secondary} size="lg" className="w-full sm:w-auto" />
           </>
         }
       />

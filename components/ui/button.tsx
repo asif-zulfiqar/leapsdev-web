@@ -1,61 +1,58 @@
-﻿import * as React from "react"
+import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 /**
- * LeapsDev buttons (DESIGN-BRIEF §3): full pills.
- * - default (primary): ink on light, linen on dark (follows the section's data-tone).
- * - cobalt: the one accent CTA per screen. Solid cobalt, white text. Never outlined.
- * - secondary: a quiet surface with a hairline border in the tone's own grey.
- * - ghost / link: text only. Links are ink with an underline, never cobalt text.
- * Focus is a solid 2px ring in the tone's foreground (cobalt is never an outline).
+ * The one button of the site: full pills in three variants and three sizes. Links use it through `asChild`
+ * (see CtaLink); `icon` makes it a circle for icon-only buttons.
+ * - primary: the main action, at most one per view. Cobalt gradient, glow and sheen (btn-primary in globals.css).
+ *   Not on cobalt panels, where it would disappear: the lead button there is secondary.
+ * - secondary: solid and flat. Paper on dark, ink on light (follows the section's data-tone).
+ * - ghost: transparent with a hairline, the only bordered button.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent font-sans font-medium tracking-[-0.005em] whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 ease-out-quart select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-sans font-medium tracking-[-0.005em] whitespace-nowrap transition-[background-color,background-position,border-color,color,box-shadow,translate,scale] duration-200 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        cobalt: "bg-highlight text-highlight-foreground hover:bg-[color-mix(in_oklab,var(--color-cobalt)_88%,var(--color-ink))]",
+        primary: "btn-primary focus-visible:outline-cobalt-ring",
         secondary:
-          "border-border bg-card text-foreground hover:bg-muted aria-expanded:bg-muted dark:bg-transparent dark:hover:bg-carbon",
-        outline:
-          "border-border bg-transparent text-foreground hover:bg-muted aria-expanded:bg-muted",
-        ghost: "text-foreground hover:bg-muted aria-expanded:bg-muted",
-        destructive: "bg-destructive/10 text-destructive hover:bg-destructive/20",
-        link: "h-auto rounded-none px-0 text-link underline decoration-current/30 underline-offset-[5px] hover:decoration-current",
+          "bg-btn-solid text-btn-solid-foreground hover:bg-btn-solid-hover hover:shadow-[0_8px_32px_-6px_var(--btn-solid-glow)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-ring",
+        ghost:
+          "border border-btn-hairline bg-btn-ghost text-foreground hover:bg-btn-ghost-hover aria-expanded:bg-btn-ghost-hover motion-safe:active:scale-[0.98] focus-visible:outline-ring",
       },
       size: {
-        default: "h-10 px-[1.125rem] text-small",
-        xs: "h-7 gap-1 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-9 px-3.5 text-[0.875rem]",
+        sm: "h-9 px-4 text-[0.875rem]",
+        md: "h-10 px-[1.125rem] text-small",
         lg: "h-12 px-6 text-body",
-        icon: "size-10",
-        "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-9",
-        "icon-lg": "size-12",
       },
+      icon: { true: "px-0", false: "" },
     },
-    // Text links never get button padding or height, whatever the size.
-    compoundVariants: [{ variant: "link", class: "h-auto px-0" }],
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    compoundVariants: [
+      { icon: true, size: "sm", class: "w-9" },
+      { icon: true, size: "md", class: "w-10" },
+      { icon: true, size: "lg", class: "w-12" },
+    ],
+    defaultVariants: { variant: "primary", size: "md", icon: false },
   }
 )
 
+type ButtonVariants = VariantProps<typeof buttonVariants>
+
+/** The button's look for an element that is only a part of a control, e.g. the mic inside the talk pill. */
+function buttonClass({ className, ...variants }: ButtonVariants & { className?: string }) {
+  return cn(buttonVariants(variants), className)
+}
+
 function Button({
   className,
-  variant = "default",
-  size = "default",
+  variant = "primary",
+  size = "md",
+  icon = false,
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
+}: React.ComponentProps<"button"> & ButtonVariants & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "button"
 
   return (
@@ -63,10 +60,10 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={buttonClass({ variant, size, icon, className })}
       {...props}
     />
   )
 }
 
-export { Button, buttonVariants }
+export { Button, buttonClass }

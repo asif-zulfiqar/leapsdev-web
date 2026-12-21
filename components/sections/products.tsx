@@ -49,7 +49,7 @@ export function Products() {
               <p className="text-body text-foreground/80">{live.line}</p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 <CtaLink cta={copy.live.primary} className="max-sm:px-3.5" />
-                <CtaLink cta={copy.live.secondary} className="border-white/20 max-sm:px-3.5 dark:bg-ink/35 dark:hover:bg-ink/55" />
+                <CtaLink cta={copy.live.secondary} className="btn-on-image max-sm:px-3.5" />
               </div>
             </div>
 

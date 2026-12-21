@@ -58,7 +58,8 @@ export function AboutPage() {
   );
 }
 
-/** The closing question as a cobalt band. The aura is dark on the left, where the copy sits. */
+/** The closing question as a cobalt band. The aura is dark on the left, where the copy sits. No cobalt button
+ * on cobalt: the solid light one leads. */
 function CobaltCta() {
   const { title, body, ctas } = servicesCopy.closing;
   const [primary, secondary] = ctas;
@@ -71,8 +72,8 @@ function CobaltCta() {
         </h2>
         <p className="mt-6 max-w-[34rem] text-lede text-foreground/85">{body}</p>
         <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <CtaLink cta={primary} size="lg" className="w-full sm:w-auto" />
-          <CtaLink cta={secondary} size="lg" className="w-full border-white/25 sm:w-auto dark:bg-ink/40 dark:hover:bg-ink/70" />
+          <CtaLink cta={{ ...primary, variant: "secondary" }} size="lg" className="w-full sm:w-auto" />
+          <CtaLink cta={{ ...secondary, variant: "ghost" }} size="lg" className="btn-on-image w-full sm:w-auto" />
         </div>
       </Container>
     </section>

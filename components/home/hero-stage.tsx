@@ -4,6 +4,7 @@ import { Play } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { HeroCall } from "@/components/home/hero-call";
 import { heroCall } from "@/content/landing";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,22 +28,21 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
       <div className="flex flex-col items-start">
         {children}
 
-        <button
+        <Button
           ref={pill}
           type="button"
+          variant="ghost"
+          size="lg"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((o) => !o)}
-          className={cn(
-            "group mt-8 inline-flex h-11 max-w-full items-center gap-3 rounded-full py-1 pr-5 pl-1 text-small text-foreground ring-1 backdrop-blur-md transition-colors duration-200 sm:mt-10",
-            open ? "bg-white/14 ring-white/25" : "bg-white/6 ring-white/14 hover:bg-white/10",
-          )}
+          className="mt-8 max-w-full gap-3 pr-5 pl-1.5 text-small font-normal backdrop-blur-md sm:mt-10"
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-linen text-ink transition-transform duration-200 group-hover:scale-[1.04]">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-btn-solid text-btn-solid-foreground">
             <Play aria-hidden className="ml-0.5 size-3.5 fill-current" strokeWidth={0} />
           </span>
           <span className="truncate">{heroCall.hook}</span>
-        </button>
+        </Button>
       </div>
 
       {/* The call: the right half from lg, under the pill below lg. Nothing is rendered until it is opened. */}

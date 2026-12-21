@@ -60,8 +60,8 @@ export function OpsodePage({ product: p }: { product: Product }) {
         note={c.hero.reassurance}
         actions={
           <>
-            <CtaLink cta={early} accent size="lg" className="w-full sm:w-auto" />
-            {demo ? <CtaLink cta={demo} size="lg" className="w-full border-white/20 sm:w-auto" /> : null}
+            <CtaLink cta={early} size="lg" className="w-full sm:w-auto" />
+            {demo ? <CtaLink cta={demo} size="lg" className="w-full sm:w-auto" /> : null}
           </>
         }
       >
@@ -174,7 +174,7 @@ export function OpsodePage({ product: p }: { product: Product }) {
           <Photo image={photos["server-room"]} sizes="(min-width: 1024px) 600px, 100vw" className="absolute inset-0 -z-10 size-full" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/55 to-ink/10" />
           <SectionHeading id="opsode-enterprise" title={c.enterprise.title} lede={c.enterprise.lede} className="[&_p]:text-foreground/85" />
-          <CtaLink cta={{ ...c.enterprise.cta, variant: "primary" }} size="lg" className="mt-8 w-full sm:w-fit" />
+          <CtaLink cta={c.enterprise.cta} size="lg" className="mt-8 w-full sm:w-fit" />
         </div>
         <ul className="flex flex-col justify-between border-b border-border">
           {c.enterprise.items.map((item) => (
@@ -192,7 +192,7 @@ export function OpsodePage({ product: p }: { product: Product }) {
         id="early-access"
         title={c.closing.title}
         lede={c.closing.lede}
-        actions={demo ? <CtaLink cta={demo} size="lg" className="border-white/20 dark:bg-ink/50" /> : null}
+        actions={demo ? <CtaLink cta={demo} size="lg" /> : null}
         form={forms.earlyAccess}
         product={p.name}
         formTitle={c.closing.form.title}

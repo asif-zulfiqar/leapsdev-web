@@ -1,8 +1,10 @@
 import { Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SmartLink } from "@/components/ui/smart-link";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { Wordmark } from "@/components/ui/wordmark";
 import { developers, footerDevelopers } from "@/content/chrome";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
@@ -12,17 +14,15 @@ import { useCases } from "@/content/use-cases";
 import { mailHref, telHref, waHref } from "@/lib/links";
 
 const linkClass = "text-[0.875rem] leading-snug text-foreground/75 transition-colors duration-200 hover:text-foreground";
-const iconClass =
-  "grid size-9 place-items-center rounded-full border border-graphite text-muted-foreground transition-colors duration-200 hover:bg-carbon hover:text-foreground";
 
 /**
- * Ink footer (DESIGN-BRIEF §7.15): the brand line and contact, the same columns as the nav, the "LeapsDev." wordmark
- * and one meta row that ends the page.
+ * Ink footer (DESIGN-BRIEF §7.15): the brand line and contact, the same columns as the nav, one meta
+ * row, then the "LeapsDev." wordmark, the last thing on the page and cut off by its end.
  */
 export function SiteFooter() {
   return (
-    <footer data-tone="dark" className="relative isolate">
-      <Container className="pt-20 pb-10 sm:pt-28">
+    <footer data-tone="dark" className="relative isolate overflow-hidden">
+      <Container className="pt-20 sm:pt-28">
         <div className="flex flex-col gap-16 lg:gap-20">
           <div className="flex flex-col items-start gap-6 border-b border-graphite pb-12 sm:flex-row sm:items-end sm:justify-between lg:pb-16">
             <p className="max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.035em] text-foreground">
@@ -30,21 +30,27 @@ export function SiteFooter() {
             </p>
             <ul aria-label={footer.columns.contact} className="flex gap-2">
               <li>
-                <SmartLink href={waHref(site.whatsapp.digits)} external aria-label={site.whatsapp.label} className={iconClass}>
-                  <WhatsAppIcon className="size-4" />
-                </SmartLink>
+                <Button asChild variant="ghost" size="sm" icon>
+                  <SmartLink href={waHref(site.whatsapp.digits)} external aria-label={site.whatsapp.label}>
+                    <WhatsAppIcon className="size-4" />
+                  </SmartLink>
+                </Button>
               </li>
               <li>
-                <SmartLink href={mailHref(site.email)} aria-label={site.email} className={iconClass}>
-                  <Mail className="size-4" strokeWidth={1.75} />
-                </SmartLink>
+                <Button asChild variant="ghost" size="sm" icon>
+                  <SmartLink href={mailHref(site.email)} aria-label={site.email}>
+                    <Mail className="size-4" strokeWidth={1.75} />
+                  </SmartLink>
+                </Button>
               </li>
               <li>
-                <SmartLink href={socials.linkedin} external aria-label="LinkedIn" className={iconClass}>
-                  <svg aria-hidden viewBox="0 0 24 24" className="size-[15px]" fill="currentColor">
-                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z" />
-                  </svg>
-                </SmartLink>
+                <Button asChild variant="ghost" size="sm" icon>
+                  <SmartLink href={socials.linkedin} external aria-label="LinkedIn">
+                    <svg aria-hidden viewBox="0 0 24 24" className="size-[15px]" fill="currentColor">
+                      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z" />
+                    </svg>
+                  </SmartLink>
+                </Button>
               </li>
             </ul>
           </div>
@@ -112,16 +118,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        {/* The wordmark, whole: sized to stay inside the container at every width */}
-        <p
-          aria-hidden
-          className="pointer-events-none mt-20 -ml-[0.05em] font-display text-[clamp(4.25rem,13.5vw,12rem)] leading-[1.1] font-medium tracking-[-0.055em] whitespace-nowrap text-linen select-none lg:mt-28"
-        >
-          {site.name}
-          <span className="text-cobalt">.</span>
-        </p>
-
-        <div className="mt-8 flex flex-col gap-3 border-t border-graphite pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col gap-3 border-t border-graphite pt-6 text-mock text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-col gap-1">
             <span>{footer.copyright}</span>
             {/* The site's one note on product screens (REDESIGN-V2 §4): sections carry no "sample" captions. */}
@@ -148,6 +145,8 @@ export function SiteFooter() {
             </ul>
           ) : null}
         </div>
+
+        <Wordmark name={site.name} className="mt-16 lg:mt-24" />
       </Container>
     </footer>
   );

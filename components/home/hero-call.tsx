@@ -2,6 +2,7 @@
 
 import { ArrowDown, Check, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { LiveDot } from "@/components/ui/chip";
 import { barHeights } from "@/components/ui/voice-bars";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -105,14 +106,9 @@ export function HeroCall({ id, onClose }: { id?: string; onClose: () => void }) 
       <div className="flex items-center gap-2.5 py-3 pr-3 pl-5 sm:pl-6">
         {phase === "playing" ? <LiveDot /> : null}
         <span className="truncate text-[0.8125rem] text-muted-foreground">{call.context}</span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={heroCall.close}
-          className="ml-auto grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-200 hover:bg-white/8 hover:text-foreground"
-        >
+        <Button type="button" variant="ghost" size="sm" icon onClick={onClose} aria-label={heroCall.close} className="btn-on-image ml-auto">
           <X className="size-4" />
-        </button>
+        </Button>
       </div>
 
       {/* Transcript */}
@@ -150,14 +146,9 @@ export function HeroCall({ id, onClose }: { id?: string; onClose: () => void }) 
 
       {/* Player: play/pause and the call's progress as a voice bar */}
       <div className="flex items-center gap-4 px-5 pb-5 sm:px-6">
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={control.label}
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground transition-transform duration-200 hover:scale-[1.04] active:scale-95"
-        >
+        <Button type="button" variant="secondary" size="md" icon onClick={toggle} aria-label={control.label}>
           {control.icon}
-        </button>
+        </Button>
         <div aria-hidden className="flex h-8 min-w-0 flex-1 items-center justify-between">
           {BARS.map((h, i) => {
             const played = i / BARS.length < progress;
@@ -200,14 +191,9 @@ export function HeroCall({ id, onClose }: { id?: string; onClose: () => void }) 
             <p className="font-display text-[1.125rem] leading-tight font-medium tracking-[-0.015em] text-balance text-foreground">{heroCall.question}</p>
             <div role="group" aria-label={heroCall.question} className="flex shrink-0 gap-2">
               {(["person", "agent"] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => answer(g)}
-                  className="h-9 rounded-full border border-graphite px-4 text-[0.875rem] font-medium text-foreground transition-colors duration-200 hover:bg-linen hover:text-ink"
-                >
+                <Button key={g} type="button" variant="ghost" size="sm" onClick={() => answer(g)} className="btn-on-image">
                   {heroCall.options[g]}
-                </button>
+                </Button>
               ))}
             </div>
           </div>

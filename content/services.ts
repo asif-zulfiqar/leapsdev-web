@@ -49,7 +49,7 @@ export const servicesCopy: ServicesCopy = {
     faq: "Questions teams ask. Straight answers.",
   },
   layersLabel: "Where it sits in the voice stack",
-  processCta: { label: "Book a demo", href: "/contact", variant: "primary" },
+  processCta: { label: "Book a demo", href: "/contact", variant: "secondary" },
   productsTitle: "Related products",
   closing: {
     title: "Tell us where your calls run today. We'll map the rest.",

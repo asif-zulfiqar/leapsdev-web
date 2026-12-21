@@ -6,7 +6,7 @@
 import type { IconKey } from "@/lib/icons";
 
 export type Link = { label: string; href: string; external?: boolean };
-export type Cta = Link & { variant?: "primary" | "secondary" | "link" };
+export type Cta = Link & { variant?: "primary" | "secondary" | "ghost" | "link" };
 
 /* ---------------------------------------------------------------------------
    Site-wide (content/site.ts)

@@ -50,8 +50,8 @@ export function Hero() {
           <p className="mt-6 max-w-[32rem] text-body text-muted-foreground sm:text-lede">{hero.lede}</p>
 
           <div className="mt-9 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
-            <CtaLink cta={heroCtas.talk} accent size="lg" className="w-full sm:w-auto">
-              <VoiceBars count={5} seed={11} className="h-3.5" />
+            <CtaLink cta={heroCtas.talk} size="lg" className="w-full sm:w-auto">
+              <VoiceBars count={5} seed={126} className="h-3.5" />
             </CtaLink>
             <CtaLink cta={heroCtas.build} size="lg" className="w-full sm:w-auto" />
           </div>

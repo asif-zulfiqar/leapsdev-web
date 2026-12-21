@@ -27,7 +27,7 @@ export const announcement: Announcement = {
   link: { label: "See the API", href: "/products/opsode#opsode-platform" },
 };
 
-export const startBuilding: Cta = { label: "Start building", href: "/products/opsode#early-access", variant: "primary" };
+export const startBuilding: Cta = { label: "Start building", href: "/products/opsode#early-access", variant: "secondary" };
 
 export const developers: DevelopersMenu = {
   label: "Developers",

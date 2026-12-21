@@ -22,6 +22,11 @@
   --color-paper: #fbfaf8; /* cards on light */
   --color-cobalt: #2f5bff; /* the single accent: always a FILL, never a border or outline */
   --color-on-cobalt: #ffffff; /* text and icons on cobalt (5.2:1) */
+  --color-cobalt-lift: #4466ff; /* top of the primary button (white text 4.6:1) */
+  --color-cobalt-deep: #1e40e0; /* bottom of the primary button, shown on hover */
+  --color-cobalt-ring: #9db2ff; /* focus ring of the primary button */
+  --color-cobalt-glint: #5b7cff; /* top of the footer wordmark (decorative, never behind text) */
+  --color-cobalt-dusk: #1a35b8; /* foot of the footer wordmark */
   --color-white: #ffffff;
 
   /* Legacy names (teal theme). Re-pointed at the new palette so templates not yet rebuilt keep
@@ -362,6 +367,15 @@
   --link: var(--color-ink);
   --dot: color-mix(in oklab, var(--color-ink) 10%, transparent);
   --radius: 0.75rem;
+  /* Buttons (components/ui/button.tsx) */
+  --btn-solid: var(--color-ink);
+  --btn-solid-foreground: var(--color-white);
+  --btn-solid-hover: #232322;
+  --btn-solid-glow: transparent;
+  --btn-hairline: var(--color-fog);
+  --btn-ghost: transparent;
+  --btn-ghost-hover: var(--muted); /* linen on paper, a darker wash on linen itself */
+  --btn-focus-gap: var(--color-ink); /* sets the pale focus ring off from light surfaces */
 }
 
 [data-tone="paper"],
@@ -393,6 +407,13 @@
   --ring: var(--color-linen);
   --link: var(--color-linen);
   --dot: color-mix(in oklab, var(--color-white) 8%, transparent);
+  --btn-solid: var(--color-paper);
+  --btn-solid-foreground: var(--color-ink);
+  --btn-solid-hover: var(--color-white);
+  --btn-solid-glow: color-mix(in srgb, var(--color-white) 55%, transparent);
+  --btn-hairline: #2a2a2c;
+  --btn-ghost-hover: #141415;
+  --btn-focus-gap: transparent;
 }
 
 @theme inline {
@@ -421,6 +442,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
+  --color-btn-solid: var(--btn-solid);
+  --color-btn-solid-foreground: var(--btn-solid-foreground);
+  --color-btn-solid-hover: var(--btn-solid-hover);
+  --color-btn-hairline: var(--btn-hairline);
+  --color-btn-ghost: var(--btn-ghost);
+  --color-btn-ghost-hover: var(--btn-ghost-hover);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -522,6 +549,104 @@
   ::selection {
     background-color: var(--color-cobalt);
     color: var(--color-on-cobalt);
+  }
+}
+
+/* The primary button. The gradient is twice the button's height: at rest its upper half shows, on hover it
+   slides up to the deeper blue. The sheen sits behind the label (z-index -1 inside the button) and runs once.
+   Inside a .btn-host (the talk pill) it answers to the host's hover. */
+@utility btn-primary {
+  --btn-glow: 0 8px 24px -8px color-mix(in srgb, var(--color-cobalt) 55%, transparent);
+  --btn-gap: 0 0 0 0 transparent;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-on-cobalt);
+  background: linear-gradient(180deg, var(--color-cobalt-lift) 0%, var(--color-cobalt) 45%, var(--color-cobalt-deep) 100%) 0 0 / 100% 200% no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    var(--btn-gap),
+    0 1px 2px rgb(10 10 10 / 0.25),
+    var(--btn-glow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / 0.24) 50%, transparent 68%);
+    translate: -100%;
+    pointer-events: none;
+  }
+  &:focus-visible {
+    --btn-gap: 0 0 0 2px var(--btn-focus-gap);
+  }
+  @media (hover: hover) {
+    &:hover,
+    :where(.btn-host:hover) & {
+      --btn-glow: 0 12px 32px -8px color-mix(in srgb, var(--color-cobalt) 75%, transparent);
+      background-position: 0 100%;
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 -1px;
+        &::before {
+          animation: btn-sheen 600ms ease-out;
+        }
+      }
+    }
+  }
+  &:active,
+  :where(.btn-host:active) & {
+    --btn-glow: 0 4px 14px -8px color-mix(in srgb, var(--color-cobalt) 55%, transparent);
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 0;
+      scale: 0.98;
+    }
+  }
+  &:disabled {
+    --btn-glow: 0 0 0 0 transparent;
+  }
+}
+
+/* Ghost buttons on a cobalt panel, the light field or glass over it: the dark hairline would vanish there, so it turns light.
+   A trace of ink behind the label keeps it above 4.5:1 where the image is brightest. */
+@utility btn-on-image {
+  --btn-ghost: color-mix(in srgb, var(--color-ink) 20%, transparent);
+  --btn-hairline: color-mix(in srgb, var(--color-white) 30%, transparent);
+}
+
+@keyframes btn-sheen {
+  to {
+    translate: 100%;
+  }
+}
+
+/* The footer wordmark (components/ui/wordmark.tsx). "LeapsDev." in Inter Tight 500 at -0.05em, as measured from
+   the font: the ink is 4.088em wide and starts 0.059em in, caps are 0.727em tall. So the type fills the column
+   at any width, without a script. The line-height puts the cap tops on the box's top edge; the box is 78% of
+   the cap height, and the letters exist only inside it (they are the background, clipped to the text). */
+@utility wordmark {
+  font-size: calc(100cqw / 4.088);
+  line-height: 0.727;
+  height: calc(0.727em * 0.78);
+  text-indent: -0.059em;
+  letter-spacing: -0.05em;
+  color: transparent;
+  background: linear-gradient(
+      to bottom,
+      var(--color-cobalt-glint),
+      var(--color-cobalt) 35%,
+      var(--color-cobalt-dusk) 70%,
+      color-mix(in srgb, var(--color-cobalt-dusk) 0%, transparent)
+    )
+    0 0 / 100% 112% no-repeat;
+  background-clip: text;
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    transition: background-position 900ms var(--ease-out-quart);
+    &[data-seen="false"] {
+      background-position: 0 0.6em;
+    }
   }
 }
 

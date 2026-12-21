@@ -1,4 +1,5 @@
 import { Mic } from "lucide-react";
+import { Button, buttonClass } from "@/components/ui/button";
 import { AtmosphereBg } from "@/components/ui/atmosphere-bg";
 import { Container } from "@/components/ui/container";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -39,21 +40,21 @@ export function ClosingCta() {
         </h2>
         <p className="mt-6 max-w-[34rem] text-lede text-foreground/85">{copy.lede}</p>
 
-        {/* The talk-to-an-agent pill: a voice bar and the cobalt mic, as one link */}
-        <SmartLink
-          href={copy.talk.href}
-          className="group mt-10 flex h-16 items-center gap-4 rounded-full border border-white/15 bg-ink/70 py-2 pr-2 pl-6 backdrop-blur-md transition-colors duration-200 hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          <span className="text-body font-medium text-foreground">{copy.talk.label}</span>
-          <VoiceBars count={14} seed={5} active className="h-5 text-foreground" />
-          <span className="grid size-12 place-items-center rounded-full bg-highlight text-highlight-foreground transition-transform duration-200 group-hover:scale-[1.04]">
-            <Mic aria-hidden className="size-5" />
-          </span>
-        </SmartLink>
+        {/* The talk-to-an-agent pill: a voice bar and the mic, as one link. The mic is this view's primary and
+            lights up with the whole pill. The ink fill keeps the label readable over the streaks. */}
+        <Button asChild variant="ghost" size="lg" className="btn-host mt-10 h-16 gap-4 bg-ink/70 pr-1.5 pl-6 backdrop-blur-md">
+          <SmartLink href={copy.talk.href}>
+            {copy.talk.label}
+            <VoiceBars count={14} seed={5} active className="h-5" />
+            <span className={buttonClass({ variant: "primary", size: "lg", icon: true })}>
+              <Mic aria-hidden className="size-5" />
+            </span>
+          </SmartLink>
+        </Button>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <CtaLink cta={copy.build} size="lg" />
-          <CtaLink cta={copy.demo} size="lg" className="border-white/20 dark:bg-ink/50 dark:hover:bg-ink/80" />
+          <CtaLink cta={copy.demo} size="lg" className="btn-on-image" />
         </div>
       </Container>
     </section>

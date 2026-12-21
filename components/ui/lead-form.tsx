@@ -164,9 +164,9 @@ export function LeadForm({
         <Button
           type="submit"
           disabled={sending}
-          variant="cobalt"
+          variant="primary"
           size="lg"
-          className="w-full px-8 disabled:opacity-85 sm:w-auto"
+          className="w-full px-8 sm:w-auto"
         >
           {sending ? <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" /> : null}
           {sending ? copy.sendingLabel : copy.submitLabel}

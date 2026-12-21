@@ -40,13 +40,11 @@ export function SiteHeader() {
       data-scrolled={scrolled}
       className="group/header fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out-quart data-[scrolled=true]:-translate-y-9"
     >
-      <a
-        href="#main"
-        data-native-anchor
-        className="sr-only rounded-full bg-ink px-4 py-2 text-small font-medium text-linen focus:not-sr-only focus:absolute focus:top-12 focus:left-4 focus:z-[60]"
-      >
-        {nav.skip}
-      </a>
+      <Button asChild variant="secondary" size="md" className="absolute top-12 left-4 z-[60] not-focus:sr-only">
+        <a href="#main" data-native-anchor>
+          {nav.skip}
+        </a>
+      </Button>
 
       <AnnouncementBar />
 
@@ -258,7 +256,7 @@ function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="-mr-2 lg:hidden" aria-label={nav.menuLabel}>
+        <Button variant="ghost" size="md" icon className="ml-1 lg:hidden" aria-label={nav.menuLabel}>
           <Menu className="size-5" strokeWidth={1.75} />
         </Button>
       </SheetTrigger>
@@ -349,7 +347,7 @@ function MobileNav() {
         </nav>
 
         <SheetFooter className="grid grid-cols-2 gap-2 border-t border-fog px-5 py-4">
-          <CtaLink cta={{ ...nav.cta, variant: "secondary" }} size="lg" className="w-full" />
+          <CtaLink cta={{ ...nav.cta, variant: "ghost" }} size="lg" className="w-full" />
           <CtaLink cta={startBuilding} size="lg" className="w-full" />
         </SheetFooter>
       </SheetContent>

@@ -376,8 +376,9 @@ export const productsSection = {
       width: 3200,
       height: 1500,
     },
-    primary: { label: productsCopy.earlyAccess.title, href: "/products/opsode#early-access", variant: "primary" } as Cta,
-    secondary: { label: productsCopy.viewLabel, href: "/products/opsode", variant: "secondary" } as Cta,
+    // On the cobalt card, so the lead button is the solid light one
+    primary: { label: productsCopy.earlyAccess.title, href: "/products/opsode#early-access", variant: "secondary" } as Cta,
+    secondary: { label: productsCopy.viewLabel, href: "/products/opsode", variant: "ghost" } as Cta,
   },
 };
 
@@ -454,5 +455,5 @@ export const closingSection = {
   // The contact page, like the hero's "Book a demo call", until a live agent endpoint exists.
   talk: { label: "Talk to an agent", href: "/contact", variant: "primary" } as Cta,
   build: startBuilding,
-  demo: { label: "Book a demo", href: "/contact", variant: "secondary" } as Cta,
+  demo: { label: "Book a demo", href: "/contact", variant: "ghost" } as Cta,
 };
