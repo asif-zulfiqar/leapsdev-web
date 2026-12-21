@@ -1,6 +1,6 @@
 import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
-import { SimplePage } from "@/components/templates/simple-page";
+import { LegalPage } from "@/components/templates/legal-page";
 import { terms } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SimplePage page={terms} />;
+  return <LegalPage page={terms} />;
 }

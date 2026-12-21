@@ -1,7 +1,6 @@
 import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
-import { ClosingCta } from "@/components/templates/service-page";
-import { SimplePage } from "@/components/templates/simple-page";
+import { AboutPage } from "@/components/templates/about-page";
 import { about } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -12,9 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <SimplePage page={about}>
-      <ClosingCta eyebrow={null} />
-    </SimplePage>
-  );
+  return <AboutPage />;
 }

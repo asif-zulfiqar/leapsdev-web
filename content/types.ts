@@ -390,23 +390,28 @@ export type HomeContent = {
     /** Side panel next to the accordion. */
     help: { title: string; body: string; cta: Cta };
   };
-  contact: SectionCopy & {
-    detailsTitle: string;
-    emailLabel: string;
-    hoursLabel: string;
-    officesLabel: string;
-  };
 };
 
 /* ---------------------------------------------------------------------------
    Pages (content/pages.ts)
    ------------------------------------------------------------------------ */
-export type SimplePage = {
-  seo: Seo;
-  title: string;
-  lede: string;
-  blocks: { title: string; body: string[] }[];
+type PageIntro = { seo: Seo; title: string; lede: string };
+type PageSteps = { title: string; steps: { title: string; body: string }[] };
+
+export type AboutPage = PageIntro & {
+  what: { title: string; statement: string };
+  how: PageSteps;
+  where: { title: string };
 };
+
+export type ContactPage = PageIntro & {
+  next: PageSteps;
+  formTitle: string;
+  labels: { email: string; phone: string; whatsapp: string; hours: string; offices: string };
+};
+
+/** /privacy and /terms: titled sections of paragraphs. */
+export type LegalPage = PageIntro & { updated: string; blocks: { title: string; body: string[] }[] };
 
 /* ---------------------------------------------------------------------------
    Forms (content/forms.ts). Web3Forms; the key comes from NEXT_PUBLIC_WEB3FORMS_KEY.

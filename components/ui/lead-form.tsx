@@ -2,7 +2,7 @@
 
 import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
+import { Button } from "@/components/ui/button";
 import { SmartLink } from "@/components/ui/smart-link";
 import { forms } from "@/content/forms";
 import type { FormCopy, FormField } from "@/content/types";
@@ -161,14 +161,16 @@ export function LeadForm({
       </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <ShimmerButton
+        <Button
           type="submit"
           disabled={sending}
-          className="h-12 w-full px-7 text-body disabled:cursor-wait disabled:opacity-85 sm:w-auto"
+          variant="cobalt"
+          size="lg"
+          className="w-full px-8 disabled:opacity-85 sm:w-auto"
         >
           {sending ? <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" /> : null}
           {sending ? copy.sendingLabel : copy.submitLabel}
-        </ShimmerButton>
+        </Button>
         {copy.alt ? (
           <p className="text-center text-small text-muted-foreground sm:text-left">
             {copy.alt.prompt}{" "}
@@ -215,7 +217,7 @@ export function LeadForm({
 }
 
 const controlClass =
-  "w-full rounded-control border border-input bg-background px-4 text-small text-foreground transition-[border-color,background-color] placeholder:text-muted-foreground/70 hover:border-foreground/30 focus-visible:border-ring aria-invalid:border-destructive";
+  "w-full rounded-control border border-input bg-background px-4 text-small text-foreground transition-[border-color,background-color] placeholder:text-muted-foreground hover:border-foreground/30 focus-visible:border-ring focus-visible:bg-[var(--field-focus,var(--background))] aria-invalid:border-destructive";
 
 function Field({
   field,

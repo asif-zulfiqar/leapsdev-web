@@ -1,10 +1,10 @@
 import { productName } from "./products";
 import { site } from "./site";
-import type { SimplePage } from "./types";
+import type { AboutPage, ContactPage, LegalPage } from "./types";
 
-/* Simple pages (BRIEF §4). Facts only from BRIEF §1. */
+/* Company, contact and legal pages (BRIEF §4). Facts only from BRIEF §1. */
 
-export const about: SimplePage = {
+export const about: AboutPage = {
   seo: {
     title: "About LeapsDev | Every layer of voice AI, one team",
     description:
@@ -12,47 +12,55 @@ export const about: SimplePage = {
   },
   title: "We build voice AI from the wire up. Every layer, one team.",
   lede: "LeapsDev is an engineering company for voice AI. We build every layer of the stack and run it where you need it.",
-  blocks: [
-    {
-      title: "What we do",
-      body: [
-        "We build every part of a voice agent ourselves: transport, audio, speech-to-text, language, text-to-speech and telephony.",
-        `We sell it two ways: as engineering services, and as products on the same stack, starting with ${productName("opsode")}.`,
-      ],
-    },
-    {
-      title: "How we work",
-      body: [
-        "Every project starts with a discovery call and a proof of concept on the client's own scenarios. After launch we stay on to monitor live calls and keep tuning.",
-      ],
-    },
-    {
-      title: "Where we are",
-      body: ["Offices in Miami, Florida and Kasur, Pakistan."],
-    },
-  ],
+  what: {
+    title: "What we do",
+    statement: `We build every part of a voice agent ourselves: transport, audio, speech-to-text, language, text-to-speech and telephony. We sell it two ways: as engineering services, and as products on the same stack, starting with ${productName("opsode")}.`,
+  },
+  how: {
+    title: "How we work",
+    steps: [
+      { title: "Discovery call", body: "Every project starts here. We map your calls, systems and data rules." },
+      { title: "Proof of concept", body: "A working agent on your own scenarios, tested before anything goes live." },
+      { title: "After launch", body: "We stay on to monitor live calls and keep tuning." },
+    ],
+  },
+  /** The cities come from site.offices. */
+  where: { title: "Where we are" },
 };
 
-export const contactPage: SimplePage = {
+export const contactPage: ContactPage = {
   seo: {
     title: "Contact LeapsDev | Book a demo",
     description: "Book a demo or a discovery call with LeapsDev. Phone, WhatsApp, email and offices in Miami and Kasur.",
   },
   title: "Book a demo. Start with a free call.",
   lede: "Book a free discovery call, or reach the team directly by phone, WhatsApp or email.",
-  blocks: [],
+  next: {
+    title: "What happens next",
+    steps: [
+      { title: "An engineer replies", body: "They read every request and set up your free discovery call." },
+      { title: "Discovery call", body: "We map your calls, systems and data rules." },
+      { title: "Proof of concept", body: "Most projects start within 48 hours of that call." },
+    ],
+  },
+  formTitle: "Tell us about your calls",
+  labels: { email: "Email us directly", phone: "Phone", whatsapp: "WhatsApp", hours: "Hours", offices: "Offices" },
 };
 
 /* Privacy and terms: plain and honest, written for this site as it is (no analytics, no tracking cookies,
    forms delivered by Web3Forms). Have them reviewed before relying on them legally. */
 
-export const privacy: SimplePage = {
+/** Label of the table of contents on both. */
+export const legalTocLabel = "On this page";
+
+export const privacy: LegalPage = {
   seo: {
     title: "Privacy policy | LeapsDev",
     description: "What LeapsDev collects through this website, why, who processes it and how to reach us about it.",
   },
   title: "Privacy policy. Short and plain.",
-  lede: "You can read what we collect, why we collect it and who handles it. Last updated 16 December 2026.",
+  lede: "You can read what we collect, why we collect it and who handles it.",
+  updated: "Last updated 16 December 2026.",
   blocks: [
     {
       title: "Who we are",
@@ -100,13 +108,14 @@ export const privacy: SimplePage = {
   ],
 };
 
-export const terms: SimplePage = {
+export const terms: LegalPage = {
   seo: {
     title: "Terms of use | LeapsDev",
     description: "The terms for using the LeapsDev website.",
   },
   title: "Terms of use. The basics.",
-  lede: "You can use this site freely; here is what it is and isn't. Last updated 16 December 2026.",
+  lede: "You can use this site freely; here is what it is and isn't.",
+  updated: "Last updated 16 December 2026.",
   blocks: [
     {
       title: "About this site",

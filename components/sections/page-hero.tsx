@@ -30,6 +30,7 @@ export function PageHero({
   actions,
   note,
   layout = "plain",
+  tall = false,
   photo,
   children,
 }: {
@@ -40,9 +41,12 @@ export function PageHero({
   status?: React.ReactNode;
   title: string;
   lede: string;
-  actions: React.ReactNode;
+  /** Buttons under the lede. */
+  actions?: React.ReactNode;
   note?: string;
   layout?: "rise" | "split" | "plain" | "photo";
+  /** For layout="plain": a taller hero when the headline is all there is, so the light field gets its room. */
+  tall?: boolean;
   /** For layout="photo". It is the page's LCP image, so it loads eagerly. */
   photo?: PhotoData;
   children?: React.ReactNode;
@@ -60,10 +64,10 @@ export function PageHero({
       ) : null}
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <h1 id={id} className={cn("mt-6 text-h1 text-balance text-foreground", split ? "lg:text-[clamp(3.25rem,4.6vw,4.25rem)]" : "max-w-[75rem]")}>
-        <TwoPart text={title} breakLine payoffClassName="text-stone" />
+        <TwoPart text={title} breakLine balance={tall} payoffClassName="text-stone" />
       </h1>
       <p className="mt-6 max-w-[34rem] text-body text-pretty text-foreground/75 sm:text-lede">{lede}</p>
-      <div className="mt-9 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">{actions}</div>
+      {actions ? <div className="mt-9 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">{actions}</div> : null}
       {note ? <p className="mt-5 text-small text-foreground/70">{note}</p> : null}
     </>
   );
@@ -103,7 +107,7 @@ export function PageHero({
           <div className="min-w-0 self-end">{children}</div>
         </Container>
       ) : (
-        <Container className={cn("flex flex-col items-start pt-32 sm:pt-36 lg:pt-[9.5rem]", rise ? "pb-14 lg:pb-16" : "pb-24 sm:pb-32 lg:pb-40")}>{copy}</Container>
+        <Container className={cn("flex flex-col items-start pt-32 sm:pt-36 lg:pt-[9.5rem]", rise ? "pb-14 lg:pb-16" : "pb-24 sm:pb-32 lg:pb-40", tall && "min-h-[42rem] lg:min-h-[min(92svh,50rem)] lg:justify-center lg:pt-[11rem] lg:pb-28")}>{copy}</Container>
       )}
 
       {rise ? (

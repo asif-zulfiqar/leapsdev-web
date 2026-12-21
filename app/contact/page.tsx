@@ -1,7 +1,6 @@
 import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/sections/contact-section";
-import { SimplePage } from "@/components/templates/simple-page";
 import { contactPage } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -12,9 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <SimplePage page={contactPage}>
-      <ContactSection />
-    </SimplePage>
-  );
+  return <ContactSection />;
 }

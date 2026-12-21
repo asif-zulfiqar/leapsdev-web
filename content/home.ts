@@ -270,15 +270,4 @@ export const home: HomeContent = {
       cta: { label: "Book a demo", href: "/contact", variant: "secondary" },
     },
   },
-
-  contact: {
-    id: "contact",
-    eyebrow: "09 Contact",
-    title: "Tell us about your calls. The first call is free.",
-    lede: "You tell us about your calls and your stack, and we set up a discovery call.",
-    detailsTitle: "Talk to us directly",
-    emailLabel: "Email",
-    hoursLabel: "Hours",
-    officesLabel: "Offices",
-  },
 };
