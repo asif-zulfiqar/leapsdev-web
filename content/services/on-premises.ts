@@ -47,8 +47,14 @@ export const onPremises: Service[] = [
       { title: "Call centers and BPOs", body: "Contact floors whose calls can't go to the cloud." },
     ],
     faq: [
-      { q: "Can every layer run on-premises?", a: "Yes. Speech, language, voice and telephony all run on your hardware." },
+      { q: "Does any call data leave our network?", a: "No. Speech, language, voice and storage all run on your hardware, so audio and transcripts stay there. Callers still reach you over your phone lines, as they do today." },
       { q: "Does it need internet access?", a: "No. We support air-gapped setups with no outside connection." },
+      // TODO confirm: certification status (SOC 2, ISO 27001) with the owner before adding anything here.
+      { q: "Do you hold security certifications?", a: "We don't claim any on this site. The stack runs inside your own controls, and your security team reviews the setup before the first live call." },
+      { q: "What does it connect to?", a: "Your PBX, SIP trunks and dialers for calls, and your CRM and core systems through the APIs you already run, with the access your teams approve." },
+      { q: "Which languages does it handle?", a: "It depends on the speech and language models you host. We test each language you need on your own recordings first." },
+      // TODO confirm: pricing model (one-off install, licence, managed-service fee).
+      { q: "How is it priced?", a: "It depends on scope: your call volume, the layers you need and who operates it. You get a proposal after a free discovery call." },
       { q: "Which models do you use?", a: "Models you choose with us, hosted on your servers. We don't sell models of our own." },
       { q: "What hardware do we need?", a: "It depends on your call volume. We size GPUs and servers with you during the assessment." },
       { q: "Who operates it after launch?", a: "Either us, as a managed service, or your own team after training." },

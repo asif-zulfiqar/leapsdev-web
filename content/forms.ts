@@ -114,6 +114,33 @@ export const forms: Forms = {
     errors,
   },
 
+  /** Sales form in the hero of /services/on-premises: three fields, so it fits beside the diagram. */
+  sales: {
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true, autoComplete: "name" },
+      { name: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
+      {
+        name: "volume",
+        label: "Call volume",
+        type: "select",
+        required: true,
+        wide: true,
+        options: ["Under 1,000 calls a month", "1,000 to 10,000 calls a month", "10,000 to 100,000 calls a month", "Over 100,000 calls a month", "Not sure yet"],
+      },
+    ],
+    selectPlaceholder: "Choose a range",
+    requiredHint: "Required",
+    subject: "Sales enquiry: {product} ({name})",
+    submitLabel: "Talk to sales",
+    sendingLabel: "Sending…",
+    successMessage: "Thanks, {name}. We'll be in touch to set up a discovery call.",
+    errorMessage: "Your message didn't send. Check your connection and try again, or reach us on WhatsApp.",
+    notConfiguredMessage: "This form isn't connected yet, so nothing was sent. Reach us on WhatsApp instead.",
+    fallback: whatsapp,
+    legal,
+    errors,
+  },
+
   /** Quote form on every service page; "service" is preselected to the page's service. */
   quote: {
     fields: [

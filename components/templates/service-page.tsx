@@ -22,7 +22,7 @@ import { screenById, type ScreenId } from "@/content/screens";
 import { groupById, serviceBySlug, servicesCopy as copy } from "@/content/services";
 import { kindTitles, quotePoints, teamKeep, teamSkills } from "@/content/services/variants";
 import { site } from "@/content/site";
-import type { Photo as PhotoData, Service } from "@/content/types";
+import type { Photo as PhotoData, Service, ServicesCopy } from "@/content/types";
 
 type TitleKey = "intro" | "capabilities" | "process" | "useCases" | "faq" | "related";
 
@@ -45,18 +45,7 @@ export function ServicePage({ service: s }: { service: Service }) {
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: s.name,
-          description: s.summary,
-          serviceType: group?.name ?? s.name,
-          url: `${site.url}/services/${s.slug}/`,
-          areaServed: "Worldwide",
-          provider: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
-        }}
-      />
+      <ServiceJsonLd service={s} />
 
       <PageHero
         id="service-title"
@@ -315,12 +304,30 @@ function UseCases({ title, items, photo }: { title: string; items: Service["useC
   );
 }
 
+/** schema.org Service data for a service page. */
+export function ServiceJsonLd({ service: s }: { service: Service }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: s.name,
+        description: s.summary,
+        serviceType: groupById(s.group)?.name ?? s.name,
+        url: `${site.url}/services/${s.slug}/`,
+        areaServed: "Worldwide",
+        provider: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
+      }}
+    />
+  );
+}
+
 /**
  * The closing question on the light field with both CTAs, like the homepage's (also /services, industries,
- * use cases, about). `eyebrow` adds a quiet label.
+ * use cases, about). `eyebrow` adds a quiet label; `copy` replaces the shared closing words.
  */
-export function ClosingCta({ eyebrow = null }: { eyebrow?: string | null }) {
-  const [primary, secondary] = copy.closing.ctas;
+export function ClosingCta({ eyebrow = null, copy: closing = copy.closing }: { eyebrow?: string | null; copy?: ServicesCopy["closing"] }) {
+  const [primary, secondary] = closing.ctas;
   return (
     <section data-tone="dark" aria-labelledby="closing-cta" className="relative isolate flex min-h-[max(70svh,34rem)] flex-col justify-center overflow-hidden">
       <AtmosphereBg image="hero-field-dark" fade="none" position="72% 50%" className="inset-auto top-[14%] left-0 h-[125%] w-full -scale-x-100 max-sm:top-[30%]" />
@@ -331,9 +338,9 @@ export function ClosingCta({ eyebrow = null }: { eyebrow?: string | null }) {
       <Container className="flex flex-col items-center py-24 text-center">
         {eyebrow ? <Eyebrow className="mb-5">{eyebrow}</Eyebrow> : null}
         <h2 id="closing-cta" className="text-h1 text-foreground">
-          <TwoPart text={copy.closing.title} balance payoffClassName="" />
+          <TwoPart text={closing.title} balance payoffClassName="" />
         </h2>
-        <p className="mt-6 max-w-[34rem] text-lede text-balance text-foreground/85">{copy.closing.body}</p>
+        <p className="mt-6 max-w-[34rem] text-lede text-balance text-foreground/85">{closing.body}</p>
         <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           <CtaLink cta={primary} size="lg" className="w-full sm:w-auto" />
           <CtaLink cta={secondary} size="lg" className="w-full sm:w-auto" />

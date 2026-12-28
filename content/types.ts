@@ -209,7 +209,7 @@ export type Service = {
   process: { title: string; body: string }[];
   /** Four use cases. */
   useCases: { title: string; body: string }[];
-  /** Six questions (accordion + FAQPage JSON-LD). */
+  /** Six to nine questions (accordion + FAQPage JSON-LD). */
   faq: { q: string; a: string }[];
   /** Related service slugs. */
   related: string[];
@@ -451,4 +451,4 @@ export type FormCopy = {
   errors: { required: string; email: string; phone: string; summary: string };
 };
 
-export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy; quote: FormCopy; earlyAccess: FormCopy };
+export type Forms = { endpoint: string; contact: FormCopy; waitlist: FormCopy; quote: FormCopy; earlyAccess: FormCopy; sales: FormCopy };
