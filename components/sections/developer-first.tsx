@@ -7,7 +7,7 @@ import { developerFirst as dev } from "@/content/landing";
 
 /**
  * Developer first (DESIGN-BRIEF §7.8, REDESIGN-V2 §2): dark. The heading beside one large code window on an
- * atmosphere panel, a soft cobalt glow behind it, then the three steps from API key to first call as one
+ * atmosphere panel, a soft signal glow behind it, then the three steps from API key to first call as one
  * numbered row. The steps are a real sequence, so the list is ordered and the numbers are the visual.
  */
 export function DeveloperFirst() {
@@ -30,7 +30,7 @@ export function DeveloperFirst() {
             <div className="relative w-full min-w-0">
               <div
                 aria-hidden
-                className="absolute -inset-x-24 -inset-y-28 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-cobalt)_85%,transparent),transparent)]"
+                className="absolute -inset-x-24 -inset-y-28 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-signal)_85%,transparent),transparent)]"
               />
               <CodeWindow />
             </div>

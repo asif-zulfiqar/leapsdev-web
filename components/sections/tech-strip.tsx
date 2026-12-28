@@ -12,7 +12,7 @@ const ICONS: Record<string, SimpleIcon> = { siWebrtc, siLivekit, siAsterisk };
  * publishes one, a plain wordmark otherwise. No vendor logos (BRIEF §1: no implied partnerships).
  * Paper band directly under the hero: its top is padded by --spacing-overlap, where the hero's product shot
  * comes down over it. One quiet eyebrow, a fade mask on both edges,
- * logos and names in ink at 60% (100% on hover), no cobalt. Under reduced motion the marquee stops.
+ * logos and names in ink at 60% (100% on hover), no signal. Under reduced motion the marquee stops.
  */
 export function TechStrip() {
   if (techStrip.items.length === 0) return null;
@@ -20,7 +20,7 @@ export function TechStrip() {
   return (
     <section aria-label={techStrip.label} data-tone="paper" className="relative border-b border-fog bg-paper pt-overlap">
       <Container className="flex flex-col gap-5 py-12 md:flex-row md:items-center md:gap-12 md:py-16">
-        <Eyebrow className="shrink-0">{techStrip.label}</Eyebrow>
+        <Eyebrow className="shrink-0 max-md:text-foreground/75">{techStrip.label}</Eyebrow>
         <Marquee
           pauseOnHover
           repeat={6}

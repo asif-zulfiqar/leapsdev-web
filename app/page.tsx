@@ -26,7 +26,7 @@ export const metadata: Metadata = {
  * Homepage (DESIGN-BRIEF §7): a sales landing page, top to bottom. Tones alternate so neighbours never
  * share a background, and no two sections in a row share a layout:
  * hero (light field, product shot) · tech strip (paper, logo marquee) · our stack (ink, sticky plates) · call story
- * (paper, step timeline) · Opsode (linen, tabs over one cobalt panel) · developer first (ink, code window +
+ * (paper, step timeline) · Opsode (linen, tabs over one signal panel) · developer first (ink, code window +
  * numbered steps) · industries (linen, list + photo card) · products (ink, bento) · pricing (paper, calculator +
  * plans) · deployment (ink, photo band + cards) · FAQ (linen, sticky heading + accordion) · closing CTA (light
  * field, centred statement) · footer (ink).

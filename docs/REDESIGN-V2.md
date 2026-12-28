@@ -53,9 +53,9 @@ These are the problems to remove. Check each section against this list before yo
 - **Mono (Geist Mono):** only for code, latency figures, prices inside product UI, and phone numbers. Never for labels.
 
 **Colour**
-- Tokens are unchanged: ink, carbon, graphite, ash, stone, fog, linen, paper, cobalt #2F5BFF.
-- Cobalt is always a fill: primary buttons, one active state per component, and the atmosphere images.
-- Never use cobalt for borders or text links.
+- Tokens: ink, carbon, graphite, ash, stone, fog, linen, paper, and signal #FF5A1F as the accent (see `ORANGE-THEME.md`).
+- Signal is always a fill: primary buttons, one active state per component, and the atmosphere images.
+- Never use signal for borders or text links.
 
 **Surfaces**
 - Cards: radius 20px, inner elements 12px.
@@ -92,11 +92,11 @@ Copy these into the repo exactly as listed. Use `next/image` or `<img>` with wid
 
 | File | Size | Use |
 |---|---|---|
-| `public/images/atmos/hero-field-dark.webp` | 2880×1440 | Hero background: cobalt light streaks on ink, dark on the left for text. Also the closing CTA. |
-| `public/images/atmos/aura-cobalt.webp` | 1600×1200 | Card background, strongest accent (featured card, Opsode). |
-| `public/images/atmos/aura-dawn.webp` | 1600×1200 | Card or panel background, cobalt glow from below. |
+| `public/images/atmos/hero-field-dark.webp` | 2880×1440 | Hero background: signal light streaks on ink, dark on the left for text. Also the closing CTA. |
+| `public/images/atmos/aura-signal.webp` | 1600×1200 | Card background, strongest accent (featured card, Opsode). |
+| `public/images/atmos/aura-dawn.webp` | 1600×1200 | Card or panel background, signal glow from below. |
 | `public/images/atmos/aura-ink.webp` | 1600×1200 | Quiet dark card background. |
-| `public/images/atmos/aura-paper.webp` | 1600×1200 | Light card background with a faint cobalt tint. |
+| `public/images/atmos/aura-paper.webp` | 1600×1200 | Light card background with a faint signal tint. |
 | `public/images/product/opsode-calls.webp` | 3200×1760 | Raw app screen: call list, waveform, transcript with tool calls, fee. |
 | `public/images/product/opsode-agent-builder.webp` | 3200×1760 | Raw app screen: system prompt, tools, provider stack, test call. |
 | `public/images/product/opsode-analytics.webp` | 3200×1760 | Raw app screen: KPIs, call volume, why calls ended, latency by layer. |

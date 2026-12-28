@@ -18,7 +18,7 @@ export type TimelineStep = {
 
 /**
  * A call, step by step. One timeline runs across the section, a dot per step; the dot of the step at the middle
- * of the screen fills cobalt. From lg it stays pinned under the header. Steps and timeline share one grid:
+ * of the screen fills signal. From lg it stays pinned under the header. Steps and timeline share one grid:
  * text takes two columns and the card the rest, so every card starts under the third dot.
  * Every step is always on the page; reduced motion only drops the visuals' entrance.
  * Used by the homepage's call story and, with `compact` cards, by the use-case pages.
@@ -111,7 +111,7 @@ function Step({ step, active, compact }: { step: TimelineStep; active: boolean; 
           compact ? "pt-8 pl-5 sm:pt-12 sm:pl-14 lg:min-h-64" : "pt-12 pl-6 sm:pt-20 sm:pl-20 lg:min-h-[32rem] xl:pt-24 xl:pl-24",
         )}
       >
-        {/* Turned half round, so the cobalt tint lies in the open corner and not under the panel */}
+        {/* Turned half round, so the signal tint lies in the open corner and not under the panel */}
         <AtmosphereBg image="aura-paper" fade="none" className="rotate-180" sizes="(min-width: 1024px) 720px, 100vw" />
         <div data-tone="dark" className="flex w-full min-w-0 flex-col justify-center rounded-tl-control bg-ink p-6 shadow-shot sm:p-10">
           {/* Remounts once, when the card comes into view, so the entrance plays where it can be seen */}

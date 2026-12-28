@@ -10,7 +10,7 @@ const RINGS = [20, 31, 45, 62];
  * The hero visual of a product that has no screens yet (REDESIGN-V2: aura panel with a large icon). The
  * product's icon on a glass tile, with rings spreading from it to the panel's edges. Decorative.
  */
-export function IconPanel({ icon, image = "aura-cobalt", className }: { icon: IconKey; image?: AtmosphereName; className?: string }) {
+export function IconPanel({ icon, image = "aura-signal", className }: { icon: IconKey; image?: AtmosphereName; className?: string }) {
   return (
     <div aria-hidden data-tone="dark" className={cn("relative isolate grid h-[22rem] place-items-center overflow-hidden rounded-card shadow-shot sm:h-[30rem]", className)}>
       <AtmosphereBg image={image} fade="none" sizes="(min-width: 1488px) 1360px, 100vw" />

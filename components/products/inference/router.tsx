@@ -33,7 +33,7 @@ export function Router({ r, className }: { r: R; className?: string }) {
 
   return (
     <figure ref={ref} data-tone="dark" className={cn("relative isolate flex flex-col overflow-hidden rounded-panel p-6 sm:p-10", className)}>
-      <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 700px, 100vw" />
+      <AtmosphereBg image="aura-signal" fade="none" sizes="(min-width: 1024px) 700px, 100vw" />
       <figcaption className="sr-only">{r.label}</figcaption>
       <div className="flex min-h-11 items-center justify-between gap-4">
         <p aria-hidden className="text-h3 text-foreground">

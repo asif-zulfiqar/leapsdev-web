@@ -91,7 +91,7 @@ function ContactCenter({ l }: { l: string[] }) {
           <span
             className={cn(
               "relative grid size-11 shrink-0 place-items-center rounded-full border font-mono text-[12px]",
-              i === 2 ? "border-brand-600 bg-brand-600 text-white" : "border-brand-600 bg-paper text-brand-700",
+              i === 2 ? "border-brand-600 bg-brand-600 text-on-signal" : "border-brand-600 bg-paper text-brand-700",
             )}
           >
             {i + 1}

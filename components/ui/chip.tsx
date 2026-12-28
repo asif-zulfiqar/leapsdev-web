@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 /**
  * Chips (REDESIGN-V2 §2): small Inter labels for tech and states, sentence case (never mono).
  * - neutral: hairline in the tone's border grey. The default, for tech chips and quiet states.
- * - solid: cobalt fill, white text. Primary highlights and live states only (cobalt is never a border).
+ * - solid: signal fill, ink text. Primary highlights and live states only (signal is never a border).
  * - ink: the tone's foreground as a fill. Selected states that are not the accent.
- * `live` adds the live dot: cobalt on neutral chips, white on cobalt ones.
+ * `live` adds the live dot: signal on neutral chips, ink on signal ones.
  */
 const chipVariants = cva(
   "inline-flex shrink-0 items-center gap-1.5 rounded-full text-[0.8125rem] leading-none font-medium whitespace-nowrap [&_svg]:size-3 [&_svg]:shrink-0",
@@ -37,9 +37,9 @@ export function Chip({ className, variant, size, live = false, children, ...prop
   );
 }
 
-/** The live dot: a solid cobalt dot (white on cobalt) with a slow pulse that stops under reduced motion. */
+/** The live dot: a solid signal dot (ink on signal) with a slow pulse that stops under reduced motion. */
 export function LiveDot({ onAccent = false, className }: { onAccent?: boolean; className?: string }) {
-  const fill = onAccent ? "bg-on-cobalt" : "bg-cobalt";
+  const fill = onAccent ? "bg-on-signal" : "bg-signal";
   return (
     <span aria-hidden className={cn("relative inline-flex size-1.5 shrink-0", className)}>
       <span className={cn("absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping [animation-duration:2s]", fill)} />

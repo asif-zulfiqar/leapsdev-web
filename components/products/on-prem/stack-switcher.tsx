@@ -9,7 +9,7 @@ type Stack = OnPremPage["stack"];
 
 /**
  * "The stack you bring": a row per layer (WAI-ARIA tabs, arrow keys move), top of the stack first, and the
- * picked layer's options on a cobalt panel beside it.
+ * picked layer's options on a signal panel beside it.
  */
 export function StackSwitcher({ s }: { s: Stack }) {
   const [active, setActive] = useState(3); // speech-to-text first: the layer most teams ask about
@@ -67,7 +67,7 @@ export function StackSwitcher({ s }: { s: Stack }) {
         data-tone="dark"
         className="relative isolate flex min-h-[30rem] flex-col justify-between gap-14 overflow-hidden rounded-panel p-7 sm:p-10"
       >
-        <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 650px, 100vw" />
+        <AtmosphereBg image="aura-signal" fade="none" wash sizes="(min-width: 1024px) 650px, 100vw" />
         <div>
           <p className="text-body text-foreground">{s.pick}</p>
           <h3 className="mt-2 text-h2 text-foreground">{layer.name}</h3>

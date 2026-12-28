@@ -11,7 +11,7 @@ import { heroCtas, heroShot } from "@/content/landing";
 const { hero } = home;
 
 /**
- * Hero (REDESIGN-V2 §1.8, §2). Full-bleed ink with the cobalt light field behind it: dark on the left where
+ * Hero (REDESIGN-V2 §1.8, §2). Full-bleed ink with the signal light field behind it: dark on the left where
  * the copy sits, streaks glowing on the right. The copy is left-aligned in a 640px column, short enough that the
  * product screen itself (not only its backdrop) is inside the first viewport.
  * The sample call waits behind one pill and opens as a contained glass panel. Then Opsode's calls screen

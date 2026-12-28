@@ -376,7 +376,7 @@ export const productsSection = {
       width: 3200,
       height: 1500,
     },
-    // On the cobalt card, so the lead button is the solid light one
+    // On the signal card, so the lead button is the solid light one
     primary: { label: productsCopy.earlyAccess.title, href: "/products/opsode#early-access", variant: "secondary" } as Cta,
     secondary: { label: productsCopy.viewLabel, href: "/products/opsode", variant: "ghost" } as Cta,
   },

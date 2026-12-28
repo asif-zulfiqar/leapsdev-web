@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /**
  * Products (REDESIGN-V2: bento). Three columns on a six-track grid: Opsode takes two columns and two rows,
  * two coming-soon products stack beside it and the last two share the row below, so the grid closes without
- * a hole. Dark section: the cobalt card is the one light source, the coming-soon cards stay carbon around it.
+ * a hole. Dark section: the signal card is the one light source, the coming-soon cards stay carbon around it.
  */
 export function Products() {
   const live = productBySlug(copy.live.slug);
@@ -46,7 +46,7 @@ export function Products() {
                 </h3>
                 <p className="font-display text-h3 text-foreground tabular-nums">{copy.live.price}</p>
               </div>
-              <p className="text-body text-foreground/80">{live.line}</p>
+              <p className="text-body text-foreground">{live.line}</p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 <CtaLink cta={copy.live.primary} className="max-sm:px-3.5" />
                 <CtaLink cta={copy.live.secondary} className="btn-on-image max-sm:px-3.5" />

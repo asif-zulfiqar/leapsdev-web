@@ -25,7 +25,7 @@ Rules that keep it from looking AI-generated:
 - Every visual must explain something (a call, a layer, a screen). No decoration for its own sake.
 - Real detail: realistic transcripts, tool calls, dashboard rows, prices. Never lorem ipsum.
 
-## 3. Theme: monochrome luxury, cobalt accent
+## 3. Theme: monochrome luxury, signal accent
 
 | Token | Hex | Use |
 | --- | --- | --- |
@@ -37,14 +37,17 @@ Rules that keep it from looking AI-generated:
 | fog | #D5D3CC | Borders on light |
 | linen | #F2F1ED | Page background |
 | paper | #FBFAF8 | Cards on light |
-| **cobalt** | **#2F5BFF** | The single accent |
-| on-cobalt | #FFFFFF | Text and icons on cobalt (5.2:1) |
+| **signal** | **#FF5A1F** | The single accent |
+| on-signal | #0A0A0A | Text and icons on signal, never white |
+| signal-deep | #E8410A | Hover and pressed fills |
+| ember | #C93605 | The rare orange words on paper and linen |
+| signal-ring | #FFA27A | Focus ring of the primary button |
 
 **Accent rules (important):**
 
-- Cobalt covers about **5 to 15 percent** of any screen. Black, white and the greys carry the rest.
-- Cobalt is always a **fill**, never an outline. Active tabs, the active stack layer, primary highlight chips, the mic button, the live dot, selected states and the main CTA band are **solid cobalt with white text**. Do not use cobalt borders or cobalt outlined boxes.
-- Primary buttons stay black (`ink`) on light and `linen` on dark; one hero CTA may be cobalt.
+- Signal covers about **5 to 15 percent** of any screen. Black, white and the greys carry the rest.
+- Signal is always a **fill**, never an outline. Active tabs, the active stack layer, primary highlight chips, the mic button, the live dot, selected states and the main CTA band are **solid signal with ink text**. Do not use signal borders or signal outlined boxes.
+- Primary buttons stay black (`ink`) on light and `linen` on dark; one hero CTA may be signal.
 
 ## 4. Type
 
@@ -73,7 +76,7 @@ Reference: `docs/design-refs/landing-mockup-full.jpg`. Improve on it; do not cop
 2. **Nav**: Products, Developers, Solutions (services, use cases, industries), Pricing, Company. Right side: Docs, "Start building". Keep the existing mega-menu content, restyled.
 3. **Hero: the hook.** Eyebrow "The Frontier AI Company", H1 "Voice AI you own. Every layer of it." (approved tagline, keep exactly). Right side: a recorded call card with transcript and a "Who answered: a person or an agent?" guess interaction that reveals it was an agent. CTAs: "Talk to an agent" and "Start building".
 4. **Stack strip**: LiveKit, Pipecat, Asterisk, FreeSWITCH, Vapi, Retell, Ultravox, WhatsApp as quiet wordmarks.
-5. **Our stack (convert the existing section).** Keep the idea of today's "Every layer of voice AI. Under one roof." section (`docs/design-refs/current-our-stack-section.png`): the stacked layer illustration with a list of layers and their tech chips. Rebuild it in the new theme: dark section, monochrome layered panels, the active layer **filled cobalt**, sticky scroll so each layer lights up as the visitor scrolls. Reuse the existing layer names, descriptions and tech chips from `content/home.ts` as they are.
+5. **Our stack (convert the existing section).** Keep the idea of today's "Every layer of voice AI. Under one roof." section (`docs/design-refs/current-our-stack-section.png`): the stacked layer illustration with a list of layers and their tech chips. Rebuild it in the new theme: dark section, monochrome layered panels, the active layer **filled signal**, sticky scroll so each layer lights up as the visitor scrolls. Reuse the existing layer names, descriptions and tech chips from `content/home.ts` as they are.
 6. **One call, step by step**: the same call from the hero followed through the layers in tabs or a scroll story (SIP, noise before/after, live transcript, tool call JSON, voice).
 7. **Opsode dashboard**: a realistic product screen showing that same call (audio timeline, transcript, tool calls, provider keys, the call's fee). Built in code until real screens are supplied.
 8. **Developer first**: "From API key to first call" in three steps, a code window with cURL / Node.js / Python tabs (mark as illustrative), links to Docs, API reference, Changelog, Status.

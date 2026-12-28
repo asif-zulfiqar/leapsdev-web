@@ -82,16 +82,16 @@ export function ServicePage({ service: s }: { service: Service }) {
         )}
       </PageHero>
 
-      {/* Quote: one card, the promise on cobalt and the form on white */}
+      {/* Quote: one card, the promise on signal and the form on white */}
       <Section tone="linen" padding="none" aria-labelledby="quote-title" className="py-16 lg:py-28">
         <div id="quote" className="grid scroll-mt-28 grid-cols-1 overflow-hidden rounded-panel border border-border bg-white lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <div data-tone="dark" className="relative isolate flex flex-col justify-between gap-12 p-7 sm:p-10 lg:p-12">
-            <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 520px, 100vw" />
+            <AtmosphereBg image="aura-signal" fade="none" wash sizes="(min-width: 1024px) 520px, 100vw" />
             <div>
               <h2 id="quote-title" className="text-h2 text-foreground">
                 {copy.quote.title}
               </h2>
-              <p className="mt-head max-w-[30rem] text-lede text-foreground/85">{copy.quote.body}</p>
+              <p className="mt-head max-w-[30rem] text-lede text-foreground">{copy.quote.body}</p>
             </div>
             <ul className="flex flex-col">
               {quotePoints[kind].map((q) => (
@@ -203,7 +203,7 @@ export function ServicePage({ service: s }: { service: Service }) {
               </ul>
             </div>
             <div className="relative isolate flex flex-col justify-between gap-14 overflow-hidden rounded-panel p-7 sm:p-10">
-              <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 540px, 100vw" />
+              <AtmosphereBg image="aura-signal" fade="none" wash sizes="(min-width: 1024px) 540px, 100vw" />
               <h3 className="text-[2rem] leading-[1.08] text-foreground sm:text-[2.5rem]">{teamKeep.title}</h3>
               <ul className="flex flex-col">
                 {teamKeep.items.map((k) => (
@@ -250,7 +250,7 @@ function Capabilities({ items, screen }: { items: Service["capabilities"]; scree
   return (
     <ul className="mt-visual grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
       <li className="relative isolate grid grid-cols-1 overflow-hidden rounded-panel sm:col-span-2 lg:col-span-4 lg:h-[32rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
-        <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1280px) 1200px, 100vw" className="-scale-x-100" />
+        <AtmosphereBg image="aura-signal" fade="none" wash sizes="(min-width: 1280px) 1200px, 100vw" className="-scale-x-100" />
         <div className="flex flex-col gap-4 p-7 sm:p-10 lg:justify-end lg:p-12">
           <h3 className="text-[2rem] leading-[1.08] text-balance text-foreground sm:text-[2.5rem]">{lead.title}</h3>
           <p className="max-w-[40ch] text-body text-foreground">{lead.body}</p>

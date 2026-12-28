@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const ADVANCE_MS = 6000;
 
 /**
- * Real app screens behind tabs, on one cobalt panel that they run off the bottom of (homepage, Opsode page).
+ * Real app screens behind tabs, on one signal panel that they run off the bottom of (homepage, Opsode page).
  * Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home, End).
  * The tabs advance by themselves until the visitor picks one. They hold while the panel is off screen, or
  * while the pointer or keyboard focus is on it, and never advance under reduced motion.
@@ -102,8 +102,8 @@ export function ScreenTabs({ screens, label }: { screens: Screen[]; label: strin
         ref={stage}
         className="relative isolate mt-6 overflow-hidden bg-ink px-gutter pt-10 max-sm:-mx-gutter sm:mt-8 sm:rounded-panel sm:px-12 sm:pt-14 lg:px-20 lg:pt-20"
       >
-        {/* Upside down, so the brightest cobalt lies above the screen and not behind it */}
-        <AtmosphereBg image="aura-cobalt" fade="none" className="-scale-y-100" sizes="(min-width: 1488px) 1360px, 100vw" />
+        {/* Upside down, so the brightest signal lies above the screen and not behind it */}
+        <AtmosphereBg image="aura-signal" fade="none" className="-scale-y-100" sizes="(min-width: 1488px) 1360px, 100vw" />
         {/* The four screens share one cell. The panel cuts them off before their last rows. */}
         <div className="-mb-6 grid sm:-mb-[7%]">
           {screens.map((s, i) => {

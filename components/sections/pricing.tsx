@@ -14,7 +14,7 @@ const rate = (r: number) => `$${r.toFixed(Math.round(r * 1000) % 10 === 0 ? 2 : 
 /**
  * Pricing you can check (REDESIGN-V2: split). Left: the heading, then the monthly minutes as the big number
  * over its slider. Right: each platform's fee at that volume in one white card, with a bar on one linear
- * scale (the highest fee at the slider's maximum), so all three grow as you drag. Opsode's bar is the cobalt
+ * scale (the highest fee at the slider's maximum), so all three grow as you drag. Opsode's bar is the signal
  * fill and its number the only one in ink. Under it, Opsode's two plan prices. Platform fee only, rates as
  * published; the note says so. Light section on paper.
  */
@@ -57,7 +57,7 @@ export function Pricing() {
               value={minutes}
               onChange={(e) => setMinutes(Number(e.target.value))}
               aria-valuetext={`${count.format(minutes)} minutes`}
-              className="range-cobalt mt-5 w-full"
+              className="range-signal mt-5 w-full"
               style={{ "--fill": (fill / 100).toFixed(4) } as React.CSSProperties}
             />
             <div aria-hidden className="mt-1 flex justify-between text-small text-muted-foreground tabular-nums">
@@ -129,7 +129,7 @@ export function Pricing() {
                   plan.featured ? "text-white" : "border border-border bg-white text-foreground",
                 )}
               >
-                {plan.featured ? <AtmosphereBg image="aura-cobalt" fade="none" position="100% 80%" sizes="(min-width: 1024px) 310px, 50vw" /> : null}
+                {plan.featured ? <AtmosphereBg image="aura-signal" fade="none" wash position="100% 80%" sizes="(min-width: 1024px) 310px, 50vw" /> : null}
                 <span className="text-small">{plan.name}</span>
                 <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="font-display text-[2rem] leading-none font-medium tracking-[-0.035em] tabular-nums sm:text-[2.5rem]">{plan.price}</span>

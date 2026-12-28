@@ -84,7 +84,7 @@ function Stream({ h, play, reduced }: { h: Hero["response"]; play: boolean; redu
     <>
       <p className="flex items-center gap-2.5 text-[0.8125rem]">
         <span className="text-foreground">{h.title}</span>
-        <span className={cn("size-1.5 rounded-full", done ? "bg-stone" : "bg-cobalt motion-safe:animate-op-blink")} />
+        <span className={cn("size-1.5 rounded-full", done ? "bg-stone" : "bg-signal motion-safe:animate-op-blink")} />
         <span className="text-muted-foreground">{done ? h.done : h.live}</span>
       </p>
       <ol className="mt-3 grid font-mono text-[0.75rem] leading-[1.75] text-muted-foreground sm:text-[0.8125rem]">

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useActiveRow } from "@/hooks/use-active-row";
 import { cn } from "@/lib/utils";
 
-/** Sticky table of contents (from lg). The section being read carries the cobalt dot. */
+/** Sticky table of contents (from lg). The section being read carries the signal dot. */
 export function LegalToc({ label, items, contentId }: { label: string; items: { id: string; title: string }[]; contentId: string }) {
   const contentRef = useRef<HTMLElement | null>(null);
   // Declared before useActiveRow, so its effect finds the element.

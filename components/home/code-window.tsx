@@ -97,7 +97,7 @@ export function CodeWindow() {
       <div className="border-t border-graphite bg-carbon px-4 py-4 sm:px-6 sm:py-5">
         <p className="flex items-center gap-2 font-mono text-[0.75rem]">
           <span className="text-stone">{c.response.label}</span>
-          <span aria-hidden className="size-1.5 rounded-full bg-cobalt" />
+          <span aria-hidden className="size-1.5 rounded-full bg-signal" />
           <span className="text-foreground">{c.response.status}</span>
         </p>
         <pre className="mt-2 font-mono text-[0.75rem] leading-relaxed break-words whitespace-pre-wrap sm:text-small">

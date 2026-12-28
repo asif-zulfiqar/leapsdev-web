@@ -60,7 +60,7 @@ export function ServicesOverview() {
                 icon={g.icon}
                 title={g.name}
                 body={g.line}
-                atmos={look.screen ? "aura-cobalt" : undefined}
+                atmos={look.screen ? "aura-signal" : undefined}
                 className={className}
                 {...look}
               />

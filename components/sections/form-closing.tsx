@@ -31,6 +31,8 @@ export function FormClosing({
   return (
     <section id={id} data-tone="dark" aria-labelledby={titleId} className="relative isolate overflow-hidden">
       <AtmosphereBg image="hero-field-dark" fade="none" position="72% 50%" className="max-lg:top-[45%]" />
+      {/* A left scrim, as in the hero: keeps the copy on near-black from lg */}
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-[linear-gradient(to_right,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_60%,transparent)_55%,transparent)] lg:block" />
       <Container className="grid grid-cols-1 items-center gap-12 py-section lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         <div className="flex flex-col items-start">
           <h2 id={titleId} className="text-h1 text-balance text-foreground">

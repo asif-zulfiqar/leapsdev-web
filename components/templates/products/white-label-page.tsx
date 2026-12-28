@@ -37,7 +37,7 @@ export function WhiteLabelPage({ product: p }: { product: Product }) {
         <SectionHeading id="wl-brand" title={c.brand.title} lede={c.brand.lede} />
         <ul className="mt-visual grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[17rem] lg:gap-5">
           {lead ? (
-            <BentoCard title={lead.title} body={lead.body} atmos="aura-cobalt" lead className="*:min-h-[26rem] sm:col-span-2 lg:row-span-2">
+            <BentoCard title={lead.title} body={lead.body} atmos="aura-signal" lead className="*:min-h-[26rem] sm:col-span-2 lg:row-span-2">
               {yours ? (
                 // The name and the address your clients would see, set as the visual
                 <span aria-hidden className="flex flex-col gap-3">

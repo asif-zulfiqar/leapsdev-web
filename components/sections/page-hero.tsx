@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const RISE_PAD = "pt-[calc(var(--spacing-section)+var(--spacing-overlap))]";
 
 /**
- * Inner-page hero, built like the homepage's: ink with the cobalt light field, copy on the left, and the
+ * Inner-page hero, built like the homepage's: ink with the signal light field, copy on the left, and the
  * page's visual coming up from the bottom.
  * - rise: the visual is a full-width shot or panel under the copy. It overlaps the next section by
  *   --spacing-overlap, so that section has to pad for it (NameStrip does; others use RISE_PAD).

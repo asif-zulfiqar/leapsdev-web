@@ -28,12 +28,12 @@ export function ObservePage({ product: p }: { product: Product }) {
       <ComingSoonHero product={p} />
       <NameStrip label={c.worksWith.label} items={c.worksWith.items} />
 
-      {/* Simulate: the callers on a cobalt card, two plain ones beside it */}
+      {/* Simulate: the callers on a signal card, two plain ones beside it */}
       <Section tone="ink" aria-labelledby="observe-simulate" className="cv-auto">
         <SectionHeading id="observe-simulate" title={c.simulate.title} lede={c.simulate.lede} layout="split" />
         <ul className="mt-visual grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:grid-rows-2 lg:gap-5">
           {lead ? (
-            <BentoCard title={lead.title} body={lead.body} atmos="aura-cobalt" lead className="lg:row-span-2">
+            <BentoCard title={lead.title} body={lead.body} atmos="aura-signal" lead className="lg:row-span-2">
               <span className="flex flex-col">
                 {c.simulate.run.callers.map((caller, i) => (
                   <span key={caller.name} className="flex items-center gap-5 border-t border-white/20 py-3.5 first:border-t-0 first:pt-0">

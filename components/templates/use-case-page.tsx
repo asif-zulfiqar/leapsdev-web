@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
  * /use-cases/[slug] (REDESIGN-V2):
  *  1 hero: the photo standing on its bottom edge, the end of the call on glass over it
  *  2 how the call runs: the homepage's call timeline, with the sample call split over its five steps
- *  3 the call in Opsode: one app screen on the cobalt stage
+ *  3 the call in Opsode: one app screen on the signal stage
  *  4 industries: photo cards
  *  5 what the agent handles, beside the systems it needs
  *  6 related services and products → FAQ → closing
@@ -126,7 +126,7 @@ export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
           </ul>
         </div>
         <div className="relative isolate flex flex-col justify-between gap-14 overflow-hidden rounded-panel p-7 sm:p-10">
-          <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 540px, 100vw" />
+          <AtmosphereBg image="aura-signal" fade="none" wash sizes="(min-width: 1024px) 540px, 100vw" />
           <h3 className="text-[2rem] leading-[1.08] tracking-[-0.025em] text-foreground sm:text-[2.5rem]">{copy.titles.integrations}</h3>
           <ul>
             {u.integrations.map((s) => (

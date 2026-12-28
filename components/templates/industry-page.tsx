@@ -69,7 +69,7 @@ export function IndustryPage({ industry: x }: { industry: Industry }) {
                 body={u.body}
                 href={u.href}
                 lead={i === 0}
-                atmos={i === 0 ? "aura-cobalt" : i === 2 ? "aura-ink" : undefined}
+                atmos={i === 0 ? "aura-signal" : i === 2 ? "aura-ink" : undefined}
                 screen={i === 0 ? "analytics" : undefined}
                 className={i === 0 ? "sm:col-span-2 lg:row-span-2" : undefined}
               />

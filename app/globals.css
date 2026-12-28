@@ -6,7 +6,7 @@
 @custom-variant dark (&:where([data-tone="dark"], [data-tone="dark"] *));
 
 /* =========================================================================
-   1. Raw palette: DESIGN-BRIEF §3, monochrome with one cobalt accent.
+   1. Raw palette: DESIGN-BRIEF §3, monochrome with one signal accent.
       Tailwind's default colors are removed so nothing off-brand can be used by accident.
    ========================================================================= */
 @theme {
@@ -20,13 +20,12 @@
   --color-fog: #d5d3cc; /* borders on light */
   --color-linen: #f2f1ed; /* page background */
   --color-paper: #fbfaf8; /* cards on light */
-  --color-cobalt: #2f5bff; /* the single accent: always a FILL, never a border or outline */
-  --color-on-cobalt: #ffffff; /* text and icons on cobalt (5.2:1) */
-  --color-cobalt-lift: #4466ff; /* top of the primary button (white text 4.6:1) */
-  --color-cobalt-deep: #1e40e0; /* bottom of the primary button, shown on hover */
-  --color-cobalt-ring: #9db2ff; /* focus ring of the primary button */
-  --color-cobalt-glint: #5b7cff; /* top of the footer wordmark (decorative, never behind text) */
-  --color-cobalt-dusk: #1a35b8; /* foot of the footer wordmark */
+  --color-signal: #ff5a1f; /* the single accent (docs/ORANGE-THEME.md): always a FILL, never a border or outline */
+  --color-on-signal: #0a0a0a; /* text and icons on signal: ink, never white (white fails at 3.1:1) */
+  --color-signal-lift: #ff7a45; /* top of the primary button and of the footer wordmark */
+  --color-signal-deep: #e8410a; /* deep signal: hover and pressed fills, bottom of the primary button */
+  --color-signal-ring: #ffa27a; /* focus ring of the primary button */
+  --color-ember: #c93605; /* the rare orange words on paper and linen (4.5:1), foot of the footer wordmark */
   --color-white: #ffffff;
 
   /* Legacy names (teal theme). Re-pointed at the new palette so templates not yet rebuilt keep
@@ -34,9 +33,9 @@
   --color-ink-950: var(--color-ink);
   --color-ink-800: var(--color-carbon);
   --color-ink-500: var(--color-ash);
-  --color-brand-700: var(--color-cobalt);
-  --color-brand-600: var(--color-cobalt);
-  --color-brand-500: var(--color-cobalt);
+  --color-brand-700: var(--color-ember);
+  --color-brand-600: var(--color-signal);
+  --color-brand-500: var(--color-signal);
   --color-brand-300: var(--color-stone);
   --color-brand-50: var(--color-paper);
   --color-line: var(--color-fog);
@@ -358,12 +357,12 @@
   --quiet: color-mix(in oklab, var(--color-stone) 80%, var(--color-ash)); /* second half of large headlines (24px+ only): stone nudged toward ash to clear 3:1 on linen and paper */
   --accent: color-mix(in oklab, var(--color-ink) 5%, var(--color-linen));
   --accent-foreground: var(--color-ink);
-  --highlight: var(--color-cobalt); /* the accent, as a fill */
-  --highlight-foreground: var(--color-on-cobalt);
+  --highlight: var(--color-signal); /* the accent, as a fill */
+  --highlight-foreground: var(--color-on-signal);
   --destructive: var(--color-danger);
   --border: var(--color-fog);
   --input: var(--color-fog);
-  --ring: var(--color-ink); /* focus ring stays neutral: cobalt is never an outline */
+  --ring: var(--color-ink); /* focus ring stays neutral: signal is never an outline */
   --link: var(--color-ink);
   --dot: color-mix(in oklab, var(--color-ink) 10%, transparent);
   --radius: 0.75rem;
@@ -547,24 +546,24 @@
     cursor: pointer;
   }
   ::selection {
-    background-color: var(--color-cobalt);
-    color: var(--color-on-cobalt);
+    background-color: var(--color-signal);
+    color: var(--color-on-signal);
   }
 }
 
 /* The primary button. The gradient is twice the button's height: at rest its upper half shows, on hover it
-   slides up to the deeper blue. The sheen sits behind the label (z-index -1 inside the button) and runs once.
+   slides up to the deeper orange. The sheen sits behind the label (z-index -1 inside the button) and runs once.
    Inside a .btn-host (the talk pill) it answers to the host's hover. */
 @utility btn-primary {
-  --btn-glow: 0 8px 24px -8px color-mix(in srgb, var(--color-cobalt) 55%, transparent);
+  --btn-glow: 0 10px 26px -10px color-mix(in srgb, var(--color-signal) 75%, transparent);
   --btn-gap: 0 0 0 0 transparent;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: var(--color-on-cobalt);
-  background: linear-gradient(180deg, var(--color-cobalt-lift) 0%, var(--color-cobalt) 45%, var(--color-cobalt-deep) 100%) 0 0 / 100% 200% no-repeat;
+  color: var(--color-on-signal);
+  background: linear-gradient(180deg, var(--color-signal-lift) 0%, var(--color-signal) 45%, var(--color-signal-deep) 100%) 0 0 / 100% 200% no-repeat;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
     inset 0 0 0 1px rgb(255 255 255 / 0.08),
     var(--btn-gap),
     0 1px 2px rgb(10 10 10 / 0.25),
@@ -585,7 +584,7 @@
   @media (hover: hover) {
     &:hover,
     :where(.btn-host:hover) & {
-      --btn-glow: 0 12px 32px -8px color-mix(in srgb, var(--color-cobalt) 75%, transparent);
+      --btn-glow: 0 14px 32px -10px color-mix(in srgb, var(--color-signal) 90%, transparent);
       background-position: 0 100%;
       @media (prefers-reduced-motion: no-preference) {
         translate: 0 -1px;
@@ -597,7 +596,7 @@
   }
   &:active,
   :where(.btn-host:active) & {
-    --btn-glow: 0 4px 14px -8px color-mix(in srgb, var(--color-cobalt) 55%, transparent);
+    --btn-glow: 0 4px 14px -8px color-mix(in srgb, var(--color-signal) 55%, transparent);
     @media (prefers-reduced-motion: no-preference) {
       translate: 0 0;
       scale: 0.98;
@@ -608,7 +607,7 @@
   }
 }
 
-/* Ghost buttons on a cobalt panel, the light field or glass over it: the dark hairline would vanish there, so it turns light.
+/* Ghost buttons on a signal panel, the light field or glass over it: the dark hairline would vanish there, so it turns light.
    A trace of ink behind the label keeps it above 4.5:1 where the image is brightest. */
 @utility btn-on-image {
   --btn-ghost: color-mix(in srgb, var(--color-ink) 20%, transparent);
@@ -634,10 +633,10 @@
   color: transparent;
   background: linear-gradient(
       to bottom,
-      var(--color-cobalt-glint),
-      var(--color-cobalt) 35%,
-      var(--color-cobalt-dusk) 70%,
-      color-mix(in srgb, var(--color-cobalt-dusk) 0%, transparent)
+      var(--color-signal-lift),
+      var(--color-signal) 35%,
+      var(--color-ember) 70%,
+      color-mix(in srgb, var(--color-ember) 0%, transparent)
     )
     0 0 / 100% 112% no-repeat;
   background-clip: text;
@@ -842,9 +841,9 @@
   }
 }
 
-/* Range slider (pricing, DESIGN-BRIEF §7.11): the filled part of the track is cobalt (a fill, never an
+/* Range slider (pricing, DESIGN-BRIEF §7.11): the filled part of the track is signal (a fill, never an
    outline); the rest is the tone's border grey. Set --fill to the filled share, e.g. style="--fill: 30%". */
-@utility range-cobalt {
+@utility range-signal {
   /* 44px hit area (WCAG 2.5.5) around a 24px disc: the thumb box is 44px and transparent, the disc and its
      paper ring are painted by a radial gradient, so the visible control stays the same size. */
   --thumb-ring: transparent;
@@ -854,11 +853,11 @@
   cursor: pointer;
   &::-webkit-slider-runnable-track {
     height: 6px;
-    border-radius: 9999px;
+    border-radius: 0px;
     /* --fill is 0..1; the thumb centre runs from 22px to 100% - 22px */
     background: linear-gradient(
       to right,
-      var(--color-cobalt) calc(22px + (100% - 44px) * var(--fill, 0)),
+      var(--color-signal) calc(22px + (100% - 44px) * var(--fill, 0)),
       var(--border) calc(22px + (100% - 44px) * var(--fill, 0))
     );
   }
@@ -870,7 +869,7 @@
   &::-moz-range-progress {
     height: 6px;
     border-radius: 9999px;
-    background: var(--color-cobalt);
+    background: var(--color-signal);
   }
   &::-webkit-slider-thumb {
     appearance: none;

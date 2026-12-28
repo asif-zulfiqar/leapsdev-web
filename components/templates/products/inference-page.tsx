@@ -35,7 +35,7 @@ export function InferencePage({ product: p }: { product: Product }) {
         <div className="grid grid-cols-1 gap-12 xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-center xl:gap-16">
           <SectionHeading id="inf-pipeline" title={c.pipeline.title} lede={c.pipeline.lede} />
           <div className="relative isolate min-w-0 overflow-hidden px-gutter py-10 max-sm:-mx-gutter sm:rounded-panel sm:p-12">
-            <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1280px) 790px, 100vw" />
+            <AtmosphereBg image="aura-signal" fade="none" sizes="(min-width: 1280px) 790px, 100vw" />
             <CodePanel h={c.hero} />
           </div>
         </div>

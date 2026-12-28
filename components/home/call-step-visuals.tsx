@@ -45,7 +45,7 @@ function CallerSpeaks({ line, speaker, endLabel }: { line: string; speaker: stri
           ))}
         </div>
         <div className="ml-5 flex shrink-0 gap-2.5 sm:ml-8">
-          <span className="w-0.5 rounded-full bg-cobalt" />
+          <span className="w-0.5 rounded-full bg-signal" />
           <span className="text-[0.8125rem] leading-none whitespace-nowrap text-muted-foreground">{endLabel}</span>
         </div>
       </div>
@@ -106,7 +106,7 @@ function ToolCalls({ calls }: { calls: { tool: string; args: Record<string, stri
             <span>{"}"}</span>
           </pre>
           <p className="mt-1 flex items-center gap-2 text-foreground">
-            <span aria-hidden className="size-1.5 rounded-full bg-cobalt" />
+            <span aria-hidden className="size-1.5 rounded-full bg-signal" />
             {c.result}
           </p>
         </div>

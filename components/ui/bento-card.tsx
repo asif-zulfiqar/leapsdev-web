@@ -48,7 +48,7 @@ export function BentoCard({
   const dark = Boolean(atmos || photo);
   const inner = (
     <>
-      {atmos ? <AtmosphereBg image={atmos} fade="none" sizes={sizes} /> : null}
+      {atmos ? <AtmosphereBg image={atmos} fade="none" wash={atmos === "aura-signal"} sizes={sizes} /> : null}
       {photo ? (
         <>
           <Photo image={photo} sizes={sizes} className="absolute inset-0 -z-10 size-full transition-transform duration-700 ease-out-quart group-hover:scale-[1.02]" />

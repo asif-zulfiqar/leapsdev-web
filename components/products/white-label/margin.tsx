@@ -60,7 +60,7 @@ export function MarginCalculator({ p }: { p: Pricing }) {
 
       {/* What it leaves you */}
       <div className="relative isolate flex flex-col gap-8 overflow-hidden rounded-large p-6 sm:p-9">
-        <AtmosphereBg image="aura-cobalt" fade="none" sizes="(min-width: 1024px) 600px, 100vw" />
+        <AtmosphereBg image="aura-signal" fade="none" wash sizes="(min-width: 1024px) 600px, 100vw" />
         <div className="flex flex-col">
           <h3 className="text-h3 text-foreground">{p.margin.title}</h3>
           <p aria-live="polite" className="mt-6 font-display text-[clamp(4rem,8vw,7rem)] leading-[0.85] font-medium tracking-[-0.05em] text-foreground tabular-nums">
@@ -82,8 +82,8 @@ export function MarginCalculator({ p }: { p: Pricing }) {
             step={range.step}
             value={used}
             onChange={(e) => setUsed(Number(e.target.value))}
-            // White on the cobalt panel, where a cobalt fill would not show
-            className="range-cobalt mt-2 w-full [--border:color-mix(in_oklab,var(--color-white)_35%,transparent)] [--card:transparent] [--color-cobalt:var(--color-white)]"
+            // White on the signal panel, where a signal fill would not show
+            className="range-signal mt-2 w-full [--border:color-mix(in_oklab,var(--color-white)_35%,transparent)] [--card:transparent] [--color-signal:var(--color-white)]"
             style={{ "--fill": ((used - range.min) / (range.max - range.min)).toFixed(4) } as React.CSSProperties}
           />
         </div>

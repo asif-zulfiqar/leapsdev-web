@@ -1,7 +1,7 @@
 import { Chip } from "./chip";
 
 /**
- * Product status ("Private beta", "Coming soon"). Available-now states are a solid cobalt chip with the
+ * Product status ("Private beta", "Coming soon"). Available-now states are a solid signal chip with the
  * live dot; "Coming soon" stays a neutral hairline chip so it never reads as a shipped product.
  */
 export function StatusBadge({ status, className }: { status: string; className?: string }) {

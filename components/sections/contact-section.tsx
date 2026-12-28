@@ -32,8 +32,8 @@ export function ContactSection() {
           </div>
 
           <div data-tone="paper" className="rounded-large border border-border bg-white p-6 sm:p-9 lg:row-span-2 lg:self-start">
-            {/* The one place cobalt is an outline: the focus ring of these fields (accessibility). */}
-            <div className="[--field-focus:color-mix(in_oklab,var(--color-cobalt)_5%,var(--color-white))] [--ring:var(--color-cobalt)]">
+            {/* The one place signal is an outline: the focus ring of these fields (accessibility). */}
+            <div className="[--field-focus:color-mix(in_oklab,var(--color-signal)_5%,var(--color-white))] [--ring:var(--color-signal)]">
               <h2 className="mb-2 text-h3 text-foreground">{copy.formTitle}</h2>
               <LeadForm copy={forms.contact} />
             </div>

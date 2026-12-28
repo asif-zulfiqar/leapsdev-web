@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 
 /**
  * /about (REDESIGN-V2): the light field with the headline → one statement, alone on the page → how a project
- * runs, in three steps → the two offices → the closing question on the cobalt aura.
+ * runs, in three steps → the two offices → the closing question on the signal aura.
  */
 export function AboutPage() {
   return (
@@ -53,24 +53,24 @@ export function AboutPage() {
         </ul>
       </Section>
 
-      <CobaltCta />
+      <SignalCta />
     </>
   );
 }
 
-/** The closing question as a cobalt band. The aura is dark on the left, where the copy sits. No cobalt button
- * on cobalt: the solid light one leads. */
-function CobaltCta() {
+/** The closing question as a signal band. The aura is dark on the left, where the copy sits. No signal button
+ * on signal: the solid light one leads. */
+function SignalCta() {
   const { title, body, ctas } = servicesCopy.closing;
   const [primary, secondary] = ctas;
   return (
     <section data-tone="dark" aria-labelledby="closing-cta" className="relative isolate overflow-hidden">
-      <AtmosphereBg image="aura-cobalt" fade="none" position="50% 80%" />
+      <AtmosphereBg image="aura-signal" fade="none" wash="phone" position="50% 80%" />
       <Container className="flex flex-col items-start py-section">
         <h2 id="closing-cta" className="max-w-[60rem] text-h1 text-foreground">
           <TwoPart text={title} balance payoffClassName="" />
         </h2>
-        <p className="mt-6 max-w-[34rem] text-lede text-foreground/85">{body}</p>
+        <p className="mt-6 max-w-[34rem] text-lede text-foreground">{body}</p>
         <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <CtaLink cta={{ ...primary, variant: "secondary" }} size="lg" className="w-full sm:w-auto" />
           <CtaLink cta={{ ...secondary, variant: "ghost" }} size="lg" className="btn-on-image w-full sm:w-auto" />

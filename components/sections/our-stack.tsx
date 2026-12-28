@@ -15,7 +15,7 @@ const { stack } = home;
  * Our stack (DESIGN-BRIEF §7.5, type per REDESIGN-V2 §2): the six layers, from home.stack, as a sticky
  * scroll story on ink.
  * A stack of monochrome plates stays pinned while the list scrolls; the layer crossing the middle of the
- * screen fills its plate cobalt and lifts it. On phones the stack pins as a short band above the list.
+ * screen fills its plate signal and lifts it. On phones the stack pins as a short band above the list.
  * The last layer is shorter than the others, so the section ends right after it.
  * Reduced motion: the same states, without the lift transition.
  */
@@ -91,7 +91,7 @@ function Layer({
 }
 
 /**
- * Six plates in an isometric view, transport on top, spread along Z. The active plate fills cobalt and
+ * Six plates in an isometric view, transport on top, spread along Z. The active plate fills signal and
  * lifts; the others stay dark glass with a lit edge. Only the active plate carries its name: the plates
  * sit closer together than a line of text, so more names would cut into each other. Audio enters at the top and leaves as work in your
  * systems at the bottom (the content's in/out labels).
@@ -125,7 +125,7 @@ function Plates({ active }: { active: number }) {
               className={cn(
                 "absolute inset-0 rounded-[0.9rem] transition-[transform,background-color,box-shadow,opacity] duration-500 ease-out-quart lg:rounded-[1.1rem]",
                 on
-                  ? "bg-highlight shadow-[0_30px_60px_-20px_color-mix(in_oklab,var(--color-cobalt)_55%,transparent)]"
+                  ? "bg-highlight shadow-[0_30px_60px_-20px_color-mix(in_oklab,var(--color-signal)_55%,transparent)]"
                   : above
                     ? "bg-[color-mix(in_oklab,var(--color-linen)_5%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-linen)_20%,transparent)]"
                     : "bg-[color-mix(in_oklab,var(--color-linen)_9%,var(--color-ink))] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-linen)_24%,transparent)]",
@@ -136,12 +136,12 @@ function Plates({ active }: { active: number }) {
               <div
                 className={cn(
                   "absolute inset-[8%] rounded-[0.6rem] bg-[linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] bg-[size:20px_20px] transition-opacity duration-500",
-                  on ? "text-on-cobalt opacity-[0.14]" : "text-linen opacity-[0.08]",
+                  on ? "text-on-signal opacity-[0.14]" : "text-linen opacity-[0.08]",
                 )}
               />
               <span
                 className={cn(
-                  "absolute bottom-[9%] left-[9%] text-[11px] font-medium text-on-cobalt transition-opacity duration-300 sm:text-[13px] lg:text-[17px]",
+                  "absolute bottom-[9%] left-[9%] text-[11px] font-medium text-on-signal transition-opacity duration-300 sm:text-[13px] lg:text-[17px]",
                   on ? "opacity-100" : "opacity-0",
                 )}
               >

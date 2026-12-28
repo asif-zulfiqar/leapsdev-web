@@ -19,7 +19,7 @@ const PARTS: Record<ScreenId, { x: number; y: number; zoom: number }> = {
 export function ScreenPanel({
   screen,
   part,
-  image = "aura-cobalt",
+  image = "aura-signal",
   eager = false,
   sizes = "(min-width: 1024px) 1300px, 250vw",
   className,
@@ -35,7 +35,7 @@ export function ScreenPanel({
   const s = screenById(screen);
   return (
     <div className={cn("relative isolate overflow-hidden rounded-panel bg-ink pt-8 pl-8 sm:pt-12 sm:pl-12", className)}>
-      {/* Upside down, so the brightest cobalt lies above the screen and not behind it */}
+      {/* Upside down, so the brightest signal lies above the screen and not behind it */}
       <AtmosphereBg image={image} fade="none" className="-scale-y-100" sizes="(min-width: 1024px) 700px, 100vw" />
       <ScreenCrop alt={s.alt} src={s.src} {...PARTS[screen]} {...part} eager={eager} sizes={sizes} />
     </div>
@@ -43,14 +43,14 @@ export function ScreenPanel({
 }
 
 /**
- * A whole app screen on a wide cobalt panel that cuts off its last rows: one stage of the homepage's tabs,
+ * A whole app screen on a wide signal panel that cuts off its last rows: one stage of the homepage's tabs,
  * on its own. On phones it shows part of the screen, enlarged.
  */
 export function ScreenStage({ screen, className }: { screen: ScreenId; className?: string }) {
   const s = screenById(screen);
   return (
     <div className={cn("relative isolate overflow-hidden bg-ink px-gutter pt-10 max-sm:-mx-gutter sm:rounded-panel sm:px-12 sm:pt-14 lg:px-20 lg:pt-20", className)}>
-      <AtmosphereBg image="aura-cobalt" fade="none" className="-scale-y-100" sizes="(min-width: 1488px) 1360px, 100vw" />
+      <AtmosphereBg image="aura-signal" fade="none" className="-scale-y-100" sizes="(min-width: 1488px) 1360px, 100vw" />
       <div className="-mb-6 sm:-mb-[7%]">
         <ProductShot src={s.src} alt={s.alt} width={3200} height={1760} crop={s.crop} sizes="(min-width: 1488px) 1200px, 100vw" />
       </div>

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type Line = SampleCall["lines"][number];
 type Speakers = { caller: string; agent: string };
 
-/** Something the agent did in a system: the cobalt check the hero's call panel uses. */
+/** Something the agent did in a system: the signal check the hero's call panel uses. */
 export function CallAction({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span className={cn("flex items-start gap-3 text-[0.9375rem] leading-snug text-foreground/85", className)}>

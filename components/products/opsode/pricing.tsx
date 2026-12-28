@@ -33,7 +33,7 @@ export function OpsodePricing({ p }: { p: Pricing }) {
               !plan.featured && "border border-border bg-card",
             )}
           >
-            {plan.featured ? <AtmosphereBg image="aura-cobalt" fade="none" position="100% 100%" sizes="(min-width: 768px) 600px, 100vw" /> : null}
+            {plan.featured ? <AtmosphereBg image="aura-signal" fade="none" wash position="100% 100%" sizes="(min-width: 768px) 600px, 100vw" /> : null}
             <div>
               <h3 className="text-h3 text-foreground">{plan.name}</h3>
               <p className={cn("mt-2 max-w-[36ch] text-body", plan.featured ? "text-foreground" : "text-muted-foreground")}>{plan.body}</p>
@@ -72,7 +72,7 @@ export function OpsodePricing({ p }: { p: Pricing }) {
             step={calc.step}
             value={minutes}
             onChange={(e) => setMinutes(Number(e.target.value))}
-            className="range-cobalt mt-3 w-full"
+            className="range-signal mt-3 w-full"
             style={{ "--fill": fill.toFixed(4) } as React.CSSProperties}
           />
           <div aria-hidden className="flex justify-between text-small text-muted-foreground tabular-nums">
