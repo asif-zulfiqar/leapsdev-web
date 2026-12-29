@@ -15,7 +15,7 @@ Next.js App Router · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui · Mot
 
 ## Rules
 - Use the frontend-design skill for every visual decision. Avoid generic AI aesthetics: no purple gradients, no Inter, no robot/brain imagery, no stock photos.
-- Logo teal `#2B9077` is the only accent color. Use the tokens in BRIEF §3, never ad-hoc hex values.
+- The accent is signal orange `#FF5A1F` (fills only), hover `#E8410A`; orange text on light is `#C93605`. Text on orange is always ink `#0A0A0A`, never white. No teal or cobalt anywhere. Use the tokens in `app/globals.css` (DESIGN-BRIEF §3), never ad-hoc hex values.
 - Product proof = real product screenshots where they exist (`public/images/opsode.png`). No fake UI widgets, mocked dashboards or status pills in cards.
 - Use only facts from BRIEF §1, §2 and §4. Never invent stats, client names, logos, testimonials, certifications, prices or product brand names. An empty array in content/ hides its section.
 - One section per component in `components/sections/`, page templates in `components/templates/`, shared bits in `components/ui/`.

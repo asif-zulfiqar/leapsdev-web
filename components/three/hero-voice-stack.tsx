@@ -61,11 +61,11 @@ function labelTexture(index: string, text: string, muted = false) {
   ctx.textBaseline = "middle";
   if (index) {
     ctx.font = "600 34px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillStyle = "rgba(127,205,182,0.85)";
+    ctx.fillStyle = "rgba(142,140,134,0.85)";
     ctx.fillText(index, 320, 34);
   }
   ctx.font = `600 ${muted ? 40 : 50}px Satoshi, ui-sans-serif, system-ui, sans-serif`;
-  ctx.fillStyle = muted ? "rgba(236,247,243,0.55)" : "rgba(236,247,243,0.95)";
+  ctx.fillStyle = muted ? "rgba(251,250,248,0.55)" : "rgba(251,250,248,0.95)";
   ctx.fillText(text, 320, index ? 88 : 64);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -104,9 +104,9 @@ function Scene() {
   const pointer = useRef({ x: 0, y: 0 });
 
   const assets = useMemo(() => {
-    const deep = token("--color-brand-600", "#2b9077");
-    const bright = token("--color-brand-300", "#7fcdb6");
-    const pale = token("--color-brand-50", "#ecf7f3");
+    const deep = token("--color-brand-600", "#ff5a1f");
+    const bright = token("--color-brand-300", "#8e8c86");
+    const pale = token("--color-brand-50", "#fbfaf8");
 
     const barGeo = new THREE.BoxGeometry(0.016, 1, 0.016);
     const barMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });

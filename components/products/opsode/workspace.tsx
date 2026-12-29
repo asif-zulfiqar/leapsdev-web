@@ -73,7 +73,7 @@ export function Workspace({ w }: { w: Workspace }) {
                 </span>
               ))}
             </span>
-            <span className="ml-auto rounded-md bg-brand-700 px-3 py-1 text-[12px] font-semibold text-white">{w.agent.publish}</span>
+            <span className="ml-auto rounded-md bg-signal px-3 py-1 text-[12px] font-semibold text-on-signal">{w.agent.publish}</span>
           </div>
 
           {/* Desktop: the flow graph */}

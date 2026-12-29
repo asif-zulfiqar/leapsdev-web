@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /* Isometric plates (2:1), drawn bottom-up so each layer sits on the one below. One geometry, three
    compositions: the hero (wide, labelled, inside the building line), the hero on phones (narrow),
-   and the switcher (mini, one layer highlighted). Thin teal lines on paper. */
+   and the switcher (mini, one layer highlighted). Thin orange lines on paper. */
 
 type Geo = { cx: number; base: number; w: number; h: number; t: number; gap: number };
 
@@ -124,7 +124,7 @@ export function IsoHero({ boundary, perimeter, layers, outside, label }: { bound
   );
 }
 
-/** The switcher's drawing: plates only, the selected layer filled teal. */
+/** The switcher's drawing: plates only, the selected layer filled orange. */
 export function IsoMini({ layers, active }: { layers: string[]; active: number }) {
   const g: Geo = { cx: 200, base: 335, w: 150, h: 75, t: 10, gap: 52 };
   return (

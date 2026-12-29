@@ -37,7 +37,7 @@ For each, note in reference/NOTES.md: hero layout, how big the product visual is
 
 ## LeapsDev On-Prem: "editorial / technical" direction (reference: Dograh)
 - LIGHT page (paper background), dark text; the only light product page.
-- Hero: left-aligned headline over a full-width isometric illustration of a building boundary ("Your data center") containing the stack as stacked layers (Telephony, Noise cancellation, STT, LLM, TTS, Dashboard), drawn in SVG with thin teal lines, and a dashed perimeter labelled "Nothing crosses this line".
+- Hero: left-aligned headline over a full-width isometric illustration of a building boundary ("Your data center") containing the stack as stacked layers (Telephony, Noise cancellation, STT, LLM, TTS, Dashboard), drawn in SVG with thin orange lines, and a dashed perimeter labelled "Nothing crosses this line".
 - "The stack you bring": interactive switcher. A row per layer; clicking a layer shows 2-3 options for that layer (e.g. STT: "Our tuned model", "Open-weight model", "Your existing engine") and the diagram highlights that layer.
 - Numbered sections 01-05 as big editorial blocks: huge numeral, heading, two lines, and a technical drawing each, alternating left/right: 01 Data never leaves (packet path stops at the perimeter), 02 Models on your GPUs (rack with GPU cards), 03 Works with your contact center (PBX → dialer → agent → CRM line diagram), 04 Three ways to run (three columns, each a small topology sketch), 05 Built for regulated teams (industry list with what stays inside for each).
 - Delivery timeline: discovery → install → tuning → support, as a thin horizontal line with dates-free milestones.

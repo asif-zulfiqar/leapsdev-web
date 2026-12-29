@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 type Chapter = OnPremPage["chapters"][number];
 
-/* Technical drawings for the numbered chapters: thin teal lines on paper, one per chapter, each a
+/* Technical drawings for the numbered chapters: thin orange lines on paper, one per chapter, each a
    different kind (a path that stops, a rack, a line diagram, three sketches, a table). Labels come
    from content in order (see content/product-pages/on-prem.ts). */
 

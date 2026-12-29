@@ -28,7 +28,7 @@
   --color-ember: #c93605; /* the rare orange words on paper and linen (4.5:1), foot of the footer wordmark */
   --color-white: #ffffff;
 
-  /* Legacy names (teal theme). Re-pointed at the new palette so templates not yet rebuilt keep
+  /* Legacy names (first theme). Re-pointed at the new palette so templates not yet rebuilt keep
      rendering in monochrome. Do not use in new code; remove once every template is rebuilt (§8). */
   --color-ink-950: var(--color-ink);
   --color-ink-800: var(--color-carbon);
@@ -649,7 +649,7 @@
   }
 }
 
-/* Legacy glow (teal theme). Now a faint neutral lift on dark sections, no colour wash
+/* Legacy glow (first theme). Now a faint neutral lift on dark sections, no colour wash
    (DESIGN-BRIEF §2: no generic gradient washes). Position with --glow-at. */
 @utility bg-glow {
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);

@@ -17,7 +17,7 @@ export type Site = {
   tagline: string;
   url: string;
   logo: { src: string; alt: string; width: number; height: number };
-  /** Light-text logo, same size, for the dark site. */
+  /** Light-text logo, same size, for dark surfaces. */
   logoLight: string;
   email: string;
   phones: { label: string; display: string; e164: string }[]; // tel: links

@@ -11,8 +11,8 @@ export const whiteLabelPage: WhiteLabelPage = {
     label: "Sample agency console under the selected brand: the brand's name and domain, client stats, monthly revenue and a table of clients.",
     themes: [
       { id: "northwind", name: "Northwind Voice", domain: "app.northwindvoice.com", swatch: "ink", mark: "circle" },
-      { id: "acme", name: "Acme Calls", domain: "calls.acme-agency.com", swatch: "teal", mark: "square" },
-      { id: "yours", name: "Your brand", domain: "app.yourbrand.com", swatch: "mint", mark: "bolt" },
+      { id: "acme", name: "Acme Calls", domain: "calls.acme-agency.com", swatch: "signal", mark: "square" },
+      { id: "yours", name: "Your brand", domain: "app.yourbrand.com", swatch: "stone", mark: "bolt" },
     ],
     console: {
       nav: ["Clients", "Agents", "Numbers", "Usage", "Billing", "Settings"],

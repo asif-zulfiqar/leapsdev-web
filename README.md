@@ -139,8 +139,8 @@ Rules of thumb:
 
 ## Design system
 
-- **Brand teal:** `#2B9077` is the only accent colour. The primary button uses `#237A65` with white text for AA contrast.
-- **Tokens:** ink `#0A1A16` / `#13302A`, brand 50 to 700, paper `#F7F9F8`, line `#E3E9E6`. They are defined in `app/globals.css`; use tokens, not ad-hoc hex values.
+- **Accent:** signal orange `#FF5A1F` is the only accent colour, used as a fill; hover `#E8410A`, orange text on light `#C93605`. Text on orange is always ink, never white.
+- **Tokens:** ink `#0A0A0A`, carbon `#141414`, linen `#F2F1ED`, paper `#FBFAF8`, fog `#D5D3CC`. They are defined in `app/globals.css`; use tokens, not ad-hoc hex values.
 - **Layout:** a floating glass navbar; light and dark sections alternate, each with its own visual device.
 - **Accessibility and performance:** keyboard-accessible menus, tabs and accordions; one `<h1>` per page; no horizontal scroll at 375, 768, 1280 and 1536 px; Lighthouse performance target of 85 or more; 3D and images are lazy-loaded.
 

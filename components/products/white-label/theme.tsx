@@ -1,7 +1,7 @@
 import type { BrandTheme } from "@/content/product-pages/types";
 import { cn } from "@/lib/utils";
 
-/* Three agency brands, drawn only from the site palette: a dark brand, a teal brand, a mint brand.
+/* Three agency brands, drawn only from the site palette: a dark brand, an orange brand, a stone brand.
    Each changes the sidebar, the accent, the logo mark, the name and the domain. */
 export const THEME = {
   ink: {
@@ -14,17 +14,17 @@ export const THEME = {
     barSoft: "bg-ink-950/15",
     swatch: "bg-ink-950",
   },
-  teal: {
+  signal: {
     side: "bg-white text-ink-500 border-border",
     sideActive: "bg-brand-50 text-brand-700",
     name: "text-ink-950",
-    button: "bg-brand-700 text-white",
+    button: "bg-signal text-on-signal",
     mark: "bg-brand-700",
     bar: "bg-brand-600",
     barSoft: "bg-brand-600/20",
     swatch: "bg-brand-600",
   },
-  mint: {
+  stone: {
     side: "bg-brand-50 text-ink-500 border-brand-50",
     sideActive: "bg-white text-ink-950",
     name: "text-ink-950",

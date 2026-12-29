@@ -88,4 +88,4 @@ Hero -> sample call for that industry (transcript UI) -> 4-6 use cases (e.g. ban
 /privacy and /terms (plain, honest; Web3Forms named as form processor; linked in footer and under forms).
 
 ## Design direction
-Keep the dark base and teal accent. Large bold headlines. Each section uses a different device: transcript/sample-call UI, stack diagram, product screen, numbered list, tabs, steps strip, comparison table, code sample. Fewer stock photos: keep photos on industry pages only.
+Keep the dark base and signal orange accent. Large bold headlines. Each section uses a different device: transcript/sample-call UI, stack diagram, product screen, numbered list, tabs, steps strip, comparison table, code sample. Fewer stock photos: keep photos on industry pages only.

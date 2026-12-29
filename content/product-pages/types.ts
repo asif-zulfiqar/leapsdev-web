@@ -146,7 +146,7 @@ export type ObservePage = {
 };
 
 /* ------------------------------------------------------------- White-label */
-export type BrandTheme = { id: string; name: string; domain: string; swatch: "ink" | "teal" | "mint"; mark: "circle" | "square" | "bolt" };
+export type BrandTheme = { id: string; name: string; domain: string; swatch: "ink" | "signal" | "stone"; mark: "circle" | "square" | "bolt" };
 export type ClientStatus = "Active" | "Trial" | "Over plan";
 
 export type WhiteLabelPage = {

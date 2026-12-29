@@ -2,6 +2,7 @@ import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Logo } from "@/components/ui/logo";
 import { SmartLink } from "@/components/ui/smart-link";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Wordmark } from "@/components/ui/wordmark";
@@ -16,7 +17,7 @@ import { mailHref, telHref, waHref } from "@/lib/links";
 const linkClass = "text-[0.875rem] leading-snug text-foreground/75 transition-colors duration-200 hover:text-foreground";
 
 /**
- * Ink footer (DESIGN-BRIEF §7.15): the brand line and contact, the same columns as the nav, one meta
+ * Ink footer (DESIGN-BRIEF §7.15): the logo, the brand line and contact, the same columns as the nav, one meta
  * row, then the "LeapsDev." wordmark, the last thing on the page and cut off by its end.
  */
 export function SiteFooter() {
@@ -25,9 +26,12 @@ export function SiteFooter() {
       <Container className="pt-20 sm:pt-28">
         <div className="flex flex-col gap-16 lg:gap-20">
           <div className="flex flex-col items-start gap-6 border-b border-graphite pb-12 sm:flex-row sm:items-end sm:justify-between lg:pb-16">
-            <p className="max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.035em] text-foreground">
-              {footer.blurb}
-            </p>
+            <div className="flex flex-col items-start gap-8">
+              <Logo surface="dark" />
+              <p className="max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.035em] text-foreground">
+                {footer.blurb}
+              </p>
+            </div>
             <ul aria-label={footer.columns.contact} className="flex gap-2">
               <li>
                 <Button asChild variant="ghost" size="sm" icon>

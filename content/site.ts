@@ -7,12 +7,12 @@ export const site: Site = {
   tagline: "Every layer of voice AI. One team.",
   url: "https://leapsdev.com",
   logo: {
-    src: "/brand/leapsdev-wordmark.png", // wordmark without the tagline; swap for an .svg when available
+    src: "/brand/leapsdev-logo.svg",
     alt: "LeapsDev",
     width: 390,
     height: 101,
   },
-  logoLight: "/brand/leapsdev-wordmark-light.png",
+  logoLight: "/brand/leapsdev-logo-light.svg",
   email: "Contact@leapsdev.com",
   phones: [
     { label: "US", display: "+1 786 952 0251", e164: "+17869520251" },
