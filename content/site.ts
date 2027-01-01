@@ -86,8 +86,19 @@ export const footer: Footer = {
   ],
 };
 
+/** Breadcrumb structured data for the top-level pages, whose heroes show no trail. */
+export const crumbs = {
+  home: { label: "Home", href: "/" },
+  services: { label: "Services", href: "/services" },
+  useCases: { label: "Use cases", href: "/use-cases" },
+  about: { label: "About", href: "/about" },
+  contact: { label: "Contact", href: "/contact" },
+  privacy: { label: "Privacy", href: "/privacy" },
+  terms: { label: "Terms", href: "/terms" },
+};
+
 /** Company social profiles: footer icons and Organization "sameAs". Add more as they go live. */
 export const socials = { linkedin: "https://www.linkedin.com/company/leapsdev" };
 
 /** Social share image (1200x630) used by every page. */
-export const ogImages = [{ url: "/og.png", width: 1200, height: 630, alt: "LeapsDev: voice AI you own, every layer of it" }];
+export const ogImages = [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "LeapsDev: Voice AI you own. Every layer of it." }];

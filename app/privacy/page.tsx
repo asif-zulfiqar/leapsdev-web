@@ -1,15 +1,17 @@
-import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/templates/legal-page";
 import { privacy } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb";
+import { crumbs } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: { absolute: privacy.seo.title },
-  description: privacy.seo.description,
-  alternates: { canonical: "/privacy/" },
-  openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: privacy.seo.title, description: privacy.seo.description, url: "/privacy/" },
-};
+export const metadata: Metadata = pageMetadata(privacy.seo, "/privacy/");
 
 export default function Page() {
-  return <LegalPage page={privacy} />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[crumbs.home, crumbs.privacy]} />
+      <LegalPage page={privacy} />
+    </>
+  );
 }

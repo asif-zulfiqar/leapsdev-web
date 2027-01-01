@@ -1,4 +1,3 @@
-import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { CallStory } from "@/components/sections/call-story";
 import { ClosingCta } from "@/components/sections/closing-cta";
@@ -12,15 +11,11 @@ import { OurStack } from "@/components/sections/our-stack";
 import { Pricing } from "@/components/sections/pricing";
 import { Products } from "@/components/sections/products";
 import { TechStrip } from "@/components/sections/tech-strip";
-import { OrganizationJsonLd } from "@/components/ui/org-json-ld";
+import { WebSiteJsonLd } from "@/components/ui/org-json-ld";
 import { home } from "@/content/home";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: home.seo.title },
-  description: home.seo.description,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: home.seo.title, description: home.seo.description, url: "/" },
-};
+export const metadata: Metadata = pageMetadata(home.seo, "/");
 
 /**
  * Homepage (DESIGN-BRIEF §7): a sales landing page, top to bottom. Tones alternate so neighbours never
@@ -34,7 +29,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <OrganizationJsonLd />
+      <WebSiteJsonLd />
       <Hero />
       <TechStrip />
       <OurStack />

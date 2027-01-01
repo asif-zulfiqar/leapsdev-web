@@ -17,7 +17,7 @@ export const servicesCopy: ServicesCopy = {
   seo: {
     title: "Voice AI engineering services | LeapsDev",
     description:
-      "Voice agents, speech and model engineering, platform integrations, real-time and telephony engineering, migration, on-premises, audits and operations, from one team.",
+      "Voice agents, speech and model engineering, platform integrations, real-time and telephony, migration, on-premises, audits and operations, from one team.",
   },
   eyebrow: "Services",
   title: "Voice AI engineering, layer by layer. One team for the whole call.",

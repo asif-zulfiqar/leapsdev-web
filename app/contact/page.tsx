@@ -1,15 +1,17 @@
-import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/sections/contact-section";
 import { contactPage } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb";
+import { crumbs } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: { absolute: contactPage.seo.title },
-  description: contactPage.seo.description,
-  alternates: { canonical: "/contact/" },
-  openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: contactPage.seo.title, description: contactPage.seo.description, url: "/contact/" },
-};
+export const metadata: Metadata = pageMetadata(contactPage.seo, "/contact/");
 
 export default function Page() {
-  return <ContactSection />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[crumbs.home, crumbs.contact]} />
+      <ContactSection />
+    </>
+  );
 }

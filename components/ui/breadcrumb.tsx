@@ -13,18 +13,7 @@ type Crumb = { label: string; href: string };
 export function Breadcrumb({ items, className }: { items: Crumb[]; className?: string }) {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: items.map((c, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: c.label,
-            item: new URL(c.href.includes("#") || c.href.endsWith("/") ? c.href : `${c.href}/`, site.url).toString(),
-          })),
-        }}
-      />
+      <BreadcrumbJsonLd items={items} />
       <nav aria-label={ui.breadcrumbLabel} className={className}>
         <ol className="flex flex-wrap items-center gap-1.5 text-small text-muted-foreground">
           {items.map((c, i) => {
@@ -47,5 +36,23 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
         </ol>
       </nav>
     </>
+  );
+}
+
+/** BreadcrumbList JSON-LD on its own, for pages whose design shows no breadcrumb. */
+export function BreadcrumbJsonLd({ items }: { items: Crumb[] }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: items.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.label,
+          item: new URL(c.href.includes("#") || c.href.endsWith("/") ? c.href : `${c.href}/`, site.url).toString(),
+        })),
+      }}
+    />
   );
 }

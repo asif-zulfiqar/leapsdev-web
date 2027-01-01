@@ -1,4 +1,3 @@
-import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InferencePage } from "@/components/templates/products/inference-page";
@@ -8,6 +7,7 @@ import { OpsodePage } from "@/components/templates/products/opsode-page";
 import { WhiteLabelPage } from "@/components/templates/products/white-label-page";
 import { productBySlug, products } from "@/content/products";
 import type { Product } from "@/content/types";
+import { pageMetadata } from "@/lib/seo";
 
 /** Every product page is generated at build time; unknown slugs are a 404 (static export). */
 export const dynamicParams = false;
@@ -29,12 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = productBySlug(slug);
   if (!product) return {};
-  return {
-    title: { absolute: product.seo.title },
-    description: product.seo.description,
-    alternates: { canonical: `/products/${product.slug}/` },
-    openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: product.seo.title, description: product.seo.description, url: `/products/${product.slug}/` },
-  };
+  return pageMetadata(product.seo, `/products/${product.slug}/`);
 }
 
 export default async function Page({ params }: PageProps<"/products/[slug]">) {

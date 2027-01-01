@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
+import { OrganizationJsonLd } from "@/components/ui/org-json-ld";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import Script from "next/script";
 import { defaultSeo, ogImages, site } from "@/content/site";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
       <body>
+        <OrganizationJsonLd />
         <SmoothScroll />
         <SiteHeader />
         {/* Dark until the page sections are rebuilt: older sections without their own data-tone were

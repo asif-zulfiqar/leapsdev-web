@@ -94,7 +94,7 @@ export const products: Product[] = [
     seo: {
       title: "LeapsDev On-Prem | On-premises voice AI | LeapsDev",
       description:
-        "LeapsDev On-Prem, coming soon: voice agents, self-hosted models and a dashboard on your own servers, for call centers, BPOs, banks and insurers. Join the waitlist.",
+        "LeapsDev On-Prem, coming soon: voice agents, self-hosted models and a dashboard on your own servers, for call centers, banks and insurers. Join the waitlist.",
     },
   },
 
@@ -116,7 +116,7 @@ export const products: Product[] = [
     ctas: [],
     icon: "observe",
     seo: {
-      title: "LeapsDev Observe | Voice agent testing and monitoring | LeapsDev",
+      title: "LeapsDev Observe | Voice agent testing and monitoring",
       description:
         "LeapsDev Observe, coming soon: simulate callers, monitor and score live calls, check compliance and trace failed calls to the layer that broke.",
     },
@@ -140,7 +140,7 @@ export const products: Product[] = [
     ctas: [],
     icon: "agency",
     seo: {
-      title: "LeapsDev White-label | Voice AI platform for agencies | LeapsDev",
+      title: "LeapsDev White-label | Voice AI platform for agencies",
       description:
         "LeapsDev White-label, coming soon: resell voice agents under your brand and domain, with a workspace and your own prices per client. Join the waitlist.",
     },

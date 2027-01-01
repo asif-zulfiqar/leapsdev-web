@@ -1,17 +1,17 @@
-import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { UseCasesOverview } from "@/components/templates/use-cases-overview";
 import { useCasesCopy } from "@/content/use-cases";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb";
+import { crumbs } from "@/content/site";
 
-const seo = useCasesCopy.index.seo;
-
-export const metadata: Metadata = {
-  title: { absolute: seo.title },
-  description: seo.description,
-  alternates: { canonical: "/use-cases/" },
-  openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: seo.title, description: seo.description, url: "/use-cases/" },
-};
+export const metadata: Metadata = pageMetadata(useCasesCopy.index.seo, "/use-cases/");
 
 export default function Page() {
-  return <UseCasesOverview />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[crumbs.home, crumbs.useCases]} />
+      <UseCasesOverview />
+    </>
+  );
 }

@@ -1,15 +1,17 @@
-import { ogImages } from "@/content/site";
 import type { Metadata } from "next";
 import { ServicesOverview } from "@/components/templates/services-overview";
 import { servicesCopy } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb";
+import { crumbs } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: { absolute: servicesCopy.seo.title },
-  description: servicesCopy.seo.description,
-  alternates: { canonical: "/services/" },
-  openGraph: { type: "website", siteName: "LeapsDev", images: ogImages, title: servicesCopy.seo.title, description: servicesCopy.seo.description, url: "/services/" },
-};
+export const metadata: Metadata = pageMetadata(servicesCopy.seo, "/services/");
 
 export default function Page() {
-  return <ServicesOverview />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[crumbs.home, crumbs.services]} />
+      <ServicesOverview />
+    </>
+  );
 }
